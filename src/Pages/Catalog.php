@@ -118,7 +118,7 @@ final class Catalog {
 	public function register(): void {
 		add_action( 'init', array( $this, 'fields' ) );
 		add_shortcode( 'appgpt_catalog', array( $this, 'render' ) );
-		add_filter( 'rank_math/json_ld', array( $this, 'schema' ), 27 );
+		add_filter( 'appgpt_core_schema', array( $this, 'schema' ), 27 );
 	}
 
 	public function fields(): void {

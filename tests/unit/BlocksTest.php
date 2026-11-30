@@ -75,7 +75,7 @@ final class BlocksTest extends TestCase {
 			self::assertStringContainsString( 'کارت', do_blocks( $card ) );
 			self::assertStringNotContainsString( 'href=', do_blocks( $card ) );
 			// phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores -- Rank Math hook name.
-			$graph = apply_filters( 'rank_math/json_ld', array(), new \RankMath\Schema\JsonLD() );
+			$graph = apply_filters( 'appgpt_core_schema', array(), false );
 			self::assertSame( 'پرسش پیدا', $graph['appgptFaq']['mainEntity'][0]['name'] );
 			self::assertCount( 1, $graph['appgptFaq']['mainEntity'] );
 		} finally {

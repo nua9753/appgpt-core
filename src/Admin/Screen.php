@@ -9,7 +9,7 @@ namespace AppGPT\Core\Admin;
 
 use AppGPT\Core\Pages\Manager;
 use AppGPT\Core\Plugin;
-use AppGPT\Core\RankMath\Integration;
+use AppGPT\Core\Seo\Adapter;
 use AppGPT\Core\Settings\Settings;
 use WP_Error;
 use WP_REST_Request;
@@ -18,7 +18,7 @@ final class Screen {
 	private const CAPABILITY = 'manage_options';
 	private string $hook     = '';
 
-	public function __construct( private string $file, private Manager $pages, private Settings $settings, private Integration $seo ) {}
+	public function __construct( private string $file, private Manager $pages, private Settings $settings, private Adapter $seo ) {}
 
 	public function register(): void {
 		add_action( 'admin_menu', array( $this, 'menu' ) );
@@ -56,7 +56,7 @@ final class Screen {
 
 	public function dependency_notice(): void {
 		if ( current_user_can( self::CAPABILITY ) && ! $this->seo->available() ) {
-			echo '<div class="notice notice-warning"><p>برای فعال‌سازی و انتشار برگه‌های اپ جی‌پی‌تی، افزونه‌ی Rank Math SEO را فعال کنید.</p></div>';
+			echo '<div class="notice notice-warning"><p>برای فعال‌سازی و انتشار برگه‌های اپ جی‌پی‌تی، افزونه‌ی Yoast SEO یا Rank Math را فعال کنید.</p></div>';
 		}
 	}
 
@@ -131,7 +131,7 @@ final class Screen {
 		);
 		register_rest_route(
 			'appgpt/v1',
-			'/rank-math/identity',
+			'/seo/identity',
 			array(
 				'methods'             => 'POST',
 				'callback'            => fn (): bool|WP_Error => $this->seo->sync_brand( $this->settings->get( 'brand' ) ),
@@ -165,9 +165,9 @@ final class Screen {
 	public function get_settings( WP_REST_Request $request ): array {
 		$group = (string) $request->get_url_params()['group'];
 		return array(
-			'fields'   => $this->settings->fields( $group ),
-			'values'   => $this->settings->get( $group ),
-			'rankMath' => $this->seo->available(),
+			'fields' => $this->settings->fields( $group ),
+			'values' => $this->settings->get( $group ),
+			'seo'    => $this->seo->available() ? $this->seo->label() : '',
 		);
 	}
 

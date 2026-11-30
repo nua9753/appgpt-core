@@ -44,7 +44,7 @@ final class Library {
 		add_filter( 'body_class', array( $this, 'body' ) );
 		add_filter( 'block_categories_all', array( $this, 'category' ) );
 		add_filter( 'pre_render_block', array( $this, 'skip_hidden_section' ), 10, 2 );
-		add_filter( 'rank_math/json_ld', array( new FaqSchema( $this->pages, $this->view ), 'graph' ), 30 );
+		add_filter( 'appgpt_core_schema', array( new FaqSchema( $this->pages, $this->view ), 'graph' ), 30 );
 	}
 
 	public function blocks(): void {

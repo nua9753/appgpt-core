@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+site=$1
+export APPGPT_TEST_URL=$2
+export APPGPT_BROWSER_TOOLS="$RUNNER_TEMP/appgpt-seo-audit"
+npm install --prefix "$APPGPT_BROWSER_TOOLS" jsdom
+while read -r page; do
+  wp eval-file tests/e2e/activate-fixture.php "$page" --path="$site"
+done < <(node -e 'for (const key of Object.keys(require("./src/Pages/registry.json"))) console.log(key)')
+wp eval-file tests/e2e/old-slug.php --path="$site"
+php -S "${APPGPT_TEST_URL#http://}" -t "$site" > "$RUNNER_TEMP/appgpt-wordpress-server.log" 2>&1 &
+server_pid=$!
+trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+curl --fail --silent --retry 10 --retry-connrefused --retry-delay 1 "$APPGPT_TEST_URL" > /dev/null
+node tests/e2e/site-consistency.mjs
+redirect=$(curl --silent --output /dev/null --write-out '%{http_code} %{redirect_url}' "$APPGPT_TEST_URL/retired-article-fixture/")
+test "$redirect" = "301 $APPGPT_TEST_URL/published-article-fixture/"

@@ -6,7 +6,7 @@
  */
 
 use AppGPT\Core\Pages\Manager;
-use AppGPT\Core\RankMath\Integration;
+use AppGPT\Core\Seo\Provider;
 use AppGPT\Core\Settings\Settings;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -23,7 +23,7 @@ final class PageLifecycleTest extends TestCase {
 		}
 		require_once $wp_load;
 		self::assertTrue( defined( 'APPGPT_TEST_ENVIRONMENT' ) && APPGPT_TEST_ENVIRONMENT && 'local' === wp_get_environment_type() );
-		self::assertTrue( ( new Integration() )->available(), 'Activate a Rank Math version that supports the installed WordPress version.' );
+		self::assertTrue( ( Provider::active() )->available(), 'Activate a Rank Math version that supports the installed WordPress version.' );
 		$admins = get_users(
 			array(
 				'role'   => 'administrator',
@@ -67,7 +67,7 @@ final class PageLifecycleTest extends TestCase {
 		self::assertTrue( $result );
 		self::assertInstanceOf( WP_Post::class, $post );
 		self::assertSame( 'draft', $post->post_status );
-		self::assertNotEmpty( get_post_meta( $post->ID, 'rank_math_description', true ) );
+		self::assertNotEmpty( Provider::active()->read( $post->ID )['description'] );
 		self::assertInstanceOf( WP_Error::class, $pages->request( 'pricing', 'publish', '' ) );
 
 		$content = file_get_contents( dirname( __DIR__, 2 ) . '/templates/pages/pricing.html' );
@@ -147,7 +147,7 @@ final class PageLifecycleTest extends TestCase {
 		self::assertSame( 'Edited before confirmation', reset( $snapshots )->post_content );
 	}
 
-	public function test_rank_math_graph_changes_only_for_an_active_managed_page(): void {
+	public function test_provider_graph_changes_only_for_an_active_managed_page(): void {
 		$id            = wp_insert_post(
 			array(
 				'post_type'   => 'page',
@@ -160,7 +160,7 @@ final class PageLifecycleTest extends TestCase {
 		global $wp_query;
 		$previous_query = $wp_query;
 		$wp_query       = new WP_Query( array( 'page_id' => $id ) ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Isolated request fixture.
-		$rank_math      = new \RankMath\Schema\JsonLD();
+		$yoast          = 'Yoast SEO' === Provider::active()->label();
 		$graph          = array(
 			'WebPage' => array(
 				'@id'   => get_permalink( $id ) . '#webpage',
@@ -169,13 +169,13 @@ final class PageLifecycleTest extends TestCase {
 		);
 		try {
 			// phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores -- Rank Math hook name.
-			$before = apply_filters( 'rank_math/json_ld', $graph, $rank_math );
+			$before = $yoast ? array( 'WebPage' => array_replace( $graph['WebPage'], array( '@type' => apply_filters( 'wpseo_schema_webpage_type', 'WebPage' ) ) ) ) : apply_filters( 'rank_math/json_ld', $graph );
 			self::assertSame( $graph, $before );
 			update_post_meta( $id, Manager::KEY, 'about' );
 			update_post_meta( $id, Manager::ACTIVE, '1' );
 			// phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores -- Rank Math hook name.
-			$after = apply_filters( 'rank_math/json_ld', $graph, $rank_math );
-			self::assertSame( 'AboutPage', $after['WebPage']['@type'] );
+			$after = $yoast ? array( 'WebPage' => array_replace( $graph['WebPage'], array( '@type' => apply_filters( 'wpseo_schema_webpage_type', 'WebPage' ) ) ) ) : apply_filters( 'rank_math/json_ld', $graph );
+			self::assertContains( 'AboutPage', (array) $after['WebPage']['@type'] );
 			self::assertSame( $before['WebPage']['@id'], $after['WebPage']['@id'] );
 		} finally {
 			$wp_query = $previous_query; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Restore the original query.
@@ -183,6 +183,6 @@ final class PageLifecycleTest extends TestCase {
 	}
 
 	private function manager(): Manager {
-		return new Manager( $this->templates, new Integration(), new Settings() );
+		return new Manager( $this->templates, Provider::active(), new Settings() );
 	}
 }

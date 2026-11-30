@@ -6,7 +6,7 @@
  */
 
 use AppGPT\Core\Pages\Manager;
-use AppGPT\Core\RankMath\Integration;
+use AppGPT\Core\Seo\Provider;
 use AppGPT\Core\Settings\Settings;
 
 if ( ! defined( 'APPGPT_TEST_ENVIRONMENT' ) || ! APPGPT_TEST_ENVIRONMENT || 'local' !== wp_get_environment_type() ) {
@@ -32,10 +32,21 @@ if ( ! get_option( 'permalink_structure' ) ) {
 	update_option( 'permalink_structure', '/%postname%/' );
 	flush_rewrite_rules( false );
 }
-$appgpt_rank                = get_option( 'rank-math-options-general', array() );
-$appgpt_rank['breadcrumbs'] = true;
-update_option( 'rank-math-options-general', $appgpt_rank );
-update_option( 'rank_math_registration_skip', 1 );
+$appgpt_seo = Provider::active();
+if ( 'Yoast SEO' === $appgpt_seo->label() ) {
+	$appgpt_options                       = (array) get_option( 'wpseo_titles', array() );
+	$appgpt_options['breadcrumbs-enable'] = true;
+	update_option( 'wpseo_titles', $appgpt_options );
+} else {
+	$appgpt_options                = (array) get_option( 'rank-math-options-general', array() );
+	$appgpt_options['breadcrumbs'] = true;
+	update_option( 'rank-math-options-general', $appgpt_options );
+	update_option( 'rank_math_registration_skip', 1 );
+}
+$appgpt_sync = $appgpt_seo->sync_brand( ( new Settings() )->get( 'brand' ) );
+if ( is_wp_error( $appgpt_sync ) ) {
+	WP_CLI::error( $appgpt_sync );
+}
 if ( 'home' === $appgpt_key && 'page' !== get_option( 'show_on_front' ) ) {
 	$appgpt_home = wp_insert_post(
 		array(
@@ -59,7 +70,7 @@ if ( in_array( $appgpt_key, array( 'blog', 'news', 'terms', 'contact' ), true ) 
 		)
 	);
 }
-$appgpt_pages = new Manager( $appgpt_root . '/templates/pages', new Integration(), new Settings() );
+$appgpt_pages = new Manager( $appgpt_root . '/templates/pages', Provider::active(), new Settings() );
 if ( in_array( $appgpt_key, array( 'blog', 'news' ), true ) ) {
 	$appgpt_post_category = 0;
 	if ( 'news' === $appgpt_key ) {

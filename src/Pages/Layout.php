@@ -22,7 +22,7 @@ final class Layout {
 		add_shortcode( 'appgpt_content', array( $this, 'content' ) );
 		add_shortcode( 'appgpt_anchor', array( $this, 'anchor' ) );
 		add_action( 'appgpt_core_page_assets', array( $this, 'enqueue' ) );
-		add_filter( 'rank_math/json_ld', array( $this, 'schema' ), 25 );
+		add_filter( 'appgpt_core_schema', array( $this, 'schema' ), 25, 2 );
 	}
 
 	public function template( string $template ): string {
@@ -124,11 +124,11 @@ final class Layout {
 	/** @param array<string, mixed> $graph Rank Math schema.
 	 * @return array<string, mixed>
 	 */
-	public function schema( array $graph ): array {
+	public function schema( array $graph, bool $native_identity = false ): array {
 		$post = $this->current();
 		if ( ! $post ) {
 			$article = get_queried_object();
-			return $article instanceof WP_Post && 'news' === $this->pages->article_type( $article ) ? $this->organization( $graph ) : $graph;
+			return $article instanceof WP_Post && 'news' === $this->pages->article_type( $article ) ? $this->organization( $graph, $native_identity ) : $graph;
 		}
 		foreach ( $graph as $id => $node ) {
 			if ( is_array( $node ) && in_array( $node['@type'] ?? null, array( 'Article', 'BlogPosting' ), true ) ) {
@@ -137,13 +137,13 @@ final class Layout {
 		}
 		$key = get_post_meta( $post->ID, Manager::KEY, true );
 		if ( in_array( $key, array( 'about', 'contact' ), true ) ) {
-			return $this->organization( $graph );
+			return $this->organization( $graph, $native_identity );
 		}
 		if ( 'download' === $key ) {
 			return $this->mobile_application( $graph, $post );
 		}
 		if ( 'home' === $key ) {
-			return $this->home_schema( $graph );
+			return $this->home_schema( $graph, $native_identity );
 		}
 		if ( 'pricing' !== $key ) {
 			return $graph;
@@ -173,13 +173,13 @@ final class Layout {
 		return $graph;
 	}
 
-	/** @param array<string, mixed> $graph Rank Math graph.
+	/** @param array<string, mixed> $graph SEO graph.
 	 * @return array<string, mixed>
 	 */
-	private function home_schema( array $graph ): array {
-		$graph = $this->organization( $graph );
+	private function home_schema( array $graph, bool $native_identity ): array {
+		$graph = $this->organization( $graph, $native_identity );
 		foreach ( $graph as $id => $node ) {
-			if ( is_array( $node ) && 'WebSite' === ( $node['@type'] ?? null ) ) {
+			if ( ! $native_identity && is_array( $node ) && 'WebSite' === ( $node['@type'] ?? null ) ) {
 				$graph[ $id ]['alternateName'] = array( 'AppGPT', 'اپ جی پی تی' );
 			}
 		}
@@ -209,7 +209,7 @@ final class Layout {
 		return $graph;
 	}
 
-	/** @param array<string, mixed> $graph Rank Math graph.
+	/** @param array<string, mixed> $graph SEO graph.
 	 * @return array<string, mixed>
 	 */
 	private function mobile_application( array $graph, WP_Post $post ): array {
@@ -244,10 +244,10 @@ final class Layout {
 		return $graph;
 	}
 
-	/** @param array<string, mixed> $graph Rank Math graph.
+	/** @param array<string, mixed> $graph SEO graph.
 	 * @return array<string, mixed>
 	 */
-	private function organization( array $graph ): array {
+	private function organization( array $graph, bool $native_identity ): array {
 		$brand        = $this->view->settings->get( 'brand' );
 		$organization = array(
 			'@type'         => 'Organization',
@@ -290,12 +290,18 @@ final class Layout {
 		}
 		foreach ( $graph as $id => $node ) {
 			if ( is_array( $node ) && in_array( 'Organization', (array) ( $node['@type'] ?? array() ), true ) ) {
-				$organization['@id'] = $node['@id'] ?? $organization['@id'];
-				$graph[ $id ]        = array_replace( $node, $organization );
+				if ( $native_identity ) {
+					$organization = array_diff_key( $organization, array_flip( array( '@type', '@id', 'name', 'alternateName', 'url', 'logo' ) ) );
+				} else {
+					$organization['@id'] = $node['@id'] ?? $organization['@id'];
+				}
+				$graph[ $id ] = array_replace( $node, $organization );
 				return $graph;
 			}
 		}
-		$graph['appgptOrganization'] = $organization;
+		if ( ! $native_identity ) {
+			$graph['appgptOrganization'] = $organization;
+		}
 		return $graph;
 	}
 

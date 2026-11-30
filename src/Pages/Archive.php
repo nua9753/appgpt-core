@@ -18,8 +18,8 @@ final class Archive {
 	public function register(): void {
 		add_shortcode( 'appgpt_archive', array( $this, 'render' ) );
 		add_filter( 'appgpt_core_render_content', array( $this, 'single' ), 10, 2 );
-		add_filter( 'rank_math/json_ld', array( $this, 'schema' ), 28 );
-		add_filter( 'rank_math/frontend/canonical', array( $this, 'canonical' ) );
+		add_filter( 'appgpt_core_schema', array( $this, 'schema' ), 28 );
+		add_filter( 'appgpt_core_canonical', array( $this, 'canonical' ) );
 		add_filter( 'request', array( $this, 'pagination' ) );
 		add_filter( 'redirect_canonical', array( $this, 'redirect' ) );
 		add_filter( 'query_vars', static fn( array $vars ): array => array_merge( $vars, array( 'appgpt_topic' ) ) );
@@ -311,7 +311,7 @@ final class Archive {
 		}
 		$schema_type = 'news' === $type ? 'NewsArticle' : 'BlogPosting';
 		foreach ( $graph as $key => $node ) {
-			if ( is_array( $node ) && in_array( $node['@type'] ?? null, array( 'Article', 'BlogPosting', 'NewsArticle' ), true ) ) {
+			if ( is_array( $node ) && array_intersect( (array) ( $node['@type'] ?? array() ), array( 'Article', 'BlogPosting', 'NewsArticle' ) ) ) {
 				$node['@type'] = $schema_type;
 				$graph[ $key ] = $node;
 				return $graph;

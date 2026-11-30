@@ -1,11 +1,11 @@
 <?php
 /**
  * Plugin Name: AppGPT Core
- * Description: Manages the main AppGPT pages and their Rank Math settings.
- * Version: 1.0.1
+ * Description: Manages the main AppGPT pages and their SEO settings.
+ * Version: 1.1.0
  * Requires at least: 6.7
  * Requires PHP: 8.1
- * Requires Plugins: seo-by-rank-math
+ * Requires Plugins: wordpress-seo
  * Update URI: https://github.com/nua9753/appgpt-core
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html

@@ -10,6 +10,17 @@ const {JSDOM}=createRequire(path.join(tools,'package.json'))('jsdom');
 const base=process.env.APPGPT_TEST_URL;
 assert(base,'Set APPGPT_TEST_URL to a configured instance containing all 13 managed pages.');
 const registry=JSON.parse(await fs.readFile('src/Pages/registry.json','utf8'));
+if (process.env.APPGPT_PAGE_SPEC) {
+	const spec = await fs.readFile(process.env.APPGPT_PAGE_SPEC, 'utf8');
+	for (const page of Object.values(registry)) {
+		const section = spec.split(/^## [\u06f0-\u06f9]+\. /m).slice(1).find((text) => text.split('\n')[0].includes('`' + page.path + '`'));
+		assert(section, page.path);
+		for (const [label, field] of [['H1','heading'],['Title','title'],['Meta','description']]) {
+			const line = section.split('\n').find((row) => row.startsWith('- ' + label + ': '));
+			assert.equal(line?.split('`')[1], page[field], page.path + ' ' + label);
+		}
+	}
+}
 const routes=new Set(Object.values(registry).map(({path})=>path.replace(/\/$/,'')||'/'));
 const titleStarts=new Set();
 const keywords=new Set();
@@ -35,7 +46,10 @@ for (const [key,spec] of Object.entries(registry)) {
 	assert.equal(document.querySelector('meta[property="og:title"]')?.content,spec.title,spec.path);
 	assert.equal(document.querySelector('meta[property="og:description"]')?.content,spec.description,spec.path);
 	const robots=document.querySelector('meta[name="robots"]')?.content.split(',').map(s=>s.trim())||[];
-	assert(robots.includes('index')&&!robots.includes('noindex'),spec.path);
+	const policy = spec.robots || ['index', 'follow'];
+	assert.deepEqual(robots.filter((value) => /^(no)?(?:index|follow)$/.test(value)).sort(), policy.toSorted(), spec.path + ' robots');
+	const canonical = [...document.querySelectorAll('link[rel="canonical"]')].map((node) => node.href);
+	assert.deepEqual(canonical, [spec.canonical || response.url], spec.path + ' canonical');
 	const markup=['.ag-sitehead','.ag-sitefoot'].map(selector=>document.querySelector(selector)?.outerHTML);
 	assert(markup.every(Boolean),spec.path);
 	if (!snippets.has('layout')) snippets.set('layout',markup);
@@ -43,6 +57,17 @@ for (const [key,spec] of Object.entries(registry)) {
 	const schema=[...document.querySelectorAll('script[type="application/ld+json"]')];
 	assert.equal(schema.length,1,spec.path);
 	const graph=JSON.parse(schema[0].textContent)['@graph'];
+	if (process.env.APPGPT_SEO_PROVIDER === 'yoast') {
+		assert(schema[0].classList.contains('yoast-schema-graph'), spec.path);
+		if (key !== 'home') {
+			const visible = document.querySelector('.ag-crumb');
+			const crumbs = graph.find(node => node['@type'] === 'BreadcrumbList');
+			assert(visible && crumbs, spec.path + ' breadcrumbs');
+			const links = [...visible.querySelectorAll('a')].map(node => [node.href, node.textContent.trim()]);
+			assert.deepEqual(links, crumbs.itemListElement.filter(item => item.item).map(item => [item.item, item.name]), spec.path);
+			assert.equal(visible.querySelector('.breadcrumb_last')?.textContent.trim(), crumbs.itemListElement.at(-1).name, spec.path);
+		}
+	}
 	const types=graph.flatMap(node=>[node['@type']].flat());
 	const required={
 		pricing:['AggregateOffer','FAQPage'],privacy:['WebPage'], 'money-back':['WebPage','FAQPage'],

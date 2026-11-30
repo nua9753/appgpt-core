@@ -185,7 +185,7 @@
 								'نشانی',
 								'وضعیت وردپرس',
 								'وضعیت افزونه',
-								'پیش‌نمایش عنوان رنک مث',
+								'پیش‌نمایش عنوان افزونه‌ی سئو',
 								'آخرین تغییر',
 								'عملیات',
 							].map( ( label ) =>
@@ -331,15 +331,15 @@
 		async function sync() {
 			if (
 				! confirmAction(
-					'تنظیمات هویت سراسری سایت در رنک مث با مقادیر ذخیره‌شده‌ی برند به‌روز شود؟'
+					'تنظیمات هویت سراسری سایت در افزونه‌ی سئو با مقادیر ذخیره‌شده‌ی برند به‌روز شود؟'
 				)
 			) {
 				return;
 			}
 			setBusy( true );
 			try {
-				await request( 'rank-math/identity', {} );
-				notify( 'هویت سایت در رنک مث به‌روز شد.', 'success' );
+				await request( 'seo/identity', {} );
+				notify( 'هویت سایت در افزونه‌ی سئو به‌روز شد.', 'success' );
 			} catch ( error ) {
 				notify( error.message, 'error' );
 			} finally {
@@ -400,7 +400,7 @@
 					'ذخیره‌ی تنظیمات'
 				),
 				group === 'brand' &&
-					settings.rankMath &&
+					settings.seo &&
 					h(
 						Button,
 						{
@@ -409,7 +409,7 @@
 							disabled: busy,
 							onClick: sync,
 						},
-						'به‌روزرسانی هویت سایت در رنک مث'
+						'به‌روزرسانی هویت سایت در افزونه‌ی سئو'
 					)
 			),
 			h(

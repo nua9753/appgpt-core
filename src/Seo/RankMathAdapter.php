@@ -5,13 +5,17 @@
  * @package AppGPT\Core
  */
 
-namespace AppGPT\Core\RankMath;
+namespace AppGPT\Core\Seo;
 
 use AppGPT\Core\Pages\Manager;
 use WP_Error;
 use WP_Post;
 
-final class Integration {
+final class RankMathAdapter extends PostMetaAdapter {
+	public function label(): string {
+		return 'Rank Math';
+	}
+
 	public function available(): bool {
 		return defined( 'RANK_MATH_VERSION' ) && function_exists( 'rank_math_get_breadcrumbs' );
 	}
@@ -42,6 +46,8 @@ final class Integration {
 			},
 			20
 		);
+		add_filter( 'rank_math/json_ld', static fn ( array $graph ): array => apply_filters( 'appgpt_core_schema', $graph, false ), 25 );
+		add_filter( 'rank_math/frontend/canonical', static fn ( $url ) => apply_filters( 'appgpt_core_canonical', $url ) );
 	}
 
 	/**
@@ -68,24 +74,12 @@ final class Integration {
 		return $meta;
 	}
 
-	/**
-	 * @param array<string, string|list<string>> $meta Rank Math metadata.
-	 */
-	public function write( int $id, array $meta ): bool {
-		foreach ( $meta as $key => $value ) {
-			if ( '' === $value ) {
-				delete_post_meta( $id, $key );
-				if ( metadata_exists( 'post', $id, $key ) ) {
-					return false;
-				}
-			} else {
-				update_post_meta( $id, $key, wp_slash( $value ) );
-				if ( get_post_meta( $id, $key, true ) !== $value ) {
-					return false;
-				}
-			}
-		}
-		return true;
+	/** @return array{title: string, description: string} */
+	public function read( int $id ): array {
+		return array(
+			'title'       => (string) get_post_meta( $id, 'rank_math_title', true ),
+			'description' => (string) get_post_meta( $id, 'rank_math_description', true ),
+		);
 	}
 
 	public function breadcrumbs(): string {
