@@ -7,7 +7,7 @@
 
 namespace AppGPT\Core\Pages;
 
-use AppGPT\Core\RankMath\Integration;
+use AppGPT\Core\Seo\Adapter;
 use AppGPT\Core\Settings\Settings;
 use WP_Error;
 use WP_Post;
@@ -23,7 +23,7 @@ final class Manager {
 	/** @var array<string, Definition> */
 	private array $registry;
 
-	public function __construct( private string $templates, private Integration $seo, private Settings $settings ) {
+	public function __construct( private string $templates, private Adapter $seo, private Settings $settings ) {
 		/** @var array<string, Definition> $registry */
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Bundled local registry.
 		$registry       = json_decode( (string) file_get_contents( __DIR__ . '/registry.json' ), true, 512, JSON_THROW_ON_ERROR );
@@ -48,11 +48,12 @@ final class Manager {
 			$active  = $post && $managed && null !== $this->active_definition( $post );
 			$edit    = $post && current_user_can( 'edit_post', $post->ID );
 			$status  = $post ? get_post_status_object( $post->post_status ) : null;
+			$stored  = $post && $managed ? $this->seo->read( $post->ID )['title'] : '';
 			$rows[]  = array(
 				'key'         => $key,
 				'label'       => $page['label'],
 				'path'        => $page['path'],
-				'title'       => $page['title'],
+				'title'       => '' !== $stored ? $stored : $page['title'],
 				'status'      => $status->label ?? ( $post ? $post->post_status : '—' ),
 				'updated'     => $post ? $this->modified_date( $post ) : '',
 				'existing'    => (bool) $post,
@@ -125,7 +126,7 @@ final class Manager {
 			return $this->error( 'appgpt_action', 'عملیات معتبر نیست.', 400 );
 		}
 		if ( ! $this->seo->available() ) {
-			return $this->error( 'appgpt_rank_math', 'ابتدا افزونه‌ی Rank Math را فعال کنید.' );
+			return $this->error( 'appgpt_seo_dependency', 'ابتدا افزونه‌ی سئوی پشتیبانی‌شده را فعال کنید.' );
 		}
 		$template = $this->template( $key );
 		if ( '' === $template || ( 'home' === $key && ! $post ) ) {
@@ -210,7 +211,8 @@ final class Manager {
 		}
 		if ( ! $this->seo->write( $post->ID, $meta ) ) {
 			$this->restore_meta( $post->ID, $previous );
-			return $this->error( 'appgpt_seo_write', 'ذخیره‌ی تنظیمات رنک مث انجام نشد.', 500 );
+			$this->seo->refresh( $post->ID );
+			return $this->error( 'appgpt_seo_write', 'ذخیره‌ی تنظیمات سئو انجام نشد.', 500 );
 		}
 		if ( null !== $template ) {
 			$updated = wp_update_post(
@@ -224,9 +226,11 @@ final class Manager {
 			);
 			if ( is_wp_error( $updated ) ) {
 				$this->restore_meta( $post->ID, $previous );
+				$this->seo->refresh( $post->ID );
 				return $this->error( 'appgpt_update', 'ذخیره‌ی محتوای برگه انجام نشد.', 500 );
 			}
 		}
+		$this->seo->refresh( $post->ID );
 		$marked = $this->mark( $post->ID, self::KEY, $key );
 		return true === $marked ? $this->mark( $post->ID, self::ACTIVE, '1' ) : $marked;
 	}
@@ -260,7 +264,11 @@ final class Manager {
 		if ( is_wp_error( $result ) ) {
 			return $result;
 		}
-		return get_post_status( $post->ID ) === $status ? true : $this->error( 'appgpt_status', 'ذخیره‌ی وضعیت انتشار انجام نشد.', 500 );
+		if ( get_post_status( $post->ID ) !== $status ) {
+			return $this->error( 'appgpt_status', 'ذخیره‌ی وضعیت انتشار انجام نشد.', 500 );
+		}
+		$this->seo->refresh( $post->ID );
+		return true;
 	}
 
 	/** @return true|WP_Error|array{confirmation: string, message: string} */
@@ -282,8 +290,9 @@ final class Manager {
 	 */
 	private function publish_errors( WP_Post $post, array $page ): array {
 		$errors = array();
-		if ( ! $this->seo->available() || ! get_post_meta( $post->ID, 'rank_math_title', true ) || ! get_post_meta( $post->ID, 'rank_math_description', true ) ) {
-			$errors[] = 'عنوان و توضیحات رنک مث را بررسی کنید.';
+		$stored = $this->seo->read( $post->ID );
+		if ( ! $this->seo->available() || '' === trim( $stored['title'] ) || '' === trim( $stored['description'] ) ) {
+			$errors[] = 'عنوان و توضیحات سئو را بررسی کنید.';
 		}
 		if ( ! has_filter( 'appgpt_core_prepublish_errors' ) ) {
 			$errors[] = 'بررسی محتوای این برگه هنوز آماده نیست.';

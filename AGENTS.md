@@ -4,7 +4,7 @@ The brief, page specifications, and design references are in `_brief/` in the pr
 
 Always:
 - Build all 13 pages completely: every section, final Persian copy, no lorem, no empty sections. Never invent numbers, prices, ratings, addresses or claims; missing data = a setting, and an empty setting hides its element.
-- SEO is stored in and output by Rank Math (required plugin). Titles, meta, focus keywords and schema exactly as `content/pages.md`. The plugin prints no title/meta/canonical/sitemap and no second JSON-LD block.
+- SEO is stored in and output by the active adapter. Yoast SEO Free takes precedence. Rank Math is the fallback on existing installations. Titles, meta, focus keywords and schema exactly as `content/pages.md`. The plugin prints no title/meta/canonical/sitemap and no second JSON-LD block.
 - One H1 per page, no brand in H1, no colon in titles. Internal link anchor = the target's exact keyword; never link to an unpublished page.
 - Pages are real WordPress Pages, managed from «اپ جی‌پی‌تی › برگه‌ها» with activate / publish / deactivate. Deactivate = draft, never delete.
 - Lean: no extra features, no custom tables, no external requests, assets only on managed pages, no jQuery, self-hosted Vazirmatn.

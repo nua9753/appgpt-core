@@ -5,14 +5,14 @@
  * @package AppGPT\Core
  */
 
-use AppGPT\Core\RankMath\Integration;
+use AppGPT\Core\Seo\RankMathAdapter;
 use PHPUnit\Framework\TestCase;
 
 final class RankMathTest extends TestCase {
 	public function test_literal_metadata_and_self_referencing_canonical(): void {
 		$url   = 'https://example.test/pricing';
 		$image = 'https://example.test/uploads/pricing.webp';
-		$meta  = ( new Integration() )->metadata(
+		$meta  = ( new RankMathAdapter() )->metadata(
 			array(
 				'title'       => 'خرید اشتراک هوش مصنوعی | قیمت بسته‌ی دلخواه - اپ جی‌پی‌تی',
 				'description' => 'متن توضیحات',
@@ -32,7 +32,7 @@ final class RankMathTest extends TestCase {
 	}
 
 	public function test_missing_optional_values_do_not_replace_existing_meta(): void {
-		$meta = ( new Integration() )->metadata(
+		$meta = ( new RankMathAdapter() )->metadata(
 			array(
 				'title'       => 'صفحه',
 				'description' => '',

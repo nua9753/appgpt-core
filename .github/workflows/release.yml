@@ -12,7 +12,19 @@ permissions:
 
 jobs:
   checks:
-    name: Build and test
+    name: ${{ matrix.label }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: Build and test
+            provider: yoast
+            seo: wordpress-seo
+            wordpress: '7.0'
+          - label: Rank Math adapter
+            provider: rank-math
+            seo: seo-by-rank-math
+            wordpress: '6.7.12'
     runs-on: ubuntu-latest
     services:
       mariadb:
@@ -29,6 +41,9 @@ jobs:
           --health-timeout 5s
           --health-retries 12
     env:
+      APPGPT_TEST_WP_VERSION: ${{ matrix.wordpress }}
+      APPGPT_TEST_SEO_PLUGIN: ${{ matrix.seo }}
+      APPGPT_SEO_PROVIDER: ${{ matrix.provider }}
       APPGPT_TEST_DB_NAME: wordpress
       APPGPT_TEST_DB_USER: wordpress
       APPGPT_TEST_DB_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}
@@ -38,7 +53,7 @@ jobs:
         with:
           php-version: '8.1'
           tools: composer:v2
-          extensions: intl, mysqli, zip
+          extensions: intl, mysqli, zip, gd
       - name: Set up WP-CLI and the runner database address
         run: |
           bash tests/e2e/install-wp-cli.sh
@@ -49,14 +64,21 @@ jobs:
           cache: npm
       - run: composer install --no-interaction --prefer-dist
       - run: composer lint && composer analyse
-      - name: Test against WordPress and Rank Math
+      - name: Test against WordPress and the selected SEO provider
         run: |
           site="$RUNNER_TEMP/appgpt-wordpress"
-          bash tests/e2e/setup-wordpress.sh "$site" "http://$APPGPT_TEST_DB_HOST" tests_
+          bash tests/e2e/setup-wordpress.sh "$site" "http://$APPGPT_TEST_DB_HOST:8821" tests_
           ln -s "$GITHUB_WORKSPACE" "$site/wp-content/plugins/appgpt-core"
-          wp plugin activate appgpt-core --path="$site"
+          if [ "$APPGPT_SEO_PROVIDER" = rank-math ]; then
+            # Simulate an existing installation that already has AppGPT Core active.
+            wp option update active_plugins '["seo-by-rank-math/rank-math.php","appgpt-core/appgpt-core.php"]' --format=json --path="$site"
+          else
+            wp plugin activate appgpt-core --path="$site"
+          fi
           APPGPT_TEST_WP_LOAD="$site/wp-load.php" composer test
       - run: npm ci && npm run lint:js && npm run lint:css && npm run build
+      - name: Verify all 13 rendered pages and WordPress old-slug redirect
+        run: bash tests/e2e/check-rendered.sh "$RUNNER_TEMP/appgpt-wordpress" "http://$APPGPT_TEST_DB_HOST:8821"
 
   release:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
@@ -88,7 +110,7 @@ jobs:
         with:
           php-version: '8.1'
           tools: composer:v2
-          extensions: intl, mysqli, zip
+          extensions: intl, mysqli, zip, gd
       - name: Set up WP-CLI and the runner database address
         run: |
           bash tests/e2e/install-wp-cli.sh
@@ -122,3 +144,8 @@ jobs:
         env:
           TAG: ${{ github.ref_name }}
         run: bash tests/e2e/released-plugin.sh "$TAG"
+      - name: Test the native update from v1.0.1 on a site with Yoast
+        if: github.ref_name == 'v1.1.0'
+        env:
+          APPGPT_TEST_HTTP_PORT: '8821'
+        run: bash tests/e2e/update-smoke.sh v1.0.1 v1.1.0

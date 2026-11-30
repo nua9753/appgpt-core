@@ -14,18 +14,18 @@ use AppGPT\Core\Pages\Manager;
 use AppGPT\Core\Pages\Layout;
 use AppGPT\Core\Pages\Catalog;
 use AppGPT\Core\Pages\Archive;
-use AppGPT\Core\RankMath\Integration;
+use AppGPT\Core\Seo\Provider;
 use AppGPT\Core\Settings\Settings;
 use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
 
 final class Plugin {
-	public const VERSION = '1.0.1';
+	public const VERSION = '1.1.0';
 
 	public function __construct( private string $file ) {}
 
 	public function register(): void {
 		$settings = new Settings();
-		$seo      = new Integration();
+		$seo      = Provider::active();
 		$pages    = new Manager( plugin_dir_path( $this->file ) . 'templates/pages', $seo, $settings );
 
 		$seo->register( $pages );

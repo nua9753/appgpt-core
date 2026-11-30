@@ -7,7 +7,7 @@
 
 namespace AppGPT\Core\Blocks;
 
-use AppGPT\Core\RankMath\Integration;
+use AppGPT\Core\Seo\Adapter;
 use AppGPT\Core\Settings\Settings;
 
 final class View {
@@ -17,7 +17,7 @@ final class View {
 	public function __construct(
 		private string $plugin_file,
 		public readonly Settings $settings,
-		public readonly Integration $seo
+		public readonly Adapter $seo
 	) {}
 
 	public function asset( string $path ): string {

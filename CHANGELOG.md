@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.0]
+
+- Integrate Yoast SEO Free as the primary provider for managed metadata, indexables, breadcrumbs and the shared schema graph.
+- Keep Rank Math as a fallback on existing installations.
+- Use WordPress old-slug redirects for renamed blog posts.
+
 ## [1.0.1]
 
 - Updates from the public release repo; no token needed.

@@ -36,8 +36,8 @@ if ( 'snapshot' === $appgpt_mode ) {
 	return;
 }
 
-if ( 'current' !== $appgpt_mode || Plugin::VERSION !== $expected || ! defined( 'RANK_MATH_VERSION' ) ) {
-	WP_CLI::error( 'Expected the released AppGPT Core version with Rank Math active.' );
+if ( 'current' !== $appgpt_mode || Plugin::VERSION !== $expected || ! defined( 'WPSEO_VERSION' ) ) {
+	WP_CLI::error( 'Expected the released AppGPT Core version with Yoast SEO active.' );
 }
 
 // Use the checker the installed plugin registered in the WordPress admin context.
@@ -57,7 +57,7 @@ foreach ( $callbacks as $priority ) {
 		if ( null !== $available || $state->getCheckedVersion() !== $expected || $expected !== $remote_version || ! str_contains( $remote->download_url ?? '', '/releases/download/v' . $expected . '/appgpt-core.zip' ) ) {
 			WP_CLI::error( 'The public update checker did not confirm the release asset at the installed version.' );
 		}
-		WP_CLI::success( 'The update checker found v' . $expected . ' current on WordPress ' . get_bloginfo( 'version' ) . ' with Rank Math ' . RANK_MATH_VERSION . '.' );
+		WP_CLI::success( 'The update checker found v' . $expected . ' current on WordPress ' . get_bloginfo( 'version' ) . ' with Yoast SEO ' . WPSEO_VERSION . '.' );
 		return;
 	}
 }
