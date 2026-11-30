@@ -43,7 +43,11 @@ if ( 'Yoast SEO' === $appgpt_seo->label() ) {
 	update_option( 'rank-math-options-general', $appgpt_options );
 	update_option( 'rank_math_registration_skip', 1 );
 }
-$appgpt_sync = $appgpt_seo->sync_brand( ( new Settings() )->get( 'brand' ) );
+$appgpt_brand = ( new Settings() )->get( 'brand' );
+if ( ! empty( $args[1] ) ) {
+	$appgpt_brand['logo_light'] = (string) wp_get_attachment_url( (int) $args[1] );
+}
+$appgpt_sync = $appgpt_seo->sync_brand( $appgpt_brand );
 if ( is_wp_error( $appgpt_sync ) ) {
 	WP_CLI::error( $appgpt_sync );
 }

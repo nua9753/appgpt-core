@@ -162,8 +162,12 @@ final class YoastAdapter extends PostMetaAdapter {
 			'alternate_website_name' => 'AppGPT, اپ جی پی تی',
 		);
 		if ( ! empty( $brand['logo_light'] ) ) {
+			$logo = attachment_url_to_postid( (string) $brand['logo_light'] );
+			if ( ! $logo || ! wp_attachment_is_image( $logo ) ) {
+				return new WP_Error( 'appgpt_seo_logo', 'لوگوی روشن برند را از کتابخانه رسانه انتخاب کنید.', array( 'status' => 422 ) );
+			}
 			$identity['company_logo']    = (string) $brand['logo_light'];
-			$identity['company_logo_id'] = attachment_url_to_postid( $identity['company_logo'] );
+			$identity['company_logo_id'] = $logo;
 		}
 		$stored  = (array) get_option( 'wpseo_titles', array() );
 		$updated = array_replace( $stored, $identity );

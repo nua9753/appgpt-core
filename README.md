@@ -12,7 +12,7 @@ The «اپ جی‌پی‌تی» block category contains the server-rendered bloc
 ## SEO and routing
 
 - New installations require Yoast SEO, including the free edition. AppGPT Core prefers Yoast when both SEO plugins are active. Existing installations can use Rank Math as a fallback while Yoast is absent.
-- In Yoast SEO, enable breadcrumbs. In AppGPT Core → Brand, use the SEO identity action to copy the organization and site identity into Yoast's Site representation settings. Yoast generates the metadata, sitemap, breadcrumbs and single schema graph.
+- In Yoast SEO, enable breadcrumbs. Set the light Brand logo to a Media Library image, then use the SEO identity action in AppGPT Core → Brand to copy the organization and site identity into Yoast's Site representation settings. Yoast generates the metadata, sitemap, breadcrumbs and single schema graph.
 - Change a published blog post's slug in the WordPress editor. WordPress saves its previous slug and issues the 301. Configure the `www` to bare-domain 301 at the server or reverse proxy and preserve the path and query string.
 
 ## Releases

@@ -5,8 +5,9 @@ site=$1
 export APPGPT_TEST_URL=$2
 export APPGPT_BROWSER_TOOLS="$RUNNER_TEMP/appgpt-seo-audit"
 npm install --prefix "$APPGPT_BROWSER_TOOLS" jsdom
+logo=$(wp media import assets/logo/appgpt-mark-black.png --porcelain --path="$site")
 while read -r page; do
-  wp eval-file tests/e2e/activate-fixture.php "$page" --path="$site"
+  wp eval-file tests/e2e/activate-fixture.php "$page" "$logo" --path="$site"
 done < <(node -e 'for (const key of Object.keys(require("./src/Pages/registry.json"))) console.log(key)')
 wp eval-file tests/e2e/old-slug.php --path="$site"
 php -S "${APPGPT_TEST_URL#http://}" -t "$site" > "$RUNNER_TEMP/appgpt-wordpress-server.log" 2>&1 &
