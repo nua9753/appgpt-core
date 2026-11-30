@@ -264,7 +264,11 @@ final class Manager {
 		if ( is_wp_error( $result ) ) {
 			return $result;
 		}
-		return get_post_status( $post->ID ) === $status ? true : $this->error( 'appgpt_status', 'ذخیره‌ی وضعیت انتشار انجام نشد.', 500 );
+		if ( get_post_status( $post->ID ) !== $status ) {
+			return $this->error( 'appgpt_status', 'ذخیره‌ی وضعیت انتشار انجام نشد.', 500 );
+		}
+		$this->seo->refresh( $post->ID );
+		return true;
 	}
 
 	/** @return true|WP_Error|array{confirmation: string, message: string} */

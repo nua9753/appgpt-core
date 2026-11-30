@@ -29,7 +29,8 @@ $appgpt_admins = get_users(
 wp_set_current_user( (int) $appgpt_admins[0] );
 
 if ( ! get_option( 'permalink_structure' ) ) {
-	update_option( 'permalink_structure', '/%postname%/' );
+	global $wp_rewrite;
+	$wp_rewrite->set_permalink_structure( '/%postname%/' );
 	flush_rewrite_rules( false );
 }
 $appgpt_seo = Provider::active();
