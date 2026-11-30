@@ -53,7 +53,7 @@ jobs:
         with:
           php-version: '8.1'
           tools: composer:v2
-          extensions: intl, mysqli, zip
+          extensions: intl, mysqli, zip, gd
       - name: Set up WP-CLI and the runner database address
         run: |
           bash tests/e2e/install-wp-cli.sh
@@ -64,7 +64,7 @@ jobs:
           cache: npm
       - run: composer install --no-interaction --prefer-dist
       - run: composer lint && composer analyse
-      - name: Test against WordPress and Rank Math
+      - name: Test against WordPress and the selected SEO provider
         run: |
           site="$RUNNER_TEMP/appgpt-wordpress"
           bash tests/e2e/setup-wordpress.sh "$site" "http://$APPGPT_TEST_DB_HOST:8821" tests_
@@ -110,7 +110,7 @@ jobs:
         with:
           php-version: '8.1'
           tools: composer:v2
-          extensions: intl, mysqli, zip
+          extensions: intl, mysqli, zip, gd
       - name: Set up WP-CLI and the runner database address
         run: |
           bash tests/e2e/install-wp-cli.sh
