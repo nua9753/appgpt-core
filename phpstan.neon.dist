@@ -1,0 +1,9 @@
+parameters:
+	level: 6
+	paths:
+		- appgpt-core.php
+		- uninstall.php
+		- src
+	scanFiles:
+		- vendor/php-stubs/wordpress-stubs/wordpress-stubs.php
+		- tests/rank-math-stubs.php

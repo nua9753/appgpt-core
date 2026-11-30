@@ -1,0 +1,30 @@
+.ag-legal {
+	display: grid;
+	grid-template-columns: minmax(0, var(--size-sidebar)) minmax(0, var(--size-prose));
+	gap: var(--space-8);
+	justify-content: center;
+}
+
+.ag-legal-content > section {
+	scroll-margin-block-start: calc(var(--size-site-header) + var(--space-4));
+	margin-block-end: var(--space-8);
+}
+
+.ag-legal-content p,
+.ag-legal-content li {
+	line-height: 1.85;
+}
+
+.ag-legal-summary {
+	padding: var(--space-4);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-xl);
+	background: var(--muted);
+}
+
+@media (max-width: 767px) {
+
+	.ag-legal {
+		grid-template-columns: minmax(0, var(--size-prose));
+	}
+}

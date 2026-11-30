@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/block.json",
+  "apiVersion": 3,
+  "name": "appgpt/tool-card",
+  "title": "کارت ابزار",
+  "category": "appgpt",
+  "textdomain": "appgpt-core",
+  "supports": {
+    "html": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "",
+      "description": "عنوان"
+    },
+    "description": {
+      "type": "string",
+      "default": "",
+      "format": "multiline",
+      "description": "توضیح"
+    },
+    "icon": {
+      "type": "string",
+      "default": "",
+      "description": "نام آیکون"
+    },
+    "href": {
+      "type": "string",
+      "default": "",
+      "format": "url",
+      "description": "نشانی پیوند"
+    },
+    "badge": {
+      "type": "string",
+      "default": "",
+      "description": "نشان"
+    }
+  }
+}

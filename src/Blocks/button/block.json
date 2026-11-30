@@ -1,0 +1,71 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/block.json",
+  "apiVersion": 3,
+  "name": "appgpt/button",
+  "title": "دکمه",
+  "category": "appgpt",
+  "textdomain": "appgpt-core",
+  "supports": {
+    "html": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "label": {
+      "type": "string",
+      "default": "",
+      "description": "برچسب"
+    },
+    "href": {
+      "type": "string",
+      "default": "",
+      "format": "url",
+      "description": "نشانی پیوند"
+    },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "default",
+        "secondary",
+        "outline",
+        "ghost",
+        "link",
+        "destructive"
+      ],
+      "default": "default",
+      "enumLabels": [
+        "پیش‌فرض",
+        "ثانویه",
+        "خط‌دار",
+        "شفاف",
+        "پیوند",
+        "هشدار"
+      ],
+      "description": "ظاهر"
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "default",
+        "sm",
+        "lg"
+      ],
+      "default": "default",
+      "enumLabels": [
+        "پیش‌فرض",
+        "کوچک",
+        "بزرگ"
+      ],
+      "description": "اندازه"
+    },
+    "round": {
+      "type": "boolean",
+      "default": false,
+      "description": "گرد"
+    },
+    "icon": {
+      "type": "string",
+      "default": "",
+      "description": "نام آیکون"
+    }
+  }
+}

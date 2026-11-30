@@ -1,0 +1,67 @@
+.ag-logo {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	min-block-size: var(--ag-hit);
+	min-inline-size: var(--ag-hit);
+	color: var(--foreground);
+	text-decoration: none;
+}
+
+.ag-logo-mark {
+	display: block;
+	flex-shrink: 0;
+}
+
+.ag-logo-fallback {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: var(--radius-full);
+	background: var(--primary);
+	color: var(--primary-foreground);
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.ag-logo-words {
+	display: inline-flex;
+	align-items: baseline;
+	gap: var(--space-2);
+}
+
+.ag-logo-fa {
+	font-size: 16px;
+	line-height: 24px;
+	font-weight: 700;
+}
+
+.ag-logo-en {
+	font-size: 13px;
+	line-height: 20px;
+	color: var(--muted-foreground);
+	direction: ltr;
+}
+
+.ag-logo-dark {
+	display: none;
+}
+
+[data-theme="dark"] .ag-logo-light {
+	display: none;
+}
+
+[data-theme="dark"] .ag-logo-dark {
+	display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+
+	:root:not([data-theme]) .ag-logo-light {
+		display: none;
+	}
+
+	:root:not([data-theme]) .ag-logo-dark {
+		display: block;
+	}
+}

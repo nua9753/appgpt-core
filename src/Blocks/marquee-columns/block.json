@@ -1,0 +1,58 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/block.json",
+  "apiVersion": 3,
+  "name": "appgpt/marquee-columns",
+  "title": "ستون‌های نمونه",
+  "category": "appgpt",
+  "textdomain": "appgpt-core",
+  "supports": {
+    "html": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "useHomeExamples": {
+      "type": "boolean",
+      "default": false,
+      "description": "استفاده از نمونه‌های صفحه‌ی اصلی در تنظیمات برند"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "src": {
+            "type": "string",
+            "format": "url",
+            "description": "نشانی تصویر"
+          },
+          "alt": {
+            "type": "string",
+            "description": "متن جایگزین"
+          },
+          "label": {
+            "type": "string",
+            "description": "برچسب"
+          },
+          "width": {
+            "type": "integer",
+            "description": "عرض"
+          },
+          "height": {
+            "type": "integer",
+            "description": "ارتفاع"
+          },
+          "attachmentId": {
+            "type": "integer",
+            "description": "شناسه‌ی تصویر در کتابخانه‌ی رسانه"
+          },
+          "eager": {
+            "type": "boolean",
+            "description": "تصویر اصلی (LCP)"
+          }
+        }
+      },
+      "default": [],
+      "description": "آیتم‌ها"
+    }
+  }
+}

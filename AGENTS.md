@@ -1,0 +1,13 @@
+# AGENTS.md — AppGPT Core
+
+The brief, page specifications, and design references are in `_brief/` in the private `nua9753/appgpt-core-dev` repository. Read them there when authorized. Never copy brief files or private reports into this public repository.
+
+Always:
+- Build all 13 pages completely: every section, final Persian copy, no lorem, no empty sections. Never invent numbers, prices, ratings, addresses or claims; missing data = a setting, and an empty setting hides its element.
+- SEO is stored in and output by Rank Math (required plugin). Titles, meta, focus keywords and schema exactly as `content/pages.md`. The plugin prints no title/meta/canonical/sitemap and no second JSON-LD block.
+- One H1 per page, no brand in H1, no colon in titles. Internal link anchor = the target's exact keyword; never link to an unpublished page.
+- Pages are real WordPress Pages, managed from «اپ جی‌پی‌تی › برگه‌ها» with activate / publish / deactivate. Deactivate = draft, never delete.
+- Lean: no extra features, no custom tables, no external requests, assets only on managed pages, no jQuery, self-hosted Vazirmatn.
+- Design tokens only; components ported from `design/` as server-rendered blocks; CSS-only motion; under reduced motion slow marquees, stop pulses.
+- Escape output, sanitize input, nonces and capabilities everywhere. The WordPress updater uses public release assets without authentication.
+- Run PHPCS, PHPStan, PHPUnit, Playwright and Lighthouse before saying a task is done.

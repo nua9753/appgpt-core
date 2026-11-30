@@ -1,0 +1,60 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/block.json",
+  "apiVersion": 3,
+  "name": "appgpt/legal-document",
+  "title": "متن حقوقی",
+  "category": "appgpt",
+  "textdomain": "appgpt-core",
+  "supports": {
+    "html": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "updated": {
+      "type": "string",
+      "default": "",
+      "description": "تاریخ به‌روزرسانی"
+    },
+    "summary": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "خلاصه‌ی حقوقی"
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "anchor": {
+            "type": "string",
+            "description": "شناسه‌ی بخش"
+          },
+          "title": {
+            "type": "string",
+            "description": "عنوان"
+          },
+          "body": {
+            "type": "string",
+            "format": "multiline",
+            "description": "بدنه (HTML ساده)"
+          }
+        }
+      },
+      "default": [],
+      "description": "بندها"
+    },
+    "intro": {
+      "type": "string",
+      "format": "multiline",
+      "description": "مقدمه"
+    },
+    "prefixNumbers": {
+      "type": "boolean",
+      "default": true,
+      "description": "افزودن شماره به عنوان بند"
+    }
+  }
+}

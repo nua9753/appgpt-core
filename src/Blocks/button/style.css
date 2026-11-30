@@ -1,0 +1,127 @@
+.ag-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-2);
+	white-space: nowrap;
+	border: 1px solid transparent;
+	border-radius: var(--radius-md);
+	font: inherit;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 20px;
+	height: 36px;
+	padding: 0 var(--space-4);
+	cursor: pointer;
+	transition:
+		background-color 0.15s ease-out,
+		color 0.15s ease-out,
+		opacity 0.15s ease-out;
+	outline: none;
+	user-select: none;
+	text-decoration: none;
+}
+
+.ag-btn:focus-visible,
+.ag-btn.is-focus,
+.ag-focusable:focus-visible {
+	outline: 2px solid var(--ring);
+	outline-offset: 2px;
+}
+
+.ag-btn:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+
+.ag-btn-default {
+	background: var(--primary);
+	color: var(--primary-foreground);
+}
+
+.ag-btn-default:not(:disabled):hover {
+	opacity: 0.9;
+}
+
+.ag-btn-secondary {
+	background: var(--secondary);
+	color: var(--secondary-foreground);
+}
+
+.ag-btn-secondary:not(:disabled):hover {
+	background: var(--secondary-hover);
+}
+
+.ag-btn-outline {
+	background: var(--background);
+	color: var(--foreground);
+	border-color: var(--border);
+	box-shadow: var(--shadow-xs);
+}
+
+.ag-btn-outline:not(:disabled):hover {
+	background: var(--accent);
+}
+
+.ag-btn-ghost {
+	background: transparent;
+	color: var(--foreground);
+}
+
+.ag-btn-ghost:not(:disabled):hover {
+	background: var(--accent);
+}
+
+.ag-btn-destructive {
+	background: var(--destructive);
+	color: var(--destructive-foreground);
+}
+
+.ag-btn-destructive:not(:disabled):hover {
+	opacity: 0.9;
+}
+
+.ag-btn-link {
+	background: transparent;
+	color: var(--foreground);
+	text-underline-offset: 4px;
+}
+
+.ag-btn-link:hover {
+	text-decoration: underline;
+}
+
+.ag-btn-sm {
+	height: 32px;
+	padding: 0 var(--space-3);
+	gap: var(--space-1_5);
+}
+
+.ag-btn-lg {
+	height: 40px;
+	padding: 0 var(--space-6);
+}
+
+.ag-btn-icon {
+	width: 36px;
+	padding: 0;
+}
+
+.ag-btn-icon-sm {
+	width: 32px;
+	height: 32px;
+	padding: 0;
+}
+
+.ag-btn-round {
+	border-radius: var(--radius-full);
+}
+
+.ag-btn {
+	min-block-size: var(--ag-hit);
+	box-sizing: border-box;
+}
+
+.ag-btn-icon {
+	min-inline-size: var(--ag-hit);
+}

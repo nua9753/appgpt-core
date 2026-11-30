@@ -1,0 +1,51 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/block.json",
+  "apiVersion": 3,
+  "name": "appgpt/model-card",
+  "title": "کارت مدل",
+  "category": "appgpt",
+  "textdomain": "appgpt-core",
+  "supports": {
+    "html": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "default": "",
+      "description": "نام"
+    },
+    "maker": {
+      "type": "string",
+      "default": "",
+      "description": "سازنده"
+    },
+    "description": {
+      "type": "string",
+      "default": "",
+      "format": "multiline",
+      "description": "توضیح"
+    },
+    "cost": {
+      "type": "string",
+      "default": "",
+      "description": "هزینه"
+    },
+    "href": {
+      "type": "string",
+      "default": "",
+      "format": "url",
+      "description": "نشانی پیوند"
+    },
+    "badge": {
+      "type": "string",
+      "default": "",
+      "description": "نشان"
+    },
+    "current": {
+      "type": "boolean",
+      "default": false,
+      "description": "مدل فعلی"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+.ag-faq {
+	display: flex;
+	flex-direction: column;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-xl);
+	overflow: hidden;
+}
+
+.ag-faq details + details {
+	border-top: 1px solid var(--border);
+}
+
+.ag-faq summary {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	padding: var(--space-4) var(--space-5);
+	cursor: pointer;
+	list-style: none;
+	font-size: 16px;
+	line-height: 28px;
+	font-weight: 600;
+}
+
+.ag-faq summary::-webkit-details-marker {
+	display: none;
+}
+
+.ag-faq summary span {
+	flex: 1;
+}
+
+.ag-faq summary .ag-icon {
+	color: var(--muted-foreground);
+	transition: transform 0.15s ease-out;
+}
+
+.ag-faq details[open] summary .ag-icon {
+	transform: rotate(180deg);
+}
+
+.ag-faq summary:focus-visible {
+	outline: 2px solid var(--ring);
+	outline-offset: -2px;
+}
+
+.ag-faq-a {
+	padding: 0 var(--space-5) var(--space-4);
+	font-size: 14px;
+	line-height: 26px;
+	color: var(--muted-foreground);
+}

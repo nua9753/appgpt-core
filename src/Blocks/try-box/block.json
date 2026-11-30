@@ -1,0 +1,52 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/block.json",
+  "apiVersion": 3,
+  "name": "appgpt/try-box",
+  "title": "کادر ساخت",
+  "category": "appgpt",
+  "textdomain": "appgpt-core",
+  "supports": {
+    "html": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "mode": {
+      "type": "string",
+      "enum": [
+        "image",
+        "chat",
+        "video",
+        "music"
+      ],
+      "default": "image",
+      "enumLabels": [
+        "تصویر",
+        "گفتگو",
+        "ویدیو",
+        "موسیقی"
+      ],
+      "description": "نوع خروجی"
+    },
+    "prompt": {
+      "type": "string",
+      "default": "",
+      "format": "multiline",
+      "description": "پرامپت"
+    },
+    "cta": {
+      "type": "string",
+      "default": "",
+      "description": "متن دکمه"
+    },
+    "note": {
+      "type": "string",
+      "default": "",
+      "description": "یادداشت"
+    },
+    "placeholder": {
+      "type": "string",
+      "default": "",
+      "description": "متن جای‌نگهدار"
+    }
+  }
+}

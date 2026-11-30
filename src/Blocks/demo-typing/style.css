@@ -1,0 +1,114 @@
+.ag-demo {
+	padding: var(--space-4);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-xl);
+	background: var(--card);
+	color: var(--card-foreground);
+}
+
+.ag-demo-prompt {
+	margin: 0 0 var(--space-3);
+	overflow: hidden;
+}
+
+.ag-demo-prompt span {
+	display: block;
+	white-space: nowrap;
+	overflow: hidden;
+	animation: ag-demo-type 9s steps(48) infinite;
+}
+
+.ag-demo-stage {
+	position: relative;
+}
+
+.ag-demo-shim {
+	position: absolute;
+	inset: 0;
+	border-radius: var(--radius-lg);
+	background:
+		linear-gradient(100deg, var(--muted) 30%, var(--border) 50%, var(--muted) 70%)
+		0 0 / 400% 100%;
+	animation:
+		ag-demo-shim 9s ease infinite,
+		ag-demo-sweep 1.6s linear infinite;
+}
+
+.ag-demo-result {
+	margin: 0;
+	animation: ag-demo-reveal 9s ease infinite;
+}
+
+.ag-demo-result img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: var(--radius-lg);
+}
+
+@keyframes ag-demo-type {
+
+	0% {
+		width: 0;
+	}
+
+	35%,
+	100% {
+		width: 100%;
+	}
+}
+
+@keyframes ag-demo-shim {
+
+	0%,
+	35%,
+	70%,
+	100% {
+		opacity: 0;
+	}
+
+	42%,
+	62% {
+		opacity: 1;
+	}
+}
+
+@keyframes ag-demo-sweep {
+
+	from {
+		background-position: 200% 0;
+	}
+
+	to {
+		background-position: -200% 0;
+	}
+}
+
+@keyframes ag-demo-reveal {
+
+	0%,
+	62% {
+		opacity: 0;
+		transform: scale(0.96);
+	}
+
+	72%,
+	100% {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.ag-demo-prompt span,
+	.ag-demo-result {
+		animation: none;
+		white-space: normal;
+	}
+
+	.ag-demo-shim {
+		display: none;
+		animation: none;
+	}
+}

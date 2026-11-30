@@ -1,0 +1,79 @@
+.ag-gallery {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: var(--space-4);
+}
+
+.ag-gallery.is-2 {
+	grid-template-columns: repeat(2, 1fr);
+}
+
+.ag-ex {
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-xl);
+	overflow: hidden;
+	background: var(--card);
+}
+
+.ag-ex-media {
+	position: relative;
+	background: var(--muted);
+	overflow: hidden;
+}
+
+.ag-ex-media img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.ag-ex-ph {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--muted-foreground);
+	background: var(--muted);
+}
+
+.ag-ex figcaption {
+	padding: var(--space-3);
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	font-size: 14px;
+}
+
+.ag-ex-prompt {
+	margin: 0;
+	font-size: 13px;
+	line-height: 22px;
+	color: var(--muted-foreground);
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.ag-ex-actions {
+	display: flex;
+	gap: var(--space-2);
+	flex-wrap: wrap;
+}
+
+.ag-ex-media {
+	aspect-ratio: 3/4;
+}
+
+.ag-gallery.is-2 {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ag-gallery {
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+}

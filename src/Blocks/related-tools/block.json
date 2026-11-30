@@ -1,0 +1,56 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/block.json",
+  "apiVersion": 3,
+  "name": "appgpt/related-tools",
+  "title": "ابزارهای مرتبط",
+  "category": "appgpt",
+  "textdomain": "appgpt-core",
+  "supports": {
+    "html": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "",
+      "description": "عنوان"
+    },
+    "anchor": {
+      "type": "string",
+      "default": "",
+      "description": "شناسه‌ی بخش"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "عنوان"
+          },
+          "description": {
+            "type": "string",
+            "format": "multiline",
+            "description": "توضیح"
+          },
+          "icon": {
+            "type": "string",
+            "description": "نام آیکون"
+          },
+          "href": {
+            "type": "string",
+            "format": "url",
+            "description": "نشانی پیوند"
+          },
+          "badge": {
+            "type": "string",
+            "description": "نشان"
+          }
+        }
+      },
+      "default": [],
+      "description": "آیتم‌ها"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/block.json",
+  "apiVersion": 3,
+  "name": "appgpt/site-header",
+  "title": "سربرگ",
+  "category": "appgpt",
+  "textdomain": "appgpt-core",
+  "supports": {
+    "html": false,
+    "customClassName": false,
+    "multiple": false
+  },
+  "attributes": {
+    "cta": {
+      "type": "string",
+      "default": "",
+      "description": "متن دکمه"
+    }
+  }
+}

@@ -1,0 +1,76 @@
+.ag-rotator {
+	display: flex;
+	align-items: baseline;
+	gap: var(--space-2);
+	font-weight: 700;
+	margin: 0;
+}
+
+.ag-rot-window {
+	display: inline-block;
+	overflow: hidden;
+	block-size: 1.5em;
+	line-height: 1.5;
+	vertical-align: bottom;
+}
+
+.ag-rot-track {
+	display: grid;
+	animation: ag-word-step 12.5s steps(var(--ag-rotation-steps), end) infinite;
+}
+
+.ag-rot-track span {
+	block-size: 1.5em;
+	white-space: nowrap;
+}
+
+.ag-rot-five {
+	animation: ag-word-five 12.5s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+}
+
+@keyframes ag-word-step {
+
+	0% {
+		transform: translateY(0);
+	}
+
+	90%,
+	100% {
+		transform: translateY(var(--ag-rotation-final));
+	}
+}
+
+@keyframes ag-word-five {
+
+	0%,
+	16% {
+		transform: translateY(0);
+	}
+
+	20%,
+	36% {
+		transform: translateY(-20%);
+	}
+
+	40%,
+	56% {
+		transform: translateY(-40%);
+	}
+
+	60%,
+	76% {
+		transform: translateY(-60%);
+	}
+
+	80%,
+	100% {
+		transform: translateY(-80%);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.ag-rot-track {
+		animation-duration: 30s;
+	}
+}

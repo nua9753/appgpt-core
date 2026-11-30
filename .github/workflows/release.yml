@@ -1,0 +1,124 @@
+name: AppGPT Core CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Build and test
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:11.4
+        env:
+          MARIADB_RANDOM_ROOT_PASSWORD: '1'
+          MARIADB_DATABASE: wordpress
+          MARIADB_USER: wordpress
+          MARIADB_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd "healthcheck.sh --connect --innodb_initialized"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      APPGPT_TEST_DB_NAME: wordpress
+      APPGPT_TEST_DB_USER: wordpress
+      APPGPT_TEST_DB_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          tools: composer:v2
+          extensions: intl, mysqli, zip
+      - name: Set up WP-CLI and the runner database address
+        run: |
+          bash tests/e2e/install-wp-cli.sh
+          printf 'APPGPT_TEST_DB_HOST=%s\n' "$(getent ahostsv4 localhost | awk 'NR==1 {print $1}')" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: composer install --no-interaction --prefer-dist
+      - run: composer lint && composer analyse
+      - name: Test against WordPress and Rank Math
+        run: |
+          site="$RUNNER_TEMP/appgpt-wordpress"
+          bash tests/e2e/setup-wordpress.sh "$site" "http://$APPGPT_TEST_DB_HOST" tests_
+          ln -s "$GITHUB_WORKSPACE" "$site/wp-content/plugins/appgpt-core"
+          wp plugin activate appgpt-core --path="$site"
+          APPGPT_TEST_WP_LOAD="$site/wp-load.php" composer test
+      - run: npm ci && npm run lint:js && npm run lint:css && npm run build
+
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    services:
+      mariadb:
+        image: mariadb:11.4
+        env:
+          MARIADB_RANDOM_ROOT_PASSWORD: '1'
+          MARIADB_DATABASE: wordpress
+          MARIADB_USER: wordpress
+          MARIADB_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd "healthcheck.sh --connect --innodb_initialized"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      APPGPT_TEST_DB_NAME: wordpress
+      APPGPT_TEST_DB_USER: wordpress
+      APPGPT_TEST_DB_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          tools: composer:v2
+          extensions: intl, mysqli, zip
+      - name: Set up WP-CLI and the runner database address
+        run: |
+          bash tests/e2e/install-wp-cli.sh
+          printf 'APPGPT_TEST_DB_HOST=%s\n' "$(getent ahostsv4 localhost | awk 'NR==1 {print $1}')" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci && npm run build
+      - run: composer install --no-dev --no-interaction --prefer-dist -o
+      - name: Package the plugin
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="${TAG#v}"
+          grep -Fx " * Version: $version" appgpt-core.php
+          awk -v heading="## [$version]" '$0 == heading { copy=1; next } /^## / && copy { exit } copy' CHANGELOG.md > release-notes.md
+          test -s release-notes.md
+          mkdir -p release/appgpt-core
+          for path in appgpt-core.php uninstall.php src assets templates languages build vendor README.md CHANGELOG.md LICENSE; do
+            if [ -e "$path" ]; then cp -R "$path" release/appgpt-core/; fi
+          done
+          find release/appgpt-core -type f \( -name '*.map' -o -name '.env' -o -name '.env.*' \) -delete
+          (cd release && zip -qr appgpt-core.zip appgpt-core)
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" release/appgpt-core.zip --verify-tag --title "$TAG" --latest --prerelease=false --notes-file release-notes.md
+      - name: Verify the published asset and token-free current version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: bash tests/e2e/released-plugin.sh "$TAG"

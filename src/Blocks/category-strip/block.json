@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/block.json",
+  "apiVersion": 3,
+  "name": "appgpt/category-strip",
+  "title": "نوار دسته‌ها",
+  "category": "appgpt",
+  "textdomain": "appgpt-core",
+  "supports": {
+    "html": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "برچسب"
+          },
+          "href": {
+            "type": "string",
+            "format": "url",
+            "description": "نشانی پیوند"
+          }
+        }
+      },
+      "default": [],
+      "description": "آیتم‌ها"
+    }
+  }
+}

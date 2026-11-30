@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/block.json",
+  "apiVersion": 3,
+  "name": "appgpt/auto-engine",
+  "title": "انتخاب خودکار",
+  "category": "appgpt",
+  "textdomain": "appgpt-core",
+  "supports": {
+    "html": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "",
+      "description": "عنوان"
+    },
+    "lead": {
+      "type": "string",
+      "default": "",
+      "format": "multiline",
+      "description": "متن معرفی"
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "ورودی‌ها"
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "خروجی‌ها"
+    }
+  }
+}

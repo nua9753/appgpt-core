@@ -1,0 +1,57 @@
+name: Verify a public WordPress update
+
+on:
+  workflow_dispatch:
+    inputs:
+      previous:
+        description: Previous public release with token-free updates (v1.0.1 or later)
+        required: true
+      latest:
+        description: New public release version
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  update-smoke:
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:11.4
+        env:
+          MARIADB_RANDOM_ROOT_PASSWORD: '1'
+          MARIADB_DATABASE: wordpress
+          MARIADB_USER: wordpress
+          MARIADB_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd "healthcheck.sh --connect --innodb_initialized"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      APPGPT_TEST_HTTP_PORT: '8821'
+      APPGPT_TEST_DB_NAME: wordpress
+      APPGPT_TEST_DB_USER: wordpress
+      APPGPT_TEST_DB_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          tools: composer:v2
+          extensions: intl, mysqli, zip
+      - name: Set up WP-CLI and the runner database address
+        run: |
+          bash tests/e2e/install-wp-cli.sh
+          printf 'APPGPT_TEST_DB_HOST=%s\n' "$(getent ahostsv4 localhost | awk 'NR==1 {print $1}')" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Verify the WordPress Update button and owner edits
+        env:
+          PREVIOUS: ${{ inputs.previous }}
+          LATEST: ${{ inputs.latest }}
+        run: bash tests/e2e/update-smoke.sh "$PREVIOUS" "$LATEST"

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/block.json",
+  "apiVersion": 3,
+  "name": "appgpt/post-card",
+  "title": "کارت مطلب",
+  "category": "appgpt",
+  "textdomain": "appgpt-core",
+  "supports": {
+    "html": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "",
+      "description": "عنوان"
+    },
+    "excerpt": {
+      "type": "string",
+      "default": "",
+      "format": "multiline",
+      "description": "خلاصه"
+    },
+    "category": {
+      "type": "string",
+      "default": "",
+      "description": "دسته"
+    },
+    "readTime": {
+      "type": "string",
+      "default": "",
+      "description": "زمان مطالعه"
+    },
+    "src": {
+      "type": "string",
+      "default": "",
+      "format": "url",
+      "description": "نشانی تصویر"
+    },
+    "alt": {
+      "type": "string",
+      "default": "",
+      "description": "متن جایگزین"
+    },
+    "width": {
+      "type": "integer",
+      "default": 0,
+      "description": "عرض"
+    },
+    "height": {
+      "type": "integer",
+      "default": 0,
+      "description": "ارتفاع"
+    },
+    "href": {
+      "type": "string",
+      "default": "",
+      "format": "url",
+      "description": "نشانی پیوند"
+    },
+    "layout": {
+      "type": "string",
+      "enum": [
+        "vertical",
+        "horizontal"
+      ],
+      "default": "vertical",
+      "enumLabels": [
+        "عمودی",
+        "افقی"
+      ],
+      "description": "چیدمان"
+    },
+    "attachmentId": {
+      "type": "integer",
+      "description": "شناسه‌ی تصویر در کتابخانه‌ی رسانه"
+    },
+    "eager": {
+      "type": "boolean",
+      "description": "تصویر اصلی (LCP)"
+    }
+  }
+}

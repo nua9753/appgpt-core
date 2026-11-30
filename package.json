@@ -1,0 +1,13 @@
+{
+  "name": "appgpt-core",
+  "version": "1.0.1",
+  "private": true,
+  "scripts": {
+    "build": "wp-scripts build src/Admin/screen.js src/Blocks/editor.js --output-path=build",
+    "lint:js": "wp-scripts lint-js src/Admin/screen.js src/Blocks/editor.js \"src/Blocks/*/view.js\" \"assets/js/*.js\"",
+    "lint:css": "wp-scripts lint-style src/Admin/screen.css \"src/Blocks/*/style.css\" assets/css/blocks.css assets/css/pages.css"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^37.2.0"
+  }
+}

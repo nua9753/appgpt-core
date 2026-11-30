@@ -1,0 +1,50 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/block.json",
+  "apiVersion": 3,
+  "name": "appgpt/author-box",
+  "title": "معرفی نویسنده",
+  "category": "appgpt",
+  "textdomain": "appgpt-core",
+  "supports": {
+    "html": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "default": "",
+      "description": "نام"
+    },
+    "role": {
+      "type": "string",
+      "default": "",
+      "description": "نقش"
+    },
+    "bio": {
+      "type": "string",
+      "default": "",
+      "format": "multiline",
+      "description": "زندگی‌نامه"
+    },
+    "src": {
+      "type": "string",
+      "default": "",
+      "format": "url",
+      "description": "نشانی تصویر"
+    },
+    "published": {
+      "type": "string",
+      "default": "",
+      "description": "تاریخ انتشار"
+    },
+    "updated": {
+      "type": "string",
+      "default": "",
+      "description": "تاریخ به‌روزرسانی"
+    },
+    "attachmentId": {
+      "type": "integer",
+      "description": "شناسه‌ی تصویر در کتابخانه‌ی رسانه"
+    }
+  }
+}

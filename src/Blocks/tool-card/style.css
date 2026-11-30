@@ -1,0 +1,53 @@
+.ag-tool {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	padding: var(--space-4);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-xl);
+	background: var(--card);
+	color: var(--foreground);
+	text-decoration: none;
+	transition: background-color 0.15s ease-out;
+}
+
+.ag-tool:hover {
+	background: var(--accent);
+}
+
+.ag-tool-ic {
+	flex-shrink: 0;
+	width: 40px;
+	height: 40px;
+	border-radius: var(--radius-lg);
+	background: var(--muted);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.ag-tool-text {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.ag-tool-title {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	font-size: 15px;
+	line-height: 24px;
+	font-weight: 600;
+}
+
+.ag-tool-desc {
+	font-size: 13px;
+	line-height: 22px;
+	color: var(--muted-foreground);
+}
+
+.ag-tool-go {
+	color: var(--muted-foreground);
+}

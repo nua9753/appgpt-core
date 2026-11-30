@@ -1,0 +1,39 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/block.json",
+  "apiVersion": 3,
+  "name": "appgpt/latest-posts",
+  "title": "آخرین مطالب",
+  "category": "appgpt",
+  "textdomain": "appgpt-core",
+  "supports": {
+    "html": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "",
+      "description": "عنوان"
+    },
+    "category": {
+      "type": "string",
+      "default": "",
+      "description": "دسته"
+    },
+    "count": {
+      "type": "integer",
+      "default": 4,
+      "description": "تعداد مطالب"
+    },
+    "feed": {
+      "type": "string",
+      "enum": [
+        "all",
+        "blog",
+        "news"
+      ],
+      "default": "all",
+      "description": "منبع مطالب"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/block.json",
+  "apiVersion": 3,
+  "name": "appgpt/step-list",
+  "title": "فهرست مراحل",
+  "category": "appgpt",
+  "textdomain": "appgpt-core",
+  "supports": {
+    "html": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "عنوان"
+          },
+          "text": {
+            "type": "string",
+            "format": "multiline",
+            "description": "متن"
+          }
+        }
+      },
+      "default": [],
+      "description": "مراحل"
+    }
+  }
+}

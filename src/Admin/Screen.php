@@ -1,0 +1,181 @@
+<?php
+/**
+ * Workbench for AppGPT pages and settings.
+ *
+ * @package AppGPT\Core
+ */
+
+namespace AppGPT\Core\Admin;
+
+use AppGPT\Core\Pages\Manager;
+use AppGPT\Core\Plugin;
+use AppGPT\Core\RankMath\Integration;
+use AppGPT\Core\Settings\Settings;
+use WP_Error;
+use WP_REST_Request;
+
+final class Screen {
+	private const CAPABILITY = 'manage_options';
+	private string $hook     = '';
+
+	public function __construct( private string $file, private Manager $pages, private Settings $settings, private Integration $seo ) {}
+
+	public function register(): void {
+		add_action( 'admin_menu', array( $this, 'menu' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
+		add_action( 'admin_notices', array( $this, 'dependency_notice' ) );
+		add_action( 'rest_api_init', array( $this, 'routes' ) );
+		add_filter( 'manage_pages_columns', array( $this, 'columns' ) );
+		add_action( 'manage_pages_custom_column', array( $this, 'column' ), 10, 2 );
+		add_filter( 'wp_save_post_revision_revisions_before_deletion', array( $this->pages, 'retain_snapshots' ) );
+	}
+
+	public function menu(): void {
+		$this->hook = add_menu_page( 'اپ جی‌پی‌تی', 'اپ جی‌پی‌تی', self::CAPABILITY, 'appgpt-core', array( $this, 'render' ), 'dashicons-admin-page' );
+	}
+
+	public function assets( string $hook ): void {
+		if ( $hook !== $this->hook ) {
+			return;
+		}
+		wp_enqueue_style( 'wp-components' );
+		wp_enqueue_style( 'appgpt-admin-tokens', plugins_url( 'assets/css/tokens.css', $this->file ), array(), Plugin::VERSION );
+		wp_enqueue_style( 'appgpt-admin', plugins_url( 'src/Admin/screen.css', $this->file ), array( 'wp-components', 'appgpt-admin-tokens' ), Plugin::VERSION );
+		$script = is_readable( plugin_dir_path( $this->file ) . 'build/screen.js' ) ? 'build/screen.js' : 'src/Admin/screen.js';
+		wp_enqueue_script( 'appgpt-admin', plugins_url( $script, $this->file ), array( 'wp-api-fetch', 'wp-components', 'wp-element' ), Plugin::VERSION, true );
+		wp_add_inline_script( 'appgpt-admin', 'window.appgptCore = ' . wp_json_encode( array( 'nonce' => wp_create_nonce( 'wp_rest' ) ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';', 'before' );
+	}
+
+	public function render(): void {
+		if ( ! current_user_can( self::CAPABILITY ) ) {
+			return;
+		}
+		echo '<div class="wrap" id="appgpt-core" lang="fa-IR" dir="rtl"><noscript>برای مدیریت برگه‌های اپ جی‌پی‌تی، جاوااسکریپت را فعال کنید.</noscript></div>';
+		echo '<p class="description" id="appgpt-core-version"><bdi>v' . esc_html( Plugin::VERSION ) . '</bdi></p>';
+	}
+
+	public function dependency_notice(): void {
+		if ( current_user_can( self::CAPABILITY ) && ! $this->seo->available() ) {
+			echo '<div class="notice notice-warning"><p>برای فعال‌سازی و انتشار برگه‌های اپ جی‌پی‌تی، افزونه‌ی Rank Math SEO را فعال کنید.</p></div>';
+		}
+	}
+
+	/**
+	 * @param array<string, string> $columns Columns for the Pages list.
+	 * @return array<string, string>
+	 */
+	public function columns( array $columns ): array {
+		$columns['appgpt_core'] = 'اپ جی‌پی‌تی';
+		return $columns;
+	}
+
+	public function column( string $column, int $id ): void {
+		if ( 'appgpt_core' === $column && metadata_exists( 'post', $id, Manager::KEY ) ) {
+			echo 'اپ جی‌پی‌تی';
+		}
+	}
+
+	public function routes(): void {
+		$permission = array( $this, 'authorize' );
+		register_rest_route(
+			'appgpt/v1',
+			'/pages',
+			array(
+				'methods'             => 'GET',
+				'callback'            => fn (): array => $this->pages->rows(),
+				'permission_callback' => $permission,
+			)
+		);
+		register_rest_route(
+			'appgpt/v1',
+			'/pages/(?P<key>[a-z-]+)',
+			array(
+				'methods'             => 'POST',
+				'callback'            => array( $this, 'change_page' ),
+				'permission_callback' => $permission,
+				'args'                => array(
+					'action'  => array(
+						'type'     => 'string',
+						'required' => true,
+						'enum'     => array( 'activate', 'publish', 'deactivate', 'rebuild' ),
+					),
+					'confirm' => array(
+						'type'      => 'string',
+						'default'   => '',
+						'maxLength' => 32,
+					),
+				),
+			)
+		);
+		register_rest_route(
+			'appgpt/v1',
+			'/settings/(?P<group>pricing|brand|policy)',
+			array(
+				array(
+					'methods'             => 'GET',
+					'callback'            => array( $this, 'get_settings' ),
+					'permission_callback' => $permission,
+				),
+				array(
+					'methods'             => 'POST',
+					'callback'            => array( $this, 'save_settings' ),
+					'permission_callback' => $permission,
+					'args'                => array(
+						'values' => array(
+							'type'     => 'object',
+							'required' => true,
+						),
+					),
+				),
+			)
+		);
+		register_rest_route(
+			'appgpt/v1',
+			'/rank-math/identity',
+			array(
+				'methods'             => 'POST',
+				'callback'            => fn (): bool|WP_Error => $this->seo->sync_brand( $this->settings->get( 'brand' ) ),
+				'permission_callback' => $permission,
+			)
+		);
+	}
+
+	/** @param WP_REST_Request<array<string, mixed>> $request Current REST request. */
+	public function authorize( WP_REST_Request $request ): bool|WP_Error {
+		if ( ! current_user_can( self::CAPABILITY ) || ! wp_verify_nonce( $request->get_header( 'X-WP-Nonce' ) ?? '', 'wp_rest' ) ) {
+			return new WP_Error( 'appgpt_forbidden', 'اجازه‌ی دسترسی ندارید یا نشست منقضی شده است.', array( 'status' => 403 ) );
+		}
+		return true;
+	}
+
+	/**
+	 * @param WP_REST_Request<array<string, mixed>> $request Current REST request.
+	 * @return array<string, mixed>|WP_Error
+	 */
+	public function change_page( WP_REST_Request $request ): array|WP_Error {
+		$route  = $request->get_url_params();
+		$result = $this->pages->request( (string) $route['key'], (string) $request['action'], (string) $request['confirm'] );
+		return true === $result ? array( 'pages' => $this->pages->rows() ) : $result;
+	}
+
+	/**
+	 * @param WP_REST_Request<array<string, mixed>> $request Current REST request.
+	 * @return array<string, mixed>
+	 */
+	public function get_settings( WP_REST_Request $request ): array {
+		$group = (string) $request->get_url_params()['group'];
+		return array(
+			'fields'   => $this->settings->fields( $group ),
+			'values'   => $this->settings->get( $group ),
+			'rankMath' => $this->seo->available(),
+		);
+	}
+
+	/**
+	 * @param WP_REST_Request<array<string, mixed>> $request Current REST request.
+	 * @return array<string, bool|int|string>|WP_Error
+	 */
+	public function save_settings( WP_REST_Request $request ): array|WP_Error {
+		return $this->settings->save( (string) $request->get_url_params()['group'], (array) $request['values'] );
+	}
+}

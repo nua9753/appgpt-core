@@ -1,0 +1,68 @@
+.ag-modelcard {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	padding: var(--space-4);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-xl);
+	background: var(--card);
+	color: var(--foreground);
+	text-decoration: none;
+}
+
+.ag-modelcard:hover {
+	background: var(--accent);
+}
+
+.ag-modelcard.is-current {
+	border-color: var(--foreground);
+}
+
+.ag-modelcard-head {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+}
+
+.ag-modelcard-logo {
+	width: 32px;
+	height: 32px;
+	border-radius: var(--radius-full);
+	background: var(--muted);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 700;
+	direction: ltr;
+}
+
+.ag-modelcard-name {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	direction: ltr;
+	text-align: end;
+}
+
+.ag-modelcard-name strong {
+	font-size: 15px;
+	line-height: 22px;
+}
+
+.ag-modelcard-name span {
+	font-size: 12px;
+	line-height: 18px;
+	color: var(--muted-foreground);
+}
+
+.ag-modelcard-desc {
+	font-size: 13px;
+	line-height: 22px;
+	color: var(--muted-foreground);
+}
+
+.ag-modelcard-cost {
+	font-size: 12px;
+	line-height: 18px;
+	font-weight: 600;
+}

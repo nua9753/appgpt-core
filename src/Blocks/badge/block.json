@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/block.json",
+  "apiVersion": 3,
+  "name": "appgpt/badge",
+  "title": "نشان",
+  "category": "appgpt",
+  "textdomain": "appgpt-core",
+  "supports": {
+    "html": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "label": {
+      "type": "string",
+      "default": "",
+      "description": "برچسب"
+    },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "default",
+        "secondary",
+        "outline",
+        "destructive"
+      ],
+      "default": "default",
+      "enumLabels": [
+        "پیش‌فرض",
+        "ثانویه",
+        "خط‌دار",
+        "هشدار"
+      ],
+      "description": "ظاهر"
+    }
+  }
+}

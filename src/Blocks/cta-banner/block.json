@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/block.json",
+  "apiVersion": 3,
+  "name": "appgpt/cta-banner",
+  "title": "بنر اقدام",
+  "category": "appgpt",
+  "textdomain": "appgpt-core",
+  "supports": {
+    "html": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "",
+      "description": "عنوان"
+    },
+    "text": {
+      "type": "string",
+      "default": "",
+      "format": "multiline",
+      "description": "متن"
+    },
+    "cta": {
+      "type": "string",
+      "default": "",
+      "description": "متن دکمه"
+    },
+    "href": {
+      "type": "string",
+      "default": "",
+      "format": "url",
+      "description": "نشانی پیوند"
+    }
+  }
+}

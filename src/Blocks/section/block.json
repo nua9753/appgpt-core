@@ -1,0 +1,72 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/block.json",
+  "apiVersion": 3,
+  "name": "appgpt/section",
+  "title": "بخش",
+  "category": "appgpt",
+  "textdomain": "appgpt-core",
+  "supports": {
+    "html": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "useHomeExamples": {
+      "type": "boolean",
+      "default": false,
+      "description": "استفاده از نمونه‌های صفحه‌ی اصلی در تنظیمات برند"
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "فعال"
+    },
+    "background": {
+      "type": "string",
+      "enum": [
+        "default",
+        "muted",
+        "dark"
+      ],
+      "default": "default",
+      "enumLabels": [
+        "پیش‌فرض",
+        "خاکستری",
+        "تیره"
+      ],
+      "description": "پس‌زمینه"
+    },
+    "width": {
+      "type": "string",
+      "enum": [
+        "site",
+        "prose",
+        "full"
+      ],
+      "default": "site",
+      "enumLabels": [
+        "عرض سایت",
+        "عرض متن",
+        "تمام‌عرض"
+      ],
+      "description": "عرض"
+    },
+    "anchor": {
+      "type": "string",
+      "default": "",
+      "description": "شناسه‌ی بخش"
+    },
+    "required": {
+      "type": "boolean",
+      "default": false,
+      "description": "بخش الزامی"
+    },
+    "setting": {
+      "type": "string",
+      "description": "شرط نمایش از تنظیمات"
+    }
+  },
+  "usesContext": [
+    "postId",
+    "postType"
+  ]
+}

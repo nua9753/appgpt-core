@@ -1,0 +1,38 @@
+.ag-cta {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-6);
+	flex-wrap: wrap;
+	padding: var(--space-10) var(--space-8);
+	border-radius: var(--radius-3xl);
+	background: var(--primary);
+	color: var(--primary-foreground);
+}
+
+.ag-cta h2 {
+	margin: 0;
+	font-size: 26px;
+	line-height: 40px;
+	font-weight: 800;
+}
+
+.ag-cta p {
+	margin: var(--space-1) 0 0;
+	font-size: 15px;
+	line-height: 26px;
+	opacity: 0.8;
+}
+
+.ag-cta-btn {
+	background: var(--primary-foreground);
+	color: var(--primary);
+}
+
+.ag-cta-btn:hover {
+	opacity: 0.9;
+}
+
+.ag-cta-btn:focus-visible {
+	outline-color: var(--primary-foreground);
+}

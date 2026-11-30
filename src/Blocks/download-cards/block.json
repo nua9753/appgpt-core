@@ -1,0 +1,39 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/block.json",
+  "apiVersion": 3,
+  "name": "appgpt/download-cards",
+  "title": "کارت‌های دانلود",
+  "category": "appgpt",
+  "textdomain": "appgpt-core",
+  "supports": {
+    "html": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "iosUrl": {
+      "type": "string",
+      "default": "",
+      "format": "url",
+      "description": "نشانی وب‌اپ آیفون"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "عنوان"
+          },
+          "text": {
+            "type": "string",
+            "format": "multiline",
+            "description": "متن"
+          }
+        }
+      },
+      "default": [],
+      "description": "مراحل"
+    }
+  }
+}

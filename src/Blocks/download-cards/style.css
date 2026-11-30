@@ -1,0 +1,27 @@
+.ag-download-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--size-sidebar)), 1fr));
+	gap: var(--space-4);
+}
+
+.ag-download-cards article {
+	display: grid;
+	justify-items: start;
+	align-content: start;
+	gap: var(--space-3);
+	padding: var(--space-4);
+	background: var(--card);
+	color: var(--card-foreground);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-xl);
+}
+
+.ag-download-cards h3,
+.ag-download-cards p {
+	margin: 0;
+}
+
+.ag-download-cards .ag-steps {
+	width: 100%;
+	grid-template-columns: 1fr;
+}

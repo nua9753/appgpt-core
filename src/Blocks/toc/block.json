@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/block.json",
+  "apiVersion": 3,
+  "name": "appgpt/toc",
+  "title": "فهرست مطالب",
+  "category": "appgpt",
+  "textdomain": "appgpt-core",
+  "supports": {
+    "html": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "",
+      "description": "عنوان"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "برچسب"
+          },
+          "href": {
+            "type": "string",
+            "format": "url",
+            "description": "نشانی پیوند"
+          },
+          "level": {
+            "type": "integer",
+            "description": "سطح"
+          }
+        }
+      },
+      "default": [],
+      "description": "آیتم‌ها"
+    },
+    "sticky": {
+      "type": "boolean",
+      "default": false,
+      "description": "چسبان"
+    }
+  }
+}

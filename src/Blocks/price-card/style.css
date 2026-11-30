@@ -1,0 +1,70 @@
+.ag-price {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	padding: var(--space-6);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-2xl);
+	background: var(--card);
+}
+
+.ag-price.is-featured {
+	border-color: var(--foreground);
+	box-shadow: var(--shadow-sm);
+}
+
+.ag-price-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.ag-price-head h3 {
+	margin: 0;
+	font-size: 20px;
+	line-height: 32px;
+	font-weight: 700;
+}
+
+.ag-price-period {
+	margin: 0;
+	font-size: 13px;
+}
+
+.ag-price-items {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+}
+
+.ag-price-items li {
+	display: flex;
+	justify-content: space-between;
+	font-size: 14px;
+	line-height: 22px;
+}
+
+.ag-price-items span {
+	color: var(--muted-foreground);
+}
+
+.ag-price-amount {
+	margin: var(--space-2) 0 0;
+	font-size: 14px;
+}
+
+.ag-price-amount strong {
+	font-size: 26px;
+	line-height: 38px;
+	font-weight: 800;
+}
+
+.ag-price-old {
+	margin: 0;
+	font-size: 12px;
+	color: var(--muted-foreground);
+	text-decoration: line-through;
+}

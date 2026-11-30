@@ -1,0 +1,84 @@
+.ag-mq-grid {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(0, 1fr);
+	gap: var(--space-3);
+	max-block-size: var(--size-prose);
+	block-size: min(55vw, var(--size-prose));
+	overflow: hidden;
+	mask-image: linear-gradient(transparent, currentcolor 14% 86%, transparent);
+}
+
+.ag-mq-lane {
+	min-inline-size: 0;
+}
+
+.ag-mq-track,
+.ag-mq-set {
+	display: grid;
+}
+
+.ag-mq-set {
+	gap: var(--space-3);
+	padding-block-end: var(--space-3);
+}
+
+.ag-mq-set figure {
+	margin: 0;
+	overflow: hidden;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-xl);
+	background: var(--card);
+	color: var(--card-foreground);
+}
+
+.ag-mq-set img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.ag-mq-set figcaption {
+	padding: var(--space-2);
+}
+
+.ag-mq-up {
+	animation: ag-marquee-up 38s linear infinite;
+}
+
+.ag-mq-down {
+	animation: ag-marquee-down 44s linear infinite;
+}
+
+.ag-motion-paused .ag-mq-track {
+	animation-play-state: paused;
+}
+
+@keyframes ag-marquee-up {
+
+	to {
+		transform: translateY(-50%);
+	}
+}
+
+@keyframes ag-marquee-down {
+
+	from {
+		transform: translateY(-50%);
+	}
+
+	to {
+		transform: translateY(0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.ag-mq-up {
+		animation-duration: 90s;
+	}
+
+	.ag-mq-down {
+		animation-duration: 100s;
+	}
+}

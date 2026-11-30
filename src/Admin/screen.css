@@ -1,0 +1,73 @@
+#appgpt-core {
+	background: var(--background);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-xl);
+	color: var(--foreground);
+	font-family: var(--font-sans);
+	padding: var(--space-6);
+	text-align: start;
+	--wp-admin-theme-color: var(--primary);
+}
+
+#appgpt-core .appgpt-tabs,
+#appgpt-core .appgpt-bulk,
+#appgpt-core .appgpt-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2);
+}
+
+#appgpt-core .appgpt-tabs,
+#appgpt-core .appgpt-bulk {
+	margin-block-end: var(--space-4);
+}
+
+#appgpt-core .appgpt-table {
+	overflow-x: auto;
+}
+
+#appgpt-core table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+#appgpt-core th,
+#appgpt-core td {
+	padding: var(--space-3);
+	border-block-end: 1px solid var(--border);
+	text-align: start;
+}
+
+#appgpt-core thead,
+#appgpt-core .appgpt-preview {
+	background: var(--muted);
+}
+
+#appgpt-core .appgpt-settings {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+	gap: var(--space-6);
+	max-width: var(--size-site);
+	align-items: start;
+}
+
+#appgpt-core .appgpt-settings form > .components-button {
+	margin-inline-end: var(--space-2);
+}
+
+#appgpt-core .appgpt-preview {
+	padding: var(--space-4);
+	border-radius: var(--radius-lg);
+}
+
+#appgpt-core .appgpt-preview dd,
+#appgpt-core .appgpt-message {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+#appgpt-core .appgpt-preview dd {
+	margin-inline-start: 0;
+	margin-block-end: var(--space-2);
+}

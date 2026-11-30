@@ -1,0 +1,38 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/block.json",
+  "apiVersion": 3,
+  "name": "appgpt/faq",
+  "title": "پرسش‌های پرتکرار",
+  "category": "appgpt",
+  "textdomain": "appgpt-core",
+  "supports": {
+    "html": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "سؤال"
+          },
+          "a": {
+            "type": "string",
+            "format": "multiline",
+            "description": "پاسخ"
+          }
+        }
+      },
+      "default": [],
+      "description": "آیتم‌ها"
+    },
+    "firstOpen": {
+      "type": "boolean",
+      "default": false,
+      "description": "سؤال اول باز باشد"
+    }
+  }
+}

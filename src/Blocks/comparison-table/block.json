@@ -1,0 +1,58 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/block.json",
+  "apiVersion": 3,
+  "name": "appgpt/comparison-table",
+  "title": "جدول مقایسه",
+  "category": "appgpt",
+  "textdomain": "appgpt-core",
+  "supports": {
+    "html": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "caption": {
+      "type": "string",
+      "default": "",
+      "description": "شرح جدول"
+    },
+    "corner": {
+      "type": "string",
+      "default": "",
+      "description": "عنوان ستون اول"
+    },
+    "highlight": {
+      "type": "integer",
+      "default": -1,
+      "description": "شماره‌ی ستون برجسته"
+    },
+    "columns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "ستون‌ها"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "برچسب"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "مقدارها"
+          }
+        }
+      },
+      "default": [],
+      "description": "ردیف‌ها"
+    }
+  }
+}

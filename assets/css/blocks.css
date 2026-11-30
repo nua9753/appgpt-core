@@ -1,0 +1,114 @@
+.ag-sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.ag-container {
+	width: 100%;
+	max-width: var(--size-site);
+	margin-inline: auto;
+	padding-inline: var(--space-6);
+	box-sizing: border-box;
+}
+
+.ag-prose {
+	max-width: var(--size-prose);
+}
+
+.ag-sec-title {
+	margin: 0 0 var(--space-6);
+	font-size: 28px;
+	line-height: 44px;
+	font-weight: 700;
+}
+
+.ag-show-sm {
+	display: none;
+}
+
+@media (max-width: 767px) {
+
+	.ag-hide-sm {
+		display: none !important;
+	}
+
+	.ag-show-sm {
+		display: inline-flex;
+	}
+
+	.ag-container {
+		padding-inline: var(--space-4);
+	}
+
+	.ag-sec-title {
+		font-size: 22px;
+		line-height: 36px;
+	}
+}
+
+@font-face {
+	font-family: Vazirmatn;
+	src: url(../fonts/Vazirmatn.woff2) format("woff2");
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+}
+
+.appgpt-managed,
+.ag-editor-block {
+	--ag-hit: 44px;
+	background: var(--background);
+	color: var(--foreground);
+	font-family: var(--font-sans);
+}
+
+.ag-icon {
+	display: block;
+	flex-shrink: 0;
+}
+
+.ag-muted {
+	color: var(--muted-foreground);
+}
+
+.appgpt-managed [hidden] {
+	display: none !important;
+}
+
+.appgpt-managed
+:where(
+	a,
+	button,
+	input,
+	select,
+	textarea,
+	summary,
+	[tabindex]
+):focus-visible {
+	outline: var(--space-0_5) solid var(--ring);
+	outline-offset: var(--space-0_5);
+}
+
+.ag-editor-list {
+	min-width: 0;
+	margin-block-end: var(--space-4);
+}
+
+.ag-editor-list > fieldset {
+	padding: var(--space-2);
+	border: 1px solid var(--border);
+	margin-block: var(--space-2);
+}
+
+.ag-editor-section {
+	padding: var(--space-2) var(--space-4);
+	background: var(--muted);
+}
+
+.appgpt-managed .wp-block-template-part:has(> .ag-sitehead) {
+	display: contents;
+}

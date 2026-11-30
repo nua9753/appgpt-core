@@ -1,0 +1,42 @@
+.ag-section {
+	padding-block: var(--space-16);
+	color: var(--foreground);
+}
+
+.ag-section-default,
+.ag-section-dark {
+	background: var(--background);
+}
+
+.ag-section-muted {
+	background: var(--muted);
+}
+
+.ag-section-site,
+.ag-section-prose,
+.ag-section-full {
+	box-sizing: border-box;
+	margin-inline: auto;
+	padding-inline: var(--space-6);
+}
+
+.ag-section-site {
+	max-width: var(--size-site);
+}
+
+.ag-section-prose {
+	max-width: var(--size-prose);
+}
+
+@media (max-width: 767px) {
+
+	.ag-section {
+		padding-block: var(--space-10);
+	}
+
+	.ag-section-site,
+	.ag-section-prose,
+	.ag-section-full {
+		padding-inline: var(--space-4);
+	}
+}

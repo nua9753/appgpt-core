@@ -1,0 +1,34 @@
+( function () {
+	'use strict';
+
+	for ( const choice of document.querySelectorAll( '[data-ag-theme]' ) ) {
+		choice.value = document.documentElement.dataset.theme || 'system';
+		choice.addEventListener( 'change', () => {
+			const theme = choice.value;
+			if ( theme === 'system' ) {
+				delete document.documentElement.dataset.theme;
+			} else {
+				document.documentElement.dataset.theme = theme;
+			}
+			try {
+				localStorage.setItem( 'appgpt-theme', theme );
+			} catch {
+				// The current visual preference still works when storage is unavailable.
+			}
+		} );
+	}
+
+	for ( const menu of document.querySelectorAll( '.ag-mobile-menu' ) ) {
+		document.addEventListener( 'keydown', ( event ) => {
+			if ( event.key === 'Escape' && menu.open ) {
+				menu.open = false;
+				menu.querySelector( 'summary' ).focus();
+			}
+		} );
+		document.addEventListener( 'click', ( event ) => {
+			if ( menu.open && ! menu.contains( event.target ) ) {
+				menu.open = false;
+			}
+		} );
+	}
+} )();

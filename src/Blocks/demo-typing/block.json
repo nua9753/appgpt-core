@@ -1,0 +1,54 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/block.json",
+  "apiVersion": 3,
+  "name": "appgpt/demo-typing",
+  "title": "نمایش ساخت",
+  "category": "appgpt",
+  "textdomain": "appgpt-core",
+  "supports": {
+    "html": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "prompt": {
+      "type": "string",
+      "default": "",
+      "format": "multiline",
+      "description": "پرامپت"
+    },
+    "src": {
+      "type": "string",
+      "default": "",
+      "format": "url",
+      "description": "نشانی تصویر"
+    },
+    "alt": {
+      "type": "string",
+      "default": "",
+      "description": "متن جایگزین"
+    },
+    "width": {
+      "type": "integer",
+      "default": 0,
+      "description": "عرض"
+    },
+    "height": {
+      "type": "integer",
+      "default": 0,
+      "description": "ارتفاع"
+    },
+    "result": {
+      "type": "string",
+      "default": "",
+      "description": "متن نتیجه"
+    },
+    "attachmentId": {
+      "type": "integer",
+      "description": "شناسه‌ی تصویر در کتابخانه‌ی رسانه"
+    },
+    "eager": {
+      "type": "boolean",
+      "description": "تصویر اصلی (LCP)"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+.ag-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	height: 22px;
+	padding: 0 var(--space-2);
+	border-radius: var(--radius-full);
+	border: 1px solid transparent;
+	font-size: 12px;
+	line-height: 18px;
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.ag-badge-default {
+	background: var(--primary);
+	color: var(--primary-foreground);
+}
+
+.ag-badge-secondary {
+	background: var(--secondary);
+	color: var(--secondary-foreground);
+}
+
+.ag-badge-outline {
+	border-color: var(--border);
+	color: var(--foreground);
+}
+
+.ag-badge-destructive {
+	background: var(--destructive);
+	color: var(--destructive-foreground);
+}

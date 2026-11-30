@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/block.json",
+  "apiVersion": 3,
+  "name": "appgpt/logo",
+  "title": "لوگو",
+  "category": "appgpt",
+  "textdomain": "appgpt-core",
+  "supports": {
+    "html": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "size": {
+      "type": "integer",
+      "default": 0,
+      "description": "اندازه"
+    },
+    "wordmark": {
+      "type": "boolean",
+      "default": true,
+      "description": "نمایش نام برند"
+    }
+  }
+}

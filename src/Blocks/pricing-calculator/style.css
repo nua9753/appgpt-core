@@ -1,0 +1,55 @@
+.ag-calc {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--size-sidebar)), 1fr));
+	gap: var(--space-4);
+	align-items: start;
+}
+
+.ag-calc-inputs {
+	display: grid;
+	gap: var(--space-3);
+	padding: var(--space-4);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-xl);
+	background: var(--card);
+}
+
+.ag-calc-inputs p,
+.ag-calc-inputs dl,
+.ag-calc-inputs dd {
+	margin: 0;
+}
+
+.ag-calc-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
+	align-items: center;
+	gap: var(--space-2);
+}
+
+.ag-calc-row input {
+	inline-size: 100%;
+	min-block-size: var(--ag-hit);
+	accent-color: var(--primary);
+}
+
+.ag-calc-inputs select {
+	min-block-size: var(--ag-hit);
+	font: inherit;
+	color: var(--foreground);
+	background: var(--background);
+	border: 1px solid var(--border);
+}
+
+.ag-calc-inputs dl > div {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-2);
+	padding-block: var(--space-1);
+}
+
+.ag-calc-inputs dl > div:last-child {
+	border-block-start: 1px solid var(--border);
+	font-weight: 700;
+}
