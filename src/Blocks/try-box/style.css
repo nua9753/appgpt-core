@@ -42,7 +42,11 @@
 
 .ag-mtray {
 	display: inline-flex;
-	flex: none;
+	flex: 0 1 auto;
+	overflow-x: auto;
+	min-inline-size: 0;
+	max-inline-size: 100%;
+	scrollbar-width: none;
 	align-items: center;
 	gap: 2px;
 	margin: 0;
@@ -235,6 +239,10 @@
 }
 
 @media (max-width: 640px) {
+
+	.ag-comp-top .ag-mhint {
+		display: none !important;
+	}
 
 	.ag-mtray {
 		padding: 2px;
