@@ -37,6 +37,6 @@ return static function ( View $view ): string {
 			. ( $is_home ? $view->icon( 'house', 14 ) : '' ) . '<span>' . esc_html( $label ) . '</span></a>'
 			. $view->icon( 'chevron-left', 14, 'ag-crumb-sep' ) . '</li>';
 	}
-	$list .= '<li class="ag-crumb-item is-current"><span aria-current="page">' . esc_html( $current ) . '</span></li>';
+	$list .= '<li class="ag-crumb-item is-current"><span class="breadcrumb_last" aria-current="page">' . esc_html( $current ) . '</span></li>';
 	return '<nav class="ag-crumb" aria-label="مسیر صفحه"><ol>' . $list . '</ol></nav>';
 };
