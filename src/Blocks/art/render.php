@@ -64,9 +64,9 @@ return static function ( View $view, array $attributes ): string {
 			return '<div class="agi-wall" aria-hidden="true" data-ag-marquee>' . $html . '</div>';
 
 		case 'strip':
-			$half  = (int) ceil( count( $items ) / 2 );
-			$rows  = array( array_slice( $items, 0, $half ), array_slice( $items, $half ) );
-			$html  = '';
+			$half = (int) ceil( count( $items ) / 2 );
+			$rows = array( array_slice( $items, 0, $half ), array_slice( $items, $half ) );
+			$html = '';
 			foreach ( $rows as $key => $row ) {
 				$set = '';
 				foreach ( $row as $item ) {
