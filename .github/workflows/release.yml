@@ -145,7 +145,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
-        run: gh release create "$TAG" release/appgpt-core.zip release/appgpt-site-pages.zip --verify-tag --title "$TAG" --latest --prerelease=false --notes-file release-notes.md
+        run: |
+          # The release may already exist when the tag was made from the GitHub Releases page.
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" release/appgpt-core.zip release/appgpt-site-pages.zip --clobber
+            gh release edit "$TAG" --title "$TAG" --latest --prerelease=false --draft=false --notes-file release-notes.md
+          else
+            gh release create "$TAG" release/appgpt-core.zip release/appgpt-site-pages.zip --verify-tag --title "$TAG" --latest --prerelease=false --notes-file release-notes.md
+          fi
       - name: Verify the published asset and token-free current version
         env:
           TAG: ${{ github.ref_name }}
