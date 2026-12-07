@@ -228,6 +228,7 @@ final class Layout {
 			'isAccessibleForFree' => false,
 			'publisher'           => array( '@id' => home_url( '/#organization' ) ),
 		);
+
 		$items = array();
 		foreach ( $this->tool_links( parse_blocks( $post->post_content ) ) as $name => $link ) {
 			$items[] = array(
