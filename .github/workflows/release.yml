@@ -81,7 +81,7 @@ jobs:
         run: bash tests/e2e/check-rendered.sh "$RUNNER_TEMP/appgpt-wordpress" "http://$APPGPT_TEST_DB_HOST:8821"
 
   release:
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'push' && (startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/main')
     needs: checks
     runs-on: ubuntu-latest
     permissions:
@@ -106,24 +106,43 @@ jobs:
       APPGPT_TEST_DB_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v4
+      - name: Resolve the release tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # A version bump merged to main releases itself; a pushed tag still works as before.
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            tag="$GITHUB_REF_NAME"
+          else
+            tag="v$(sed -n 's/^ \* Version: //p' appgpt-core.php)"
+          fi
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+          if [ "$GITHUB_REF_TYPE" != tag ] && gh release view "$tag" --json assets --jq '.assets[].name' 2>/dev/null | grep -qx appgpt-site-pages.zip; then
+            echo "SKIP=1" >> "$GITHUB_ENV"
+            echo "Release $tag already has its assets."
+          fi
       - uses: shivammathur/setup-php@v2
+        if: env.SKIP != '1'
         with:
           php-version: '8.1'
           tools: composer:v2
           extensions: intl, mysqli, zip, gd
       - name: Set up WP-CLI and the runner database address
+        if: env.SKIP != '1'
         run: |
           bash tests/e2e/install-wp-cli.sh
           printf 'APPGPT_TEST_DB_HOST=%s\n' "$(getent ahostsv4 localhost | awk 'NR==1 {print $1}')" >> "$GITHUB_ENV"
       - uses: actions/setup-node@v4
+        if: env.SKIP != '1'
         with:
           node-version: '22'
           cache: npm
       - run: npm ci && npm run build
+        if: env.SKIP != '1'
       - run: composer install --no-dev --no-interaction --prefer-dist -o
+        if: env.SKIP != '1'
       - name: Package the plugin
-        env:
-          TAG: ${{ github.ref_name }}
+        if: env.SKIP != '1'
         run: |
           version="${TAG#v}"
           grep -Fx " * Version: $version" appgpt-core.php
@@ -142,20 +161,19 @@ jobs:
           grep -Fx ' * Plugin Name: AppGPT Site Pages' release/appgpt-site-pages/appgpt-site-pages.php
           (cd release && zip -qr appgpt-site-pages.zip appgpt-site-pages)
       - name: Publish release
+        if: env.SKIP != '1'
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
         run: |
           # The release may already exist when the tag was made from the GitHub Releases page.
           if gh release view "$TAG" > /dev/null 2>&1; then
             gh release upload "$TAG" release/appgpt-core.zip release/appgpt-site-pages.zip --clobber
             gh release edit "$TAG" --title "$TAG" --latest --prerelease=false --draft=false --notes-file release-notes.md
           else
-            gh release create "$TAG" release/appgpt-core.zip release/appgpt-site-pages.zip --verify-tag --title "$TAG" --latest --prerelease=false --notes-file release-notes.md
+            gh release create "$TAG" release/appgpt-core.zip release/appgpt-site-pages.zip --target "$GITHUB_SHA" --title "$TAG" --latest --prerelease=false --notes-file release-notes.md
           fi
       - name: Verify the published asset and token-free current version
-        env:
-          TAG: ${{ github.ref_name }}
+        if: env.SKIP != '1'
         run: bash tests/e2e/released-plugin.sh "$TAG"
       - name: Test the native update from v1.0.1 on a site with Yoast
         if: github.ref_name == 'v1.1.0'

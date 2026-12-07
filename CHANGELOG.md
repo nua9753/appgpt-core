@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.1]
+
+- Rebuild `/ai-image` to match the approved design: two-column dark hero with an animated illustrated wall (mobile strips), styled brand trio, example cards with copy and "make this" actions, full-width Yalda band with a day countdown and cards, typing demo next to the steps, dark "no model choice" card with an automatic before/after wipe, and colour-coded tool groups.
+- New `appgpt/art` block for these lightweight SVG illustrations with CSS-only motion; motion slows or stops under reduced motion and pauses off-screen.
+- SEO texts, headings, links and FAQ are unchanged.
+
 ## [1.2.0]
 
 - Add the `/ai-image` hub page («ساخت عکس با هوش مصنوعی») as a managed page: animated dark hero with image try box and rotating words, category strip, brand trio, seasonal Yalda block (a section that can be switched off), typing demo with steps, auto-engine block, a 30-tool hub in four groups, long-form guide with two tables, author box, CTA and a 14-question FAQ.

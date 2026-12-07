@@ -1,0 +1,48 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/block.json",
+  "apiVersion": 3,
+  "name": "appgpt/art",
+  "title": "تصویرسازی متحرک",
+  "category": "appgpt",
+  "textdomain": "appgpt-core",
+  "supports": {
+    "html": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "variant": {
+      "type": "string",
+      "enum": ["wall", "strip", "examples", "cards", "demo", "compare", "countdown"],
+      "default": "wall",
+      "enumLabels": ["دیوار متحرک", "نوار متحرک موبایل", "کارت نمونه با پرامپت", "کارت تصویری", "نمایش ساخت", "قبل و بعد", "شمارش معکوس"],
+      "description": "نوع"
+    },
+    "date": {
+      "type": "string",
+      "default": "",
+      "description": "تاریخ مقصد شمارش معکوس (YYYY-MM-DD)"
+    },
+    "note": {
+      "type": "string",
+      "default": "",
+      "description": "متن کنار شمارش یا برچسب"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": { "type": "string", "description": "برچسب" },
+          "prompt": { "type": "string", "format": "multiline", "description": "پرامپت" },
+          "href": { "type": "string", "format": "url", "description": "نشانی پیوند" },
+          "kind": { "type": "string", "description": "نوع تصویر: portrait، couple، yalda، product" },
+          "from": { "type": "string", "description": "رنگ اول" },
+          "to": { "type": "string", "description": "رنگ دوم" },
+          "ratio": { "type": "string", "description": "نسبت تصویر مانند 3/4" }
+        }
+      },
+      "default": [],
+      "description": "آیتم‌ها"
+    }
+  }
+}

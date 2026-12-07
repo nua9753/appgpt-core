@@ -21,6 +21,7 @@ final class Library {
 		'site-footer'        => array( 'logo' ),
 		'try-box'            => array( 'button' ),
 		'example-gallery'    => array( 'button' ),
+		'art'                => array( 'button' ),
 		'tool-card'          => array( 'badge' ),
 		'related-tools'      => array( 'tool-card' ),
 		'model-card'         => array( 'badge' ),
@@ -153,7 +154,7 @@ final class Library {
 
 	private function assets( string $name ): void {
 		$this->styles( $name );
-		if ( in_array( $name, array( 'marquee-columns', 'category-strip' ), true ) ) {
+		if ( in_array( $name, array( 'marquee-columns', 'category-strip', 'art' ), true ) ) {
 			wp_enqueue_script( 'appgpt-marquee', $this->view->asset( 'assets/js/marquee.js' ), array(), Plugin::VERSION, true );
 		}
 		$path = 'src/Blocks/' . $name . '/view.js';
