@@ -27,7 +27,7 @@ return static function ( View $view ): string {
 	$lines = preg_split( '/\R/u', (string) $trend['cards'] );
 	foreach ( is_array( $lines ) ? $lines : array() as $line ) {
 		$parts = array_map( 'trim', explode( '|', $line ) );
-		if ( '' === ( $parts[0] ?? '' ) ) {
+		if ( '' === $parts[0] ) {
 			continue;
 		}
 		$prompt  = $parts[1] ?? '';
