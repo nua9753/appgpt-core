@@ -11,7 +11,7 @@
 }
 
 .ag-modelcard:hover {
-	background: var(--accent);
+	background: var(--secondary);
 }
 
 .ag-modelcard.is-current {

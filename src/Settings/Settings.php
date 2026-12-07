@@ -177,6 +177,7 @@ final class Settings {
 				'bazaar_url'          => array( 'پیوند کافه‌بازار', 'url', '' ),
 				'bazaar_rating'       => array( 'امتیاز تأییدشده‌ی کافه‌بازار (۱ تا ۵)', 'text', '' ),
 				'bazaar_rating_count' => array( 'تعداد امتیازهای تأییدشده‌ی کافه‌بازار', 'optional-number', '' ),
+				'myket_url'           => array( 'پیوند مایکت', 'url', '' ),
 				'apk_url'             => array( 'پیوند فایل APK', 'url', '' ),
 				'apk_version'         => array( 'نسخه‌ی APK', 'text', '' ),
 				'apk_size'            => array( 'حجم APK', 'text', '' ),

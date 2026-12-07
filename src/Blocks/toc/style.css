@@ -34,14 +34,14 @@
 }
 
 .ag-toc a:hover {
-	background: var(--accent);
+	background: var(--secondary);
 	color: var(--foreground);
 }
 
 .ag-toc a[aria-current] {
 	color: var(--foreground);
 	font-weight: 600;
-	background: var(--accent);
+	background: var(--secondary);
 }
 
 .ag-toc li.is-sub a {
