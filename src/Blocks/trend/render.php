@@ -11,8 +11,8 @@ return static function ( View $view ): string {
 	if ( ! $view->trend_active() ) {
 		return '';
 	}
-	$trend = $view->settings->get( 'trend' );
-	$color = static function ( string $key, string $fallback ) use ( $trend ): string {
+	$trend  = $view->settings->get( 'trend' );
+	$color  = static function ( string $key, string $fallback ) use ( $trend ): string {
 		$value = sanitize_hex_color( (string) ( $trend[ $key ] ?? '' ) );
 		return is_string( $value ) && '' !== $value ? $value : $fallback;
 	};
@@ -24,7 +24,8 @@ return static function ( View $view ): string {
 	$kind   = (string) $trend['art'];
 
 	$items = array();
-	foreach ( preg_split( '/\R/u', (string) $trend['cards'] ) ?: array() as $line ) {
+	$lines = preg_split( '/\R/u', (string) $trend['cards'] );
+	foreach ( is_array( $lines ) ? $lines : array() as $line ) {
 		$parts = array_map( 'trim', explode( '|', $line ) );
 		if ( '' === ( $parts[0] ?? '' ) ) {
 			continue;
@@ -53,7 +54,7 @@ return static function ( View $view ): string {
 		}
 	}
 
-	$style = sprintf(
+	$style     = sprintf(
 		'--trend-bg:%1$s;--trend-bg-to:%2$s;--trend-ink:%3$s;--trend-accent:%4$s;%5$s',
 		$bg,
 		$bg_to,
