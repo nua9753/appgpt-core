@@ -40,7 +40,7 @@ return static function ( View $view, array $attributes ): string {
 		if ( ! $target ) {
 			return '';
 		}
-		$days = (int) ceil( ( $target->getTimestamp() - current_datetime()->setTime( 0, 0 )->getTimestamp() ) / DAY_IN_SECONDS );
+		$days = (int) ceil( ( $target->getTimestamp() - current_datetime()->setTime( 0, 0 )->getTimestamp() ) / 86400 );
 		if ( $days < 0 ) {
 			return '';
 		}
