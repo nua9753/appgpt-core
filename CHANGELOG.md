@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.4.1]
+
+- Deeper content on `/download` and `/iranian-ai` after checking Google's top results (competitors run 630–830 words; both pages now ~1,050 with more sections and FAQs). `/download`: «برنامه هوش مصنوعی برای گوشی…» (2.9K searches) with feature H3s, first steps after install, computer use, 2 more FAQs. `/iranian-ai`: use-case H3s, who it suits, three-step start, why not a foreign account, 3 more FAQs.
+- Cards in a feature grid no longer sit at different heights.
+
 ## [1.4.0]
 
 - `/download` redesigned and re-optimised: H1 «دانلود هوش مصنوعی فارسی برای اندروید و آیفون», store buttons in the hero (کافه‌بازار، مایکت، فایل APK، آیفون), animated phone, Android cards, an animated iPhone «افزودن به صفحه‌ی اصلی» walkthrough, features, free-use panel, version comparison, safe-download section and 10 FAQs. Title unchanged.

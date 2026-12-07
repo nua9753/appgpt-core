@@ -629,6 +629,7 @@
 }
 
 .agd-features .ag-tool {
+	margin: 0;
 	flex-direction: column;
 	align-items: flex-start;
 	block-size: 100%;
@@ -700,8 +701,14 @@
 	font-weight: 800;
 }
 
+#main .ag-section-prose .agr-who {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	margin-block: var(--space-4) var(--space-6);
+}
+
 @media (max-width: 1023px) {
 
+	#main .ag-section-prose .agr-who,
 	.agd-features {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
