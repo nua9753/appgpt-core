@@ -12,6 +12,7 @@ $appgpt_delete_options = static function (): void {
 	delete_option( 'appgpt_core_brand' );
 	delete_option( 'appgpt_core_policy' );
 	delete_option( 'external_updates-appgpt-core' );
+	delete_option( 'external_updates-appgpt-site-pages' );
 };
 
 if ( is_multisite() ) {

@@ -135,11 +135,17 @@ jobs:
           done
           find release/appgpt-core -type f \( -name '*.map' -o -name '.env' -o -name '.env.*' \) -delete
           (cd release && zip -qr appgpt-core.zip appgpt-core)
+          # Same build for the live install, which runs from the appgpt-site-pages folder.
+          cp -R release/appgpt-core release/appgpt-site-pages
+          mv release/appgpt-site-pages/appgpt-core.php release/appgpt-site-pages/appgpt-site-pages.php
+          sed -i 's/^ \* Plugin Name: AppGPT Core$/ * Plugin Name: AppGPT Site Pages/' release/appgpt-site-pages/appgpt-site-pages.php
+          grep -Fx ' * Plugin Name: AppGPT Site Pages' release/appgpt-site-pages/appgpt-site-pages.php
+          (cd release && zip -qr appgpt-site-pages.zip appgpt-site-pages)
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
-        run: gh release create "$TAG" release/appgpt-core.zip --verify-tag --title "$TAG" --latest --prerelease=false --notes-file release-notes.md
+        run: gh release create "$TAG" release/appgpt-core.zip release/appgpt-site-pages.zip --verify-tag --title "$TAG" --latest --prerelease=false --notes-file release-notes.md
       - name: Verify the published asset and token-free current version
         env:
           TAG: ${{ github.ref_name }}

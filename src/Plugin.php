@@ -19,7 +19,7 @@ use AppGPT\Core\Settings\Settings;
 use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
 
 final class Plugin {
-	public const VERSION = '1.1.0';
+	public const VERSION = '1.2.0';
 
 	public function __construct( private string $file ) {}
 
@@ -37,11 +37,13 @@ final class Plugin {
 		( new Archive( $pages, $view ) )->register();
 
 		if ( ( is_admin() || wp_doing_cron() ) && class_exists( PucFactory::class ) ) {
-			$checker = PucFactory::buildUpdateChecker( 'https://github.com/nua9753/appgpt-core/', $this->file, 'appgpt-core' );
+			// The same build ships as appgpt-core and as appgpt-site-pages; each install follows its own release asset.
+			$slug    = 'appgpt-site-pages' === basename( dirname( $this->file ) ) ? 'appgpt-site-pages' : 'appgpt-core';
+			$checker = PucFactory::buildUpdateChecker( 'https://github.com/nua9753/appgpt-core/', $this->file, $slug );
 			$checker->setBranch( 'main' );
 			$api = $checker->getVcsApi();
 			if ( method_exists( $api, 'enableReleaseAssets' ) ) {
-				$api->enableReleaseAssets( '/^appgpt-core\.zip$/', $api::REQUIRE_RELEASE_ASSETS );
+				$api->enableReleaseAssets( '/^' . $slug . '\.zip$/', $api::REQUIRE_RELEASE_ASSETS );
 			}
 		}
 	}

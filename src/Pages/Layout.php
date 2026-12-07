@@ -145,6 +145,9 @@ final class Layout {
 		if ( 'home' === $key ) {
 			return $this->home_schema( $graph, $native_identity );
 		}
+		if ( 'ai-image' === $key ) {
+			return $this->tool_schema( $graph, $post );
+		}
 		if ( 'pricing' !== $key ) {
 			return $graph;
 		}
@@ -207,6 +210,69 @@ final class Layout {
 			);
 		}
 		return $graph;
+	}
+
+	/** @param array<string, mixed> $graph SEO graph.
+	 * @return array<string, mixed>
+	 */
+	private function tool_schema( array $graph, WP_Post $post ): array {
+		$url                           = get_permalink( $post );
+		$graph['appgptWebApplication'] = array(
+			'@type'               => 'WebApplication',
+			'@id'                 => $url . '#webapp',
+			'name'                => 'ساخت عکس با هوش مصنوعی - اپ جی‌پی‌تی',
+			'url'                 => home_url( '/chat' ),
+			'applicationCategory' => 'MultimediaApplication',
+			'operatingSystem'     => 'Web, Android, iOS',
+			'inLanguage'          => 'fa-IR',
+			'isAccessibleForFree' => false,
+			'publisher'           => array( '@id' => home_url( '/#organization' ) ),
+		);
+
+		$items = array();
+		foreach ( $this->tool_links( parse_blocks( $post->post_content ) ) as $name => $link ) {
+			$items[] = array(
+				'@type'    => 'ListItem',
+				'position' => count( $items ) + 1,
+				'name'     => $name,
+				'url'      => str_starts_with( $link, '/' ) ? home_url( $link ) : $link,
+			);
+		}
+		if ( $items ) {
+			$graph['appgptTools'] = array(
+				'@type'           => 'ItemList',
+				'@id'             => $url . '#tools',
+				'name'            => 'ابزارهای ساخت عکس با هوش مصنوعی',
+				'numberOfItems'   => count( $items ),
+				'itemListElement' => $items,
+			);
+		}
+		return $graph;
+	}
+
+	/** Published tool cards of the tools section only, so the list never points to a draft.
+	 *
+	 * @param array<array<string, mixed>> $blocks Parsed blocks.
+	 * @return array<string, string>
+	 */
+	private function tool_links( array $blocks, bool $inside = false ): array {
+		$links = array();
+		foreach ( $blocks as $block ) {
+			$atts = is_array( $block['attrs'] ?? null ) ? $block['attrs'] : array();
+			if ( 'appgpt/section' === ( $block['blockName'] ?? null ) && ! ( $atts['enabled'] ?? true ) ) {
+				continue;
+			}
+			$hub = $inside || ( 'appgpt/section' === ( $block['blockName'] ?? null ) && 'tools' === ( $atts['anchor'] ?? '' ) );
+			if ( $hub && 'appgpt/tool-card' === ( $block['blockName'] ?? null ) ) {
+				$link  = $this->view->link( $this->view->value( $atts, 'href' ) );
+				$title = $this->view->value( $atts, 'title' );
+				if ( '' !== $link && '' !== $title && ! str_starts_with( $link, '#' ) ) {
+					$links[ $title ] = $link;
+				}
+			}
+			$links += $this->tool_links( is_array( $block['innerBlocks'] ?? null ) ? $block['innerBlocks'] : array(), $hub );
+		}
+		return $links;
 	}
 
 	/** @param array<string, mixed> $graph SEO graph.
