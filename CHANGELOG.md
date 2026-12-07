@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.2.2]
+
+- Managed pages and articles now use the active theme's own header and footer when the theme is a classic theme with `header.php` and `footer.php`, so they match the home page and the rest of the site. The plugin's own header and footer stay as the fallback for block themes.
+- New filter `appgpt_core_use_theme_chrome` to switch this off per page.
+
 ## [1.2.1]
 
 - Rebuild `/ai-image` to match the approved design: two-column dark hero with an animated illustrated wall (mobile strips), styled brand trio, example cards with copy and "make this" actions, full-width Yalda band with a day countdown and cards, typing demo next to the steps, dark "no model choice" card with an automatic before/after wipe, and colour-coded tool groups.
