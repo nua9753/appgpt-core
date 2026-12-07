@@ -22,6 +22,7 @@ final class Library {
 		'try-box'            => array( 'button' ),
 		'example-gallery'    => array( 'button' ),
 		'art'                => array( 'button' ),
+		'trend'              => array( 'art' ),
 		'tool-card'          => array( 'badge' ),
 		'related-tools'      => array( 'tool-card' ),
 		'model-card'         => array( 'badge' ),

@@ -10,7 +10,7 @@ namespace AppGPT\Core\Settings;
 use WP_Error;
 
 final class Settings {
-	public const GROUPS = array( 'pricing', 'brand', 'policy' );
+	public const GROUPS = array( 'pricing', 'brand', 'policy', 'trend' );
 
 	/**
 	 * Return the editable field definitions.
@@ -109,7 +109,13 @@ final class Settings {
 				$date = \DateTimeImmutable::createFromFormat( '!Y-m-d', $text );
 				return $date && $date->format( 'Y-m-d' ) === $text ? $text : null;
 			case 'textarea':
+			case 'cards':
 				return sanitize_textarea_field( $text );
+			case 'color':
+				$color = sanitize_hex_color( $text );
+				return is_string( $color ) && '' !== $color ? strtolower( $color ) : null;
+			case 'art':
+				return in_array( $text, array( 'portrait', 'couple', 'yalda', 'product' ), true ) ? $text : null;
 			case 'enamad':
 				return Enamad::sanitize( $text );
 			default:
@@ -201,6 +207,33 @@ final class Settings {
 				'abuse'         => array( 'سوءاستفاده', 'textarea', 'اگر درخواستی را سوءاستفاده یا تلاش برای دور زدن این قوانین تشخیص دهیم، می‌توانیم آن را نپذیریم.' ),
 				'refund_window' => array( 'مهلت درخواست بازپرداخت', 'text', '' ),
 				'payout_time'   => array( 'زمان واریز', 'text', '' ),
+			);
+		}
+		if ( 'trend' === $group ) {
+			// The seasonal box on /ai-image. Defaults reproduce the approved Yalda design.
+			return array(
+				'enabled'    => array( 'نمایش باکس ترند', 'switch', true ),
+				'chip'       => array( 'برچسب ترند در بالای صفحه', 'text', 'عکس یلدایی' ),
+				'title'      => array( 'تیتر باکس (H2)', 'text', 'عکس یلدایی با هوش مصنوعی' ),
+				'text'       => array( 'متن باکس', 'textarea', 'عکس خودتان را بدهید و کنار انار و هندوانه و کرسی، عکس شب یلدا بگیرید؛ برای خودتان، بچه‌ها یا کل خانواده.' ),
+				'date'       => array( 'تاریخ مناسبت', 'date', '2026-12-21' ),
+				'date_note'  => array( 'متن کنار شمارش معکوس', 'text', 'روز تا شب یلدا، ۳۰ آذر' ),
+				'date_today' => array( 'متن روز مناسبت', 'text', 'شب یلداست' ),
+				'hide_after' => array( 'پنهان شدن باکس بعد از تاریخ', 'switch', false ),
+				'bg'         => array( 'رنگ زمینه', 'color', '#b3122e' ),
+				'bg_to'      => array( 'رنگ دوم زمینه (گرادیان)', 'color', '#b3122e' ),
+				'color'      => array( 'رنگ متن', 'color', '#ffffff' ),
+				'accent'     => array( 'رنگ تأکید (شمارنده و پیکان‌ها)', 'color', '#ffffff' ),
+				'image'      => array( 'تصویر زمینه', 'url', '' ),
+				'art'        => array( 'تصویرسازی پیش‌فرض کارت‌ها', 'art', 'yalda' ),
+				'cards'      => array(
+					'کارت‌ها',
+					'cards',
+					"کودک کنار سفره‌ی یلدا | کودک با لباس قرمز کنار سفره‌ی یلدا با انار و فانوس، نور گرم |  | #f6d2a2 | #b3122e | yalda\n"
+					. "زوج زیر کرسی | زوج خندان زیر کرسی شب یلدا با هندوانه و انار، نور گرم شمع |  | #f2c48d | #7a0f22 | couple\n"
+					. "پرتره با انار و شمع | پرتره‌ی من با انار و شمع روشن، رنگ‌های گرم، نمای نزدیک |  | #fbe6c4 | #9c2a1c | portrait\n"
+					. 'عکس خانوادگی یلدا | عکس خانوادگی کنار سفره‌ی یلدا با دیوان حافظ، نور گرم |  | #f9dcb8 | #5c1020 | yalda',
+				),
 			);
 		}
 		return array();

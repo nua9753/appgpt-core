@@ -71,3 +71,172 @@
 	margin-inline-start: 0;
 	margin-block-end: var(--space-2);
 }
+
+/* Trend editor. */
+#appgpt-core .appgpt-trend {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: var(--space-6);
+	max-width: var(--size-site);
+	align-items: start;
+}
+
+#appgpt-core .appgpt-trend-side {
+	position: sticky;
+	top: 48px;
+}
+
+#appgpt-core .appgpt-trend-group {
+	margin: 0 0 var(--space-4);
+	padding: var(--space-4);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-lg);
+}
+
+#appgpt-core .appgpt-trend-group legend {
+	padding-inline: var(--space-2);
+	font-weight: 700;
+}
+
+#appgpt-core .appgpt-trend-presets,
+#appgpt-core .appgpt-trend-media {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2);
+}
+
+#appgpt-core .appgpt-trend-media img {
+	width: 120px;
+	height: 72px;
+	border-radius: 10px;
+	object-fit: cover;
+}
+
+#appgpt-core .appgpt-swatch {
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	margin-inline: 6px;
+	border: 1px solid rgb(0 0 0 / 0.15);
+	border-radius: 999px;
+	vertical-align: middle;
+}
+
+#appgpt-core .appgpt-color {
+	margin-block-end: var(--space-4);
+}
+
+#appgpt-core .appgpt-color-label {
+	display: flex;
+	align-items: center;
+	margin-block-end: var(--space-2);
+	font-weight: 600;
+}
+
+#appgpt-core .appgpt-trend-card {
+	display: grid;
+	grid-template-columns: 88px minmax(0, 1fr);
+	gap: var(--space-3);
+	margin-block-end: var(--space-4);
+	padding-block-end: var(--space-4);
+	border-block-end: 1px dashed var(--border);
+}
+
+#appgpt-core .appgpt-trend-thumb {
+	aspect-ratio: 4 / 5;
+	border-radius: 14px;
+}
+
+#appgpt-core .appgpt-trend-preview {
+	position: relative;
+	overflow: hidden;
+	padding: 28px;
+	border-radius: 20px;
+}
+
+#appgpt-core .appgpt-trend-off {
+	display: inline-block;
+	margin-block-end: 12px;
+	padding: 2px 10px;
+	border-radius: 999px;
+	background: rgb(0 0 0 / 0.5);
+	color: #fff;
+	font-size: 12px;
+}
+
+#appgpt-core .appgpt-trend-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 16px;
+	margin-block-end: 18px;
+}
+
+#appgpt-core .appgpt-trend-head h3 {
+	margin: 8px 0 6px;
+	color: inherit;
+	font-size: 20px;
+	line-height: 32px;
+}
+
+#appgpt-core .appgpt-trend-head p {
+	margin: 0;
+	opacity: 0.88;
+}
+
+#appgpt-core .appgpt-trend-chip {
+	display: inline-block;
+	padding: 2px 10px;
+	border-radius: 999px;
+	background: rgb(255 255 255 / 0.18);
+	font-size: 12px;
+}
+
+#appgpt-core .appgpt-trend-count {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 8px 12px;
+	border-radius: 14px;
+	background: rgb(0 0 0 / 0.2);
+}
+
+#appgpt-core .appgpt-trend-count strong {
+	font-size: 26px;
+}
+
+#appgpt-core .appgpt-trend-cards {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 10px;
+}
+
+#appgpt-core .appgpt-trend-cards figure {
+	margin: 0;
+}
+
+#appgpt-core .appgpt-trend-tile {
+	aspect-ratio: 4 / 5;
+	border-radius: 12px;
+	box-shadow: 0 0 0 1px rgb(255 255 255 / 0.2);
+}
+
+#appgpt-core .appgpt-trend-cards figcaption {
+	margin-block-start: 6px;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+@media (max-width: 960px) {
+
+	#appgpt-core .appgpt-trend {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	#appgpt-core .appgpt-trend-side {
+		position: static;
+	}
+}

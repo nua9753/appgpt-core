@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.0]
+
+- New «ترند» tab (اپ جی‌پی‌تی › ترند): the seasonal box on `/ai-image` (Yalda today) is now edited from settings: on/off, hide after the date, hero chip, H2, text, date and countdown texts, background/gradient/text/accent colours with ready presets, background photo and up to 8 cards (title, prompt, photo or illustration) with a live preview. New `appgpt/trend` block renders it.
+- The try box now looks and behaves like the AppGPT app composer: mode tray (خودکار، گفتگو، تصویر، ویدئو، موسیقی) with per-mode hint, placeholder and quota line, attach button and round send button.
+- Redesigned breadcrumb: pill links with a home icon, brand name as the first crumb (also in BreadcrumbList), and on `/ai-image` it sits inside the dark hero.
+- Motion keeps running when the visitor's system asks for reduced motion; the site theme was switching every animation off.
+- Fix multi-line settings splitting on Persian text containing «م».
+
 ## [1.2.2]
 
 - Managed pages and articles now use the active theme's own header and footer when the theme is a classic theme with `header.php` and `footer.php`, so they match the home page and the rest of the site. The plugin's own header and footer stay as the fallback for block themes.

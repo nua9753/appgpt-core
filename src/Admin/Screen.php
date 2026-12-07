@@ -39,6 +39,7 @@ final class Screen {
 			return;
 		}
 		wp_enqueue_style( 'wp-components' );
+		wp_enqueue_media();
 		wp_enqueue_style( 'appgpt-admin-tokens', plugins_url( 'assets/css/tokens.css', $this->file ), array(), Plugin::VERSION );
 		wp_enqueue_style( 'appgpt-admin', plugins_url( 'src/Admin/screen.css', $this->file ), array( 'wp-components', 'appgpt-admin-tokens' ), Plugin::VERSION );
 		$script = is_readable( plugin_dir_path( $this->file ) . 'build/screen.js' ) ? 'build/screen.js' : 'src/Admin/screen.js';
@@ -109,7 +110,7 @@ final class Screen {
 		);
 		register_rest_route(
 			'appgpt/v1',
-			'/settings/(?P<group>pricing|brand|policy)',
+			'/settings/(?P<group>pricing|brand|policy|trend)',
 			array(
 				array(
 					'methods'             => 'GET',

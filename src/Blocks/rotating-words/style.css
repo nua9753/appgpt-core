@@ -70,7 +70,15 @@
 
 @media (prefers-reduced-motion: reduce) {
 
+	/*
+	 * The site theme stops every animation under reduced motion.
+	 * The owner wants this motion kept, so it is restated here.
+	 */
 	.ag-rot-track {
-		animation-duration: 30s;
+		animation: ag-word-step 12.5s steps(var(--ag-rotation-steps), end) infinite !important;
+	}
+
+	.ag-rot-five {
+		animation: ag-word-five 12.5s cubic-bezier(0.7, 0, 0.3, 1) infinite !important;
 	}
 }

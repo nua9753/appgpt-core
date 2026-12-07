@@ -28,8 +28,11 @@ return static function ( View $view, array $attributes ): string {
 				. '<rect x="53" y="54" width="14" height="18" rx="3" fill="#fff" fill-opacity=".6"/><rect x="48" y="96" width="24" height="18" rx="3" fill="#000" fill-opacity=".18"/>',
 		);
 		$text  = $label ? $view->text( $item, 'label' ) : '';
+		$photo = esc_url( $view->value( $item, 'image' ) );
+		$scene = '' !== $photo ? '<img src="' . $photo . '" alt="' . esc_attr( $view->value( $item, 'alt', $view->value( $item, 'label' ) ) ) . '" loading="lazy" decoding="async">'
+			: '<svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><circle cx="92" cy="30" r="18" fill="#fff" fill-opacity=".3"/>' . ( $art[ $kind ] ?? $art['portrait'] ) . '</svg>';
 		return '<div class="agi-tile ' . esc_attr( $class_name ) . '" style="aspect-ratio:' . esc_attr( $ratio ) . ';background:linear-gradient(165deg,' . esc_attr( $from ? $from : '#e5e5e5' ) . ',' . esc_attr( $to ? $to : '#737373' ) . ')">'
-			. '<svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><circle cx="92" cy="30" r="18" fill="#fff" fill-opacity=".3"/>' . ( $art[ $kind ] ?? $art['portrait'] ) . '</svg>'
+			. $scene
 			. ( '' !== $text ? '<span class="agi-tile-label">' . $text . '</span>' : '' ) . '</div>';
 	};
 
@@ -44,8 +47,10 @@ return static function ( View $view, array $attributes ): string {
 		if ( $days < 0 ) {
 			return '';
 		}
-		return '<p class="agi-countdown"><strong>' . esc_html( $days > 0 ? $view->number( $days ) : 'امشب' ) . '</strong><span>'
-			. esc_html( $days > 0 ? $view->value( $attributes, 'note', 'روز مانده' ) : 'شب یلداست' ) . '</span></p>';
+		if ( 0 === $days ) {
+			return '<p class="agi-countdown is-today"><strong>' . esc_html( $view->value( $attributes, 'today', 'امروز است' ) ) . '</strong></p>';
+		}
+		return '<p class="agi-countdown"><strong>' . esc_html( $view->number( $days ) ) . '</strong><span>' . esc_html( $view->value( $attributes, 'note', 'روز مانده' ) ) . '</span></p>';
 	}
 	if ( ! $items ) {
 		return '';

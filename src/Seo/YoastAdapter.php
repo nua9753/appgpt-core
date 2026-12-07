@@ -44,6 +44,16 @@ final class YoastAdapter extends PostMetaAdapter {
 			}
 		);
 		add_filter( 'wpseo_canonical', static fn ( $url ) => apply_filters( 'appgpt_core_canonical', $url ) );
+		// On managed pages the first crumb names the brand instead of a bare «خانه», in the visible path and in BreadcrumbList.
+		add_filter(
+			'wpseo_breadcrumb_links',
+			static function ( $links ) use ( $current ) {
+				if ( is_array( $links ) && $current() && isset( $links[0] ) && is_array( $links[0] ) ) {
+					$links[0]['text'] = 'اپ جی‌پی‌تی';
+				}
+				return $links;
+			}
+		);
 
 		// Existing managed pages can keep their content and editorial Yoast values when switching providers.
 		foreach ( array(
