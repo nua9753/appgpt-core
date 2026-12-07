@@ -43,7 +43,7 @@
 }
 
 .ag-table .is-hl {
-	background: var(--accent);
+	background: var(--secondary);
 	font-weight: 600;
 }
 

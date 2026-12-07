@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0]
+
+- `/download` redesigned and re-optimised: H1 «دانلود هوش مصنوعی فارسی برای اندروید و آیفون», store buttons in the hero (کافه‌بازار، مایکت، فایل APK، آیفون), animated phone, Android cards, an animated iPhone «افزودن به صفحه‌ی اصلی» walkthrough, features, free-use panel, version comparison, safe-download section and 10 FAQs. Title unchanged.
+- `/iranian-ai` redesigned and re-optimised: title «هوش مصنوعی ایرانی | هوش مصنوعی رایگان فارسی», H1 «هوش مصنوعی ایرانی رایگان، فارسی و بدون فیلترشکن», chat composer and animated phone in the hero, moving prompt strip, reasons, what free Persian AI does, wider comparison, how to choose, mobile app and 9 FAQs. Earlier texts kept.
+- New blocks: `appgpt/store-buttons` and `appgpt/phone-demo` (CSS-only animated phone: app or iPhone add-to-home). New brand setting «پیوند مایکت»; a store with no link shows «به‌زودی».
+- Hover no longer turns cards blue: the site theme redefines `--accent` as its brand blue, so plugin styles now use the neutral surface tokens.
+
 ## [1.3.1]
 
 - The dark breadcrumb band on `/ai-image` now spans the full width (a generic page rule capped it and left a white block beside it).

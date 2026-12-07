@@ -292,7 +292,7 @@ final class Layout {
 				'priceCurrency' => 'IRR',
 			),
 		);
-		$download = $brand['apk_url'] ? $brand['apk_url'] : $brand['bazaar_url'];
+		$download = $brand['apk_url'] ? $brand['apk_url'] : ( $brand['bazaar_url'] ? $brand['bazaar_url'] : $brand['myket_url'] );
 		if ( $download ) {
 			$app['downloadUrl'] = (string) $download;
 		}

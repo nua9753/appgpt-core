@@ -147,7 +147,7 @@
 }
 
 .ag-mobile-menu a[aria-current="page"] {
-	background: var(--accent);
+	background: var(--secondary);
 }
 
 @media (max-width: 480px) {

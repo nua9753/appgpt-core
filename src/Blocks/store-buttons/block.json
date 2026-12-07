@@ -1,0 +1,20 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/block.json",
+  "apiVersion": 3,
+  "name": "appgpt/store-buttons",
+  "title": "دکمه‌های دانلود اپ",
+  "description": "کافه‌بازار، مایکت، فایل APK و آیفون. پیوندها از «اپ جی‌پی‌تی › برند» خوانده می‌شود؛ پیوند خالی «به‌زودی» نشان داده می‌شود.",
+  "category": "appgpt",
+  "textdomain": "appgpt-core",
+  "supports": {
+    "html": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "ios": {
+      "type": "string",
+      "default": "#ios",
+      "description": "مقصد دکمه‌ی آیفون"
+    }
+  }
+}

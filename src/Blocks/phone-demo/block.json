@@ -1,0 +1,29 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/block.json",
+  "apiVersion": 3,
+  "name": "appgpt/phone-demo",
+  "title": "گوشی متحرک",
+  "description": "قاب گوشی با نمایش متحرک اپ (گفتگو، عکس، آهنگ) یا مراحل افزودن به صفحه‌ی اصلی آیفون.",
+  "category": "appgpt",
+  "textdomain": "appgpt-core",
+  "supports": {
+    "html": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "scene": {
+      "type": "string",
+      "enum": [ "app", "ios" ],
+      "default": "app",
+      "description": "نمایش"
+    },
+    "chips": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "برچسب‌های شناور"
+    }
+  }
+}

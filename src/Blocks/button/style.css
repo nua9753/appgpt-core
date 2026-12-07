@@ -60,7 +60,7 @@
 }
 
 .ag-btn-outline:not(:disabled):hover {
-	background: var(--accent);
+	background: var(--secondary);
 }
 
 .ag-btn-ghost {
@@ -69,7 +69,7 @@
 }
 
 .ag-btn-ghost:not(:disabled):hover {
-	background: var(--accent);
+	background: var(--secondary);
 }
 
 .ag-btn-destructive {
