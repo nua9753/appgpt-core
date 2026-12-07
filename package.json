@@ -1,6 +1,6 @@
 {
   "name": "appgpt-core",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "scripts": {
     "build": "wp-scripts build src/Admin/screen.js src/Blocks/editor.js --output-path=build",
