@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0]
+
+- Add the `/ai-image` hub page («ساخت عکس با هوش مصنوعی») as a managed page: animated dark hero with image try box and rotating words, category strip, brand trio, seasonal Yalda block (a section that can be switched off), typing demo with steps, auto-engine block, a 30-tool hub in four groups, long-form guide with two tables, author box, CTA and a 14-question FAQ.
+- Price and discount in the FAQ read the Pricing settings, so they stay current.
+- Add WebApplication and an ItemList of published tool pages to the `/ai-image` schema graph; FAQPage comes from the visible FAQ as before.
+- Add icons used by the tool hub.
+
 ## [1.1.0]
 
 - Integrate Yoast SEO Free as the primary provider for managed metadata, indexables, breadcrumbs and the shared schema graph.

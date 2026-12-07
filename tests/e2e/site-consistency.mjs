@@ -8,7 +8,7 @@ assert(tools,'Set APPGPT_BROWSER_TOOLS to the tooling directory with jsdom insta
 const {JSDOM}=createRequire(path.join(tools,'package.json'))('jsdom');
 
 const base=process.env.APPGPT_TEST_URL;
-assert(base,'Set APPGPT_TEST_URL to a configured instance containing all 13 managed pages.');
+assert(base,'Set APPGPT_TEST_URL to a configured instance containing all managed pages.');
 const registry=JSON.parse(await fs.readFile('src/Pages/registry.json','utf8'));
 if (process.env.APPGPT_PAGE_SPEC) {
 	const spec = await fs.readFile(process.env.APPGPT_PAGE_SPEC, 'utf8');
@@ -73,7 +73,7 @@ for (const [key,spec] of Object.entries(registry)) {
 		pricing:['AggregateOffer','FAQPage'],privacy:['WebPage'], 'money-back':['WebPage','FAQPage'],
 		about:['AboutPage','Organization'], terms:['WebPage'], contact:['ContactPage','Organization','FAQPage'],
 		tools:['CollectionPage','ItemList','FAQPage'],models:['CollectionPage','ItemList','FAQPage'],
-		download:['MobileApplication','FAQPage'],'iranian-ai':['WebPage','FAQPage'],
+		download:['MobileApplication','FAQPage'],'ai-image':['WebPage','WebApplication','FAQPage'],'iranian-ai':['WebPage','FAQPage'],
 		blog:['Blog','ItemList'],news:['CollectionPage','ItemList'],home:['WebApplication','Organization','WebSite','FAQPage'],
 	};
 	for(const type of required[key]) assert(types.includes(type),spec.path+' missing '+type);
@@ -105,4 +105,4 @@ for (const [,value] of pricePairs) {
 const prices=[...htmlByKey.pricing.querySelectorAll('.ag-price-amount strong')].map(node=>Number(node.textContent.replaceAll('٬','').replace(/[۰-۹]/g,(digit)=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit))))*10);
 const graph=JSON.parse(htmlByKey.pricing.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
 assert.deepEqual(graph.find(node=>node['@type']==='AggregateOffer').offers.map(node=>Number(node.price)),prices);
-console.log('Verified 13 rendered pages, shared header/footer, approved metadata, URL resolution and cross-page price consistency.');
+console.log('Verified '+Object.keys(registry).length+' rendered pages, shared header/footer, approved metadata, URL resolution and cross-page price consistency.');
