@@ -13,6 +13,7 @@
     "mode": {
       "type": "string",
       "enum": [
+        "auto",
         "image",
         "chat",
         "video",
@@ -20,6 +21,7 @@
       ],
       "default": "image",
       "enumLabels": [
+        "خودکار",
         "تصویر",
         "گفتگو",
         "ویدیو",

@@ -332,7 +332,7 @@ final class Layout {
 				$organization[ $property ] = (string) $brand[ $setting ];
 			}
 		}
-		$social   = preg_split( '/\R/', (string) $brand['social_profiles'] );
+		$social   = preg_split( '/\R/u', (string) $brand['social_profiles'] );
 		$profiles = array_values( array_filter( array_map( static fn ( string $url ): string => esc_url_raw( trim( $url ), array( 'https', 'http' ) ), is_array( $social ) ? $social : array() ) ) );
 		if ( $profiles ) {
 			$organization['sameAs'] = $profiles;

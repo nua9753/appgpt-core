@@ -184,6 +184,41 @@
 	background: #0a0a0a;
 }
 
+/* The path sits on the dark hero, as part of it. */
+#main:has(.agi-hero) > .ag-crumb {
+	inline-size: auto;
+	margin: 0;
+	padding-block: 20px 0;
+	padding-inline: max(var(--space-6), (100% - var(--size-site)) / 2);
+	background: #0a0a0a;
+}
+
+#main:has(.agi-hero) > .ag-crumb ol {
+	color: #a3a3a3;
+}
+
+#main:has(.agi-hero) > .ag-crumb a {
+	border-color: rgb(255 255 255 / 0.14);
+	background: rgb(255 255 255 / 0.04);
+}
+
+#main:has(.agi-hero) > .ag-crumb a:hover {
+	border-color: rgb(255 255 255 / 0.4);
+	color: #fafafa;
+}
+
+#main:has(.agi-hero) > .ag-crumb .is-current span {
+	color: #fafafa;
+}
+
+#main:has(.agi-hero) > .ag-crumb + .ag-section {
+	padding-block-start: 0;
+}
+
+#main:has(.agi-hero) > .ag-crumb + .ag-section .agi-hero {
+	padding-block-start: 32px;
+}
+
 .agi-hero {
 	display: flex;
 	flex-wrap: wrap;
@@ -383,7 +418,34 @@
 
 .agi-yalda,
 #main .agi-yalda :is(h2, p, a, .agi-card) {
-	color: #fff;
+	color: var(--trend-ink, #fff);
+}
+
+/* Trend box: colours and photo come from the Trend settings. */
+.agi-trend {
+	background: linear-gradient(135deg, var(--trend-bg), var(--trend-bg-to));
+}
+
+.agi-trend.has-image {
+	background:
+		linear-gradient(to left, var(--trend-bg) 30%, color-mix(in srgb, var(--trend-bg) 55%, transparent) 70%, color-mix(in srgb, var(--trend-bg-to) 25%, transparent)),
+		var(--trend-image) center / cover no-repeat,
+		var(--trend-bg);
+}
+
+#main .agi-trend p {
+	color: var(--trend-ink);
+	opacity: 0.88;
+}
+
+.agi-trend .agi-countdown strong,
+.agi-trend .agi-nudge {
+	color: var(--trend-accent);
+}
+
+.agi-trend .agi-countdown.is-today strong {
+	font-size: 22px;
+	line-height: 32px;
 }
 
 .agi-steps {
@@ -587,8 +649,12 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-	.agi-try {
-		animation: none;
+	/*
+	 * The site theme stops every animation under reduced motion.
+	 * The owner wants this motion kept, so it is restated here.
+	 */
+	#main .agi-try {
+		animation: agi-glow 2s ease-out infinite !important;
 	}
 }
 

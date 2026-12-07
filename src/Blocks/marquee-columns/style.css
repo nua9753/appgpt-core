@@ -74,11 +74,19 @@
 
 @media (prefers-reduced-motion: reduce) {
 
+	/*
+	 * The site theme stops every animation under reduced motion.
+	 * The owner wants this motion kept, so it is restated here.
+	 */
 	.ag-mq-up {
-		animation-duration: 90s;
+		animation: ag-marquee-up 38s linear infinite !important;
 	}
 
 	.ag-mq-down {
-		animation-duration: 100s;
+		animation: ag-marquee-down 44s linear infinite !important;
+	}
+
+	.ag-motion-paused .ag-mq-track {
+		animation-play-state: paused !important;
 	}
 }

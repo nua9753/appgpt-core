@@ -11,6 +11,14 @@
 	block-size: 100%;
 }
 
+.agi-tile img {
+	position: absolute;
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: cover;
+}
+
 .agi-tile.is-flat {
 	border-radius: 0;
 }
@@ -372,21 +380,58 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-	.agi-track,
-	.agi-row {
-		animation-duration: 120s;
+	/*
+	 * The site theme stops every animation under reduced motion.
+	 * The owner wants this motion kept, so it is restated here.
+	 */
+	.agi-track {
+		animation: agi-up 38s linear infinite !important;
 	}
 
-	.agi-scene,
+	.agi-track.agi-down {
+		animation: agi-down 44s linear infinite !important;
+	}
+
+	.agi-lane:nth-child(3) .agi-track {
+		animation-duration: 50s !important;
+	}
+
+	.agi-row {
+		animation: agi-side 60s linear infinite !important;
+	}
+
+	.agi-row + .agi-row {
+		animation-duration: 40s !important;
+		animation-direction: reverse !important;
+	}
+
 	.agi-cap {
-		animation-duration: 32s;
+		animation: agi-cap 16s ease infinite backwards !important;
+	}
+
+	.agi-scene {
+		animation: agi-fade 16s ease infinite backwards !important;
+	}
+
+	.agi-demo-progress span {
+		animation: agi-bar 4s linear infinite !important;
+	}
+
+	.agi-compare-after {
+		animation: agi-wipe 7s ease-in-out infinite !important;
+	}
+
+	.agi-compare-line {
+		animation: agi-line 7s ease-in-out infinite !important;
+	}
+
+	.ag-motion-paused .agi-track,
+	.ag-motion-paused .agi-row {
+		animation-play-state: paused !important;
 	}
 
 	.agi-nudge,
-	.agi-flame,
-	.agi-demo-progress span,
-	.agi-compare-after,
-	.agi-compare-line {
+	.agi-flame {
 		animation: none;
 	}
 }

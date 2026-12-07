@@ -12,9 +12,25 @@
   "attributes": {
     "variant": {
       "type": "string",
-      "enum": ["wall", "strip", "examples", "cards", "demo", "compare", "countdown"],
+      "enum": [
+        "wall",
+        "strip",
+        "examples",
+        "cards",
+        "demo",
+        "compare",
+        "countdown"
+      ],
       "default": "wall",
-      "enumLabels": ["دیوار متحرک", "نوار متحرک موبایل", "کارت نمونه با پرامپت", "کارت تصویری", "نمایش ساخت", "قبل و بعد", "شمارش معکوس"],
+      "enumLabels": [
+        "دیوار متحرک",
+        "نوار متحرک موبایل",
+        "کارت نمونه با پرامپت",
+        "کارت تصویری",
+        "نمایش ساخت",
+        "قبل و بعد",
+        "شمارش معکوس"
+      ],
       "description": "نوع"
     },
     "date": {
@@ -32,17 +48,45 @@
       "items": {
         "type": "object",
         "properties": {
-          "label": { "type": "string", "description": "برچسب" },
-          "prompt": { "type": "string", "format": "multiline", "description": "پرامپت" },
-          "href": { "type": "string", "format": "url", "description": "نشانی پیوند" },
-          "kind": { "type": "string", "description": "نوع تصویر: portrait، couple، yalda، product" },
-          "from": { "type": "string", "description": "رنگ اول" },
-          "to": { "type": "string", "description": "رنگ دوم" },
-          "ratio": { "type": "string", "description": "نسبت تصویر مانند 3/4" }
+          "label": {
+            "type": "string",
+            "description": "برچسب"
+          },
+          "prompt": {
+            "type": "string",
+            "format": "multiline",
+            "description": "پرامپت"
+          },
+          "href": {
+            "type": "string",
+            "format": "url",
+            "description": "نشانی پیوند"
+          },
+          "kind": {
+            "type": "string",
+            "description": "نوع تصویر: portrait، couple، yalda، product"
+          },
+          "from": {
+            "type": "string",
+            "description": "رنگ اول"
+          },
+          "to": {
+            "type": "string",
+            "description": "رنگ دوم"
+          },
+          "ratio": {
+            "type": "string",
+            "description": "نسبت تصویر مانند 3/4"
+          }
         }
       },
       "default": [],
       "description": "آیتم‌ها"
+    },
+    "today": {
+      "type": "string",
+      "default": "",
+      "description": "متن روز مناسبت"
     }
   }
 }

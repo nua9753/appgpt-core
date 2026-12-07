@@ -52,8 +52,11 @@ final class View {
 		$value = (string) $value;
 		if ( str_contains( $value, '{{' ) ) {
 			$value = (string) preg_replace_callback(
-				'/\{\{(brand|pricing|policy)\.([a-z_]+)\}\}/',
+				'/\{\{(brand|pricing|policy|trend)\.([a-z_]+)\}\}/',
 				function ( array $parts ): string {
+					if ( 'trend' === $parts[1] && ! $this->trend_active() ) {
+						return '';
+					}
 					$stored = $this->settings->get( $parts[1] )[ $parts[2] ] ?? '';
 					if ( true === $stored ) {
 						return '1';
@@ -64,6 +67,19 @@ final class View {
 			);
 		}
 		return '' !== trim( $value ) ? $value : $fallback;
+	}
+
+	/** Whether the seasonal trend box is switched on and, if it hides after its date, not yet past it. */
+	public function trend_active(): bool {
+		$trend = $this->settings->get( 'trend' );
+		if ( true !== $trend['enabled'] ) {
+			return false;
+		}
+		if ( true === $trend['hide_after'] ) {
+			$date = \DateTimeImmutable::createFromFormat( '!Y-m-d', (string) $trend['date'], wp_timezone() );
+			return ! $date || $date->getTimestamp() >= current_datetime()->setTime( 0, 0 )->getTimestamp();
+		}
+		return true;
 	}
 
 	/** @param array<string, mixed> $data Block attributes. */
@@ -96,7 +112,17 @@ final class View {
 	 */
 	public function values( array $data, string $key ): array {
 		$values = $data[ $key ] ?? array();
-		return is_array( $values ) ? array_values( array_filter( $values, static fn ( $item ): bool => is_string( $item ) && '' !== trim( $item ) ) ) : array();
+		if ( ! is_array( $values ) ) {
+			return array();
+		}
+		$resolved = array();
+		foreach ( $values as $item ) {
+			$item = is_string( $item ) ? $this->value( array( 'v' => $item ), 'v' ) : '';
+			if ( '' !== trim( $item ) ) {
+				$resolved[] = $item;
+			}
+		}
+		return $resolved;
 	}
 
 	/** @param array<string, mixed> $data Block attributes. */
@@ -158,7 +184,7 @@ final class View {
 		}
 		$this->home_examples = array();
 		$configured          = (string) $this->settings->get( 'brand' )['home_examples'];
-		$lines               = preg_split( '/\R/', $configured );
+		$lines               = preg_split( '/\R/u', $configured );
 		foreach ( is_array( $lines ) ? $lines : array() as $line ) {
 			$parts = array_map( 'trim', explode( '|', $line, 4 ) );
 			if ( 4 !== count( $parts ) ) {
@@ -241,6 +267,7 @@ final class View {
 			'chevron-down'   => 'm6 9 6 6 6-6',
 			'copy'           => 'M8 8h12v12H8z M16 8V4H4v12h4',
 			'download'       => 'M12 3v12m-4-4 4 4 4-4 M4 16v4h16v-4',
+			'house'          => 'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8 M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
 			'image'          => 'M3 4h18v16H3z M3 16l5-5 4 4 3-3 6 6 M16 8h.01',
 			'lightbulb'      => 'M9 18h6 M10 22h4 M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z',
 			'list'           => 'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01',

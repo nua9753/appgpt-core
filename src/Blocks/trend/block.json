@@ -1,0 +1,14 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/block.json",
+  "apiVersion": 3,
+  "name": "appgpt/trend",
+  "title": "باکس ترند",
+  "description": "باکس مناسبتی (مثل یلدا). متن، رنگ، تصویر، تاریخ و کارت‌ها از «اپ جی‌پی‌تی › ترند» خوانده می‌شود.",
+  "category": "appgpt",
+  "textdomain": "appgpt-core",
+  "supports": {
+    "html": false,
+    "customClassName": false
+  },
+  "attributes": {}
+}

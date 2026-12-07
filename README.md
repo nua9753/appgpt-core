@@ -17,7 +17,7 @@ The «اپ جی‌پی‌تی» block category contains the server-rendered bloc
 
 ## Releases
 
-Current version **1.2.2**. Licensed under GPL-2.0-or-later. See `LICENSE`.
+Current version **1.3.0**. Licensed under GPL-2.0-or-later. See `LICENSE`.
 
 1. Develop through a pull request. Update the plugin version and add its `CHANGELOG.md` entry.
 2. Tag the reviewed commit on `main` with the matching version. GitHub Actions verifies the build and publishes `appgpt-core.zip`.
