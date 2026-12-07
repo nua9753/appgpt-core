@@ -25,7 +25,7 @@ final class BlocksTest extends TestCase {
 		$this->load_wordpress();
 		$blocks = WP_Block_Type_Registry::get_instance()->get_all_registered();
 		$appgpt = array_filter( $blocks, static fn ( WP_Block_Type $block ): bool => str_starts_with( $block->name, 'appgpt/' ) );
-		self::assertCount( 30, $appgpt );
+		self::assertCount( 31, $appgpt );
 		foreach ( $appgpt as $block ) {
 			self::assertTrue( $block->is_dynamic() );
 		}
