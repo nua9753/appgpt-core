@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.3.1]
+
+- The dark breadcrumb band on `/ai-image` now spans the full width (a generic page rule capped it and left a white block beside it).
+
 ## [1.3.0]
 
 - New «ترند» tab (اپ جی‌پی‌تی › ترند): the seasonal box on `/ai-image` (Yalda today) is now edited from settings: on/off, hide after the date, hero chip, H2, text, date and countdown texts, background/gradient/text/accent colours with ready presets, background photo and up to 8 cards (title, prompt, photo or illustration) with a live preview. New `appgpt/trend` block renders it.

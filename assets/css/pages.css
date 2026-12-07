@@ -186,7 +186,9 @@
 
 /* The path sits on the dark hero, as part of it. */
 #main:has(.agi-hero) > .ag-crumb {
-	inline-size: auto;
+	box-sizing: border-box;
+	inline-size: 100%;
+	max-inline-size: none;
 	margin: 0;
 	padding-block: 20px 0;
 	padding-inline: max(var(--space-6), (100% - var(--size-site)) / 2);
