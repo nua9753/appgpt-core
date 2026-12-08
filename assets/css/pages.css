@@ -619,7 +619,7 @@
 }
 
 /* /download and /iranian-ai share the /ai-image hero and add these parts. */
-.agi-hero > :is(.ag-pd, .ag-md) {
+.agi-hero > :is(.ag-pd, .ag-md, .agi-compare, .agi-demo) {
 	flex: 1 1 340px;
 	min-inline-size: 0;
 }
@@ -778,7 +778,7 @@
 		grid-template-columns: minmax(0, 1fr);
 	}
 
-	.agi-hero > :is(.ag-pd, .ag-md) {
+	.agi-hero > :is(.ag-pd, .ag-md, .agi-compare, .agi-demo) {
 		order: 2;
 	}
 }

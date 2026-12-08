@@ -13,22 +13,26 @@ return static function ( View $view, array $attributes ): string {
 		return is_string( $hex ) && '' !== $hex ? $hex : $fallback;
 	};
 	if ( 'styles' === $view->value( $attributes, 'variant' ) ) {
+		$mode  = $view->value( $attributes, 'mode', 'music' );
+		$mode  = in_array( $mode, array( 'music', 'image', 'video', 'chat' ), true ) ? $mode : 'music';
 		$cards = '';
 		foreach ( array_slice( (array) ( $attributes['items'] ?? array() ), 0, 12 ) as $item ) {
 			if ( ! is_array( $item ) || '' === trim( (string) ( $item['label'] ?? '' ) ) ) {
 				continue;
 			}
 			$prompt = trim( (string) ( $item['prompt'] ?? '' ) );
-			$href   = '/chat?mode=music&q=' . rawurlencode( $prompt );
+			$href   = '/chat?mode=' . $mode . '&q=' . rawurlencode( $prompt );
+			$note   = trim( (string) ( $item['note'] ?? '' ) );
 			$style  = '--ag-md-from:' . $color( $item['from'] ?? '', '#3b0764' ) . ';--ag-md-to:' . $color( $item['to'] ?? '', '#b3122e' );
 			$icon   = $view->icon( (string) ( $item['icon'] ?? 'music' ), 18 );
 			$cards .= '<li class="ag-md-card" style="' . esc_attr( $style ) . '"><div class="ag-md-cover" aria-hidden="true"><span class="ag-md-icon">' . ( '' !== $icon ? $icon : $view->icon( 'music', 18 ) ) . '</span>'
-				. '<span class="ag-md-eq">' . str_repeat( '<i></i>', 18 ) . '</span></div>'
+				. ( 'music' === $mode ? '<span class="ag-md-eq">' . str_repeat( '<i></i>', 18 ) . '</span>' : '<span class="ag-md-glyph">' . ( '' !== $icon ? $icon : $view->icon( 'sparkles', 18 ) ) . '</span>' ) . '</div>'
 				. '<div class="ag-md-body"><strong>' . esc_html( (string) $item['label'] ) . '</strong>'
+				. ( '' !== $note ? '<small class="ag-md-note">' . $view->icon( 'lightbulb', 14 ) . esc_html( $note ) . '</small>' : '' )
 				. ( '' !== $prompt ? '<p>' . esc_html( $prompt ) . '</p><a class="ag-md-make" href="' . esc_url( $href ) . '">همین را بساز' . $view->icon( 'arrow-left', 14 ) . '</a>' : '' )
 				. '</div></li>';
 		}
-		return '' === $cards ? '' : '<ul class="ag-md-styles">' . $cards . '</ul>';
+		return '' === $cards ? '' : '<ul class="ag-md-styles is-' . esc_attr( $mode ) . '">' . $cards . '</ul>';
 	}
 
 	$title = trim( $view->value( $attributes, 'title' ) );

@@ -64,7 +64,7 @@
           },
           "kind": {
             "type": "string",
-            "description": "نوع تصویر: portrait، couple، yalda، product"
+            "description": "نوع تصویر: portrait، couple، yalda، product، anime، logo، video"
           },
           "from": {
             "type": "string",
@@ -73,6 +73,10 @@
           "to": {
             "type": "string",
             "description": "رنگ دوم"
+          },
+          "effect": {
+            "type": "string",
+            "description": "جلوه: blur (تار)، old (قدیمی)، motion (حرکت آرام)"
           },
           "ratio": {
             "type": "string",

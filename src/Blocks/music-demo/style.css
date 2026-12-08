@@ -308,6 +308,44 @@
 	animation-delay: -0.2s !important;
 }
 
+.ag-md-glyph {
+	display: inline-flex;
+	margin-inline: auto;
+	margin-block-end: 8px;
+	padding: 14px;
+	border: 1px solid rgb(255 255 255 / 35%);
+	border-radius: 999px;
+	background: rgb(255 255 255 / 14%);
+	animation: ag-md-float 4s ease-in-out infinite !important;
+}
+
+.ag-md-glyph svg {
+	inline-size: 30px;
+	block-size: 30px;
+}
+
+.ag-md-styles:not(.is-music) .ag-md-cover {
+	background:
+		radial-gradient(circle at 80% 20%, rgb(255 255 255 / 22%), transparent 40%),
+		linear-gradient(135deg, var(--ag-md-from), var(--ag-md-to));
+}
+
+.ag-md-note {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	color: var(--agi-accent, #b3122e);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+@keyframes ag-md-float {
+
+	50% {
+		transform: translateY(-6px);
+	}
+}
+
 .ag-md-body {
 	display: flex;
 	flex: 1;
