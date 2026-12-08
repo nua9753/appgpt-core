@@ -43,6 +43,7 @@ return static function ( View $view, array $attributes ): string {
 		$photo = esc_url( $view->value( $item, 'image' ) );
 		$scene = '' !== $photo ? '<img src="' . $photo . '" alt="' . esc_attr( $view->value( $item, 'alt', $view->value( $item, 'label' ) ) ) . '" loading="lazy" decoding="async">'
 			: '<svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><circle cx="92" cy="30" r="18" fill="#fff" fill-opacity=".3"/>' . ( $art[ $kind ] ?? $art['portrait'] ) . '</svg>';
+
 		$effect = $view->value( $item, 'effect' );
 		if ( in_array( $effect, array( 'blur', 'old', 'motion' ), true ) ) {
 			$class_name .= ' is-fx-' . $effect;
