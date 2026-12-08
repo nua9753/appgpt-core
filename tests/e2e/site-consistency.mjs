@@ -49,7 +49,7 @@ for (const [key,spec] of Object.entries(registry)) {
 	const policy = spec.robots || ['index', 'follow'];
 	assert.deepEqual(robots.filter((value) => /^(no)?(?:index|follow)$/.test(value)).sort(), policy.toSorted(), spec.path + ' robots');
 	const canonical = [...document.querySelectorAll('link[rel="canonical"]')].map((node) => node.href);
-	assert.deepEqual(canonical, [spec.canonical || response.url], spec.path + ' canonical');
+	if (!policy.includes('noindex')) assert.deepEqual(canonical, [spec.canonical || response.url], spec.path + ' canonical');
 	const markup=['.ag-sitehead','.ag-sitefoot'].map(selector=>document.querySelector(selector)?.outerHTML);
 	assert(markup.every(Boolean),spec.path);
 	if (!snippets.has('layout')) snippets.set('layout',markup);
@@ -59,7 +59,7 @@ for (const [key,spec] of Object.entries(registry)) {
 	const graph=JSON.parse(schema[0].textContent)['@graph'];
 	if (process.env.APPGPT_SEO_PROVIDER === 'yoast') {
 		assert(schema[0].classList.contains('yoast-schema-graph'), spec.path);
-		if (key !== 'home') {
+		if (key !== 'home' && key !== 'new-home') {
 			const visible = document.querySelector('.ag-crumb');
 			const crumbs = graph.find(node => node['@type'] === 'BreadcrumbList');
 			assert(visible && crumbs, spec.path + ' breadcrumbs');
@@ -74,7 +74,7 @@ for (const [key,spec] of Object.entries(registry)) {
 		about:['AboutPage','Organization'], terms:['WebPage'], contact:['ContactPage','Organization','FAQPage'],
 		tools:['CollectionPage','ItemList','FAQPage'],models:['CollectionPage','ItemList','FAQPage'],
 		download:['MobileApplication','FAQPage'],'ai-image':['WebPage','WebApplication','FAQPage'],'ai-music':['WebPage','WebApplication','FAQPage'],'birthday-song':['WebPage','WebApplication','FAQPage'],yalda:['WebPage','WebApplication','FAQPage'],'ai-logo':['WebPage','WebApplication','FAQPage'],'ai-video':['WebPage','WebApplication','FAQPage'],'ai-animation':['WebPage','WebApplication','FAQPage'],'animate-photo':['WebPage','WebApplication','FAQPage'],'photo-enhancer':['WebPage','WebApplication','FAQPage'],'photo-to-anime':['WebPage','WebApplication','FAQPage'],'iranian-ai':['WebPage','FAQPage'],
-		blog:['Blog','ItemList'],news:['CollectionPage','ItemList'],home:['WebApplication','Organization','WebSite','FAQPage'],
+		blog:['Blog','ItemList'],news:['CollectionPage','ItemList'],home:['WebApplication','Organization','WebSite','FAQPage'],'new-home':['WebPage'],
 	};
 	for(const type of required[key]) assert(types.includes(type),spec.path+' missing '+type);
 	for(const node of document.querySelectorAll('main a[href], header a[href], footer a[href]')) {

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AppGPT Core
  * Description: Manages the main AppGPT pages and their SEO settings.
- * Version: 1.7.0
+ * Version: 1.7.1
  * Requires at least: 6.7
  * Requires PHP: 8.1
  * Requires Plugins: wordpress-seo
