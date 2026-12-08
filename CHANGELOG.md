@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.5.1]
+
+- News posts now live under `/news/{slug}/`, apart from blog posts (`/blog/{slug}/`). Old `/blog/` addresses of news posts redirect permanently (301) to `/news/`, and a blog post opened under `/news/` redirects back. Canonicals and sitemaps follow the new addresses.
+
 ## [1.5.0]
 
 - Admin screen redesigned: dark header, pill tabs with a one-line hint each, page stats, card rows with status pills and only the actions that apply, settings grouped into cards, sticky save bar. The trend tab's groups are now cards too.
