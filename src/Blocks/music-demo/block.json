@@ -17,6 +17,12 @@
       "default": "player",
       "description": "نوع نمایش"
     },
+    "mode": {
+      "type": "string",
+      "enum": [ "music", "image", "video", "chat" ],
+      "default": "music",
+      "description": "حالت اپ برای دکمه‌ی «همین را بساز» (کارت‌ها)"
+    },
     "title": {
       "type": "string",
       "default": "",
@@ -51,6 +57,7 @@
           "label": { "type": "string", "description": "سبک" },
           "prompt": { "type": "string", "format": "multiline", "description": "پرامپت" },
           "icon": { "type": "string", "description": "آیکون" },
+          "note": { "type": "string", "description": "راهنمای کوتاه، مثل «اول عکستان را پیوست کنید»" },
           "from": { "type": "string", "description": "رنگ اول" },
           "to": { "type": "string", "description": "رنگ دوم" }
         }

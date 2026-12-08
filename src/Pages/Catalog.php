@@ -29,6 +29,7 @@ final class Catalog {
 				'photo-to-anime'     => array( 'تبدیل عکس به انیمه', 'عکس خودتان را به سبک انیمه‌ی ژاپنی ببینید.', 'عکس من را به سبک انیمه تبدیل کن' ),
 				'photo-to-painting'  => array( 'تبدیل عکس به نقاشی', 'رنگ روغن، آبرنگ یا طراحی مدادی از عکس شما.', 'عکس من را به نقاشی رنگ روغن تبدیل کن' ),
 				'photo-to-cartoon'   => array( 'تبدیل عکس به کارتون', 'کارتون و کاریکاتور بامزه از چهره‌ی شما.', 'از عکس من یک کاریکاتور بامزه بساز' ),
+				'ai-logo'            => array( 'ساخت لوگو با هوش مصنوعی', 'لوگو و نماد برند از توضیح فارسی، در چند طرح.', 'یک لوگوی مینیمال برای کافه‌ای به اسم «دارچین» با فنجان و شاخه‌ی دارچین، رنگ قهوه‌ای گرم' ),
 			),
 		),
 		'edit'      => array(
@@ -50,6 +51,7 @@ final class Catalog {
 			'صحنه را توصیف کنید یا به یک عکس جان بدهید.',
 			array(
 				'ai-video'      => array( 'ساخت ویدیو با هوش مصنوعی', 'ویدیوی کوتاه از روی متن فارسی؛ برای ریلز، تبلیغ و استوری.', 'ویدیوی کوتاه از قایق روی دریای آرام هنگام غروب' ),
+				'ai-animation'  => array( 'ساخت انیمیشن با هوش مصنوعی', 'انیمیشن کوتاه کارتونی از یک جمله‌ی فارسی.', 'یک انیمیشن کوتاه سه‌بعدی و شاد از گربه‌ی نارنجی که در کوچه‌ای بارانی چتر باز می‌کند' ),
 				'animate-photo' => array( 'متحرک سازی عکس', 'عکس ثابت را به ویدیوی کوتاه متحرک تبدیل کنید.', 'این عکس را متحرک کن؛ موها در باد تکان بخورند' ),
 			),
 		),
@@ -179,6 +181,47 @@ final class Catalog {
 		),
 	);
 
+	/**
+	 * The video hub on /ai-video, in the same shape as the music hub.
+	 *
+	 * @var array<string, array{string, string, string, string, array<string, array{string, string, string}>}>
+	 */
+	private const VIDEO = array(
+		'text'   => array(
+			'ساخت ویدیو از متن',
+			'video',
+			'video',
+			'صحنه را به فارسی توصیف کنید؛ ویدیوی کوتاه با حرکت دوربین تحویل بگیرید.',
+			array(
+				'ai-animation' => array( 'ساخت انیمیشن با هوش مصنوعی', 'انیمیشن کوتاه کارتونی از یک جمله‌ی فارسی.', 'یک انیمیشن کوتاه سه‌بعدی و شاد از گربه‌ی نارنجی که در کوچه‌ای بارانی چتر باز می‌کند' ),
+				'ai-clip'      => array( 'ساخت کلیپ با هوش مصنوعی', 'کلیپ کوتاه سینمایی برای استوری و ریلز.', 'کلیپ سینمایی کوتاه از خیابانی در تهران در شب بارانی، نورهای نئون و حرکت آرام دوربین' ),
+				'ai-film'      => array( 'ساخت فیلم با هوش مصنوعی', 'صحنه‌ی فیلم کوتاه با نما و حرکت دوربین دلخواه.', 'صحنه‌ی فیلم کوتاه از قایقی روی دریای آرام هنگام غروب، نمای باز و حرکت آرام دوربین' ),
+			),
+		),
+		'photo'  => array(
+			'ویدیو از روی عکس',
+			'image',
+			'video',
+			'عکس را پیوست کنید و بگویید چه چیزی در آن حرکت کند.',
+			array(
+				'animate-photo'   => array( 'متحرک سازی عکس', 'به عکس ثابت جان بدهید؛ لبخند، پلک و حرکت مو.', 'این عکس را متحرک کن؛ لبخند ملایم، پلک زدن و حرکت آرام مو در باد' ),
+				'photo-to-video'  => array( 'ساخت ویدیو با عکس', 'از عکس محصول یا منظره ویدیوی کوتاه بسازید.', 'از این عکس یک ویدیوی کوتاه بساز؛ دوربین آرام جلو برود و نور غروب روی صحنه بتابد' ),
+				'old-photo-video' => array( 'زنده کردن عکس قدیمی', 'عکس یادگاری قدیمی خانواده را متحرک کنید.', 'این عکس قدیمی خانوادگی را متحرک کن؛ لبخند طبیعی و حرکت ملایم سر' ),
+			),
+		),
+		'social' => array(
+			'برای شبکه‌های اجتماعی و کسب‌وکار',
+			'smartphone',
+			'video',
+			'ویدیوی عمودی برای ریلز، تیزر محصول و تبریک مناسبت‌ها.',
+			array(
+				'ai-reels'       => array( 'ساخت ریلز با هوش مصنوعی', 'ویدیوی عمودی کوتاه برای اینستاگرام.', 'ویدیوی عمودی کوتاه برای ریلز از فنجان قهوه‌ی داغ روی میز چوبی کافه، بخار آرام و نور صبح' ),
+				'ad-video'       => array( 'ساخت ویدیو تبلیغاتی با هوش مصنوعی', 'تیزر کوتاه برای محصول یا کسب‌وکار.', 'تیزر تبلیغاتی کوتاه از یک شیشه عطر روی سنگ مرمر، نور طلایی و چرخش آرام دوربین دور محصول' ),
+				'greeting-video' => array( 'ویدیو تبریک با هوش مصنوعی', 'ویدیوی تبریک تولد، یلدا و نوروز.', 'ویدیوی کوتاه تبریک شب یلدا با انار، هندوانه و شمع روشن روی سفره، حرکت آرام دوربین' ),
+			),
+		),
+	);
+
 	public function __construct( private View $view, private Manager $pages ) {}
 
 	public function register(): void {
@@ -274,8 +317,9 @@ final class Catalog {
 
 	/** @param array<string, mixed>|string $attrs Catalog control attributes. */
 	public function render( array|string $attrs ): string {
-		if ( is_array( $attrs ) && 'music' === ( $attrs['set'] ?? '' ) ) {
-			return $this->music();
+		$set = is_array( $attrs ) ? (string) ( $attrs['set'] ?? '' ) : '';
+		if ( in_array( $set, array( 'music', 'video' ), true ) ) {
+			return $this->hub( $set );
 		}
 		$type = $this->key();
 		if ( ! in_array( $type, array( 'tools', 'models' ), true ) ) {
@@ -355,12 +399,12 @@ final class Catalog {
 			. $nav . '</nav>' . $sections . '</div>';
 	}
 
-	/** The music hub: every music use, linked to its guide once published and to the app with a ready prompt before that. */
-	private function music(): string {
+	/** A music or video hub: every use, linked to its guide once published and to the app with a ready prompt before that. */
+	private function hub( string $set ): string {
 		$nav      = '';
 		$sections = '';
-		foreach ( self::MUSIC as $key => list( $title, $icon, $mode, $intro, $items ) ) {
-			$anchor = 'appgpt-music-' . $key;
+		foreach ( 'video' === $set ? self::VIDEO : self::MUSIC as $key => list( $title, $icon, $mode, $intro, $items ) ) {
+			$anchor = 'appgpt-' . $set . '-' . $key;
 			$cards  = '';
 			foreach ( $items as $slug => list( $keyword, $description, $prompt ) ) {
 				$page   = get_page_by_path( $slug, OBJECT, array( 'page' ) );
@@ -381,7 +425,8 @@ final class Catalog {
 				. $this->view->icon( $icon, 22 ) . '</span><div><h3>' . esc_html( $title ) . '</h3><p>' . esc_html( $intro ) . '</p></div></header>'
 				. '<div class="agt-grid">' . $cards . '</div></section>';
 		}
-		return '<div id="appgpt-music-hub" class="ag-catalog agt-catalog agm-hub"><nav aria-label="گروه‌های ساخت آهنگ"><a href="#appgpt-music-hub" aria-current="location">همه</a>'
+		$id = 'appgpt-' . $set . '-hub';
+		return '<div id="' . $id . '" class="ag-catalog agt-catalog agm-hub"><nav aria-label="' . ( 'video' === $set ? 'گروه‌های ساخت ویدیو' : 'گروه‌های ساخت آهنگ' ) . '"><a href="#' . $id . '" aria-current="location">همه</a>'
 			. $nav . '</nav>' . $sections . '</div>';
 	}
 

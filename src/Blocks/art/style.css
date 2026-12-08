@@ -378,6 +378,45 @@
 	}
 }
 
+/* Effects: a blurred or aged "before" picture and a slow camera move. */
+.agi-tile.is-fx-blur svg {
+	filter: blur(2.4px) saturate(0.55) contrast(0.85);
+	transform: scale(1.04);
+}
+
+.agi-tile.is-fx-old {
+	filter: sepia(0.75) contrast(0.85) brightness(0.95);
+}
+
+.agi-tile.is-fx-motion svg {
+	transform-origin: 50% 60%;
+	animation: agi-kenburns 9s ease-in-out infinite alternate;
+}
+
+.agi-play {
+	transform-box: fill-box;
+	transform-origin: 0 50%;
+	animation: agi-playbar 6s linear infinite;
+}
+
+@keyframes agi-kenburns {
+
+	to {
+		transform: scale(1.12) translateY(-4px);
+	}
+}
+
+@keyframes agi-playbar {
+
+	from {
+		transform: scaleX(0.1);
+	}
+
+	to {
+		transform: scaleX(2.2);
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 
 	/*
@@ -423,6 +462,14 @@
 
 	.agi-compare-line {
 		animation: agi-line 7s ease-in-out infinite !important;
+	}
+
+	.agi-tile.is-fx-motion svg {
+		animation: agi-kenburns 9s ease-in-out infinite alternate !important;
+	}
+
+	.agi-play {
+		animation: agi-playbar 6s linear infinite !important;
 	}
 
 	.ag-motion-paused .agi-track,

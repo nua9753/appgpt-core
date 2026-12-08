@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.7.0]
+
+- New landings: `/ai-logo` (ساخت لوگو با هوش مصنوعی), `/photo-enhancer` (افزایش کیفیت عکس), `/photo-to-anime` (تبدیل عکس به انیمه, with nine ready prompts for doing it in the app) and the `/ai-video` hub (ساخت ویدیو با هوش مصنوعی) with two guides under it: `/ai-animation` and `/animate-photo`. Each has steps, prompt tables, comparisons, honest pricing notes and 10–12 FAQs, plus WebApplication schema.
+- `[appgpt_catalog set="video"]`: the video hub, 9 uses in 3 groups, linking each card to its guide once published and to the app with a ready prompt before that.
+- Home template rebuilt around «سایت هوش مصنوعی فارسی»: illustrated hero, links to every landing, comparison table and 12 FAQs. It no longer prints prices (prices live only in the app).
+- The «لازم نیست مدل انتخاب کنید» diagram (auto-engine block) is removed from every page template.
+- Art block: new `anime`, `logo` and `video` pictures and `blur`, `old` and `motion` effects; the comparison and demo pictures now sit beside the hero text. Prompt cards (music-demo `styles`) take a `mode` (image, video, chat) and a short `note`.
+- Internal links: every new page links to the related pages, and `/ai-image` and the home page link to the new ones.
+
 ## [1.6.0]
 
 - `/ai-music` becomes a hub: a «ابزارهای ساخت آهنگ با هوش مصنوعی» section with 14 music uses in 4 groups (occasions, styles, video and business, lyrics). Each card opens its guide page once published, otherwise the app with a ready prompt. New H3 on Yalda and occasion songs.

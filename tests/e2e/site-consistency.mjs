@@ -73,7 +73,7 @@ for (const [key,spec] of Object.entries(registry)) {
 		pricing:['AggregateOffer','FAQPage'],privacy:['WebPage'], 'money-back':['WebPage','FAQPage'],
 		about:['AboutPage','Organization'], terms:['WebPage'], contact:['ContactPage','Organization','FAQPage'],
 		tools:['CollectionPage','ItemList','FAQPage'],models:['CollectionPage','ItemList','FAQPage'],
-		download:['MobileApplication','FAQPage'],'ai-image':['WebPage','WebApplication','FAQPage'],'ai-music':['WebPage','WebApplication','FAQPage'],'birthday-song':['WebPage','WebApplication','FAQPage'],yalda:['WebPage','WebApplication','FAQPage'],'iranian-ai':['WebPage','FAQPage'],
+		download:['MobileApplication','FAQPage'],'ai-image':['WebPage','WebApplication','FAQPage'],'ai-music':['WebPage','WebApplication','FAQPage'],'birthday-song':['WebPage','WebApplication','FAQPage'],yalda:['WebPage','WebApplication','FAQPage'],'ai-logo':['WebPage','WebApplication','FAQPage'],'ai-video':['WebPage','WebApplication','FAQPage'],'ai-animation':['WebPage','WebApplication','FAQPage'],'animate-photo':['WebPage','WebApplication','FAQPage'],'photo-enhancer':['WebPage','WebApplication','FAQPage'],'photo-to-anime':['WebPage','WebApplication','FAQPage'],'iranian-ai':['WebPage','FAQPage'],
 		blog:['Blog','ItemList'],news:['CollectionPage','ItemList'],home:['WebApplication','Organization','WebSite','FAQPage'],
 	};
 	for(const type of required[key]) assert(types.includes(type),spec.path+' missing '+type);
@@ -100,7 +100,6 @@ const format=new Intl.NumberFormat('fa-IR');
 for (const [,value] of pricePairs) {
 	const formatted=format.format(value);
 	assert(calculator.textContent.includes(formatted),formatted);
-	assert(htmlByKey.home.querySelector('main').textContent.includes(formatted+' تومان'),formatted);
 }
 const prices=[...htmlByKey.pricing.querySelectorAll('.ag-price-amount strong')].map(node=>Number(node.textContent.replaceAll('٬','').replace(/[۰-۹]/g,(digit)=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit))))*10);
 const graph=JSON.parse(htmlByKey.pricing.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
