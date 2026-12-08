@@ -71,7 +71,7 @@ for (const [key,spec] of Object.entries(registry)) {
 	const types=graph.flatMap(node=>[node['@type']].flat());
 	const required={
 		pricing:['AggregateOffer','FAQPage'],privacy:['WebPage'], 'money-back':['WebPage','FAQPage'],
-		about:['AboutPage','Organization'], terms:['WebPage'], contact:['ContactPage','Organization','FAQPage'],
+		about:['AboutPage','Organization','FAQPage'], terms:['WebPage'], contact:['ContactPage','Organization','FAQPage'],
 		tools:['CollectionPage','ItemList','FAQPage'],models:['CollectionPage','ItemList','FAQPage'],
 		download:['MobileApplication','FAQPage'],'ai-image':['WebPage','WebApplication','FAQPage'],'ai-music':['WebPage','WebApplication','FAQPage'],'birthday-song':['WebPage','WebApplication','FAQPage'],yalda:['WebPage','WebApplication','FAQPage'],'ai-logo':['WebPage','WebApplication','FAQPage'],'ai-video':['WebPage','WebApplication','FAQPage'],'ai-animation':['WebPage','WebApplication','FAQPage'],'animate-photo':['WebPage','WebApplication','FAQPage'],'photo-enhancer':['WebPage','WebApplication','FAQPage'],'photo-to-anime':['WebPage','WebApplication','FAQPage'],'iranian-ai':['WebPage','FAQPage'],
 		blog:['Blog','ItemList'],news:['CollectionPage','ItemList'],home:['WebApplication','Organization','WebSite','FAQPage'],'new-home':['WebPage'],

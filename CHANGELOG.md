@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.7.2]
+
+- `/about`, `/money-back` and `/tools` redesigned in the landing style: dark hero with visual, value cards, dark highlight band, steps, tables and FAQs.
+- `/about`: mission, links to every landing, how the app works, commitments and an FAQ (adds FAQPage schema); settings-driven sections (story, team, legal, e-namad) stay and hide when empty.
+- `/money-back`: summary cards, a table of common cases, internal links to the guides, terms and privacy.
+- `/tools`: value cards, a highlight band, links to `/money-back` and `/about`; removed the wallet wording.
+- Templates only: run «بازسازی از قالب» on these three pages after updating.
+
 ## [1.7.1]
 
 - Home page redesigned to look like the chat screen: side menu with links to every landing, centred greeting H1, composer, suggestion chips and a card gallery; the previous H1, title, description and SEO texts are restored, without prices.
