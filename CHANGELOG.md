@@ -8,6 +8,7 @@
 - `/tools` rebuilt as a real hub: 16 tools in 6 groups with a sticky group menu; each card opens its guide page when published, otherwise the app with a ready prompt.
 - `/money-back` redesigned as a short, simple page built from the policy settings.
 - Prose H3s on tool pages no longer render larger than H2s.
+- `/news` now shows the managed news page: the theme's empty news post type no longer takes over that address. News posts go in the «اخبار هوش مصنوعی» category (slug `news`).
 
 ## [1.4.1]
 
