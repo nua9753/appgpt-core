@@ -984,7 +984,7 @@
 	margin-block-end: 20px;
 }
 
-.agt-group-head h2 {
+.agt-group-head :is(h2, h3) {
 	margin: 0;
 	font-size: 22px;
 	line-height: 36px;
