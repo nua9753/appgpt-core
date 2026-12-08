@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.7.1]
+
+- Home page redesigned to look like the chat screen: side menu with links to every landing, centred greeting H1, composer, suggestion chips and a card gallery; the previous H1, title, description and SEO texts are restored, without prices.
+- New page `/new-home` (noindex): the same design as a preview, so the live front page is not replaced yet.
+
 ## [1.7.0]
 
 - New landings: `/ai-logo` (ساخت لوگو با هوش مصنوعی), `/photo-enhancer` (افزایش کیفیت عکس), `/photo-to-anime` (تبدیل عکس به انیمه, with nine ready prompts for doing it in the app) and the `/ai-video` hub (ساخت ویدیو با هوش مصنوعی) with two guides under it: `/ai-animation` and `/animate-photo`. Each has steps, prompt tables, comparisons, honest pricing notes and 10–12 FAQs, plus WebApplication schema.
