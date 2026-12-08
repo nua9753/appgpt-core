@@ -24,61 +24,7 @@ final class Archive {
 		add_filter( 'redirect_canonical', array( $this, 'redirect' ) );
 		add_filter( 'query_vars', static fn( array $vars ): array => array_merge( $vars, array( 'appgpt_topic' ) ) );
 		add_action( 'init', array( $this, 'fields' ) );
-		add_filter( 'register_post_type_args', array( $this, 'free_news_path' ), 20, 2 );
-		add_action( 'init', array( $this, 'news_rule' ) );
 		add_action( 'init', array( $this, 'refresh_rules' ), 99 );
-		add_filter( 'post_link', array( $this, 'news_link' ), 10, 2 );
-		add_action( 'template_redirect', array( $this, 'news_redirect' ), 1 );
-	}
-
-	/** News posts live under /news/{slug}/, apart from blog posts. */
-	public function news_rule(): void {
-		add_rewrite_rule( '^news/(?!page/|feed/?$)([^/]+)/?$', 'index.php?name=$matches[1]', 'top' );
-	}
-
-	public function news_link( string $link, WP_Post $post ): string {
-		return $this->is_news( $post ) && '' !== $post->post_name && 'publish' === $post->post_status ? home_url( '/news/' . $post->post_name . '/' ) : $link;
-	}
-
-	/** Old /blog/{slug}/ addresses of news posts (and the reverse) move permanently to the right section. */
-	public function news_redirect(): void {
-		global $wp;
-		if ( ! is_singular( 'post' ) || is_preview() ) {
-			return;
-		}
-		$post = get_queried_object();
-		if ( ! $post instanceof WP_Post || 'publish' !== $post->post_status ) {
-			return;
-		}
-		$request = (string) $wp->request;
-		$news    = $this->is_news( $post );
-		if ( ( $news && str_starts_with( $request, 'blog/' ) ) || ( ! $news && str_starts_with( $request, 'news/' ) ) ) {
-			wp_safe_redirect( get_permalink( $post ), 301 );
-			exit;
-		}
-	}
-
-	private function is_news( WP_Post $post ): bool {
-		$slug = (string) ( $this->view->settings->get( 'brand' )['news_category'] ?? '' );
-		return '' !== $slug && 'post' === $post->post_type && has_category( $slug, $post );
-	}
-
-	/**
-	 * The site theme registers an `agm_news` post type whose archive takes over /news.
-	 * Move it out of the way so the managed news page answers that address.
-	 *
-	 * @param array<string, mixed> $args Post type arguments.
-	 * @return array<string, mixed>
-	 */
-	public function free_news_path( array $args, string $type ): array {
-		if ( 'agm_news' === $type ) {
-			$args['has_archive'] = false;
-			$args['rewrite']     = array(
-				'slug'       => 'agm-news',
-				'with_front' => false,
-			);
-		}
-		return $args;
 	}
 
 	public function refresh_rules(): void {

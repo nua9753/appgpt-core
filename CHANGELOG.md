@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.5.2]
+
+- The site theme's own article and news design is back. The plugin no longer moves the theme's `agm_news` news type off `/news` and no longer rewrites news post addresses; news lives in the theme's news type again, and blog posts use the theme's templates.
+
 ## [1.5.1]
 
 - News posts now live under `/news/{slug}/`, apart from blog posts (`/blog/{slug}/`). Old `/blog/` addresses of news posts redirect permanently (301) to `/news/`, and a blog post opened under `/news/` redirects back. Canonicals and sitemaps follow the new addresses.
