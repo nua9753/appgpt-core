@@ -1,33 +1,42 @@
 <!-- wp:appgpt/breadcrumb /-->
-<!-- wp:appgpt/page-hero {"title":"ضمانت بازگشت وجه","lead":"بازگشت اعتبار ساخت ناموفق و بازپرداخت اعتبار مصرف‌نشده طبق شرایط استفاده انجام می‌شود.","theme":"light","chips":["ضمانت"]} -->
+<!-- wp:appgpt/page-hero {"title":"ضمانت بازگشت وجه","lead":"اگر ساختی به‌خاطر خطای ما ناموفق باشد، اعتبارش برمی‌گردد و اعتبار مصرف‌نشده را هم می‌توانید پس بگیرید. همه‌چیز به زبان ساده، در همین صفحه.","theme":"light","chips":["ساخت ناموفق = اعتبار برمی‌گردد","اعتبار مصرف‌نشده قابل بازپرداخت","پیگیری از پشتیبانی فارسی"]} -->
 
 <!-- /wp:appgpt/page-hero -->
 <!-- wp:appgpt/section -->
 <!-- wp:heading -->
-<h2 class="wp-block-heading">چه چیزی قابل بازگشت است؟</h2>
+<h2 class="wp-block-heading">چه چیزی برمی‌گردد؟</h2>
 <!-- /wp:heading -->
-<!-- wp:group {"className":"ag-page-grid","layout":{"type":"default"}} -->
-<div class="wp-block-group ag-page-grid">
-<!-- wp:group {"className":"ag-policy-card","layout":{"type":"default"}} -->
-<div class="wp-block-group ag-policy-card"><!-- wp:heading {"level":3} -->
+<!-- wp:group {"className":"ag-page-grid agm-cards","layout":{"type":"default"}} -->
+<div class="wp-block-group ag-page-grid agm-cards">
+<!-- wp:group {"className":"ag-policy-card is-1","layout":{"type":"default"}} -->
+<div class="wp-block-group ag-policy-card is-1">
+<!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">ساخت ناموفق</h3>
-<!-- /wp:heading --><!-- wp:shortcode -->
+<!-- /wp:heading -->
+<!-- wp:shortcode -->
 [appgpt_setting ref="policy.system_error" label=""]
-<!-- /wp:shortcode --></div>
+<!-- /wp:shortcode -->
+</div>
 <!-- /wp:group -->
-<!-- wp:group {"className":"ag-policy-card","layout":{"type":"default"}} -->
-<div class="wp-block-group ag-policy-card"><!-- wp:heading {"level":3} -->
+<!-- wp:group {"className":"ag-policy-card is-2","layout":{"type":"default"}} -->
+<div class="wp-block-group ag-policy-card is-2">
+<!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">اعتبار مصرف‌نشده</h3>
-<!-- /wp:heading --><!-- wp:shortcode -->
+<!-- /wp:heading -->
+<!-- wp:shortcode -->
 [appgpt_setting ref="policy.unused_credit" label=""]
-<!-- /wp:shortcode --></div>
+<!-- /wp:shortcode -->
+</div>
 <!-- /wp:group -->
-<!-- wp:group {"className":"ag-policy-card","layout":{"type":"default"}} -->
-<div class="wp-block-group ag-policy-card"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">خرید از فروشگاه‌ها</h3>
-<!-- /wp:heading --><!-- wp:shortcode -->
+<!-- wp:group {"className":"ag-policy-card is-3","layout":{"type":"default"}} -->
+<div class="wp-block-group ag-policy-card is-3">
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">خرید از کافه‌بازار و مایکت</h3>
+<!-- /wp:heading -->
+<!-- wp:shortcode -->
 [appgpt_setting ref="policy.app_stores" label=""]
-<!-- /wp:shortcode --></div>
+<!-- /wp:shortcode -->
+</div>
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->
@@ -36,7 +45,7 @@
 <!-- wp:heading -->
 <h2 class="wp-block-heading">چطور درخواست بدهم؟</h2>
 <!-- /wp:heading -->
-<!-- wp:appgpt/step-list {"steps":[{"title":"درخواست را مشخص کنید","text":"بگویید مشکل شما ساخت ناموفق است یا می‌خواهید برای اعتبار مصرف‌نشده درخواست بازپرداخت بدهید."},{"title":"به پشتیبانی پیام بدهید","text":"موضوع را از بخش پشتیبانی داخل اپ توضیح دهید. اگر خرید در فروشگاه انجام شده است، شرایط همان فروشگاه را بررسی کنید."},{"title":"نتیجه را پیگیری کنید","text":"پاسخ را از همان مسیر پشتیبانی یا فروشگاه دنبال کنید."}]} /-->
+<!-- wp:appgpt/step-list {"steps":[{"title":"مشکل را مشخص کنید","text":"بگویید ساختی ناموفق بوده یا می‌خواهید برای اعتبار مصرف‌نشده درخواست بازپرداخت بدهید."},{"title":"به پشتیبانی پیام بدهید","text":"از بخش پشتیبانی داخل اپ موضوع را بنویسید. اگر از کافه‌بازار یا مایکت خرید کرده‌اید، از مسیر همان فروشگاه اقدام کنید."},{"title":"نتیجه را پیگیری کنید","text":"پاسخ را از همان مسیر پشتیبانی یا فروشگاه دنبال کنید."}]} /-->
 <!-- /wp:appgpt/section -->
 <!-- wp:appgpt/section {"width":"prose","setting":"{{policy.refund_window}}"} -->
 <!-- wp:heading -->
@@ -54,16 +63,13 @@
 [appgpt_setting ref="policy.payout_time" label=""]
 <!-- /wp:shortcode -->
 <!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section {"width":"prose"} -->
+<!-- wp:appgpt/section {"width":"prose","anchor":"faq"} -->
 <!-- wp:heading -->
 <h2 class="wp-block-heading">پرسش‌های پرتکرار</h2>
 <!-- /wp:heading -->
 <!-- wp:appgpt/faq {"items":[{"q":"ساخت ناموفق چه زمانی شامل بازگشت اعتبار می‌شود؟","a":"{{policy.system_error}}"},{"q":"اعتبار مصرف‌نشده را می‌توان پس گرفت؟","a":"{{policy.unused_credit}}"},{"q":"خرید از کافه‌بازار یا مایکت چطور بازپرداخت می‌شود؟","a":"{{policy.app_stores}}"},{"q":"چه زمانی ممکن است درخواست پذیرفته نشود؟","a":"{{policy.abuse}}"},{"q":"درخواست را از کجا پیگیری کنم؟","a":"از بخش پشتیبانی اپ، یا اگر خرید از فروشگاه بوده است، از مسیر همان فروشگاه پیگیری کنید."}]} /-->
+<!-- wp:paragraph -->
+<p>جزئیات کامل در [appgpt_anchor path="/terms" text="قوانین و مقررات"] آمده است.</p>
+<!-- /wp:paragraph -->
 <!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section {"width":"prose"} -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">جزئیات بیشتر</h2>
-<!-- /wp:heading -->
-<!-- wp:appgpt/button {"label":"قوانین و مقررات","href":"/terms","variant":"outline","round":true} /-->
-<!-- wp:appgpt/button {"label":"خرید اشتراک هوش مصنوعی","href":"/pricing","variant":"outline","round":true} /-->
-<!-- /wp:appgpt/section -->
+<!-- wp:appgpt/cta-banner {"title":"سؤالی دارید؟","text":"از بخش پشتیبانی داخل اپ پیام بدهید؛ به فارسی جواب می‌گیرید.","href":"/chat"} /-->
