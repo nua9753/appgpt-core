@@ -145,8 +145,8 @@ final class Layout {
 		if ( 'home' === $key ) {
 			return $this->home_schema( $graph, $native_identity );
 		}
-		if ( 'ai-image' === $key ) {
-			return $this->tool_schema( $graph, $post );
+		if ( in_array( $key, array( 'ai-image', 'ai-music' ), true ) ) {
+			return $this->tool_schema( $graph, $post, (string) ( $this->pages->active_definition( $post )['heading'] ?? '' ) );
 		}
 		if ( 'pricing' !== $key ) {
 			return $graph;
@@ -215,12 +215,12 @@ final class Layout {
 	/** @param array<string, mixed> $graph SEO graph.
 	 * @return array<string, mixed>
 	 */
-	private function tool_schema( array $graph, WP_Post $post ): array {
+	private function tool_schema( array $graph, WP_Post $post, string $name ): array {
 		$url                           = get_permalink( $post );
 		$graph['appgptWebApplication'] = array(
 			'@type'               => 'WebApplication',
 			'@id'                 => $url . '#webapp',
-			'name'                => 'ساخت عکس با هوش مصنوعی - اپ جی‌پی‌تی',
+			'name'                => $name . ' - اپ جی‌پی‌تی',
 			'url'                 => home_url( '/chat' ),
 			'applicationCategory' => 'MultimediaApplication',
 			'operatingSystem'     => 'Web, Android, iOS',

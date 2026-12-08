@@ -110,7 +110,7 @@ final class Screen {
 		);
 		register_rest_route(
 			'appgpt/v1',
-			'/settings/(?P<group>pricing|brand|policy|trend)',
+			'/settings/(?P<group>brand|policy|trend)',
 			array(
 				array(
 					'methods'             => 'GET',

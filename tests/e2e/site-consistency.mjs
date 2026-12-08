@@ -73,7 +73,7 @@ for (const [key,spec] of Object.entries(registry)) {
 		pricing:['AggregateOffer','FAQPage'],privacy:['WebPage'], 'money-back':['WebPage','FAQPage'],
 		about:['AboutPage','Organization'], terms:['WebPage'], contact:['ContactPage','Organization','FAQPage'],
 		tools:['CollectionPage','ItemList','FAQPage'],models:['CollectionPage','ItemList','FAQPage'],
-		download:['MobileApplication','FAQPage'],'ai-image':['WebPage','WebApplication','FAQPage'],'iranian-ai':['WebPage','FAQPage'],
+		download:['MobileApplication','FAQPage'],'ai-image':['WebPage','WebApplication','FAQPage'],'ai-music':['WebPage','WebApplication','FAQPage'],'iranian-ai':['WebPage','FAQPage'],
 		blog:['Blog','ItemList'],news:['CollectionPage','ItemList'],home:['WebApplication','Organization','WebSite','FAQPage'],
 	};
 	for(const type of required[key]) assert(types.includes(type),spec.path+' missing '+type);

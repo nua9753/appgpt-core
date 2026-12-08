@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.5.0]
+
+- Admin screen redesigned: dark header, pill tabs with a one-line hint each, page stats, card rows with status pills and only the actions that apply, settings grouped into cards, sticky save bar. The trend tab's groups are now cards too.
+- Prices are no longer edited in the plugin: the «قیمت‌ها» tab is gone, pricing is controlled from the app and its pricing page.
+- New page `/ai-music` (ساخت آهنگ با هوش مصنوعی): music try-box, animated player, six style cards that open the app with a ready prompt, steps, poem-to-song tips, use cases, prompt table, comparison, usage rights and 12 FAQs. New block `appgpt/music-demo`.
+- `/tools` rebuilt as a real hub: 16 tools in 6 groups with a sticky group menu; each card opens its guide page when published, otherwise the app with a ready prompt.
+- `/money-back` redesigned as a short, simple page built from the policy settings.
+- Prose H3s on tool pages no longer render larger than H2s.
+- `/news` now shows the managed news page: the theme's empty news post type no longer takes over that address. News posts go in the «اخبار هوش مصنوعی» category (slug `news`).
+
 ## [1.4.1]
 
 - Deeper content on `/download` and `/iranian-ai` after checking Google's top results (competitors run 630–830 words; both pages now ~1,050 with more sections and FAQs). `/download`: «برنامه هوش مصنوعی برای گوشی…» (2.9K searches) with feature H3s, first steps after install, computer use, 2 more FAQs. `/iranian-ai`: use-case H3s, who it suits, three-step start, why not a foreign account, 3 more FAQs.

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/block.json",
+  "apiVersion": 3,
+  "name": "appgpt/music-demo",
+  "title": "نمایش آهنگ",
+  "description": "پخش‌کننده‌ی متحرک با متن ترانه (hero) یا کارت‌های سبک آهنگ با پرامپت آماده.",
+  "category": "appgpt",
+  "textdomain": "appgpt-core",
+  "supports": {
+    "html": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "variant": {
+      "type": "string",
+      "enum": [ "player", "styles" ],
+      "default": "player",
+      "description": "نوع نمایش"
+    },
+    "title": {
+      "type": "string",
+      "default": "",
+      "description": "عنوان آهنگ (پخش‌کننده)"
+    },
+    "meta": {
+      "type": "string",
+      "default": "",
+      "description": "سبک و حال‌وهوا (پخش‌کننده)"
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "سطرهای ترانه (حداکثر ۴)"
+    },
+    "chips": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "برچسب‌های شناور"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": { "type": "string", "description": "سبک" },
+          "prompt": { "type": "string", "format": "multiline", "description": "پرامپت" },
+          "icon": { "type": "string", "description": "آیکون" },
+          "from": { "type": "string", "description": "رنگ اول" },
+          "to": { "type": "string", "description": "رنگ دوم" }
+        }
+      },
+      "default": [],
+      "description": "کارت‌های سبک"
+    }
+  }
+}

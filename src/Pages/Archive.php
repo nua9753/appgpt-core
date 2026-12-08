@@ -24,6 +24,33 @@ final class Archive {
 		add_filter( 'redirect_canonical', array( $this, 'redirect' ) );
 		add_filter( 'query_vars', static fn( array $vars ): array => array_merge( $vars, array( 'appgpt_topic' ) ) );
 		add_action( 'init', array( $this, 'fields' ) );
+		add_filter( 'register_post_type_args', array( $this, 'free_news_path' ), 20, 2 );
+		add_action( 'init', array( $this, 'refresh_rules' ), 99 );
+	}
+
+	/**
+	 * The site theme registers an `agm_news` post type whose archive takes over /news.
+	 * Move it out of the way so the managed news page answers that address.
+	 *
+	 * @param array<string, mixed> $args Post type arguments.
+	 * @return array<string, mixed>
+	 */
+	public function free_news_path( array $args, string $type ): array {
+		if ( 'agm_news' === $type ) {
+			$args['has_archive'] = false;
+			$args['rewrite']     = array(
+				'slug'       => 'agm-news',
+				'with_front' => false,
+			);
+		}
+		return $args;
+	}
+
+	public function refresh_rules(): void {
+		if ( get_option( 'appgpt_core_rules' ) !== \AppGPT\Core\Plugin::VERSION ) {
+			flush_rewrite_rules( false );
+			update_option( 'appgpt_core_rules', \AppGPT\Core\Plugin::VERSION, false );
+		}
 	}
 
 	public function fields(): void {
