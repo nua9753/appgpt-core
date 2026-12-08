@@ -125,6 +125,60 @@ final class Catalog {
 	/** @var array<string, array<string, list<array<string, mixed>>>> */
 	private array $cache = array();
 
+	/**
+	 * The music hub on /ai-music: slug => [keyword, description, prompt]; a published page wins, the app otherwise.
+	 *
+	 * @var array<string, array{string, string, string, string, array<string, array{string, string, string}>}>
+	 */
+	private const MUSIC = array(
+		'occasion' => array(
+			'آهنگ برای مناسبت‌ها',
+			'gift',
+			'music',
+			'هدیه‌ای که فقط مال اوست؛ با اسم، خاطره و حال‌وهوای همان روز.',
+			array(
+				'birthday-song' => array( 'ساخت آهنگ تولد با اسم', 'آهنگ تولد شاد با اسم صاحب تولد در ترانه.', 'یک آهنگ تولد پاپ شاد فارسی با اسم «سارا» در کورس، ریتم گرم و صدای زن' ),
+				'yalda-song'    => array( 'آهنگ شب یلدا', 'آهنگ گرم یلدایی برای دورهمی و استوری.', 'یک آهنگ شاد فارسی برای شب یلدا، با حال‌وهوای انار و هندوانه و دورهمی خانوادگی' ),
+				'love-song'     => array( 'آهنگ عاشقانه برای سالگرد', 'آهنگ آرام با اسم همسر و خاطره‌ی مشترک.', 'آهنگ عاشقانه‌ی آرام فارسی با پیانو برای سالگرد ازدواج، اسم «مریم» در کورس، صدای مرد' ),
+				'mother-song'   => array( 'آهنگ برای مادر', 'هدیه‌ی صوتی برای روز مادر یا تولد مامان.', 'آهنگ احساسی فارسی برای مادر، با تشکر از زحمت‌هایش، ملودی آرام و صدای زن' ),
+				'lullaby'       => array( 'ساخت لالایی با اسم کودک', 'لالایی نرم با اسم فرزندتان برای خواب.', 'لالایی آرام فارسی با اسم «آوا»، صدای زن نرم و ملودی ساده' ),
+			),
+		),
+		'style'    => array(
+			'بر اساس سبک',
+			'music',
+			'music',
+			'از پاپ و رپ تا سنتی و بی‌کلام؛ سبک را بگویید، بقیه با هوش مصنوعی.',
+			array(
+				'ai-rap'          => array( 'ساخت رپ با هوش مصنوعی', 'رپ فارسی با بیت و قافیه‌ی محکم.', 'رپ فارسی با بیت تند درباره‌ی تلاش و موفقیت، قافیه‌های محکم و کورس به‌یادماندنی' ),
+				'persian-classic' => array( 'آهنگ سنتی با شعر حافظ', 'آواز سنتی روی غزل کلاسیک فارسی.', 'آهنگ سنتی ایرانی با تار و تنبک روی غزل «الا یا ایها الساقی» حافظ' ),
+				'instrumental'    => array( 'ساخت آهنگ بی کلام', 'موسیقی بی‌کلام برای تمرکز، ویدیو یا پس‌زمینه.', 'موسیقی بی‌کلام آرام با پیانو و سازهای زهی، مناسب پس‌زمینه‌ی ویدیو' ),
+				'pop-song'        => array( 'آهنگ پاپ شاد', 'پاپ فارسی پرانرژی برای جشن و رقص.', 'آهنگ پاپ شاد و پرانرژی فارسی برای جشن، ریتم تند و کورس تکرارشونده' ),
+			),
+		),
+		'content'  => array(
+			'برای ویدیو و کسب‌وکار',
+			'video',
+			'music',
+			'موسیقی هم‌اندازه‌ی ویدیو، ریلز، پادکست یا تبلیغ شما.',
+			array(
+				'reels-music'   => array( 'آهنگ برای ریلز و استوری', 'موسیقی ۱۵ تا ۳۰ ثانیه‌ای برای ویدیوی کوتاه.', 'آهنگ شاد ۳۰ ثانیه‌ای برای ریلز اینستاگرام، مناسب ویدیوی سفر' ),
+				'jingle'        => array( 'ساخت جینگل تبلیغاتی', 'جینگل کوتاه با اسم برندتان.', 'جینگل تبلیغاتی ۱۵ ثانیه‌ای فارسی برای کافه‌ای به اسم «دارچین»، شاد و به‌یادماندنی' ),
+				'podcast-intro' => array( 'موسیقی تیتراژ پادکست', 'مقدمه و پایان کوتاه برای پادکست.', 'موسیقی تیتراژ ۱۰ ثانیه‌ای برای پادکست فناوری، مدرن و پرانرژی، بی‌کلام' ),
+			),
+		),
+		'lyrics'   => array(
+			'ترانه و شعر',
+			'pen-line',
+			'chat',
+			'اگر ترانه ندارید، اول با هوش مصنوعی بنویسیدش.',
+			array(
+				'ai-lyrics'    => array( 'ترانه سرایی با هوش مصنوعی', 'ترانه‌ی فارسی با بند و کورس برای آهنگتان.', 'یک ترانه‌ی پاپ فارسی با دو بند و یک کورس درباره‌ی دلتنگی بنویس' ),
+				'poem-to-song' => array( 'تبدیل شعر به آهنگ', 'شعر یا دلنوشته‌ی خودتان را آهنگ کنید.', 'این شعر را به آهنگ پاپ آرام فارسی تبدیل کن: ' ),
+			),
+		),
+	);
+
 	public function __construct( private View $view, private Manager $pages ) {}
 
 	public function register(): void {
@@ -220,6 +274,9 @@ final class Catalog {
 
 	/** @param array<string, mixed>|string $attrs Catalog control attributes. */
 	public function render( array|string $attrs ): string {
+		if ( is_array( $attrs ) && 'music' === ( $attrs['set'] ?? '' ) ) {
+			return $this->music();
+		}
 		$type = $this->key();
 		if ( ! in_array( $type, array( 'tools', 'models' ), true ) ) {
 			return '';
@@ -295,6 +352,36 @@ final class Catalog {
 		}
 		wp_enqueue_script( 'appgpt-catalog', $this->view->asset( 'assets/js/catalog.js' ), array(), Plugin::VERSION, true );
 		return '<div id="appgpt-catalog" class="ag-catalog agt-catalog"><nav aria-label="گروه‌های ابزار"><a href="#appgpt-catalog" aria-current="location">همه</a>'
+			. $nav . '</nav>' . $sections . '</div>';
+	}
+
+	/** The music hub: every music use, linked to its guide once published and to the app with a ready prompt before that. */
+	private function music(): string {
+		$nav      = '';
+		$sections = '';
+		foreach ( self::MUSIC as $key => list( $title, $icon, $mode, $intro, $items ) ) {
+			$anchor = 'appgpt-music-' . $key;
+			$cards  = '';
+			foreach ( $items as $slug => list( $keyword, $description, $prompt ) ) {
+				$page   = get_page_by_path( $slug, OBJECT, array( 'page' ) );
+				$live   = $page instanceof WP_Post && 'publish' === $page->post_status;
+				$cards .= $this->view->block(
+					'tool-card',
+					array(
+						'title'       => $keyword,
+						'description' => $description,
+						'icon'        => $icon,
+						'href'        => $live ? (string) get_permalink( $page ) : '/chat?mode=' . $mode . '&q=' . rawurlencode( $prompt ),
+						'badge'       => $live ? 'راهنما' : 'بساز',
+					)
+				);
+			}
+			$nav      .= '<a href="#' . esc_attr( $anchor ) . '">' . $this->view->icon( $icon, 16 ) . esc_html( $title ) . '</a>';
+			$sections .= '<section id="' . esc_attr( $anchor ) . '" class="agt-group"><header class="agt-group-head"><span class="agt-group-ic">'
+				. $this->view->icon( $icon, 22 ) . '</span><div><h3>' . esc_html( $title ) . '</h3><p>' . esc_html( $intro ) . '</p></div></header>'
+				. '<div class="agt-grid">' . $cards . '</div></section>';
+		}
+		return '<div id="appgpt-music-hub" class="ag-catalog agt-catalog agm-hub"><nav aria-label="گروه‌های ساخت آهنگ"><a href="#appgpt-music-hub" aria-current="location">همه</a>'
 			. $nav . '</nav>' . $sections . '</div>';
 	}
 

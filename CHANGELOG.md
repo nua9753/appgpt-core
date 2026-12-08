@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.0]
+
+- `/ai-music` becomes a hub: a «ابزارهای ساخت آهنگ با هوش مصنوعی» section with 14 music uses in 4 groups (occasions, styles, video and business, lyrics). Each card opens its guide page once published, otherwise the app with a ready prompt. New H3 on Yalda and occasion songs.
+- New page `/birthday-song` (ساخت آهنگ تولد با اسم): player with the name in the lyrics, who-is-it-for strip, six sample cards, steps, what to give the AI, name pronunciation, three sample lyrics, prompt table, ideas per person, gifting, comparison with ordering from a composer and 12 FAQs.
+- New page `/yalda` (عکس شب یلدا با هوش مصنوعی): Yalda hero, trend countdown box, photo-with-your-face steps, eight idea cards with prompts, profile/story/card sections, prompt table, greeting texts, Yalda song, theme symbols and 10 FAQs.
+- News items (the theme's news type) now open in the theme's article template, the same design as blog posts.
+
 ## [1.5.2]
 
 - The site theme's own article and news design is back. The plugin no longer moves the theme's `agm_news` news type off `/news` and no longer rewrites news post addresses; news lives in the theme's news type again, and blog posts use the theme's templates.

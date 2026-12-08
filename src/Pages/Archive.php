@@ -25,6 +25,16 @@ final class Archive {
 		add_filter( 'query_vars', static fn( array $vars ): array => array_merge( $vars, array( 'appgpt_topic' ) ) );
 		add_action( 'init', array( $this, 'fields' ) );
 		add_action( 'init', array( $this, 'refresh_rules' ), 99 );
+		add_filter( 'template_include', array( $this, 'news_template' ), 20 );
+	}
+
+	/** Single news items (the theme's `agm_news` type) use the theme's article template, like blog posts. */
+	public function news_template( string $template ): string {
+		if ( is_singular( 'agm_news' ) ) {
+			$article = locate_template( array( 'single.php' ) );
+			return '' !== $article ? $article : $template;
+		}
+		return $template;
 	}
 
 	public function refresh_rules(): void {

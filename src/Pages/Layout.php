@@ -145,7 +145,7 @@ final class Layout {
 		if ( 'home' === $key ) {
 			return $this->home_schema( $graph, $native_identity );
 		}
-		if ( in_array( $key, array( 'ai-image', 'ai-music' ), true ) ) {
+		if ( in_array( $key, array( 'ai-image', 'ai-music', 'birthday-song', 'yalda' ), true ) ) {
 			return $this->tool_schema( $graph, $post, (string) ( $this->pages->active_definition( $post )['heading'] ?? '' ) );
 		}
 		if ( 'pricing' !== $key ) {
