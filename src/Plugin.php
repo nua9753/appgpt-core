@@ -19,7 +19,7 @@ use AppGPT\Core\Settings\Settings;
 use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
 
 final class Plugin {
-	public const VERSION = '1.8.0';
+	public const VERSION = '1.8.1';
 
 	public function __construct( private string $file ) {}
 

@@ -5,6 +5,7 @@
  */
 
 use AppGPT\Core\Mcp\Auth\ApiKeys;
+use AppGPT\Core\Mcp\Auth\Guard;
 use AppGPT\Core\Mcp\Auth\OAuthServer;
 use AppGPT\Core\Mcp\Module;
 use AppGPT\Core\Mcp\Safety\AuditLog;
@@ -81,7 +82,7 @@ final class McpIntegrationTest extends TestCase {
 		self::assertStringContainsString( 'resource_metadata=', $challenge->get_headers()['WWW-Authenticate'] );
 		$keys = new ApiKeys();
 		$read = $keys->create( 'read-only test', $this->admin, array( 'read' ) );
-		$key  = $keys->create( 'editorial test', $this->admin, array( 'read', 'content', 'publish', 'media' ) );
+		$key  = $keys->create( 'editorial test', $this->admin, array( 'read', 'content', 'publish', 'media', 'seo' ) );
 
 		$init = $this->call(
 			$rpc + array(
@@ -144,6 +145,61 @@ final class McpIntegrationTest extends TestCase {
 		self::assertTrue( $changed->applied );
 		self::assertSame( $created->id, wp_is_post_revision( $changed->revision_id ) );
 		self::assertSame( 'invalid_confirmation', $this->call( $edit, $key )->get_data()['result']['structuredContent']->error['code'] );
+		$tool = function ( string $name, array $arguments ) use ( $rpc, $key ): WP_REST_Response {
+			return $this->call(
+				$rpc + array(
+					'method' => 'tools/call',
+					'params' => compact( 'name', 'arguments' ),
+				),
+				$key
+			);
+		};
+		foreach ( array( 'blog', 'news' ) as $managed ) {
+			$denied = $tool(
+				'managed_page_action',
+				array(
+					'key'    => $managed,
+					'action' => 'activate',
+					'reason' => 'Test managed exclusion',
+				)
+			);
+			self::assertSame( 'forbidden_page', $denied->get_data()['result']['structuredContent']->error['code'] );
+		}
+		wp_update_post(
+			array(
+				'ID'          => $created->id,
+				'post_status' => 'draft',
+			)
+		);
+		$seo = $tool(
+			'seo_update',
+			array(
+				'id'     => $created->id,
+				'seo'    => array( 'title' => 'MCP test metadata' ),
+				'reason' => 'Test SEO persistence',
+			)
+		);
+		self::assertTrue( $seo->get_data()['result']['structuredContent']->applied );
+		self::assertSame( 'MCP test metadata', Provider::active()->read( $created->id )['title'] );
+		$fake = $tool(
+			'media_upload',
+			array(
+				'filename'    => 'test.jpg',
+				'data_base64' => 'bm90IGFuIGltYWdl',
+				'alt'         => 'تصویر آزمایشی',
+				'reason'      => 'Test MIME rejection',
+			)
+		);
+		self::assertSame( 'invalid_mime', $fake->get_data()['result']['structuredContent']->error['code'] );
+
+		$bucket = 'appgpt_mcp_' . hash( 'sha256', hash( 'sha256', $key ) . ':read' );
+		set_transient( $bucket, 120, 60 );
+		$limited = $tool( 'ping', array( 'unused' => true ) );
+		self::assertSame( 429, $limited->get_status() );
+		self::assertGreaterThan( 0, (int) $limited->get_headers()['Retry-After'] );
+		delete_transient( $bucket );
+		Guard::revoke_all();
+		self::assertSame( 401, $this->call( $rpc + array( 'method' => 'ping' ), $key )->get_status() );
 		wp_delete_post( $created->id, true );
 	}
 

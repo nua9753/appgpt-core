@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.8.1]
+
+- Keep supported editorial markup intact during targeted edits, enable requested offline access by default, and trim audit history in batches.
+
 ## [1.8.0]
 
 - Connect Claude or another MCP client from the «اتصال Claude (MCP)» tab with OAuth or a scoped API key.

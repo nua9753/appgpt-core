@@ -12,6 +12,19 @@ use WP_Error;
 use WP_Post;
 
 final class Content {
+	public static function validate_markup_edit( string $before, string $after ): bool|WP_Error {
+		$pattern = '~<\s*/?\s*script\b[^>]*>~i';
+		preg_match_all( $pattern, $before, $original );
+		preg_match_all( $pattern, $after, $changed );
+		if ( $original[0] !== $changed[0] || ( $original[0] && $before !== $after ) ) {
+			return new WP_Error( 'unsafe_markup', 'ویرایش محتوای دارای اسکریپت از این ابزار مجاز نیست.' );
+		}
+		if ( ! current_user_can( 'unfiltered_html' ) && wp_kses_post( $after ) !== $after ) {
+			return new WP_Error( 'unsafe_markup', 'ویرایش بدون حذف ساختار HTML فعلی ممکن نیست.' );
+		}
+		return true;
+	}
+
 	public const TYPES = array( 'page', 'post', 'agm_news' );
 
 	/** @return array<string, array<string, mixed>> */

@@ -7,6 +7,7 @@
 namespace AppGPT\Core\Mcp\Admin;
 
 use AppGPT\Core\Mcp\Auth\ApiKeys;
+use AppGPT\Core\Mcp\Auth\Guard;
 use AppGPT\Core\Mcp\Auth\Scopes;
 use AppGPT\Core\Mcp\Http\WellKnown;
 use AppGPT\Core\Mcp\Module;
@@ -126,14 +127,7 @@ final class Tab {
 				}
 
 			case 'kill':
-				foreach ( array( 'codes', 'grants', 'keys', 'confirmations' ) as $bucket ) {
-					Store::change(
-						$bucket,
-						static function ( array &$rows ): void {
-							$rows = array();
-						}
-					);
-				}
+				Guard::revoke_all();
 				return array( 'notice' => 'همهٔ اتصال‌ها و کلیدها باطل شدند.' );
 
 			case 'revoke':
