@@ -24,5 +24,11 @@ request --fail --header "Authorization: Bearer $key" --data '{"jsonrpc":"2.0","i
 request --fail --header "Authorization: Bearer $key" --data '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"content_create","arguments":{"post_type":"page","title":"MCP smoke draft","content":"<p>Smoke fixture</p>","status":"publish","reason":"CI smoke test"}}}' "$url" |
   jq -e '.result.structuredContent.status == "draft"'
 request --fail "$2/.well-known/oauth-authorization-server" | jq -e '.code_challenge_methods_supported == ["S256"]'
+redirect='{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"redirect_add","arguments":{"source":"/mcp-smoke-old-path","destination":"/","reason":"Verify a real WordPress redirect"}}}'
+confirmation=$(request --fail --header "Authorization: Bearer $key" --data "$redirect" "$url" | jq -er '.result.structuredContent.confirm')
+confirmed=$(jq -c --arg confirm "$confirmation" '.params.arguments.confirm = $confirm' <<<"$redirect")
+request --fail --header "Authorization: Bearer $key" --data "$confirmed" "$url" |
+  jq -e '.result.structuredContent.applied'
+test "$(request --output /dev/null --write-out '%{http_code} %{redirect_url}' "$2/mcp-smoke-old-path")" = "301 $2/"
 npx --yes @modelcontextprotocol/inspector --cli "$url" --header "Authorization: Bearer $key" --method tools/list >/dev/null
 wp option update appgpt_mcp_enabled 0 --path="$site"

@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.9.0]
+
+- Add managed redirects, canonical slash handling, cache controls, comment moderation, image optimization, and confirmed bulk replacements.
+- Add scoped WordPress maintenance tools and encrypted credentials for optional Cloudflare cache purge.
+
 ## [1.8.1]
 
 - Keep supported editorial markup intact during targeted edits, enable requested offline access by default, and trim audit history in batches.

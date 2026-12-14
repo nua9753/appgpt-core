@@ -18,6 +18,9 @@ $appgpt_delete_options = static function (): void {
 		delete_option( 'appgpt_mcp_' . $appgpt_mcp_option );
 	}
 	delete_option( 'appgpt_redirects' );
+	delete_option( 'appgpt_mcp_cloudflare' );
+	delete_option( 'appgpt_mcp_auto_purge' );
+	delete_option( 'appgpt_mcp_trailing_slash' );
 	wp_clear_scheduled_hook( 'appgpt_mcp_cleanup' );
 	do {
 		$appgpt_logs    = get_posts(

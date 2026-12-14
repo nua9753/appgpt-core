@@ -411,16 +411,40 @@ final class SeoTools {
 	 */
 	public function canonical( array $args ): array {
 		$issues = array();
+		$home   = wp_parse_url( home_url() );
+		$host   = strtolower( $home['host'] ?? '' );
 		foreach ( $args['urls'] ?? array( home_url( '/chat?tpl=example' ), home_url() ) as $url ) {
 			$parts     = wp_parse_url( $url );
 			$path      = $parts['path'] ?? '/';
 			$id        = Content::url_id( $url );
-			$stored    = $id ? (string) get_post_meta( $id, '_yoast_wpseo_canonical', true ) : '';
-			$canonical = '' !== $stored ? $stored : ( $id ? get_permalink( $id ) : '' );
-			$layer     = '/chat' === $path || str_starts_with( $path, '/chat/' ) ? 'Next.js' : ( str_starts_with( $parts['host'] ?? '', 'www.' ) ? 'server/Cloudflare' : 'WordPress/Yoast' );
-			$issues[]  = array(
+			$post      = $id ? get_post( $id ) : null;
+			$hostname  = strtolower( $parts['host'] ?? $host );
+			$app       = '/chat' === $path || str_starts_with( $path, '/chat/' );
+			$foreign   = preg_replace( '/^www\./', '', $host ) !== preg_replace( '/^www\./', '', $hostname );
+			$stored    = $post && Content::readable( $post ) ? (string) get_post_meta( $id, '_yoast_wpseo_canonical', true ) : '';
+			$canonical = '' !== $stored ? $stored : ( $post && Content::readable( $post ) ? get_permalink( $id ) : '' );
+			$changes   = array();
+			if ( ! $foreign && ( $hostname !== $host || ( $parts['scheme'] ?? $home['scheme'] ?? '' ) !== ( $home['scheme'] ?? '' ) ) ) {
+				$changes[] = array(
+					'layer'  => 'server/Cloudflare',
+					'fix_fa' => 'میزبان و پروتکل را با تغییر مسیر ۳۰۱ یکسان کنید.',
+				);
+			}
+			if ( ! $foreign && $app ) {
+				$changes[] = array(
+					'layer'  => 'Next.js',
+					'fix_fa' => 'canonical و سیاست پارامتر tpl را در اپ تعریف کنید.',
+				);
+			} elseif ( ! $foreign && ( isset( $parts['query'] ) || (string) wp_parse_url( (string) $canonical, PHP_URL_PATH ) !== $path ) && $canonical ) {
+				$changes[] = array(
+					'layer'  => 'WordPress/Yoast',
+					'fix_fa' => 'نسخهٔ پیوند یکتا را canonical کنید و پارامترهای غیرمحتوایی را در canonical نیاورید.',
+				);
+			}
+			$issues[] = array(
 				'url'            => $url,
-				'layer'          => $layer,
+				'local'          => ! $foreign,
+				'changes'        => $changes,
 				'canonical'      => $canonical,
 				'query'          => isset( $parts['query'] ),
 				'trailing_slash' => str_ends_with( $path, '/' ),

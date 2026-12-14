@@ -82,7 +82,7 @@ final class McpIntegrationTest extends TestCase {
 		self::assertStringContainsString( 'resource_metadata=', $challenge->get_headers()['WWW-Authenticate'] );
 		$keys = new ApiKeys();
 		$read = $keys->create( 'read-only test', $this->admin, array( 'read' ) );
-		$key  = $keys->create( 'editorial test', $this->admin, array( 'read', 'content', 'publish', 'media', 'seo' ) );
+		$key  = $keys->create( 'editorial test', $this->admin, array( 'read', 'content', 'publish', 'media', 'seo', 'site_admin' ) );
 
 		$init = $this->call(
 			$rpc + array(
@@ -149,7 +149,10 @@ final class McpIntegrationTest extends TestCase {
 			return $this->call(
 				$rpc + array(
 					'method' => 'tools/call',
-					'params' => compact( 'name', 'arguments' ),
+					'params' => array(
+						'name'      => $name,
+						'arguments' => $arguments,
+					),
 				),
 				$key
 			);
@@ -198,6 +201,37 @@ final class McpIntegrationTest extends TestCase {
 		self::assertSame( 429, $limited->get_status() );
 		self::assertGreaterThan( 0, (int) $limited->get_headers()['Retry-After'] );
 		delete_transient( $bucket );
+		delete_transient( 'appgpt_mcp_' . hash( 'sha256', hash( 'sha256', $key ) . ':confirm' ) );
+		$redirect = array(
+			'source'      => '/mcp-integration-source',
+			'destination' => '/mcp-integration-target',
+			'reason'      => 'Integration redirect',
+		);
+		$preview  = $tool( 'redirect_add', $redirect )->get_data()['result']['structuredContent'];
+		self::assertTrue( $preview->needs_confirmation );
+		self::assertTrue( $tool( 'redirect_add', $redirect + array( 'confirm' => $preview->confirm ) )->get_data()['result']['structuredContent']->applied );
+		$loop = $tool(
+			'redirect_add',
+			array(
+				'source'      => $redirect['destination'],
+				'destination' => $redirect['source'],
+				'reason'      => 'Check redirect cycle',
+			)
+		);
+		self::assertSame( 'redirect_loop', $loop->get_data()['result']['structuredContent']->error['code'] );
+		delete_option( 'appgpt_redirects' );
+
+		$replace = array(
+			'old_string' => 'Draft content.',
+			'new_string' => 'Replacement content.',
+			'post_type'  => 'page',
+			'reason'     => 'Replace fixture text',
+		);
+		$preview = $tool( 'search_replace_apply', $replace )->get_data()['result']['structuredContent'];
+		self::assertTrue( $preview->needs_confirmation );
+		$changed = $tool( 'search_replace_apply', $replace + array( 'confirm' => $preview->confirm ) )->get_data()['result']['structuredContent'];
+		self::assertContains( $created->id, $changed->changed );
+		self::assertStringContainsString( 'Replacement content.', get_post( $created->id )->post_content );
 		Guard::revoke_all();
 		self::assertSame( 401, $this->call( $rpc + array( 'method' => 'ping' ), $key )->get_status() );
 		wp_delete_post( $created->id, true );

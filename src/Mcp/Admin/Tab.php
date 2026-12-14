@@ -14,6 +14,7 @@ use AppGPT\Core\Mcp\Module;
 use AppGPT\Core\Mcp\Safety\AuditLog;
 use AppGPT\Core\Mcp\Safety\Store;
 use AppGPT\Core\Mcp\Tools\SiteTools;
+use AppGPT\Core\Mcp\Tools\Cloudflare;
 
 final class Tab {
 	public static function selected(): bool {
@@ -90,6 +91,11 @@ final class Tab {
 		switch ( $action ) {
 			case 'save':
 				$before = Module::enabled();
+				if ( ! Cloudflare::configure( $this->input( 'cloudflare_zone' ), $this->input( 'cloudflare_token' ), '1' === $this->input( 'cloudflare_clear' ) ) ) {
+					return array( 'notice' => 'شناسه یا توکن Cloudflare ذخیره نشد.' );
+				}
+				update_option( 'appgpt_mcp_auto_purge', '1' === $this->input( 'auto_purge' ), false );
+				update_option( 'appgpt_mcp_trailing_slash', '1' === $this->input( 'trailing_slash' ), false );
 				update_option( 'appgpt_mcp_enabled', '1' === $this->input( 'enabled' ), false );
 				update_option( 'appgpt_mcp_read_only', '1' === $this->input( 'read_only' ), false );
 				update_option( 'appgpt_mcp_guidelines', $this->area( 'guidelines' ), false );
@@ -203,6 +209,11 @@ final class Tab {
 					<?php foreach ( $config as $key => $label ) : ?>
 						<p><label><input type="checkbox" name="<?php echo esc_attr( $key ); ?>" value="1" <?php checked( (bool) get_option( 'appgpt_mcp_' . $key ) ); ?>> <?php echo esc_html( $label ); ?></label></p>
 					<?php endforeach; ?>
+					<p><label><input type="checkbox" name="auto_purge" value="1" <?php checked( (bool) get_option( 'appgpt_mcp_auto_purge', true ) ); ?>> پاک‌سازی کش هنگام انتشار</label></p>
+					<p><label><input type="checkbox" name="trailing_slash" value="1" <?php checked( (bool) get_option( 'appgpt_mcp_trailing_slash' ) ); ?>> یکسان‌سازی اسلش انتهایی بر اساس پیوند وردپرس</label></p>
+					<p><label>شناسهٔ Cloudflare Zone <input name="cloudflare_zone" dir="ltr" value="<?php echo esc_attr( (string) ( ( (array) get_option( 'appgpt_mcp_cloudflare', array() ) )['zone'] ?? '' ) ); ?>"></label></p>
+					<p><label>توکن Cache Purge <input name="cloudflare_token" type="password" dir="ltr" autocomplete="new-password"></label></p>
+					<p><label><input type="checkbox" name="cloudflare_clear" value="1"> حذف تنظیم Cloudflare</label></p>
 					<p><label>سقف بارگذاری (مگابایت) <input type="number" min="1" max="10" name="upload_mb" value="<?php echo esc_attr( (string) get_option( 'appgpt_mcp_upload_mb', 10 ) ); ?>"></label></p>
 					<p><label>میزبان‌های بارگذاری، هر میزبان در یک خط<textarea class="large-text" rows="3" dir="ltr" name="media_hosts"><?php echo esc_textarea( implode( "\n", (array) get_option( 'appgpt_mcp_media_hosts', array() ) ) ); ?></textarea></label></p>
 					<p><label>نشانی‌های بازگشت HTTPS اضافی<textarea class="large-text" rows="3" dir="ltr" name="redirect_uris"><?php echo esc_textarea( implode( "\n", (array) get_option( 'appgpt_mcp_redirect_uris', array() ) ) ); ?></textarea></label></p>

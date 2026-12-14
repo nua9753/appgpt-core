@@ -134,6 +134,9 @@ final class ManagedTools {
 			return $result;
 		}
 		$post = $this->pages->find( $key );
+		if ( $post && 'rebuild' === $action ) {
+			do_action( 'appgpt_mcp_managed_rebuilt', $post->ID );
+		}
 		return array(
 			'applied' => true,
 			'id'      => $post->ID ?? 0,

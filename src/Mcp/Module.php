@@ -14,9 +14,13 @@ use AppGPT\Core\Mcp\Protocol\Server;
 use AppGPT\Core\Mcp\Safety\AuditLog;
 use AppGPT\Core\Mcp\Safety\Confirmations;
 use AppGPT\Core\Mcp\Safety\Store;
+use AppGPT\Core\Mcp\Tools\BulkEditTools;
 use AppGPT\Core\Mcp\Tools\ContentTools;
+use AppGPT\Core\Mcp\Tools\ImageOptimizer;
 use AppGPT\Core\Mcp\Tools\ManagedTools;
 use AppGPT\Core\Mcp\Tools\MediaTools;
+use AppGPT\Core\Mcp\Tools\OperationsTools;
+use AppGPT\Core\Mcp\Tools\RedirectTools;
 use AppGPT\Core\Mcp\Tools\Registry;
 use AppGPT\Core\Mcp\Tools\SeoTools;
 use AppGPT\Core\Mcp\Tools\SiteTools;
@@ -53,6 +57,10 @@ final class Module {
 		( new ContentTools( $this->seo, $confirmations, $seo ) )->register( $registry );
 		( new ManagedTools( $this->pages, $this->settings, $this->seo, $confirmations ) )->register( $registry );
 		( new MediaTools( $confirmations ) )->register( $registry );
+		( new RedirectTools( $confirmations ) )->register( $registry );
+		( new OperationsTools( $confirmations ) )->register( $registry );
+		( new BulkEditTools( $confirmations ) )->register( $registry );
+		( new ImageOptimizer( $confirmations ) )->register( $registry );
 
 		add_action( 'init', array( $audit, 'register' ) );
 		add_action( 'init', array( new WellKnown(), 'rewrite' ) );
