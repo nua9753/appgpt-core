@@ -19,7 +19,7 @@ use AppGPT\Core\Settings\Settings;
 use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
 
 final class Plugin {
-	public const VERSION = '1.7.2';
+	public const VERSION = '1.8.0';
 
 	public function __construct( private string $file ) {}
 
@@ -30,6 +30,7 @@ final class Plugin {
 
 		$seo->register( $pages );
 		( new Screen( $this->file, $pages, $settings, $seo ) )->register();
+		( new Mcp\Module( $pages, $seo, $settings, plugin_dir_path( $this->file ) ) )->register();
 		$view = new View( $this->file, $settings, $seo );
 		( new Library( $this->file, $pages, $view ) )->register();
 		( new Layout( $pages, $view ) )->register();

@@ -8,6 +8,7 @@
 namespace AppGPT\Core\Admin;
 
 use AppGPT\Core\Pages\Manager;
+use AppGPT\Core\Mcp\Admin\Tab;
 use AppGPT\Core\Plugin;
 use AppGPT\Core\Seo\Adapter;
 use AppGPT\Core\Settings\Settings;
@@ -25,6 +26,7 @@ final class Screen {
 		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
 		add_action( 'admin_notices', array( $this, 'dependency_notice' ) );
 		add_action( 'rest_api_init', array( $this, 'routes' ) );
+		add_action( 'admin_post_appgpt_mcp_audit_csv', array( new Tab(), 'csv' ) );
 		add_filter( 'manage_pages_columns', array( $this, 'columns' ) );
 		add_action( 'manage_pages_custom_column', array( $this, 'column' ), 10, 2 );
 		add_filter( 'wp_save_post_revision_revisions_before_deletion', array( $this->pages, 'retain_snapshots' ) );
@@ -42,6 +44,9 @@ final class Screen {
 		wp_enqueue_media();
 		wp_enqueue_style( 'appgpt-admin-tokens', plugins_url( 'assets/css/tokens.css', $this->file ), array(), Plugin::VERSION );
 		wp_enqueue_style( 'appgpt-admin', plugins_url( 'src/Admin/screen.css', $this->file ), array( 'wp-components', 'appgpt-admin-tokens' ), Plugin::VERSION );
+		if ( Tab::selected() ) {
+			return;
+		}
 		$script = is_readable( plugin_dir_path( $this->file ) . 'build/screen.js' ) ? 'build/screen.js' : 'src/Admin/screen.js';
 		wp_enqueue_script( 'appgpt-admin', plugins_url( $script, $this->file ), array( 'wp-api-fetch', 'wp-components', 'wp-element' ), Plugin::VERSION, true );
 		wp_add_inline_script( 'appgpt-admin', 'window.appgptCore = ' . wp_json_encode( array( 'nonce' => wp_create_nonce( 'wp_rest' ) ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';', 'before' );
@@ -49,6 +54,11 @@ final class Screen {
 
 	public function render(): void {
 		if ( ! current_user_can( self::CAPABILITY ) ) {
+			return;
+		}
+		Tab::navigation();
+		if ( Tab::selected() ) {
+			( new Tab() )->render();
 			return;
 		}
 		echo '<div class="wrap" id="appgpt-core" lang="fa-IR" dir="rtl"><noscript>برای مدیریت برگه‌های اپ جی‌پی‌تی، جاوااسکریپت را فعال کنید.</noscript></div>';

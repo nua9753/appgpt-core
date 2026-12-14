@@ -14,6 +14,26 @@ $appgpt_delete_options = static function (): void {
 	delete_option( 'appgpt_core_rules' );
 	delete_option( 'external_updates-appgpt-core' );
 	delete_option( 'external_updates-appgpt-site-pages' );
+	foreach ( array( 'enabled', 'read_only', 'guidelines', 'keys', 'grants', 'clients', 'codes', 'confirmations', 'redirect_uris', 'origins', 'upload_mb', 'remote_upload', 'media_hosts' ) as $appgpt_mcp_option ) {
+		delete_option( 'appgpt_mcp_' . $appgpt_mcp_option );
+	}
+	delete_option( 'appgpt_redirects' );
+	wp_clear_scheduled_hook( 'appgpt_mcp_cleanup' );
+	do {
+		$appgpt_logs    = get_posts(
+			array(
+				'post_type'      => 'appgpt_mcp_log',
+				'post_status'    => array( 'private', 'trash' ),
+				'fields'         => 'ids',
+				'posts_per_page' => 100,
+			)
+		);
+		$appgpt_removed = 0;
+		foreach ( $appgpt_logs as $appgpt_log_id ) {
+			$appgpt_removed += wp_delete_post( (int) $appgpt_log_id ) ? 1 : 0;
+		}
+	} while ( $appgpt_removed );
+	delete_option( 'rewrite_rules' );
 };
 
 if ( is_multisite() ) {

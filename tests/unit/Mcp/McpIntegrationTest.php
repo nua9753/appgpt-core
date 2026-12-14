@@ -1,0 +1,224 @@
+<?php
+/** MCP protocol and authorization integration.
+ *
+ * @package AppGPT\Core
+ */
+
+use AppGPT\Core\Mcp\Auth\ApiKeys;
+use AppGPT\Core\Mcp\Auth\OAuthServer;
+use AppGPT\Core\Mcp\Module;
+use AppGPT\Core\Mcp\Safety\AuditLog;
+use AppGPT\Core\Pages\Manager;
+use AppGPT\Core\Seo\Provider;
+use AppGPT\Core\Settings\Settings;
+use PHPUnit\Framework\TestCase;
+
+final class McpIntegrationTest extends TestCase {
+	private int $admin;
+
+	protected function setUp(): void {
+		$load = getenv( 'APPGPT_TEST_WP_LOAD' );
+		if ( ! $load ) {
+			self::markTestSkipped( 'Set APPGPT_TEST_WP_LOAD to an isolated WordPress site.' );
+		}
+		require_once $load;
+		self::assertTrue( defined( 'APPGPT_TEST_ENVIRONMENT' ) && APPGPT_TEST_ENVIRONMENT && 'local' === wp_get_environment_type() );
+		$admins      = get_users(
+			array(
+				'role'   => 'administrator',
+				'number' => 1,
+				'fields' => 'ID',
+			)
+		);
+		$this->admin = (int) $admins[0];
+		wp_set_current_user( $this->admin );
+	}
+
+	protected function tearDown(): void {
+		if ( ! isset( $this->admin ) ) {
+			return;
+		}
+		foreach ( array( 'enabled', 'read_only', 'codes', 'keys', 'clients', 'grants', 'confirmations' ) as $option ) {
+			delete_option( 'appgpt_mcp_' . $option );
+		}
+		wp_set_current_user( 0 );
+	}
+
+	/** @param array<string, mixed>|string $body RPC message. */
+	private function call( array|string $body, string $key = '', string $version = '' ): WP_REST_Response {
+		$request = new WP_REST_Request( 'POST', '/appgpt/v1/mcp' );
+		$request->set_header( 'Content-Type', 'application/json' );
+		$request->set_body( is_array( $body ) ? (string) wp_json_encode( $body ) : $body );
+		if ( '' !== $key ) {
+			$request->set_header( 'Authorization', 'Bearer ' . $key );
+		}
+		if ( '' !== $version ) {
+			$request->set_header( 'MCP-Protocol-Version', $version );
+			$request->set_header( 'Mcp-Method', is_array( $body ) ? $body['method'] : '' );
+		}
+		return rest_do_request( $request );
+	}
+
+	public function test_opt_in_and_draft_first_protocol(): void {
+		$root     = dirname( __DIR__, 3 ) . '/';
+		$settings = new Settings();
+		$seo      = Provider::active();
+		$module   = new Module( new Manager( $root . 'templates/pages', $seo, $settings ), $seo, $settings, $root );
+		$module->register();
+		$rpc = array(
+			'jsonrpc' => '2.0',
+			'id'      => 1,
+		);
+		self::assertSame( 404, $this->call( $rpc + array( 'method' => 'ping' ) )->get_status() );
+
+		update_option( 'appgpt_mcp_enabled', true, false );
+		$module->register();
+		( new AuditLog() )->register();
+		do_action( 'rest_api_init', rest_get_server() );
+
+		$challenge = $this->call( $rpc + array( 'method' => 'tools/list' ) );
+		self::assertSame( 401, $challenge->get_status() );
+		self::assertStringContainsString( 'resource_metadata=', $challenge->get_headers()['WWW-Authenticate'] );
+		$keys = new ApiKeys();
+		$read = $keys->create( 'read-only test', $this->admin, array( 'read' ) );
+		$key  = $keys->create( 'editorial test', $this->admin, array( 'read', 'content', 'publish', 'media' ) );
+
+		$init = $this->call(
+			$rpc + array(
+				'method' => 'initialize',
+				'params' => array( 'protocolVersion' => '2025-11-25' ),
+			),
+			$read
+		);
+		self::assertSame( '2025-11-25', $init->get_data()['result']['protocolVersion'] );
+		$discovery = $this->call( $rpc + array( 'method' => 'server/discover' ), $read, '2026-07-28' );
+		self::assertContains( '2026-07-28', $discovery->get_data()['result']['supportedVersions'] );
+		self::assertSame( -32700, $this->call( '{', $read )->get_data()['error']['code'] );
+		self::assertSame( -32601, $this->call( $rpc + array( 'method' => 'no-such-method' ), $read )->get_data()['error']['code'] );
+
+		$list = $this->call( $rpc + array( 'method' => 'tools/list' ), $read )->get_data();
+		self::assertContains( 'site_info', array_column( $list['result']['tools'], 'name' ) );
+		self::assertNotContains( 'content_create', array_column( $list['result']['tools'], 'name' ) );
+		$create = $rpc + array(
+			'method' => 'tools/call',
+			'params' => array(
+				'name'      => 'content_create',
+				'arguments' => array(
+					'post_type' => 'page',
+					'title'     => 'MCP draft fixture',
+					'content'   => '<p>Draft content.</p>',
+					'status'    => 'publish',
+					'reason'    => 'Integration fixture',
+				),
+			),
+		);
+		self::assertSame( 403, $this->call( $create, $read )->get_status() );
+		$created = $this->call( $create, $key )->get_data()['result']['structuredContent'];
+		self::assertSame( 'draft', get_post_status( $created->id ) );
+		update_option( 'appgpt_mcp_read_only', true, false );
+		self::assertSame( 'read_only', $this->call( $create, $key )->get_data()['result']['structuredContent']->error['code'] );
+		delete_option( 'appgpt_mcp_read_only' );
+
+		wp_update_post(
+			array(
+				'ID'          => $created->id,
+				'post_status' => 'publish',
+			)
+		);
+		$edit    = $rpc + array(
+			'method' => 'tools/call',
+			'params' => array(
+				'name'      => 'content_update',
+				'arguments' => array(
+					'id'     => $created->id,
+					'title'  => 'Updated fixture',
+					'reason' => 'Integration update',
+				),
+			),
+		);
+		$preview = $this->call( $edit, $key )->get_data()['result']['structuredContent'];
+		self::assertTrue( $preview->needs_confirmation );
+		self::assertSame( 'MCP draft fixture', get_post( $created->id )->post_title );
+		$edit['params']['arguments']['confirm'] = $preview->confirm;
+		$changed                                = $this->call( $edit, $key )->get_data()['result']['structuredContent'];
+		self::assertTrue( $changed->applied );
+		self::assertSame( $created->id, wp_is_post_revision( $changed->revision_id ) );
+		self::assertSame( 'invalid_confirmation', $this->call( $edit, $key )->get_data()['result']['structuredContent']->error['code'] );
+		wp_delete_post( $created->id, true );
+	}
+
+	public function test_oauth_redirect_policy_and_refresh_replay(): void {
+		$oauth   = new OAuthServer();
+		$call    = static function ( string $name, array $params ) use ( $oauth ): WP_REST_Response {
+			$request = new WP_REST_Request( 'POST', '/appgpt/v1/oauth/' . $name );
+			$request->set_body_params( $params );
+			return $oauth->$name( $request );
+		};
+		$uri     = 'http://127.0.0.1:12345/callback';
+		$request = new WP_REST_Request( 'POST' );
+		$request->set_header( 'Content-Type', 'application/json' );
+		$request->set_body( '{"redirect_uris":["https://other.invalid/callback"]}' );
+		self::assertSame( 400, $oauth->register( $request )->get_status() );
+		$request = new WP_REST_Request( 'POST' );
+		$request->set_header( 'Content-Type', 'application/json' );
+		$request->set_body(
+			(string) wp_json_encode(
+				array(
+					'redirect_uris' => array( $uri ),
+					'client_name'   => 'Fixture',
+				)
+			)
+		);
+		$client   = $oauth->register( $request )->get_data()['client_id'];
+		$verifier = str_repeat( 'v', 43 );
+		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- PKCE S256 uses base64url.
+		$challenge = rtrim( strtr( base64_encode( hash( 'sha256', $verifier, true ) ), '+/', '-_' ), '=' );
+
+		$auth = new WP_REST_Request( 'GET' );
+		$auth->set_query_params(
+			array(
+				'client_id'     => $client,
+				'redirect_uri'  => $uri,
+				'response_type' => 'code',
+			)
+		);
+		self::assertSame( 400, $oauth->authorize( $auth )->get_status() );
+
+		$code = bin2hex( random_bytes( 32 ) );
+		update_option(
+			'appgpt_mcp_codes',
+			array(
+				hash( 'sha256', $code ) => array(
+					'client_id'      => $client,
+					'redirect_uri'   => $uri,
+					'code_challenge' => $challenge,
+					'expires'        => time() + 300,
+					'scopes'         => array( 'read', 'offline_access' ),
+					'user'           => $this->admin,
+				),
+			),
+			false
+		);
+		$token = $call(
+			'token',
+			array(
+				'grant_type'    => 'authorization_code',
+				'client_id'     => $client,
+				'redirect_uri'  => $uri,
+				'code'          => $code,
+				'code_verifier' => $verifier,
+			)
+		);
+		self::assertSame( 200, $token->get_status() );
+		$refresh = array(
+			'grant_type'    => 'refresh_token',
+			'client_id'     => $client,
+			'refresh_token' => $token->get_data()['refresh_token'],
+		);
+		$rotated = $call( 'token', $refresh );
+		self::assertSame( 200, $rotated->get_status() );
+		self::assertSame( 'invalid_grant', $call( 'token', $refresh )->get_data()['error'] );
+		$refresh['refresh_token'] = $rotated->get_data()['refresh_token'];
+		self::assertSame( 'invalid_grant', $call( 'token', $refresh )->get_data()['error'] );
+	}
+}

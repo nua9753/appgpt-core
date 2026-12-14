@@ -1,0 +1,25 @@
+<?php
+/** Guardrails that do not require a WordPress fixture.
+ *
+ * @package AppGPT\Core
+ */
+
+use PHPUnit\Framework\TestCase;
+
+final class McpSafetyTest extends TestCase {
+	public function test_module_has_no_arbitrary_code_or_permanent_content_delete(): void {
+		$source = dirname( __DIR__, 3 ) . '/src/Mcp';
+		$files  = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $source, FilesystemIterator::SKIP_DOTS ) );
+		$seen   = 0;
+		foreach ( $files as $file ) {
+			if ( 'php' !== $file->getExtension() ) {
+				continue;
+			}
+			++$seen;
+			$text = (string) file_get_contents( $file->getPathname() );
+			self::assertDoesNotMatchRegularExpression( '/\b(?:eval|exec|shell_exec|system|passthru|proc_open|popen|unlink)\s*\(/i', $text, $file->getFilename() );
+			self::assertDoesNotMatchRegularExpression( '/\bwp_delete_(?:post|attachment)\s*\([^;]*,\s*true\s*\)/i', $text, $file->getFilename() );
+		}
+		self::assertGreaterThan( 0, $seen );
+	}
+}
