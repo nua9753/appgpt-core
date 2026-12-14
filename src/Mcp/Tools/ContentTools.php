@@ -8,6 +8,7 @@ namespace AppGPT\Core\Mcp\Tools;
 
 use AppGPT\Core\Mcp\Safety\Confirmations;
 use AppGPT\Core\Mcp\Safety\Store;
+use AppGPT\Core\Pages\Manager;
 use AppGPT\Core\Seo\Adapter;
 use WP_Error;
 use WP_Post;
@@ -578,7 +579,7 @@ final class ContentTools {
 		}
 
 		$revision_id = _wp_put_post_revision( $post );
-		if ( is_wp_error( $revision_id ) || ! $revision_id ) {
+		if ( is_wp_error( $revision_id ) || ! $revision_id || ! Manager::protect_snapshot( $revision_id ) ) {
 			return new WP_Error( 'revision_failed', 'ثبت رونوشت انجام نشد.' );
 		}
 		add_metadata( 'post', $revision_id, '_appgpt_mcp_reason', sanitize_text_field( $args['reason'] ), true );

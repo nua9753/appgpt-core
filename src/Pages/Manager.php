@@ -176,10 +176,14 @@ final class Manager {
 		if ( is_wp_error( $revision ) || ! $revision ) {
 			return $this->error( 'appgpt_revision', 'رونوشت محتوای فعلی ذخیره نشد. برگه تغییر نکرد.', 500 );
 		}
-		if ( ! add_metadata( 'post', $revision, self::REVISION, '1', true ) ) {
+		if ( ! self::protect_snapshot( $revision ) ) {
 			return $this->error( 'appgpt_revision', 'محافظت از رونوشت انجام نشد. برگه تغییر نکرد.', 500 );
 		}
 		return $this->apply( $post, $key, $page, $template );
+	}
+
+	public static function protect_snapshot( int $revision ): bool {
+		return (bool) add_metadata( 'post', $revision, self::REVISION, '1', true );
 	}
 
 	/**
