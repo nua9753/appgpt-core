@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.8.0]
+
+- Connect Claude or another MCP client from the «اتصال Claude (MCP)» tab with OAuth or a scoped API key.
+- Read site and SEO metadata, create drafts and news, manage media, and review or publish editorial changes with confirmation.
+- Review connection activity in the audit log, revoke credentials, or enable read-only mode. The module starts disabled.
+
 ## [1.7.2]
 
 - `/about`, `/money-back` and `/tools` redesigned in the landing style: dark hero with visual, value cards, dark highlight band, steps, tables and FAQs.

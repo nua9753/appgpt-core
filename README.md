@@ -15,6 +15,30 @@ The «اپ جی‌پی‌تی» block category contains the server-rendered bloc
 - In Yoast SEO, enable breadcrumbs. Set the light Brand logo to a Media Library image, then use the SEO identity action in AppGPT Core → Brand to copy the organization and site identity into Yoast's Site representation settings. Yoast generates the metadata, sitemap, breadcrumbs and single schema graph.
 - Change a published blog post's slug in the WordPress editor. WordPress saves its previous slug and issues the 301. Configure the `www` to bare-domain 301 at the server or reverse proxy and preserve the path and query string.
 
+## اتصال Claude به وردپرس
+
+پیش از به‌روزرسانی، از پایگاه داده و فایل‌ها نسخهٔ پشتیبان تهیه کنید. در پیشخوان، به «اپ جی‌پی‌تی ← اتصال Claude (MCP)» بروید، ماژول را فعال کنید و آزمون سلامت را اجرا کنید. اگر از اتصال‌های قدیمی MCP استفاده کرده‌اید، رمزهای برنامهٔ مرتبط را در پروفایل وردپرس باطل کنید.
+
+در **Claude** به Settings → Connectors → Add custom connector بروید و نشانی اتصال نمایش‌داده‌شده در پیشخوان را وارد کنید. سپس در صفحهٔ رضایت وردپرس فقط مجوزهای لازم را انتخاب کنید. از `read` شروع کنید و بسته به کار `content`، `seo` یا `media` را اضافه کنید. از یک اتصال جداگانه با عمر کوتاه برای `publish` استفاده کنید.
+
+برای **Claude Code**، نشانی نمونه را با نشانی پیشخوان جایگزین کنید.
+
+```bash
+claude mcp add --transport http appgpt-wp https://example.com/wp-json/appgpt/v1/mcp
+```
+
+برای **Codex**، کلید را یک‌بار از پیشخوان دریافت کنید و به‌صورت متغیر محیطی `APPGPT_MCP_KEY` در دسترس Codex قرار دهید.
+
+```toml
+[mcp_servers.appgpt-wp]
+url = "https://example.com/wp-json/appgpt/v1/mcp"
+bearer_token_env_var = "APPGPT_MCP_KEY"
+```
+
+اگر آزمون سلامت به مسیرهای well-known دسترسی ندارد، تنظیم پیوندهای یکتای وردپرس را بررسی کنید. اگر Apache هدر Authorization را به PHP نمی‌رساند، می‌توانید قطعهٔ نمایش‌داده‌شده در پیشخوان را به تنظیم سرور اضافه کنید. برای فایروال یا محدودیت جغرافیایی، بازهٔ روز Anthropic را در [راهنمای احراز هویت اتصال‌دهنده‌ها](https://claude.com/docs/connectors/building/authentication) بررسی و فقط مسیرهای اتصال و OAuth را برای همان بازه در دسترس قرار دهید.
+
+برای قطع سریع، اتصال‌ها را باطل کنید. `APPGPT_MCP_DISABLED` در `wp-config.php` ماژول را خاموش می‌کند. گزارش‌ها در پیشخوان قابل بررسی و دریافت هستند. نسخه‌های پشتیبان فایل که جداگانه تهیه می‌کنید، هنگام حذف افزونه در محل ذخیرهٔ خود باقی می‌مانند.
+
 ## Releases
 
 Current version **1.7.2**. Licensed under GPL-2.0-or-later. See `LICENSE`.

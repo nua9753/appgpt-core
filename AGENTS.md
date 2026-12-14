@@ -11,3 +11,5 @@ Always:
 - Design tokens only; components ported from `design/` as server-rendered blocks; CSS-only motion; under reduced motion slow marquees, stop pulses.
 - Escape output, sanitize input, nonces and capabilities everywhere. The WordPress updater uses public release assets without authentication.
 - Run PHPCS, PHPStan, PHPUnit, Playwright and Lighthouse before saying a task is done.
+
+**MCP module (approved by the owner on 2026-12-14).** `src/Mcp` is an opt-in module, off by default, and the only part of the plugin allowed to: register OAuth/MCP REST routes and `/.well-known` rewrites; make outbound requests (CIMD document fetch, loopback health checks to the same site, optional Cloudflare purge, optional allow-listed media fetch); and store data in a private custom post type (`appgpt_mcp_log`) and non-autoloaded options. Still forbidden: custom tables, permanent deletes, arbitrary SQL/shell/eval, editing this plugin's own files at runtime. Every write tool is drafts-first and every public or destructive change needs the two-step confirmation.

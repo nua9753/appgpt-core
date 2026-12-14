@@ -39,6 +39,11 @@ final class Manager {
 		return $this->registry[ $key ] ?? null;
 	}
 
+	/** @return Definition|null */
+	public function definition( string $key ): ?array {
+		return $this->registry[ $key ] ?? null;
+	}
+
 	/** @return list<array<string, mixed>> */
 	public function rows(): array {
 		$rows = array();
@@ -70,8 +75,11 @@ final class Manager {
 		return $rows;
 	}
 
-	/** @return true|WP_Error|array{confirmation: string, message: string} */
-	public function request( string $key, string $action, string $confirmation ): bool|WP_Error|array {
+	/**
+	 * @param (callable(?WP_Post): (true|WP_Error|array<string, mixed>))|null $approval Optional transport approval under the lifecycle lock.
+	 * @return true|WP_Error|array<string, mixed>
+	 */
+	public function request( string $key, string $action, string $confirmation, ?callable $approval = null ): bool|WP_Error|array {
 		if ( ! isset( $this->registry[ $key ] ) ) {
 			return $this->error( 'appgpt_page', 'برگه پیدا نشد.', 404 );
 		}
@@ -82,7 +90,17 @@ final class Manager {
 			return $this->error( 'appgpt_busy', 'این برگه در حال تغییر است. دوباره امتحان کنید.' );
 		}
 		try {
-			return $this->change( $key, $action, $confirmation );
+			if ( null !== $approval ) {
+				$approved = $approval( $this->find( $key ) );
+				if ( true !== $approved ) {
+					return $approved;
+				}
+			}
+			$result = $this->change( $key, $action, $confirmation );
+			if ( null !== $approval && is_array( $result ) ) {
+				return $this->change( $key, $action, $result['confirmation'] );
+			}
+			return $result;
 		} finally {
 			$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) );
 		}
@@ -158,10 +176,14 @@ final class Manager {
 		if ( is_wp_error( $revision ) || ! $revision ) {
 			return $this->error( 'appgpt_revision', 'رونوشت محتوای فعلی ذخیره نشد. برگه تغییر نکرد.', 500 );
 		}
-		if ( ! add_metadata( 'post', $revision, self::REVISION, '1', true ) ) {
+		if ( ! self::protect_snapshot( $revision ) ) {
 			return $this->error( 'appgpt_revision', 'محافظت از رونوشت انجام نشد. برگه تغییر نکرد.', 500 );
 		}
 		return $this->apply( $post, $key, $page, $template );
+	}
+
+	public static function protect_snapshot( int $revision ): bool {
+		return (bool) add_metadata( 'post', $revision, self::REVISION, '1', true );
 	}
 
 	/**
@@ -315,7 +337,7 @@ final class Manager {
 		return $this->published_archive( $type ) ? $type : '';
 	}
 
-	private function find( string $key ): ?WP_Post {
+	public function find( string $key ): ?WP_Post {
 		if ( 'home' === $key ) {
 			$id   = 'page' === get_option( 'show_on_front' ) ? (int) get_option( 'page_on_front' ) : 0;
 			$post = $id > 0 ? get_post( $id ) : null;
@@ -325,7 +347,10 @@ final class Manager {
 		return $post instanceof WP_Post && 'page' === $post->post_type && ! in_array( $post->post_status, array( 'trash', 'auto-draft' ), true ) ? $post : null;
 	}
 
-	private function template( string $key ): string {
+	public function template( string $key ): string {
+		if ( ! isset( $this->registry[ $key ] ) ) {
+			return '';
+		}
 		$file = $this->templates . '/' . $key . '.html';
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Bundled local template.
 		return is_readable( $file ) ? trim( (string) file_get_contents( $file ) ) : '';
