@@ -444,9 +444,19 @@ final class FileTools {
 				strlen( $before ) !== file_put_contents( $recovery, $before, LOCK_EX ) ) {
 				return new WP_Error( 'write_failed', 'آماده‌سازی فایل موقت انجام نشد.' );
 			}
-			$error = ( new FileLint() )->check( $staged, strtolower( pathinfo( $file, PATHINFO_EXTENSION ) ), $after );
-			if ( $error ) {
+			$error    = ( new FileLint() )->check( $staged, strtolower( pathinfo( $file, PATHINFO_EXTENSION ) ), $after );
+			$fallback = $error && 'lint_unavailable' === $error->get_error_code() && get_option( 'appgpt_mcp_allow_without_lint', false );
+			if ( $error && ! $fallback ) {
 				return $error;
+			}
+			if ( $fallback ) {
+				try {
+					if ( array() === token_get_all( $after, TOKEN_PARSE ) && '' !== $after ) {
+						return new WP_Error( 'lint_failed', 'فایل در بررسی نحوی PHP رد شد.' );
+					}
+				} catch ( \ParseError ) {
+					return new WP_Error( 'lint_failed', 'فایل در بررسی نحوی PHP رد شد.' );
+				}
 			}
 			$permissions = fileperms( $file );
 			$mode        = (int) $permissions & 0777;
@@ -472,10 +482,11 @@ final class FileTools {
 				);
 			}
 			return array(
-				'applied'   => true,
-				'path'      => $relative,
-				'backup_id' => $backup,
-				'sha256'    => hash( 'sha256', $after ),
+				'applied'       => true,
+				'path'          => $relative,
+				'backup_id'     => $backup,
+				'sha256'        => hash( 'sha256', $after ),
+				'lint_fallback' => (bool) $fallback,
 			);
 		} finally {
 			foreach ( array( $staged, $recovery ) as $temporary ) {

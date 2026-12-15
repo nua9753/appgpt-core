@@ -100,6 +100,7 @@ final class Tab {
 				update_option( 'appgpt_mcp_auto_purge', '1' === $this->input( 'auto_purge' ), false );
 				update_option( 'appgpt_mcp_trailing_slash', '1' === $this->input( 'trailing_slash' ), false );
 				update_option( 'appgpt_mcp_code_admin', '1' === $this->input( 'code_admin' ), false );
+				update_option( 'appgpt_mcp_allow_without_lint', '1' === $this->input( 'allow_without_lint' ), false );
 				$roots = array_values( array_filter( $this->lines( 'write_roots' ), static fn ( string $root ): bool => (bool) preg_match( '~^[a-z0-9._/-]+$~D', $root ) ) );
 				update_option( 'appgpt_mcp_write_roots', $roots, false );
 				update_option( 'appgpt_mcp_enabled', '1' === $this->input( 'enabled' ), false );
@@ -221,6 +222,7 @@ final class Tab {
 					<p><label>توکن Cache Purge <input name="cloudflare_token" type="password" dir="ltr" autocomplete="new-password"></label></p>
 					<p><label><input type="checkbox" name="cloudflare_clear" value="1"> حذف تنظیم Cloudflare</label></p>
 					<p><label><input type="checkbox" name="code_admin" value="1" <?php checked( PathPolicy::enabled() ); ?>> اجازهٔ ویرایش فایل برای اتصال دارای مجوز code_admin</label></p>
+					<p><label><input type="checkbox" name="allow_without_lint" value="1" <?php checked( (bool) get_option( 'appgpt_mcp_allow_without_lint' ) ); ?>> اجازهٔ بررسی درون PHP هنگام در دسترس نبودن PHP CLI</label></p>
 					<p><label>مسیرهای مجاز نوشتن، هر مسیر در یک خط<textarea class="large-text" name="write_roots" dir="ltr" rows="3"><?php echo esc_textarea( implode( "\n", (array) get_option( 'appgpt_mcp_write_roots', PathPolicy::WRITE_ROOTS ) ) ); ?></textarea></label></p>
 					<p><label>سقف بارگذاری (مگابایت) <input type="number" min="1" max="10" name="upload_mb" value="<?php echo esc_attr( (string) get_option( 'appgpt_mcp_upload_mb', 10 ) ); ?>"></label></p>
 					<p><label>میزبان‌های بارگذاری، هر میزبان در یک خط<textarea class="large-text" rows="3" dir="ltr" name="media_hosts"><?php echo esc_textarea( implode( "\n", (array) get_option( 'appgpt_mcp_media_hosts', array() ) ) ); ?></textarea></label></p>

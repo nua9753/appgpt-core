@@ -232,6 +232,39 @@ final class McpIntegrationTest extends TestCase {
 		$changed = $tool( 'search_replace_apply', $replace + array( 'confirm' => $preview->confirm ) )->get_data()['result']['structuredContent'];
 		self::assertContains( $created->id, $changed->changed );
 		self::assertStringContainsString( 'Replacement content.', get_post( $created->id )->post_content );
+
+		wp_update_post(
+			array(
+				'ID'          => $created->id,
+				'post_status' => 'publish',
+			)
+		);
+		$origin = get_permalink( $created->id );
+		$css    = 'wp-includes/css/dashicons.min.css';
+		// phpcs:disable WordPress.WP.EnqueuedResources -- Markup returned by the mock HTTP server.
+		$html = '<link rel="stylesheet" id="dashicons-css" href="' . esc_url( site_url( $css ) ) . '?ver=1">'
+			. '<script id="remote-js" src="https://example.invalid/app.js"></script>';
+		// phpcs:enable WordPress.WP.EnqueuedResources
+		$fixture = static function ( $preempt, $request, $url ) use ( $origin, $html ) {
+			return $origin === $url ? array(
+				'body'     => $html,
+				'response' => array( 'code' => 200 ),
+			) : $preempt;
+		};
+		add_filter( 'pre_http_request', $fixture, 10, 3 );
+		try {
+			$report = $tool( 'perf_audit', array( 'url' => $origin ) )->get_data()['result']['structuredContent'];
+			self::assertSame( strlen( $html ), $report->page['html_bytes'] );
+			self::assertSame(
+				array(
+					'dashicons' => wp_filesize( ABSPATH . $css ),
+					'remote'    => null,
+				),
+				array_column( $report->page['assets'], 'bytes', 'handle' )
+			);
+		} finally {
+			remove_filter( 'pre_http_request', $fixture, 10 );
+		}
 		Guard::revoke_all();
 		self::assertSame( 401, $this->call( $rpc + array( 'method' => 'ping' ), $key )->get_status() );
 		wp_delete_post( $created->id, true );

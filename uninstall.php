@@ -20,8 +20,10 @@ $appgpt_delete_options = static function (): void {
 	delete_option( 'appgpt_redirects' );
 	delete_option( 'appgpt_mcp_cloudflare' );
 	delete_option( 'appgpt_mcp_auto_purge' );
+	delete_option( 'appgpt_mcp_redirect_activity' );
 	delete_option( 'appgpt_mcp_trailing_slash' );
 	delete_option( 'appgpt_mcp_code_admin' );
+	delete_option( 'appgpt_mcp_allow_without_lint' );
 	delete_option( 'appgpt_mcp_write_roots' );
 	delete_option( 'appgpt_mcp_file_backups' );
 	wp_clear_scheduled_hook( 'appgpt_mcp_cleanup' );
