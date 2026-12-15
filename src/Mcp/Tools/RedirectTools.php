@@ -11,8 +11,10 @@ use AppGPT\Core\Mcp\Safety\Store;
 use WP_Error;
 
 final class RedirectTools {
-	public const OPTION = 'appgpt_redirects';
-	private const CACHE = 'appgpt_mcp_redirect_hits';
+	public const OPTION       = 'appgpt_redirects';
+	private const CACHE       = 'appgpt_mcp_redirect_hits';
+	private const BUFFER      = 'appgpt_mcp_redirect_buffer';
+	private const FLUSH_EVERY = 300;
 
 	public function __construct( private Confirmations $confirmations ) {}
 
@@ -164,8 +166,9 @@ final class RedirectTools {
 			$rule['activity'] = $this->activity( $rule['source'], $saved[ $rule['source'] ] ?? array() );
 		}
 		return array(
-			'items'       => $items,
-			'next_cursor' => 50 === count( $items ) ? $offset + 50 : null,
+			'items'           => $items,
+			'next_cursor'     => 50 === count( $items ) ? $offset + 50 : null,
+			'counter_backend' => $this->backend(),
 		);
 	}
 
@@ -289,9 +292,59 @@ final class RedirectTools {
 		return md5( home_url() . "\0" . $source );
 	}
 
+	/** Where hits are counted: a persistent object cache, APCu, or a short-lived transient buffer. */
+	private function backend(): string {
+		if ( wp_using_ext_object_cache() ) {
+			return 'object_cache';
+		}
+		return function_exists( 'apcu_enabled' ) && apcu_enabled() ? 'apcu' : 'transient';
+	}
+
+	/** @return array<string, mixed> Keys hits, last (both source => value) and flushed (timestamp). */
+	private function buffer(): array {
+		$buffer = get_transient( self::BUFFER );
+		return is_array( $buffer ) && isset( $buffer['hits'], $buffer['last'], $buffer['flushed'] ) ? $buffer : array(
+			'hits'    => array(),
+			'last'    => array(),
+			'flushed' => time(),
+		);
+	}
+
+	/** Moves buffered hits into the saved totals; concurrent requests may lose a few hits, which is acceptable for analytics. */
+	private function persist_buffer(): void {
+		$buffer = $this->buffer();
+		delete_transient( self::BUFFER );
+		if ( ! $buffer['hits'] ) {
+			return;
+		}
+		Store::change(
+			'redirect_activity',
+			function ( array &$saved ) use ( $buffer ): void {
+				foreach ( array_intersect_key( $buffer['hits'], $this->rules() ) as $source => $hits ) {
+					$previous         = $saved[ $source ] ?? array();
+					$saved[ $source ] = array(
+						'hits'       => (int) ( $previous['hits'] ?? 0 ) + (int) $hits,
+						'last'       => gmdate( DATE_ATOM, $buffer['last'][ $source ] ?? time() ),
+						'checkpoint' => (int) ( $previous['checkpoint'] ?? 0 ),
+					);
+				}
+			}
+		);
+	}
+
 	private function record_hit( string $source ): void {
 		$key = $this->counter( $source );
-		if ( wp_using_ext_object_cache() ) {
+		if ( 'transient' === $this->backend() ) {
+			$buffer         = $this->buffer();
+			$buffer['hits'] = array_replace( $buffer['hits'], array( $source => (int) ( $buffer['hits'][ $source ] ?? 0 ) + 1 ) );
+			$buffer['last'] = array_replace( $buffer['last'], array( $source => time() ) );
+			if ( time() - $buffer['flushed'] >= self::FLUSH_EVERY ) {
+				set_transient( self::BUFFER, $buffer, 7 * DAY_IN_SECONDS );
+				$this->persist_buffer();
+				return;
+			}
+			set_transient( self::BUFFER, $buffer, 7 * DAY_IN_SECONDS );
+		} elseif ( wp_using_ext_object_cache() ) {
 			wp_cache_add( $key, 0, self::CACHE );
 			wp_cache_incr( $key, 1, self::CACHE );
 			wp_cache_set( $key . ':last', time(), self::CACHE );
@@ -321,14 +374,26 @@ final class RedirectTools {
 		}
 		$old = (int) ( $saved['checkpoint'] ?? 0 );
 		$now = false === $hits ? $old : (int) $hits;
+		if ( 'transient' === $this->backend() ) {
+			$buffer = $this->buffer();
+			$hits   = $buffer['hits'][ $source ] ?? 0;
+			$last   = $hits ? ( $buffer['last'][ $source ] ?? false ) : false;
+			$now    = $old;
+		} else {
+			$hits = $now >= $old ? $now - $old : $now;
+		}
 		return array(
-			'hits'       => (int) ( $saved['hits'] ?? 0 ) + ( $now >= $old ? $now - $old : $now ),
+			'hits'       => (int) ( $saved['hits'] ?? 0 ) + (int) $hits,
 			'last'       => $last ? gmdate( DATE_ATOM, (int) $last ) : ( isset( $saved['last'] ) ? (string) $saved['last'] : null ),
 			'checkpoint' => $now,
 		);
 	}
 
 	public function flush_activity(): void {
+		if ( 'transient' === $this->backend() ) {
+			$this->persist_buffer();
+			return;
+		}
 		Store::change(
 			'redirect_activity',
 			function ( array &$saved ): void {

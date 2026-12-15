@@ -27,7 +27,7 @@ final class PathPolicy {
 		}
 
 		$allowed = false;
-		if ( 'write' === $mode ) {
+		if ( 'write' === $mode || 'create' === $mode ) {
 			$allowed = self::enabled() && $this->writable( $lower );
 		} elseif ( in_array( $lower, array( '.htaccess', 'robots.txt' ), true ) ) {
 			$allowed = 'read' === $mode;
@@ -58,11 +58,30 @@ final class PathPolicy {
 				return $this->denied();
 			}
 		}
+		if ( 'create' === $mode ) {
+			return $this->creatable( $root, $path, $lower );
+		}
 		$resolved = realpath( $path );
 		if ( false === $resolved || ! str_starts_with( wp_normalize_path( $resolved ), trailingslashit( wp_normalize_path( $root ) ) ) ) {
 			return $this->denied();
 		}
 		return $resolved;
+	}
+
+	/** A new file: it must not exist, and its folder must already exist inside the site (mu-plugins may be created). */
+	private function creatable( string $root, string $path, string $lower ): string|WP_Error {
+		if ( file_exists( $path ) ) {
+			return $this->denied();
+		}
+		$parent = realpath( dirname( $path ) );
+		if ( false === $parent && 'wp-content/mu-plugins' === dirname( $lower ) ) {
+			$content = realpath( dirname( $path, 2 ) );
+			$parent  = false === $content ? false : $content . DIRECTORY_SEPARATOR . 'mu-plugins';
+		}
+		if ( false === $parent || ! str_starts_with( wp_normalize_path( $parent ), trailingslashit( wp_normalize_path( $root ) ) ) ) {
+			return $this->denied();
+		}
+		return $parent . DIRECTORY_SEPARATOR . basename( $path );
 	}
 
 	private function writable( string $path ): bool {

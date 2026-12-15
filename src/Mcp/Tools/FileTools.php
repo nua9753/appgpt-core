@@ -82,7 +82,7 @@ final class FileTools {
 		$registry->add( 'theme_info', 'مشخصات قالب', 'read', array( $this, 'theme_info' ) );
 		$registry->add(
 			'file_write',
-			'ویرایش فایل با پشتیبان و بررسی',
+			'ویرایش یا ساخت فایل با پشتیبان و بررسی',
 			'code_admin',
 			fn ( array $args, array $identity ) => $this->write( $args, $identity, false ),
 			$path + array(
@@ -91,7 +91,7 @@ final class FileTools {
 				'new_string'      => $string,
 				'expected_sha256' => $string,
 			),
-			array( 'path', 'expected_sha256' ),
+			array( 'path' ),
 			true,
 			true
 		);
@@ -208,17 +208,19 @@ final class FileTools {
 		if ( is_wp_error( $text ) ) {
 			return $text;
 		}
-		$redacted = Redaction::text( $text );
+		$redacted = Redaction::code( $text );
 		$offset   = max( 0, (int) ( $args['offset'] ?? 0 ) );
 		$length   = max( 1, min( 16384, (int) ( $args['length'] ?? 16384 ) ) );
 		$next     = $offset + $length;
 		return array(
-			'path'        => $args['path'],
-			'content'     => substr( $redacted, $offset, $length ),
-			'sha256'      => hash( 'sha256', $text ),
-			'modified'    => gmdate( DATE_ATOM, (int) filemtime( $file ) ),
-			'next_offset' => $next < strlen( $redacted ) ? $next : null,
-			'truncated'   => $next < strlen( $redacted ),
+			'path'           => $args['path'],
+			'content'        => substr( $redacted, $offset, $length ),
+			'redacted'       => $redacted !== $text,
+			'redacted_lines' => array_slice( Redaction::code_lines( $text ), 0, 200 ),
+			'sha256'         => hash( 'sha256', $text ),
+			'modified'       => gmdate( DATE_ATOM, (int) filemtime( $file ) ),
+			'next_offset'    => $next < strlen( $redacted ) ? $next : null,
+			'truncated'      => $next < strlen( $redacted ),
 		);
 	}
 
@@ -242,7 +244,7 @@ final class FileTools {
 			if ( is_wp_error( $text ) ) {
 				continue;
 			}
-			foreach ( explode( "\n", Redaction::text( $text ) ) as $number => $line ) {
+			foreach ( explode( "\n", Redaction::code( $text ) ) as $number => $line ) {
 				if ( str_contains( $line, $args['query'] ) ) {
 					$matches[] = array(
 						'path' => $row['path'],
@@ -366,23 +368,30 @@ final class FileTools {
 			return $backup;
 		}
 		$relative = $restore ? $backup['path'] : $args['path'];
-		$file     = $this->paths->resolve( $relative, 'write' );
+		$file     = $this->target( $relative, $restore );
 		$cap      = str_starts_with( $relative, 'wp-content/mu-plugins/' ) ? 'edit_plugins' : 'edit_themes';
-		if ( is_wp_error( $file ) || ! current_user_can( $cap ) ) {
+		if ( is_wp_error( $file ) ) {
 			return $this->denied();
+		}
+		if ( ! current_user_can( $cap ) ) {
+			return ( defined( 'DISALLOW_FILE_EDIT' ) && DISALLOW_FILE_EDIT ) || ( defined( 'DISALLOW_FILE_MODS' ) && DISALLOW_FILE_MODS ) ? $this->edit_disabled() : $this->denied();
 		}
 		return Store::lock(
 			'file_' . $file,
 			function () use ( $args, $identity, $restore, $relative, $backup ) {
-				$file = $this->paths->resolve( $relative, 'write' );
+				$file = $this->target( $relative, $restore );
 				if ( is_wp_error( $file ) ) {
 					return $file;
 				}
-				$before = $this->contents( $file );
+				$created = ! file_exists( $file );
+				$before  = $created ? '' : $this->contents( $file );
 				if ( is_wp_error( $before ) ) {
 					return $before;
 				}
 				$hash = hash( 'sha256', $before );
+				if ( ! $restore && ! $created && ! isset( $args['expected_sha256'] ) ) {
+					return new WP_Error( 'hash_required', 'sha256 فایل را از file_read بگیرید و در expected_sha256 بفرستید.' );
+				}
 				if ( isset( $args['expected_sha256'] ) && ! hash_equals( $hash, $args['expected_sha256'] ) ) {
 					return new WP_Error( 'file_conflict', 'فایل از زمان آخرین خواندن تغییر کرده است.' );
 				}
@@ -394,7 +403,7 @@ final class FileTools {
 					return new WP_Error( 'file_limit', 'فایل متنی باید حداکثر ۵۱۲ کیلوبایت باشد.' );
 				}
 				$preview = array(
-					'summary_fa' => 'فایل پس از بررسی و ساخت پشتیبان جایگزین می‌شود.',
+					'summary_fa' => $created ? 'فایل جدید پس از بررسی ساخته می‌شود.' : 'فایل پس از بررسی و ساخت پشتیبان جایگزین می‌شود.',
 					'path'       => $relative,
 					'diff'       => array(
 						'before' => $hash,
@@ -405,15 +414,35 @@ final class FileTools {
 				if ( true !== $check ) {
 					return $check;
 				}
-				return $this->replace( $relative, $file, $before, $after, $args['reason'] );
+				return $this->replace( $relative, $file, $created ? null : $before, $after, $args['reason'] );
 			}
 		);
 	}
 
+	/** Existing files resolve for writing; a missing allowed file resolves for creation. */
+	private function target( string $relative, bool $restore ): string|WP_Error {
+		$file = $this->paths->resolve( $relative, 'write' );
+		return is_wp_error( $file ) && ! $restore ? $this->paths->resolve( $relative, 'create' ) : $file;
+	}
+
+	private function edit_disabled(): WP_Error {
+		return new WP_Error( 'file_edit_disabled', 'ویرایش فایل در وردپرس غیرفعال است.', 'DISALLOW_FILE_EDIT یا DISALLOW_FILE_MODS را در wp-config.php بردارید یا فایل را دستی تغییر دهید.' );
+	}
+
 	/** @param array<string, mixed> $args Proposed contents. */
 	private function replacement( array $args, string $before ): string|WP_Error {
+		$masked = static fn ( mixed $text ): bool => is_string( $text ) && ( str_contains( $text, '***' ) || str_contains( $text, '[redacted' ) );
 		if ( isset( $args['content'] ) && ! isset( $args['old_string'] ) && ! isset( $args['new_string'] ) ) {
+			if ( Redaction::code( $before ) !== $before ) {
+				return new WP_Error( 'redacted_file', 'متن این فایل هنگام خواندن ماسک می‌شود و جایگزینی کامل آن رازها را خراب می‌کند. از old_string/new_string استفاده کن.', 'از old_string/new_string استفاده کن.' );
+			}
+			if ( str_contains( $args['content'], '[redacted' ) ) {
+				return new WP_Error( 'redacted_text', 'متن شامل نشانهٔ ماسک است و نباید روی فایل نوشته شود.', 'مقدار واقعی را بنویس، نه متن ماسک‌شده.' );
+			}
 			return $args['content'];
+		}
+		if ( $masked( $args['old_string'] ?? null ) || $masked( $args['new_string'] ?? null ) ) {
+			return new WP_Error( 'redacted_text', 'old_string یا new_string شامل متن ماسک‌شده (*** یا [redacted) است و نوشته نمی‌شود.', 'بخش ماسک‌نشدهٔ خط دیگری را برای ویرایش انتخاب کن.' );
 		}
 		if ( empty( $args['old_string'] ) || ! isset( $args['new_string'] ) || 1 !== substr_count( $before, $args['old_string'] ) ) {
 			return new WP_Error( 'match_count', 'متن قبلی باید دقیقاً یک‌بار در فایل وجود داشته باشد.' );
@@ -421,17 +450,20 @@ final class FileTools {
 		return str_replace( $args['old_string'], $args['new_string'], $before );
 	}
 
-	/** @return array<string, mixed>|WP_Error */
-	private function replace( string $relative, string $file, string $before, string $after, string $reason ): array|WP_Error {
+	/**
+	 * @param string|null $before Current contents, or null when the file is being created.
+	 * @return array<string, mixed>|WP_Error
+	 */
+	private function replace( string $relative, string $file, ?string $before, string $after, string $reason ): array|WP_Error {
 		require_once ABSPATH . 'wp-admin/includes/file.php';
-		$backup = $this->backups->create( $relative, $before, $reason );
-		if ( is_wp_error( $backup ) ) {
-			return $backup;
-		}
+		$created   = null === $before;
 		$directory = trailingslashit( dirname( $file ) );
-		$staged    = wp_tempnam( basename( $file ), $directory );
-		$recovery  = wp_tempnam( basename( $file ), $directory );
-		if ( ! $staged || ! $recovery ) {
+		if ( $created && ! wp_mkdir_p( $directory ) ) {
+			return new WP_Error( 'write_failed', 'پوشهٔ فایل ساخته نشد.' );
+		}
+		$staged   = wp_tempnam( basename( $file ), $directory );
+		$recovery = $created ? '' : wp_tempnam( basename( $file ), $directory );
+		if ( ! $staged || ( ! $created && ! $recovery ) ) {
 			foreach ( array_filter( array( $staged, $recovery ) ) as $temporary ) {
 				wp_delete_file( $temporary );
 			}
@@ -439,9 +471,9 @@ final class FileTools {
 		}
 		try {
 			// phpcs:disable WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents, WordPress.WP.AlternativeFunctions.file_system_operations_chmod, WordPress.WP.AlternativeFunctions.rename_rename -- Stage and atomically replace within the resolved local directory.
-			if ( dirname( $staged ) !== dirname( $recovery ) || wp_normalize_path( dirname( $staged ) ) !== wp_normalize_path( dirname( $file ) ) ||
+			if ( wp_normalize_path( dirname( $staged ) ) !== wp_normalize_path( dirname( $file ) ) ||
 				strlen( $after ) !== file_put_contents( $staged, $after, LOCK_EX ) ||
-				strlen( $before ) !== file_put_contents( $recovery, $before, LOCK_EX ) ) {
+				( null !== $before && ( dirname( $staged ) !== dirname( $recovery ) || strlen( $before ) !== file_put_contents( $recovery, $before, LOCK_EX ) ) ) ) {
 				return new WP_Error( 'write_failed', 'آماده‌سازی فایل موقت انجام نشد.' );
 			}
 			$error    = ( new FileLint() )->check( $staged, strtolower( pathinfo( $file, PATHINFO_EXTENSION ) ), $after );
@@ -458,10 +490,16 @@ final class FileTools {
 					return new WP_Error( 'lint_failed', 'فایل در بررسی نحوی PHP رد شد.' );
 				}
 			}
-			$permissions = fileperms( $file );
+			// Only a file that passed the syntax check earns a recovery copy, so failed attempts leave no backups behind.
+			$backup = null === $before ? null : $this->backups->create( $relative, $before, $reason );
+			if ( is_wp_error( $backup ) ) {
+				return $backup;
+			}
+			$permissions = $created ? 0644 : fileperms( $file );
 			$mode        = (int) $permissions & 0777;
-			if ( false === $permissions || ! chmod( $staged, $mode ) || ! chmod( $recovery, $mode ) || $file !== $this->paths->resolve( $relative, 'write' ) ||
-				! hash_equals( hash( 'sha256', $before ), (string) hash_file( 'sha256', $file ) ) || ! rename( $staged, $file ) ) {
+			$unchanged   = null === $before ? ! file_exists( $file ) : hash_equals( hash( 'sha256', $before ), (string) hash_file( 'sha256', $file ) );
+			if ( false === $permissions || ! chmod( $staged, $mode ) || ( ! $created && ! chmod( $recovery, $mode ) ) ||
+				$file !== $this->paths->resolve( $relative, $created ? 'create' : 'write' ) || ! $unchanged || ! rename( $staged, $file ) ) {
 				return new WP_Error( 'file_conflict', 'جایگزینی امن فایل ممکن نشد.' );
 			}
 			$this->invalidate( $file );
@@ -471,26 +509,29 @@ final class FileTools {
 				$healthy = false;
 			}
 			if ( ! $healthy ) {
-				if ( ! rename( $recovery, $file ) ) {
-					return new WP_Error( 'rollback_failed', 'بازگردانی خودکار انجام نشد.', $backup );
+				// A new file is moved into the backup folder rather than deleted; an edited file gets its previous contents back.
+				$restored = $created ? $this->backups->quarantine( $relative, $file, $after, $reason ) : ( rename( $recovery, $file ) ? $backup : false );
+				if ( false === $restored || is_wp_error( $restored ) ) {
+					return new WP_Error( 'rollback_failed', 'بازگردانی خودکار انجام نشد.', (string) $backup );
 				}
 				$this->invalidate( $file );
 				return array(
 					'applied'     => false,
 					'rolled_back' => true,
-					'backup_id'   => $backup,
+					'backup_id'   => $restored,
 				);
 			}
 			return array(
 				'applied'       => true,
 				'path'          => $relative,
+				'created'       => $created,
 				'backup_id'     => $backup,
 				'sha256'        => hash( 'sha256', $after ),
 				'lint_fallback' => (bool) $fallback,
 			);
 		} finally {
 			foreach ( array( $staged, $recovery ) as $temporary ) {
-				if ( is_file( $temporary ) ) {
+				if ( '' !== $temporary && is_file( $temporary ) ) {
 					wp_delete_file( $temporary );
 				}
 			}

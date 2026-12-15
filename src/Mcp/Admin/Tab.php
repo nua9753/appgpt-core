@@ -49,6 +49,11 @@ final class Tab {
 		return is_array( $lines ) ? array_values( array_unique( array_map( 'trim', $lines ) ) ) : array();
 	}
 
+	/** True when WordPress itself forbids editing theme and plugin files. */
+	private static function file_edit_blocked(): bool {
+		return ( defined( 'DISALLOW_FILE_EDIT' ) && DISALLOW_FILE_EDIT ) || ( defined( 'DISALLOW_FILE_MODS' ) && DISALLOW_FILE_MODS );
+	}
+
 	/** @return array<string, string> */
 	private function health(): array {
 		$probe = 'appgpt_probe_' . Store::token();
@@ -74,12 +79,23 @@ final class Tab {
 			)
 		);
 		$doc   = json_decode( wp_remote_retrieve_body( $meta ), true );
+		$home  = wp_safe_remote_get(
+			home_url( '/' ),
+			array(
+				'timeout'             => 3,
+				'redirection'         => 0,
+				'limit_response_size' => 4096,
+			)
+		);
+		$code  = (int) wp_remote_retrieve_response_code( $home );
 		return array(
 			'REST'          => 401 === wp_remote_retrieve_response_code( $reply ) ? 'در دسترس' : 'در دسترس نیست',
 			'Authorization' => 'received' === wp_remote_retrieve_header( $reply, 'x-appgpt-mcp-probe' ) ? 'دریافت شد' : 'دریافت نشد',
 			'Well-known'    => 200 === wp_remote_retrieve_response_code( $meta ) && isset( $doc['issuer'] ) ? 'در دسترس' : 'در دسترس نیست',
 			'PHP'           => PHP_VERSION,
 			'PHP lint'      => function_exists( 'proc_open' ) ? 'در دسترس' : 'در دسترس نیست',
+			'Loopback'      => $code > 0 && $code < 500 ? 'در دسترس' : 'در دسترس نیست',
+			'File edit'     => self::file_edit_blocked() ? 'غیرفعال' : 'مجاز',
 			'Backup disk'   => size_format( (int) disk_free_space( WP_CONTENT_DIR ) ),
 		);
 	}
@@ -202,6 +218,12 @@ final class Tab {
 						<li><bdi><?php echo esc_html( $name ); ?></bdi> — <?php echo esc_html( $value ); ?></li>
 					<?php endforeach; ?>
 					</ul>
+					<?php if ( 'غیرفعال' === $result['health']['File edit'] ) : ?>
+						<p>ویرایش فایل با DISALLOW_FILE_EDIT یا DISALLOW_FILE_MODS بسته شده است؛ ابزار file_write خطای file_edit_disabled می‌دهد. برای ویرایش، آن ثابت را از wp-config.php بردارید.</p>
+					<?php endif; ?>
+					<?php if ( 'در دسترس نیست' === $result['health']['Loopback'] ) : ?>
+						<p>سرور به نشانی خودش درخواست نمی‌فرستد؛ تا این مسیر باز نشود، هر ویرایش فایل خودکار برگردانده می‌شود.</p>
+					<?php endif; ?>
 					<?php if ( 'دریافت نشد' === $result['health']['Authorization'] ) : ?>
 						<p>در Apache انتقال هدر را بررسی کنید.</p>
 						<code dir="ltr">SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1</code>
