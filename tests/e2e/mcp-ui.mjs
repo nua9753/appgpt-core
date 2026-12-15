@@ -59,6 +59,9 @@ try {
 	await page.getByRole('heading', { level: 1, name: 'اتصال Claude (MCP)' }).waitFor();
 	await page.waitForLoadState('networkidle');
 	assert.deepEqual(problems, []);
+} catch (error) {
+	console.log(`::error title=MCP UI test::${String(error.message ?? error).replace(/\s+/g, ' ').slice(0, 900)}`);
+	throw error;
 } finally {
 	await browser.close();
 }
