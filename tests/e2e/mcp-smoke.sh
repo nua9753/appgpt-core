@@ -4,7 +4,7 @@ set -euo pipefail
 site=$1
 url=$2/wp-json/appgpt/v1/mcp
 # The file-write health check makes a loopback request to this same server, so it needs more than one worker.
-PHP_CLI_SERVER_WORKERS=4 php -S "${2#http://}" -t "$site" "$site/index.php" > "$RUNNER_TEMP/appgpt-mcp-server.log" 2>&1 &
+PHP_CLI_SERVER_WORKERS=4 php -S "${2#http://}" -t "$site" "$(dirname "${BASH_SOURCE[0]}")/router.php" > "$RUNNER_TEMP/appgpt-mcp-server.log" 2>&1 &
 server_pid=$!
 mu_plugin="$site/wp-content/mu-plugins/appgpt-smoke.php"
 theme_dir="$site/wp-content/themes/appgpt-mag"
