@@ -255,12 +255,14 @@ final class McpIntegrationTest extends TestCase {
 		try {
 			$report = $tool( 'perf_audit', array( 'url' => $origin ) )->get_data()['result']['structuredContent'];
 			self::assertSame( strlen( $html ), $report->page['html_bytes'] );
+			$assets = array_column( $report->page['assets'], 'bytes', 'handle' );
+			ksort( $assets );
 			self::assertSame(
 				array(
 					'dashicons' => wp_filesize( ABSPATH . $css ),
 					'remote'    => null,
 				),
-				array_column( $report->page['assets'], 'bytes', 'handle' )
+				$assets
 			);
 		} finally {
 			remove_filter( 'pre_http_request', $fixture, 10 );
