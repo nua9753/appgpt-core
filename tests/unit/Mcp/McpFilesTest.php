@@ -5,7 +5,6 @@
  */
 
 use AppGPT\Core\Mcp\Safety\AuditLog;
-use AppGPT\Core\Mcp\Module;
 use AppGPT\Core\Mcp\Safety\Backups;
 use AppGPT\Core\Mcp\Safety\Confirmations;
 use AppGPT\Core\Mcp\Safety\FileLint;
@@ -137,7 +136,7 @@ final class McpFilesTest extends TestCase {
 	private function loopback( int $home ): Closure {
 		return static fn ( mixed $pre, array $args, string $url ): array => array(
 			'response' => array(
-				'code'    => str_starts_with( $url, Module::url() ) ? 405 : $home,
+				'code'    => str_contains( rawurldecode( $url ), '/appgpt/v1/mcp' ) ? 405 : $home,
 				'message' => 'Fixture',
 			),
 			'headers'  => array(),
