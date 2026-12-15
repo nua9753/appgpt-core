@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.10.0]
+
+- Add scoped file inspection, redacted log tails, and opt-in file edits with encrypted backups, syntax checks, atomic writes, and automatic rollback.
+- File reads mask only certain secrets (secret `define()` values, long strings assigned to key, token, password or salt names, private keys, known token formats) and report `redacted` and `redacted_lines`. Replacing a masked file with its full text is refused with `redacted_file`; edit it with `old_string` and `new_string`, which are also refused when they contain masked text.
+- `file_write` can create `wp-content/mu-plugins/appgpt-*.php` and new files with an allowed extension in the `appgpt-mag` theme. A new file that fails the health check is moved into the backup folder, not deleted.
+- Backups are made only after the syntax check passes, so rejected edits leave none behind.
+- `file_write` reports `file_edit_disabled` when `DISALLOW_FILE_EDIT` or `DISALLOW_FILE_MODS` blocks edits; the «تست سلامت» button now shows file-edit and loopback status.
+- Redirect hits are counted without a persistent object cache or APCu by buffering them in a transient and saving them at most every five minutes; `redirects_list` returns `counter_backend`.
+- Document the backup encryption salt and the loopback health check requirement.
+
+## [1.9.0]
+
+- Add managed redirects, canonical slash handling, cache controls, comment moderation, image optimization, and confirmed bulk replacements.
+- Add scoped WordPress maintenance tools and encrypted credentials for optional Cloudflare cache purge.
+
+## [1.8.1]
+
+- Keep supported editorial markup intact during targeted edits, enable requested offline access by default, and trim audit history in batches.
+
 ## [1.8.0]
 
 - Connect Claude or another MCP client from the «اتصال Claude (MCP)» tab with OAuth or a scoped API key.

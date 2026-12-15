@@ -7,6 +7,7 @@
 namespace AppGPT\Core\Mcp\Tools;
 
 use AppGPT\Core\Mcp\Safety\AuditLog;
+use AppGPT\Core\Mcp\Safety\PathPolicy;
 use AppGPT\Core\Mcp\Safety\RateLimiter;
 use WP_Error;
 
@@ -76,6 +77,9 @@ final class Registry {
 		ksort( $tools );
 		$list = array();
 		foreach ( $tools as $name => $tool ) {
+			if ( 'code_admin' === $tool['scope'] && ! PathPolicy::enabled() ) {
+				continue;
+			}
 			$allowed = in_array( $tool['scope'], $identity['scopes'], true ) || ( 'managed_page_action' === $name && in_array( 'publish', $identity['scopes'], true ) );
 			if ( $allowed && ( ! $tool['write'] || ! get_option( 'appgpt_mcp_read_only' ) ) ) {
 				$list[] = $tool['definition'];

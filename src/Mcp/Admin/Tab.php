@@ -7,12 +7,15 @@
 namespace AppGPT\Core\Mcp\Admin;
 
 use AppGPT\Core\Mcp\Auth\ApiKeys;
+use AppGPT\Core\Mcp\Auth\Guard;
 use AppGPT\Core\Mcp\Auth\Scopes;
 use AppGPT\Core\Mcp\Http\WellKnown;
 use AppGPT\Core\Mcp\Module;
 use AppGPT\Core\Mcp\Safety\AuditLog;
+use AppGPT\Core\Mcp\Safety\PathPolicy;
 use AppGPT\Core\Mcp\Safety\Store;
 use AppGPT\Core\Mcp\Tools\SiteTools;
+use AppGPT\Core\Mcp\Tools\Cloudflare;
 
 final class Tab {
 	public static function selected(): bool {
@@ -46,6 +49,11 @@ final class Tab {
 		return is_array( $lines ) ? array_values( array_unique( array_map( 'trim', $lines ) ) ) : array();
 	}
 
+	/** True when WordPress itself forbids editing theme and plugin files. */
+	private static function file_edit_blocked(): bool {
+		return ( defined( 'DISALLOW_FILE_EDIT' ) && DISALLOW_FILE_EDIT ) || ( defined( 'DISALLOW_FILE_MODS' ) && DISALLOW_FILE_MODS );
+	}
+
 	/** @return array<string, string> */
 	private function health(): array {
 		$probe = 'appgpt_probe_' . Store::token();
@@ -71,11 +79,24 @@ final class Tab {
 			)
 		);
 		$doc   = json_decode( wp_remote_retrieve_body( $meta ), true );
+		$home  = wp_safe_remote_get(
+			home_url( '/' ),
+			array(
+				'timeout'             => 3,
+				'redirection'         => 0,
+				'limit_response_size' => 4096,
+			)
+		);
+		$code  = (int) wp_remote_retrieve_response_code( $home );
 		return array(
 			'REST'          => 401 === wp_remote_retrieve_response_code( $reply ) ? 'در دسترس' : 'در دسترس نیست',
 			'Authorization' => 'received' === wp_remote_retrieve_header( $reply, 'x-appgpt-mcp-probe' ) ? 'دریافت شد' : 'دریافت نشد',
 			'Well-known'    => 200 === wp_remote_retrieve_response_code( $meta ) && isset( $doc['issuer'] ) ? 'در دسترس' : 'در دسترس نیست',
 			'PHP'           => PHP_VERSION,
+			'PHP lint'      => function_exists( 'proc_open' ) ? 'در دسترس' : 'در دسترس نیست',
+			'Loopback'      => $code > 0 && $code < 500 ? 'در دسترس' : 'در دسترس نیست',
+			'File edit'     => self::file_edit_blocked() ? 'غیرفعال' : 'مجاز',
+			'Backup disk'   => size_format( (int) disk_free_space( WP_CONTENT_DIR ) ),
 		);
 	}
 
@@ -89,6 +110,15 @@ final class Tab {
 		switch ( $action ) {
 			case 'save':
 				$before = Module::enabled();
+				if ( ! Cloudflare::configure( $this->input( 'cloudflare_zone' ), $this->input( 'cloudflare_token' ), '1' === $this->input( 'cloudflare_clear' ) ) ) {
+					return array( 'notice' => 'شناسه یا توکن Cloudflare ذخیره نشد.' );
+				}
+				update_option( 'appgpt_mcp_auto_purge', '1' === $this->input( 'auto_purge' ), false );
+				update_option( 'appgpt_mcp_trailing_slash', '1' === $this->input( 'trailing_slash' ), false );
+				update_option( 'appgpt_mcp_code_admin', '1' === $this->input( 'code_admin' ), false );
+				update_option( 'appgpt_mcp_allow_without_lint', '1' === $this->input( 'allow_without_lint' ), false );
+				$roots = array_values( array_filter( $this->lines( 'write_roots' ), static fn ( string $root ): bool => (bool) preg_match( '~^[a-z0-9._/-]+$~D', $root ) ) );
+				update_option( 'appgpt_mcp_write_roots', $roots, false );
 				update_option( 'appgpt_mcp_enabled', '1' === $this->input( 'enabled' ), false );
 				update_option( 'appgpt_mcp_read_only', '1' === $this->input( 'read_only' ), false );
 				update_option( 'appgpt_mcp_guidelines', $this->area( 'guidelines' ), false );
@@ -126,14 +156,7 @@ final class Tab {
 				}
 
 			case 'kill':
-				foreach ( array( 'codes', 'grants', 'keys', 'confirmations' ) as $bucket ) {
-					Store::change(
-						$bucket,
-						static function ( array &$rows ): void {
-							$rows = array();
-						}
-					);
-				}
+				Guard::revoke_all();
 				return array( 'notice' => 'همهٔ اتصال‌ها و کلیدها باطل شدند.' );
 
 			case 'revoke':
@@ -195,6 +218,12 @@ final class Tab {
 						<li><bdi><?php echo esc_html( $name ); ?></bdi> — <?php echo esc_html( $value ); ?></li>
 					<?php endforeach; ?>
 					</ul>
+					<?php if ( 'غیرفعال' === $result['health']['File edit'] ) : ?>
+						<p>ویرایش فایل با DISALLOW_FILE_EDIT یا DISALLOW_FILE_MODS بسته شده است؛ ابزار file_write خطای file_edit_disabled می‌دهد. برای ویرایش، آن ثابت را از wp-config.php بردارید.</p>
+					<?php endif; ?>
+					<?php if ( 'در دسترس نیست' === $result['health']['Loopback'] ) : ?>
+						<p>سرور به نشانی خودش درخواست نمی‌فرستد؛ تا این مسیر باز نشود، هر ویرایش فایل خودکار برگردانده می‌شود.</p>
+					<?php endif; ?>
 					<?php if ( 'دریافت نشد' === $result['health']['Authorization'] ) : ?>
 						<p>در Apache انتقال هدر را بررسی کنید.</p>
 						<code dir="ltr">SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1</code>
@@ -209,6 +238,14 @@ final class Tab {
 					<?php foreach ( $config as $key => $label ) : ?>
 						<p><label><input type="checkbox" name="<?php echo esc_attr( $key ); ?>" value="1" <?php checked( (bool) get_option( 'appgpt_mcp_' . $key ) ); ?>> <?php echo esc_html( $label ); ?></label></p>
 					<?php endforeach; ?>
+					<p><label><input type="checkbox" name="auto_purge" value="1" <?php checked( (bool) get_option( 'appgpt_mcp_auto_purge', true ) ); ?>> پاک‌سازی کش هنگام انتشار</label></p>
+					<p><label><input type="checkbox" name="trailing_slash" value="1" <?php checked( (bool) get_option( 'appgpt_mcp_trailing_slash' ) ); ?>> یکسان‌سازی اسلش انتهایی بر اساس پیوند وردپرس</label></p>
+					<p><label>شناسهٔ Cloudflare Zone <input name="cloudflare_zone" dir="ltr" value="<?php echo esc_attr( (string) ( ( (array) get_option( 'appgpt_mcp_cloudflare', array() ) )['zone'] ?? '' ) ); ?>"></label></p>
+					<p><label>توکن Cache Purge <input name="cloudflare_token" type="password" dir="ltr" autocomplete="new-password"></label></p>
+					<p><label><input type="checkbox" name="cloudflare_clear" value="1"> حذف تنظیم Cloudflare</label></p>
+					<p><label><input type="checkbox" name="code_admin" value="1" <?php checked( PathPolicy::enabled() ); ?>> اجازهٔ ویرایش فایل برای اتصال دارای مجوز code_admin</label></p>
+					<p><label><input type="checkbox" name="allow_without_lint" value="1" <?php checked( (bool) get_option( 'appgpt_mcp_allow_without_lint' ) ); ?>> اجازهٔ بررسی درون PHP هنگام در دسترس نبودن PHP CLI</label></p>
+					<p><label>مسیرهای مجاز نوشتن، هر مسیر در یک خط<textarea class="large-text" name="write_roots" dir="ltr" rows="3"><?php echo esc_textarea( implode( "\n", (array) get_option( 'appgpt_mcp_write_roots', PathPolicy::WRITE_ROOTS ) ) ); ?></textarea></label></p>
 					<p><label>سقف بارگذاری (مگابایت) <input type="number" min="1" max="10" name="upload_mb" value="<?php echo esc_attr( (string) get_option( 'appgpt_mcp_upload_mb', 10 ) ); ?>"></label></p>
 					<p><label>میزبان‌های بارگذاری، هر میزبان در یک خط<textarea class="large-text" rows="3" dir="ltr" name="media_hosts"><?php echo esc_textarea( implode( "\n", (array) get_option( 'appgpt_mcp_media_hosts', array() ) ) ); ?></textarea></label></p>
 					<p><label>نشانی‌های بازگشت HTTPS اضافی<textarea class="large-text" rows="3" dir="ltr" name="redirect_uris"><?php echo esc_textarea( implode( "\n", (array) get_option( 'appgpt_mcp_redirect_uris', array() ) ) ); ?></textarea></label></p>

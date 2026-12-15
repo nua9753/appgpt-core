@@ -5,6 +5,7 @@
  */
 
 use AppGPT\Core\Mcp\Auth\ApiKeys;
+use AppGPT\Core\Mcp\Auth\Guard;
 use AppGPT\Core\Mcp\Auth\OAuthServer;
 use AppGPT\Core\Mcp\Module;
 use AppGPT\Core\Mcp\Safety\AuditLog;
@@ -81,7 +82,7 @@ final class McpIntegrationTest extends TestCase {
 		self::assertStringContainsString( 'resource_metadata=', $challenge->get_headers()['WWW-Authenticate'] );
 		$keys = new ApiKeys();
 		$read = $keys->create( 'read-only test', $this->admin, array( 'read' ) );
-		$key  = $keys->create( 'editorial test', $this->admin, array( 'read', 'content', 'publish', 'media' ) );
+		$key  = $keys->create( 'editorial test', $this->admin, array( 'read', 'content', 'publish', 'media', 'seo', 'site_admin' ) );
 
 		$init = $this->call(
 			$rpc + array(
@@ -144,6 +145,130 @@ final class McpIntegrationTest extends TestCase {
 		self::assertTrue( $changed->applied );
 		self::assertSame( $created->id, wp_is_post_revision( $changed->revision_id ) );
 		self::assertSame( 'invalid_confirmation', $this->call( $edit, $key )->get_data()['result']['structuredContent']->error['code'] );
+		$tool = function ( string $name, array $arguments ) use ( $rpc, $key ): WP_REST_Response {
+			return $this->call(
+				$rpc + array(
+					'method' => 'tools/call',
+					'params' => array(
+						'name'      => $name,
+						'arguments' => $arguments,
+					),
+				),
+				$key
+			);
+		};
+		foreach ( array( 'blog', 'news' ) as $managed ) {
+			$denied = $tool(
+				'managed_page_action',
+				array(
+					'key'    => $managed,
+					'action' => 'activate',
+					'reason' => 'Test managed exclusion',
+				)
+			);
+			self::assertSame( 'forbidden_page', $denied->get_data()['result']['structuredContent']->error['code'] );
+		}
+		wp_update_post(
+			array(
+				'ID'          => $created->id,
+				'post_status' => 'draft',
+			)
+		);
+		$seo = $tool(
+			'seo_update',
+			array(
+				'id'     => $created->id,
+				'seo'    => array( 'title' => 'MCP test metadata' ),
+				'reason' => 'Test SEO persistence',
+			)
+		);
+		self::assertTrue( $seo->get_data()['result']['structuredContent']->applied );
+		self::assertSame( 'MCP test metadata', Provider::active()->read( $created->id )['title'] );
+		$fake = $tool(
+			'media_upload',
+			array(
+				'filename'    => 'test.jpg',
+				'data_base64' => 'bm90IGFuIGltYWdl',
+				'alt'         => 'تصویر آزمایشی',
+				'reason'      => 'Test MIME rejection',
+			)
+		);
+		self::assertSame( 'invalid_mime', $fake->get_data()['result']['structuredContent']->error['code'] );
+
+		$bucket = 'appgpt_mcp_' . hash( 'sha256', hash( 'sha256', $key ) . ':read' );
+		set_transient( $bucket, 120, 60 );
+		$limited = $tool( 'ping', array( 'unused' => true ) );
+		self::assertSame( 429, $limited->get_status() );
+		self::assertGreaterThan( 0, (int) $limited->get_headers()['Retry-After'] );
+		delete_transient( $bucket );
+		delete_transient( 'appgpt_mcp_' . hash( 'sha256', hash( 'sha256', $key ) . ':confirm' ) );
+		$redirect = array(
+			'source'      => '/mcp-integration-source',
+			'destination' => '/mcp-integration-target',
+			'reason'      => 'Integration redirect',
+		);
+		$preview  = $tool( 'redirect_add', $redirect )->get_data()['result']['structuredContent'];
+		self::assertTrue( $preview->needs_confirmation );
+		self::assertTrue( $tool( 'redirect_add', $redirect + array( 'confirm' => $preview->confirm ) )->get_data()['result']['structuredContent']->applied );
+		$loop = $tool(
+			'redirect_add',
+			array(
+				'source'      => $redirect['destination'],
+				'destination' => $redirect['source'],
+				'reason'      => 'Check redirect cycle',
+			)
+		);
+		self::assertSame( 'redirect_loop', $loop->get_data()['result']['structuredContent']->error['code'] );
+		delete_option( 'appgpt_redirects' );
+
+		$replace = array(
+			'old_string' => 'Draft content.',
+			'new_string' => 'Replacement content.',
+			'post_type'  => 'page',
+			'reason'     => 'Replace fixture text',
+		);
+		$preview = $tool( 'search_replace_apply', $replace )->get_data()['result']['structuredContent'];
+		self::assertTrue( $preview->needs_confirmation );
+		$changed = $tool( 'search_replace_apply', $replace + array( 'confirm' => $preview->confirm ) )->get_data()['result']['structuredContent'];
+		self::assertContains( $created->id, $changed->changed );
+		self::assertStringContainsString( 'Replacement content.', get_post( $created->id )->post_content );
+
+		wp_update_post(
+			array(
+				'ID'          => $created->id,
+				'post_status' => 'publish',
+			)
+		);
+		$origin = get_permalink( $created->id );
+		$css    = 'wp-includes/css/dashicons.min.css';
+		// phpcs:disable WordPress.WP.EnqueuedResources -- Markup returned by the mock HTTP server.
+		$html = '<link rel="stylesheet" id="dashicons-css" href="' . esc_url( site_url( $css ) ) . '?ver=1">'
+			. '<script id="remote-js" src="https://example.invalid/app.js"></script>';
+		// phpcs:enable WordPress.WP.EnqueuedResources
+		$fixture = static function ( $preempt, $request, $url ) use ( $origin, $html ) {
+			return $origin === $url ? array(
+				'body'     => $html,
+				'response' => array( 'code' => 200 ),
+			) : $preempt;
+		};
+		add_filter( 'pre_http_request', $fixture, 10, 3 );
+		try {
+			$report = $tool( 'perf_audit', array( 'url' => $origin ) )->get_data()['result']['structuredContent'];
+			self::assertSame( strlen( $html ), $report->page['html_bytes'] );
+			$assets = array_column( $report->page['assets'], 'bytes', 'handle' );
+			ksort( $assets );
+			self::assertSame(
+				array(
+					'dashicons' => wp_filesize( ABSPATH . $css ),
+					'remote'    => null,
+				),
+				$assets
+			);
+		} finally {
+			remove_filter( 'pre_http_request', $fixture, 10 );
+		}
+		Guard::revoke_all();
+		self::assertSame( 401, $this->call( $rpc + array( 'method' => 'ping' ), $key )->get_status() );
 		wp_delete_post( $created->id, true );
 	}
 

@@ -10,6 +10,17 @@ use AppGPT\Core\Mcp\Safety\Store;
 use WP_REST_Request;
 
 final class Guard {
+	public static function revoke_all(): void {
+		foreach ( array( 'codes', 'grants', ApiKeys::OPTION, 'confirmations' ) as $bucket ) {
+			Store::change(
+				$bucket,
+				static function ( array &$rows ): void {
+					$rows = array();
+				}
+			);
+		}
+	}
+
 	/** @return array<string, mixed>|null */
 	public function authenticate( WP_REST_Request $request ): ?array {
 		$header = (string) $request->get_header( 'authorization' );

@@ -323,7 +323,7 @@ final class OAuthServer {
 				<input type="hidden" name="consent_nonce" value="<?php echo esc_attr( wp_create_nonce( $nonce ) ); ?>">
 				<fieldset><legend>مجوزهای اتصال</legend>
 					<?php foreach ( $scopes as $scope ) : ?>
-						<?php $default = in_array( $scope, Scopes::DEFAULTS, true ); ?>
+						<?php $default = 'offline_access' === $scope || in_array( $scope, Scopes::DEFAULTS, true ); ?>
 						<p><label><input type="checkbox" name="approved[]" value="<?php echo esc_attr( $scope ); ?>" <?php checked( $default ); ?>>
 							<bdi><?php echo esc_html( $scope ); ?></bdi>
 							<?php

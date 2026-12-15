@@ -17,7 +17,13 @@ final class McpSafetyTest extends TestCase {
 			}
 			++$seen;
 			$text = (string) file_get_contents( $file->getPathname() );
-			self::assertDoesNotMatchRegularExpression( '/\b(?:eval|exec|shell_exec|system|passthru|proc_open|popen|unlink)\s*\(/i', $text, $file->getFilename() );
+			self::assertDoesNotMatchRegularExpression( '/\b(?:eval|exec|shell_exec|system|passthru|popen|unlink)\s*\(/i', $text, $file->getFilename() );
+			if ( 'FileLint.php' === $file->getFilename() ) {
+				self::assertSame( 1, preg_match_all( '/\bproc_open\s*\(/', $text ) );
+				self::assertStringContainsString( "array( \$binary, '-n', '-l', \$path )", $text );
+			} else {
+				self::assertDoesNotMatchRegularExpression( '/\bproc_open\s*\(/', $text, $file->getFilename() );
+			}
 			self::assertDoesNotMatchRegularExpression( '/\bwp_delete_(?:post|attachment)\s*\([^;]*,\s*true\s*\)/i', $text, $file->getFilename() );
 		}
 		self::assertGreaterThan( 0, $seen );

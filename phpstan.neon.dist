@@ -14,3 +14,4 @@ parameters:
 		- EMPTY_TRASH_DAYS
 		- MEDIA_TRASH
 		- WP_DEBUG
+		- WP_CONTENT_DIR

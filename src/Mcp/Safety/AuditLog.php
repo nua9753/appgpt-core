@@ -92,17 +92,32 @@ final class AuditLog {
 	}
 
 	public function cleanup(): void {
-		$base = array(
+		$base     = array(
 			'post_type'      => self::TYPE,
 			'post_status'    => 'private',
 			'fields'         => 'ids',
 			'posts_per_page' => 100,
 		);
-		$ids  = get_posts( $base + array( 'date_query' => array( array( 'before' => '90 days ago' ) ) ) );
-		$ids  = array_merge( $ids, get_posts( $base + array( 'offset' => 20000 ) ) );
-		foreach ( array_unique( $ids ) as $id ) {
-			// Retention applies exclusively to internal audit records.
-			wp_delete_post( (int) $id );
+		$policies = array(
+			array( 'date_query' => array( array( 'before' => '90 days ago' ) ) ),
+			array( 'offset' => 20000 ),
+		);
+		foreach ( $policies as $policy ) {
+			do {
+				$ids     = get_posts(
+					$base + $policy + array(
+						'orderby' => array(
+							'date' => 'DESC',
+							'ID'   => 'DESC',
+						),
+					)
+				);
+				$removed = 0;
+				foreach ( $ids as $id ) {
+					// Retention applies exclusively to internal audit records.
+					$removed += wp_delete_post( (int) $id ) ? 1 : 0;
+				}
+			} while ( $removed );
 		}
 	}
 }

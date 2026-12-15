@@ -522,16 +522,23 @@ final class ContentTools {
 			if ( ! $count || ( 1 !== $count && empty( $args['replace_all'] ) ) ) {
 				return new WP_Error( 'match_count', 'متن باید دقیقاً یک‌بار پیدا شود یا replace_all فعال باشد.' );
 			}
-			$patch = array( 'post_content' => $this->html( str_replace( $old, $args['new_string'], $post->post_content ), 'blocks' ) );
+			$patch = array( 'post_content' => str_replace( $old, $args['new_string'], $post->post_content ) );
 		} elseif ( 'content_blocks_update' === $tool ) {
 			$blocks = array_values( parse_blocks( $post->post_content ) );
 			$path   = $this->path( $args['path'] );
-			$new    = parse_blocks( $this->html( $args['content'], 'blocks' ) );
+			$new    = parse_blocks( $args['content'] );
 			if ( ! $path || 1 !== count( $new ) || ! $this->replace_block( $blocks, $path, $new[0] ) ) {
 				return new WP_Error( 'invalid_block', 'مسیر بلوک یا بلوک جایگزین معتبر نیست.' );
 			}
 			$patch = array( 'post_content' => serialize_blocks( $blocks ) );
-		} elseif ( 'content_publish' === $tool ) {
+		}
+		if ( in_array( $tool, array( 'content_str_replace', 'content_blocks_update' ), true ) ) {
+			$valid = Content::validate_markup_edit( $post->post_content, $patch['post_content'] );
+			if ( is_wp_error( $valid ) ) {
+				return $valid;
+			}
+		}
+		if ( 'content_publish' === $tool ) {
 			$checks = Content::publish_checks( $post, $this->seo );
 			if ( $checks['blocking'] ) {
 				return new WP_Error( 'prepublish_failed', implode( ' ', $checks['blocking'] ) );
