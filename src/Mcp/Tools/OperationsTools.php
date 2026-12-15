@@ -165,8 +165,8 @@ final class OperationsTools {
 			if ( ! $id || 'publish' !== get_post_status( $id ) ) {
 				return new WP_Error( 'invalid_url', 'نشانی یک نوشتهٔ منتشرشده روی همین سایت لازم است.' );
 			}
-			$url   = (string) get_permalink( $id );
-			$reply = wp_safe_remote_get(
+			$url             = (string) get_permalink( $id );
+			$reply           = wp_safe_remote_get(
 				$url,
 				array(
 					'redirection'         => 0,
@@ -174,16 +174,66 @@ final class OperationsTools {
 					'limit_response_size' => 524288,
 				)
 			);
-			$html  = wp_remote_retrieve_body( $reply );
-			preg_match_all( '~\bid=["\x27]([a-z0-9_-]+)-(?:css|js)["\x27]~i', $html, $assets );
+			$html            = wp_remote_retrieve_body( $reply );
+			$assets          = $this->page_assets( $html, $url );
 			$details['page'] = array(
 				'url'        => $url,
 				'status'     => wp_remote_retrieve_response_code( $reply ),
 				'html_bytes' => strlen( $html ),
-				'handles'    => array_values( array_unique( $assets[1] ) ),
+				'handles'    => array_values( array_unique( array_column( $assets, 'handle' ) ) ),
+				'assets'     => $assets,
 			);
 		}
 		return $details;
+	}
+
+	/** @return list<array{handle:string,bytes:?int}> */
+	private function page_assets( string $html, string $url ): array {
+		if ( '' === $html || ! class_exists( \DOMDocument::class ) ) {
+			return array();
+		}
+		$document = new \DOMDocument();
+		$document->loadHTML( '<meta charset="UTF-8">' . $html, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING );
+		$assets = array();
+		foreach ( array(
+			'script' => 'src',
+			'link'   => 'href',
+		) as $tag => $attribute ) {
+			foreach ( $document->getElementsByTagName( $tag ) as $element ) {
+				if ( 'link' === $tag && 'stylesheet' !== strtolower( $element->getAttribute( 'rel' ) ) ) {
+					continue;
+				}
+				$source = $element->getAttribute( $attribute );
+				if ( '' === $source || ! preg_match( '/^(.+)-(?:css|js)$/D', $element->getAttribute( 'id' ), $matches ) ) {
+					continue;
+				}
+				$assets[] = array(
+					'handle' => $matches[1],
+					'bytes'  => $this->asset_size( $source, $url ),
+				);
+			}
+		}
+		return $assets;
+	}
+
+	private function asset_size( string $source, string $page ): ?int {
+		$url   = \WP_Http::make_absolute_url( $source, $page );
+		$asset = wp_parse_url( $url );
+		$site  = wp_parse_url( site_url() );
+		if ( ! $asset || ! $site || isset( $asset['user'] ) || isset( $asset['pass'] ) ||
+			( $asset['scheme'] ?? '' ) !== ( $site['scheme'] ?? '' ) ||
+			strtolower( $asset['host'] ?? '' ) !== strtolower( $site['host'] ?? '' ) ||
+			( $asset['port'] ?? null ) !== ( $site['port'] ?? null ) ) {
+			return null;
+		}
+		$path   = rawurldecode( $asset['path'] ?? '' );
+		$prefix = trailingslashit( $site['path'] ?? '' );
+		if ( ! str_starts_with( $path, $prefix ) || ! preg_match( '~\.(?:css|js|mjs)$~iD', $path ) || preg_match( '~[\\\\\x00-\x1f]|(?:^|/)\.{1,2}(?:/|$)~', $path ) ) {
+			return null;
+		}
+		$file = realpath( ABSPATH . substr( $path, strlen( $prefix ) ) );
+		$root = trailingslashit( wp_normalize_path( (string) realpath( ABSPATH ) ) );
+		return $file && str_starts_with( wp_normalize_path( $file ), $root ) && is_file( $file ) ? wp_filesize( $file ) : null;
 	}
 
 	private function expired_transients(): int {

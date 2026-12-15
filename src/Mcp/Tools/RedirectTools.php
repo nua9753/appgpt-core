@@ -12,6 +12,7 @@ use WP_Error;
 
 final class RedirectTools {
 	public const OPTION = 'appgpt_redirects';
+	private const CACHE = 'appgpt_mcp_redirect_hits';
 
 	public function __construct( private Confirmations $confirmations ) {}
 
@@ -38,6 +39,7 @@ final class RedirectTools {
 		$registry->add( 'redirects_import_preview', 'پیش‌نمایش ورود تغییر مسیر', 'read', fn ( array $args ) => $this->import( $args, array(), false ), $csv, array( 'csv' ) );
 		$registry->add( 'redirects_import', 'ورود تغییر مسیر', 'seo', fn ( array $args, array $identity ) => $this->import( $args, $identity, true ), $csv, array( 'csv' ), true, true );
 		add_action( 'template_redirect', array( $this, 'redirect' ), 1 );
+		add_action( \AppGPT\Core\Mcp\Module::CRON, array( $this, 'flush_activity' ) );
 	}
 
 	private function path( string $value ): string {
@@ -157,8 +159,9 @@ final class RedirectTools {
 	public function listing( array $args ): array {
 		$offset = max( 0, (int) ( $args['cursor'] ?? 0 ) );
 		$items  = array_slice( array_values( $this->rules() ), $offset, 50 );
+		$saved  = Store::read( 'redirect_activity' );
 		foreach ( $items as &$rule ) {
-			$rule['activity'] = get_transient( $this->counter( $rule['source'] ) );
+			$rule['activity'] = $this->activity( $rule['source'], $saved[ $rule['source'] ] ?? array() );
 		}
 		return array(
 			'items'       => $items,
@@ -283,7 +286,63 @@ final class RedirectTools {
 	}
 
 	private function counter( string $source ): string {
-		return 'appgpt_mcp_hit_' . md5( $source );
+		return md5( home_url() . "\0" . $source );
+	}
+
+	private function record_hit( string $source ): void {
+		$key = $this->counter( $source );
+		if ( wp_using_ext_object_cache() ) {
+			wp_cache_add( $key, 0, self::CACHE );
+			wp_cache_incr( $key, 1, self::CACHE );
+			wp_cache_set( $key . ':last', time(), self::CACHE );
+		} elseif ( function_exists( 'apcu_enabled' ) && apcu_enabled() ) {
+			$key = self::CACHE . ':' . $key;
+			apcu_add( $key, 0 );
+			apcu_inc( $key );
+			apcu_store( $key . ':last', time() );
+		}
+	}
+
+	/**
+	 * @param array<string, int|string> $saved Persisted counter checkpoint.
+	 * @return array{hits:int,last:?string,checkpoint:int}
+	 */
+	private function activity( string $source, array $saved ): array {
+		$key  = $this->counter( $source );
+		$hits = false;
+		$last = false;
+		if ( wp_using_ext_object_cache() ) {
+			$hits = wp_cache_get( $key, self::CACHE );
+			$last = wp_cache_get( $key . ':last', self::CACHE );
+		} elseif ( function_exists( 'apcu_enabled' ) && apcu_enabled() ) {
+			$key  = self::CACHE . ':' . $key;
+			$hits = apcu_fetch( $key );
+			$last = apcu_fetch( $key . ':last' );
+		}
+		$old = (int) ( $saved['checkpoint'] ?? 0 );
+		$now = false === $hits ? $old : (int) $hits;
+		return array(
+			'hits'       => (int) ( $saved['hits'] ?? 0 ) + ( $now >= $old ? $now - $old : $now ),
+			'last'       => $last ? gmdate( DATE_ATOM, (int) $last ) : ( isset( $saved['last'] ) ? (string) $saved['last'] : null ),
+			'checkpoint' => $now,
+		);
+	}
+
+	public function flush_activity(): void {
+		Store::change(
+			'redirect_activity',
+			function ( array &$saved ): void {
+				$rules = $this->rules();
+				$saved = array_intersect_key( $saved, $rules );
+				foreach ( array_keys( $rules ) as $source ) {
+					$previous = $saved[ $source ] ?? array();
+					$activity = $this->activity( $source, $previous );
+					if ( $activity['hits'] ) {
+						$saved[ $source ] = $activity;
+					}
+				}
+			}
+		);
 	}
 
 	public function redirect(): void {
@@ -298,16 +357,7 @@ final class RedirectTools {
 		if ( ! is_404() && ! $rule['force'] ) {
 			return;
 		}
-		$key      = $this->counter( $rule['source'] );
-		$activity = (array) get_transient( $key );
-		set_transient(
-			$key,
-			array(
-				'hits' => (int) ( $activity['hits'] ?? 0 ) + 1,
-				'last' => gmdate( DATE_ATOM ),
-			),
-			30 * DAY_IN_SECONDS
-		);
+		$this->record_hit( $rule['source'] );
 		if ( 410 === $rule['status'] ) {
 			status_header( 410 );
 			nocache_headers();
