@@ -12,6 +12,7 @@ use AppGPT\Core\Mcp\Auth\Scopes;
 use AppGPT\Core\Mcp\Http\WellKnown;
 use AppGPT\Core\Mcp\Module;
 use AppGPT\Core\Mcp\Safety\AuditLog;
+use AppGPT\Core\Mcp\Safety\PathPolicy;
 use AppGPT\Core\Mcp\Safety\Store;
 use AppGPT\Core\Mcp\Tools\SiteTools;
 use AppGPT\Core\Mcp\Tools\Cloudflare;
@@ -78,6 +79,8 @@ final class Tab {
 			'Authorization' => 'received' === wp_remote_retrieve_header( $reply, 'x-appgpt-mcp-probe' ) ? 'دریافت شد' : 'دریافت نشد',
 			'Well-known'    => 200 === wp_remote_retrieve_response_code( $meta ) && isset( $doc['issuer'] ) ? 'در دسترس' : 'در دسترس نیست',
 			'PHP'           => PHP_VERSION,
+			'PHP lint'      => function_exists( 'proc_open' ) ? 'در دسترس' : 'در دسترس نیست',
+			'Backup disk'   => size_format( (int) disk_free_space( WP_CONTENT_DIR ) ),
 		);
 	}
 
@@ -96,6 +99,9 @@ final class Tab {
 				}
 				update_option( 'appgpt_mcp_auto_purge', '1' === $this->input( 'auto_purge' ), false );
 				update_option( 'appgpt_mcp_trailing_slash', '1' === $this->input( 'trailing_slash' ), false );
+				update_option( 'appgpt_mcp_code_admin', '1' === $this->input( 'code_admin' ), false );
+				$roots = array_values( array_filter( $this->lines( 'write_roots' ), static fn ( string $root ): bool => (bool) preg_match( '~^[a-z0-9._/-]+$~D', $root ) ) );
+				update_option( 'appgpt_mcp_write_roots', $roots, false );
 				update_option( 'appgpt_mcp_enabled', '1' === $this->input( 'enabled' ), false );
 				update_option( 'appgpt_mcp_read_only', '1' === $this->input( 'read_only' ), false );
 				update_option( 'appgpt_mcp_guidelines', $this->area( 'guidelines' ), false );
@@ -214,6 +220,8 @@ final class Tab {
 					<p><label>شناسهٔ Cloudflare Zone <input name="cloudflare_zone" dir="ltr" value="<?php echo esc_attr( (string) ( ( (array) get_option( 'appgpt_mcp_cloudflare', array() ) )['zone'] ?? '' ) ); ?>"></label></p>
 					<p><label>توکن Cache Purge <input name="cloudflare_token" type="password" dir="ltr" autocomplete="new-password"></label></p>
 					<p><label><input type="checkbox" name="cloudflare_clear" value="1"> حذف تنظیم Cloudflare</label></p>
+					<p><label><input type="checkbox" name="code_admin" value="1" <?php checked( PathPolicy::enabled() ); ?>> اجازهٔ ویرایش فایل برای اتصال دارای مجوز code_admin</label></p>
+					<p><label>مسیرهای مجاز نوشتن، هر مسیر در یک خط<textarea class="large-text" name="write_roots" dir="ltr" rows="3"><?php echo esc_textarea( implode( "\n", (array) get_option( 'appgpt_mcp_write_roots', PathPolicy::WRITE_ROOTS ) ) ); ?></textarea></label></p>
 					<p><label>سقف بارگذاری (مگابایت) <input type="number" min="1" max="10" name="upload_mb" value="<?php echo esc_attr( (string) get_option( 'appgpt_mcp_upload_mb', 10 ) ); ?>"></label></p>
 					<p><label>میزبان‌های بارگذاری، هر میزبان در یک خط<textarea class="large-text" rows="3" dir="ltr" name="media_hosts"><?php echo esc_textarea( implode( "\n", (array) get_option( 'appgpt_mcp_media_hosts', array() ) ) ); ?></textarea></label></p>
 					<p><label>نشانی‌های بازگشت HTTPS اضافی<textarea class="large-text" rows="3" dir="ltr" name="redirect_uris"><?php echo esc_textarea( implode( "\n", (array) get_option( 'appgpt_mcp_redirect_uris', array() ) ) ); ?></textarea></label></p>

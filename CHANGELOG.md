@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.10.0]
+
+- Add scoped file inspection, redacted log tails, and opt-in file edits with encrypted backups, syntax checks, atomic writes, and automatic rollback.
+
 ## [1.9.0]
 
 - Add managed redirects, canonical slash handling, cache controls, comment moderation, image optimization, and confirmed bulk replacements.
