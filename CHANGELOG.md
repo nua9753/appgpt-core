@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.11.1]
+
+- «خرید بسته‌ی دلخواه» under the store buttons is now a full-width white button with the same width and corners as the store buttons, and the «اپ را نصب کنید یا بسته بخرید» band gets vertical padding and a centred column. CSS only, no rebuild needed.
+
 ## [1.11.0]
 
 - `/ai-image`, `/ai-logo`, `/photo-to-anime`, `/photo-enhancer`, `/animate-photo` and `/yalda` get a «قالب‌های آماده» section with real AppGPT template covers (each card opens `/chat?tpl=<id>`) and a dark «اپ را نصب کنید یا بسته بخرید» box: Bazaar, Myket and APK links from «اپ جی‌پی‌تی › برند» (an empty link shows «به‌زودی»), iPhone to `/download`, and a button to `/chat/pricing`. No prices.

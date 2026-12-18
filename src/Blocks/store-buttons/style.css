@@ -95,3 +95,35 @@ a.ag-store:focus-visible {
 		grid-template-columns: 1fr;
 	}
 }
+
+/* Buy button under the store buttons: same width, solid white. */
+.ag-stores + .ag-btn {
+	display: flex;
+	justify-content: center;
+	inline-size: 100%;
+	max-inline-size: 560px;
+	min-block-size: 56px;
+	margin-block-start: 12px;
+	border: 0;
+	border-radius: 16px;
+	background: #fff;
+	color: #0a0a0a;
+	font-weight: 800;
+	font-size: 16px;
+	text-decoration: none;
+	box-shadow: 0 8px 24px rgb(0 0 0 / 28%);
+	transition:
+		transform 0.2s ease-out,
+		box-shadow 0.2s ease-out;
+}
+
+.ag-stores + .ag-btn:hover {
+	opacity: 1;
+	transform: translateY(-2px);
+	box-shadow: 0 12px 28px rgb(0 0 0 / 36%);
+}
+
+.ag-stores + .ag-btn:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 3px;
+}

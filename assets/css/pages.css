@@ -227,6 +227,33 @@
 	background: #0a0a0a;
 }
 
+/* «اپ را نصب کنید» band: padding and a centred column. */
+#main #get-app.ag-section-dark {
+	padding-block: 56px;
+	text-align: center;
+}
+
+#main #get-app.ag-section-dark :is(.ag-stores, .ag-stores + .ag-btn) {
+	margin-inline: auto;
+}
+
+#main #get-app.ag-section-dark .ag-store {
+	text-align: start;
+}
+
+#main #get-app.ag-section-dark p {
+	max-inline-size: 56ch;
+	margin-inline: auto;
+	color: rgb(255 255 255 / 72%);
+}
+
+@media (max-width: 640px) {
+
+	#main #get-app.ag-section-dark {
+		padding-block: 40px;
+	}
+}
+
 /* The path sits on the dark hero, as part of it. */
 #main:has(.agi-hero) > .ag-crumb {
 	box-sizing: border-box;
