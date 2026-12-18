@@ -227,7 +227,7 @@
 	background: #0a0a0a;
 }
 
-/* The «اپ را نصب کنید یا بسته بخرید» band: real breathing room and a centred column. */
+/* «اپ را نصب کنید» band: padding and a centred column. */
 #main #get-app.ag-section-dark {
 	padding-block: 56px;
 	text-align: center;

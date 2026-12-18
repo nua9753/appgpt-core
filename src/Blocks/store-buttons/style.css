@@ -96,7 +96,7 @@ a.ag-store:focus-visible {
 	}
 }
 
-/* «خرید بسته‌ی دلخواه» right under the store buttons: same width and shape, solid white so it reads as the main action. */
+/* Buy button under the store buttons: same width, solid white. */
 .ag-stores + .ag-btn {
 	display: flex;
 	justify-content: center;
