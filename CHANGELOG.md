@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.11.0]
+
+- `/ai-image`, `/ai-logo`, `/photo-to-anime`, `/photo-enhancer`, `/animate-photo` and `/yalda` get a «قالب‌های آماده» section with real AppGPT template covers (each card opens `/chat?tpl=<id>`) and a dark «اپ را نصب کنید یا بسته بخرید» box: Bazaar, Myket and APK links from «اپ جی‌پی‌تی › برند» (an empty link shows «به‌زودی»), iPhone to `/download`, and a button to `/chat/pricing`. No prices.
+- `/yalda` now carries the two sections that were added by hand on the live site, so a later «بازسازی از قالب» keeps them. The other hand-made photo edits on `/yalda` (hero wall, ideas, before/after) are still manual, so do not rebuild `/yalda` now; rebuild the other five pages after updating.
+
 ## [1.10.0]
 
 - Add scoped file inspection, redacted log tails, and opt-in file edits with encrypted backups, syntax checks, atomic writes, and automatic rollback.
