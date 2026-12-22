@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.12.1]
+
+- Fixed the updater installing the repository source instead of the release zip when GitHub's latest release could not be read. That source has no updater and another main file, so WordPress switched the live plugin off after the 1.12.0 update. Now the updater waits for the release zip and never falls back to the source.
+- The release check retries while GitHub starts serving the new release. No template changes, no rebuild needed.
+
 ## [1.12.0]
 
 - Fixed pages that were half dark and half light: on a device set to dark mode the landing blocks turned dark while the site theme stayed light. Landings now follow only the site's own light/dark switch.

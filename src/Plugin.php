@@ -19,7 +19,7 @@ use AppGPT\Core\Settings\Settings;
 use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
 
 final class Plugin {
-	public const VERSION = '1.12.0';
+	public const VERSION = '1.12.1';
 
 	public function __construct( private string $file ) {}
 
@@ -42,6 +42,11 @@ final class Plugin {
 			$slug    = 'appgpt-site-pages' === basename( dirname( $this->file ) ) ? 'appgpt-site-pages' : 'appgpt-core';
 			$checker = PucFactory::buildUpdateChecker( 'https://github.com/nua9753/appgpt-core/', $this->file, $slug );
 			$checker->setBranch( 'main' );
+			// Without a readable release, the checker would install the repository source, which has another main file and no updater.
+			$checker->addFilter(
+				'vcs_update_detection_strategies',
+				static fn ( array $strategies ): array => array_intersect_key( $strategies, array( 'latest_release' => true ) )
+			);
 			$api = $checker->getVcsApi();
 			if ( method_exists( $api, 'enableReleaseAssets' ) ) {
 				$api->enableReleaseAssets( '/^' . $slug . '\.zip$/', $api::REQUIRE_RELEASE_ASSETS );
