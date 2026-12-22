@@ -1004,6 +1004,9 @@
 
 .appgpt-admin .appgpt-tile {
 	display: block;
+
+	/* A stretched button would centre its cover beside a longer title. */
+	align-self: start;
 	min-inline-size: 0;
 	padding: 0;
 	border: 0;
