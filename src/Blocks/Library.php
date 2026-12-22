@@ -120,7 +120,11 @@ final class Library {
 	public function head(): void {
 		if ( $this->managed() ) {
 			printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>', esc_url( $this->view->asset( 'assets/fonts/Vazirmatn.woff2' ) ) );
-			wp_print_inline_script_tag( "try{const t=localStorage.getItem('appgpt-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}" );
+			// A classic theme sets data-theme itself; a second source would mix light and dark on one page.
+			if ( ! wp_is_block_theme() ) {
+				return;
+			}
+			wp_print_inline_script_tag( "let t='';try{t=localStorage.getItem('appgpt-theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'" );
 		}
 	}
 

@@ -17,6 +17,7 @@
 	inline-size: 100%;
 	block-size: 100%;
 	object-fit: cover;
+	object-position: 50% 25%;
 }
 
 .agi-tile.is-flat {
@@ -227,7 +228,7 @@
 	white-space: nowrap;
 	text-overflow: ellipsis;
 	opacity: 0;
-	animation: agi-cap 16s ease infinite backwards;
+	animation: agi-cap 16s ease var(--agi-delay, 0s) infinite backwards;
 }
 
 .agi-demo-send {
@@ -269,7 +270,7 @@
 	position: absolute;
 	inset: 0;
 	opacity: 0;
-	animation: agi-fade 16s ease infinite backwards;
+	animation: agi-fade 16s ease var(--agi-delay, 0s) infinite backwards;
 }
 
 .agi-scene .agi-tile {
@@ -379,8 +380,8 @@
 }
 
 /* Effects: a blurred or aged "before" picture and a slow camera move. */
-.agi-tile.is-fx-blur svg {
-	filter: blur(2.4px) saturate(0.55) contrast(0.85);
+.agi-tile.is-fx-blur :is(svg, img) {
+	filter: blur(3px) saturate(0.55) contrast(0.85);
 	transform: scale(1.04);
 }
 
@@ -388,7 +389,7 @@
 	filter: sepia(0.75) contrast(0.85) brightness(0.95);
 }
 
-.agi-tile.is-fx-motion svg {
+.agi-tile.is-fx-motion :is(svg, img) {
 	transform-origin: 50% 60%;
 	animation: agi-kenburns 9s ease-in-out infinite alternate;
 }
@@ -445,11 +446,11 @@
 	}
 
 	.agi-cap {
-		animation: agi-cap 16s ease infinite backwards !important;
+		animation: agi-cap 16s ease var(--agi-delay, 0s) infinite backwards !important;
 	}
 
 	.agi-scene {
-		animation: agi-fade 16s ease infinite backwards !important;
+		animation: agi-fade 16s ease var(--agi-delay, 0s) infinite backwards !important;
 	}
 
 	.agi-demo-progress span {
@@ -464,7 +465,7 @@
 		animation: agi-line 7s ease-in-out infinite !important;
 	}
 
-	.agi-tile.is-fx-motion svg {
+	.agi-tile.is-fx-motion :is(svg, img) {
 		animation: agi-kenburns 9s ease-in-out infinite alternate !important;
 	}
 

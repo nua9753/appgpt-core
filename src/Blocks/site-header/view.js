@@ -2,11 +2,17 @@
 	'use strict';
 
 	for ( const choice of document.querySelectorAll( '[data-ag-theme]' ) ) {
-		choice.value = document.documentElement.dataset.theme || 'system';
+		let stored = null;
+		try {
+			stored = localStorage.getItem( 'appgpt-theme' );
+		} catch {
+			// Without storage the menu starts on the system setting.
+		}
+		choice.value = stored || 'system';
 		choice.addEventListener( 'change', () => {
 			const theme = choice.value;
 			if ( theme === 'system' ) {
-				delete document.documentElement.dataset.theme;
+				document.documentElement.dataset.theme = window.matchMedia( '(prefers-color-scheme: dark)' ).matches ? 'dark' : 'light';
 			} else {
 				document.documentElement.dataset.theme = theme;
 			}
