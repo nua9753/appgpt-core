@@ -867,7 +867,6 @@
 	padding-inline-start: 42px;
 	border: 1px solid var(--border);
 	border-radius: 14px;
-	background: var(--card);
 }
 
 .agr-checklist li::before {
@@ -1471,7 +1470,16 @@
 	margin-block-start: 0;
 }
 
+#main:has(.agh-app) .ag-table-wrap {
+	margin-block-end: var(--space-8);
+}
+
 @media (max-width: 767px) {
+
+	#main #get-app .ag-store-text strong {
+		font-size: 14px;
+		white-space: normal;
+	}
 
 	.appgpt-managed #main > .ag-cta {
 		inline-size: calc(100% - 2 * var(--space-4));
