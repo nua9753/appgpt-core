@@ -10,16 +10,18 @@ namespace AppGPT\Core;
 use AppGPT\Core\Admin\Screen;
 use AppGPT\Core\Blocks\Library;
 use AppGPT\Core\Blocks\View;
+use AppGPT\Core\Pages\Announcement;
 use AppGPT\Core\Pages\Manager;
 use AppGPT\Core\Pages\Layout;
 use AppGPT\Core\Pages\Catalog;
 use AppGPT\Core\Pages\Archive;
+use AppGPT\Core\Pages\Templates;
 use AppGPT\Core\Seo\Provider;
 use AppGPT\Core\Settings\Settings;
 use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
 
 final class Plugin {
-	public const VERSION = '1.13.0';
+	public const VERSION = '1.14.0';
 
 	public function __construct( private string $file ) {}
 
@@ -28,12 +30,15 @@ final class Plugin {
 		$seo      = Provider::active();
 		$pages    = new Manager( plugin_dir_path( $this->file ) . 'templates/pages', $seo, $settings );
 
+		$templates = new Templates( $pages );
+
 		$seo->register( $pages );
-		( new Screen( $this->file, $pages, $settings, $seo ) )->register();
+		( new Screen( $this->file, $pages, $settings, $seo, $templates ) )->register();
 		( new Mcp\Module( $pages, $seo, $settings, plugin_dir_path( $this->file ) ) )->register();
 		$view = new View( $this->file, $settings, $seo );
-		( new Library( $this->file, $pages, $view ) )->register();
+		( new Library( $this->file, $pages, $view, $templates ) )->register();
 		( new Layout( $pages, $view ) )->register();
+		( new Announcement( $pages, $view ) )->register();
 		( new Catalog( $view, $pages ) )->register();
 		( new Archive( $pages, $view ) )->register();
 

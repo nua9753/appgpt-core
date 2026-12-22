@@ -6,6 +6,7 @@
  */
 
 use AppGPT\Core\Blocks\View;
+use AppGPT\Core\Pages\Templates;
 
 return static function ( View $view ): string {
 	if ( ! $view->trend_active() ) {
@@ -30,8 +31,9 @@ return static function ( View $view ): string {
 		if ( '' === $parts[0] ) {
 			continue;
 		}
-		$prompt  = $parts[1] ?? '';
-		$items[] = array(
+		$prompt   = $parts[1] ?? '';
+		$template = '' === $prompt ? Templates::slug_from_cover( $parts[2] ?? '' ) : '';
+		$items[]  = array(
 			'label' => $parts[0],
 			'alt'   => $parts[0],
 			'image' => $parts[2] ?? '',
@@ -39,7 +41,7 @@ return static function ( View $view ): string {
 			'to'    => '' !== ( $parts[4] ?? '' ) ? $parts[4] : $bg,
 			'kind'  => '' !== ( $parts[5] ?? '' ) ? $parts[5] : $kind,
 			'ratio' => '4 / 5',
-			'href'  => '/chat?' . http_build_query(
+			'href'  => '' !== $template ? Templates::link( $template ) : '/chat?' . http_build_query(
 				array(
 					'mode' => 'image',
 					'q'    => '' !== $prompt ? $prompt : $parts[0],

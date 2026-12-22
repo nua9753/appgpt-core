@@ -8,6 +8,7 @@
 namespace AppGPT\Core\Blocks;
 
 use AppGPT\Core\Pages\Manager;
+use AppGPT\Core\Pages\Templates;
 use AppGPT\Core\Plugin;
 use WP_Block;
 use WP_Post;
@@ -34,7 +35,7 @@ final class Library {
 		'latest-posts'       => array( 'post-card' ),
 	);
 
-	public function __construct( private string $file, private Manager $pages, private View $view ) {}
+	public function __construct( private string $file, private Manager $pages, private View $view, private Templates $templates ) {}
 
 	public function register(): void {
 		( new TemplateParts() )->register();
@@ -85,6 +86,10 @@ final class Library {
 		$managed = $this->managed();
 		if ( ! isset( $this->blocks[ $name ] ) || ( ! $managed && ! ( wp_is_serving_rest_request() && current_user_can( 'edit_posts' ) ) ) ) {
 			return '';
+		}
+		$post = get_queried_object();
+		if ( 'art' === $name && $post instanceof WP_Post ) {
+			$attributes = $this->templates->apply( $post, $attributes );
 		}
 		$html = $this->view->part( $name, $attributes, $content );
 		if ( $managed && '' !== $html ) {

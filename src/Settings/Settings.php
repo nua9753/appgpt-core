@@ -10,7 +10,7 @@ namespace AppGPT\Core\Settings;
 use WP_Error;
 
 final class Settings {
-	public const GROUPS = array( 'pricing', 'brand', 'policy', 'trend' );
+	public const GROUPS = array( 'pricing', 'brand', 'policy', 'trend', 'announce' );
 
 	/**
 	 * Return the editable field definitions.
@@ -66,6 +66,9 @@ final class Settings {
 				return new WP_Error( 'appgpt_range', 'بازه‌ی مدت یا مجموع قیمت‌ها بیش از حد مجاز است.', array( 'status' => 400 ) );
 			}
 		}
+		if ( 'announce' === $group && '' !== $values['start'] && '' !== $values['end'] && $values['start'] > $values['end'] ) {
+			return new WP_Error( 'appgpt_range', 'تاریخ پایان باید بعد از شروع باشد.', array( 'status' => 400 ) );
+		}
 		$option = 'appgpt_core_' . $group;
 		if ( ! update_option( $option, $values, false ) && $values !== $this->get( $group ) ) {
 			return new WP_Error( 'appgpt_settings_write', 'ذخیره‌ی تنظیمات انجام نشد.', array( 'status' => 500 ) );
@@ -95,7 +98,7 @@ final class Settings {
 			return ( 'percent' === $type && $value > 100 ) || ( 'positive' === $type && 0 === $value ) ? null : $value;
 		}
 		if ( '' === $text ) {
-			return '';
+			return in_array( $type, array( 'tone', 'where' ), true ) ? null : '';
 		}
 		switch ( $type ) {
 			case 'url':
@@ -116,6 +119,12 @@ final class Settings {
 				return is_string( $color ) && '' !== $color ? strtolower( $color ) : null;
 			case 'art':
 				return in_array( $text, array( 'portrait', 'couple', 'yalda', 'product' ), true ) ? $text : null;
+			case 'link':
+				return $this->sanitize( $text, str_starts_with( $text, '/' ) ? 'path' : 'url' );
+			case 'tone':
+				return in_array( $text, array( 'ink', 'red', 'teal', 'yellow' ), true ) ? $text : null;
+			case 'where':
+				return in_array( $text, array( 'all', 'landings', 'blog' ), true ) ? $text : null;
 			case 'enamad':
 				return Enamad::sanitize( $text );
 			default:
@@ -235,6 +244,19 @@ final class Settings {
 					. "پرتره با انار و شمع | پرتره‌ی من با انار و شمع روشن، رنگ‌های گرم، نمای نزدیک |  | #fbe6c4 | #9c2a1c | portrait\n"
 					. 'عکس خانوادگی یلدا | عکس خانوادگی کنار سفره‌ی یلدا با دیوان حافظ، نور گرم |  | #f9dcb8 | #5c1020 | yalda',
 				),
+			);
+		}
+		if ( 'announce' === $group ) {
+			return array(
+				'enabled' => array( 'نمایش اعلان', 'switch', false ),
+				'text'    => array( 'متن اعلان', 'text', '' ),
+				'button'  => array( 'متن دکمه', 'text', '' ),
+				'href'    => array( 'لینک دکمه', 'link', '' ),
+				'tone'    => array( 'رنگ', 'tone', 'ink' ),
+				'start'   => array( 'شروع', 'date', '' ),
+				'end'     => array( 'پایان', 'date', '' ),
+				'timer'   => array( 'نمایش روزهای باقی‌مانده تا پایان', 'switch', false ),
+				'where'   => array( 'کجا نشان داده شود', 'where', 'all' ),
 			);
 		}
 		return array();
