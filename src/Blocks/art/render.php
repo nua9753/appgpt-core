@@ -39,6 +39,21 @@ return static function ( View $view, array $attributes ): string {
 				. '<circle cx="60" cy="106" r="15" fill="#fff" fill-opacity=".88"/><path d="M55.5 98v16l12.5-8z" fill="#111"/>'
 				. '<rect x="10" y="146" width="100" height="4" rx="2" fill="#fff" fill-opacity=".3"/><rect class="agi-play" x="10" y="146" width="44" height="4" rx="2" fill="#fff"/>',
 		);
+		$marks = array(
+			'cup'      => '<path d="M42 66h30v14a15 15 0 0 1-30 0zM72 69h5a6 6 0 0 1 0 12h-6M50 60v-6M57 60v-8M64 60v-6"/>',
+			'bag'      => '<path d="M43 66h34l3 32H40zM51 72v-9a9 9 0 0 1 18 0v9"/>',
+			'scissors' => '<circle cx="50" cy="93" r="6"/><circle cx="70" cy="93" r="6"/><path d="M53 88l17-32M67 88L50 56"/>',
+			'chip'     => '<rect x="47" y="63" width="26" height="26" rx="6"/><path d="M54 63v-7M66 63v-7M54 96v-7M66 96v-7M47 70h-7M47 82h-7M80 70h-7M80 82h-7M56 76l3 3 6-6"/>',
+			'pan'      => '<circle cx="54" cy="78" r="14"/><path d="M67 71l15-9M49 77a5 5 0 0 1 8-3"/>',
+			'dumbbell' => '<path d="M50 76h20M46 64v24M74 64v24M40 69v14M80 69v14"/>',
+			'book'     => '<path d="M60 66c-6-5-13-5-19-3v27c6-2 13-2 19 3 6-5 13-5 19-3V63c-6-2-13-2-19 3zM60 66v27"/>',
+			'flower'   => '<circle cx="60" cy="68" r="5"/><path d="M60 63c-7-10 7-10 0 0M65 68c10-7 10 7 0 0M60 73c7 10-7 10 0 0M55 68c-10 7-10-7 0 0M60 78v18M60 90c6 0 9-3 10-7"/>',
+			'speech'   => '<path d="M42 62h36v24H62l-9 9v-9H42zM50 71h20M50 78h12"/>',
+		);
+		$mark  = $marks[ $view->value( $item, 'mark' ) ] ?? '';
+		if ( '' !== $mark ) {
+			$art['logo'] = '<rect x="30" y="46" width="60" height="60" rx="18" fill="#fff" fill-opacity=".94"/><g fill="none" stroke="#111318" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">' . $mark . '</g>';
+		}
 		$text  = $label ? $view->text( $item, 'label' ) : '';
 		$photo = esc_url( $view->value( $item, 'image' ) );
 		$scene = '' !== $photo ? '<img src="' . $photo . '" alt="' . esc_attr( $view->value( $item, 'alt', $view->value( $item, 'label' ) ) ) . '" loading="lazy" decoding="async">'
@@ -125,7 +140,7 @@ return static function ( View $view, array $attributes ): string {
 			$captions = '';
 			$scenes   = '';
 			foreach ( $items as $index => $item ) {
-				$delay     = ' style="animation-delay:' . ( $index * 4 ) . 's"';
+				$delay     = ' style="--agi-delay:' . ( $index * 4 ) . 's"';
 				$captions .= '<span class="agi-cap"' . $delay . '>' . $view->text( $item, 'prompt' ) . '</span>';
 				$scenes   .= '<div class="agi-scene"' . $delay . '>' . $tile( array_merge( $item, array( 'ratio' => '4 / 3' ) ), 'is-flat' ) . '</div>';
 			}

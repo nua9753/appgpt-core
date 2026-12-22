@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.12.0]
+
+- Fixed pages that were half dark and half light: on a device set to dark mode the landing blocks turned dark while the site theme stayed light. Landings now follow only the site's own light/dark switch.
+- One palette for every managed page, taken from the site theme, in light and dark. White cards with invisible text in dark mode (`/tools`, `/ai-music`, `/ai-video`, `/download`, `/money-back`), the prompt box, the closing banner and the site logo are fixed.
+- One column width (the same as the header), one heading scale and one panel style on all landings; «اپ را نصب کنید» is now a rounded panel with the copy beside the store buttons.
+- Fixed overlapping captions in the animated demo under reduced motion, and checklist lines that broke apart around links.
+- `/ai-image`, `/photo-to-anime`, `/photo-enhancer`, `/animate-photo`, `/ai-video`, `/ai-animation` and `/new-home`: drawn placeholder people are replaced by real AppGPT template covers, and the `/ai-image` examples open their template. `/ai-logo` shows a different mark for each business. H1s, headings, texts, titles and keywords are unchanged.
+- After updating, run «بازسازی از قالب» on those seven pages and `/ai-logo`. Do not rebuild `/yalda`; it has manual photos and only needs the CSS.
+
 ## [1.11.1]
 
 - «خرید بسته‌ی دلخواه» under the store buttons is now a full-width white button with the same width and corners as the store buttons, and the «اپ را نصب کنید یا بسته بخرید» band gets vertical padding and a centred column. CSS only, no rebuild needed.

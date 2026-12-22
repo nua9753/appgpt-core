@@ -6,8 +6,9 @@
 	flex-wrap: wrap;
 	padding: var(--space-10) var(--space-8);
 	border-radius: var(--radius-3xl);
-	background: var(--primary);
-	color: var(--primary-foreground);
+	border: 1px solid var(--ag-panel-line, transparent);
+	background: var(--ag-panel, #0d0e12);
+	color: #f2f3f5;
 }
 
 .ag-cta h2 {
@@ -25,8 +26,8 @@
 }
 
 .ag-cta-btn {
-	background: var(--primary-foreground);
-	color: var(--primary);
+	background: #fff;
+	color: #0d0e12;
 }
 
 .ag-cta-btn:hover {
@@ -34,5 +35,5 @@
 }
 
 .ag-cta-btn:focus-visible {
-	outline-color: var(--primary-foreground);
+	outline-color: #fff;
 }

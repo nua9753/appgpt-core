@@ -54,14 +54,3 @@
 [data-theme="dark"] .ag-logo-dark {
 	display: block;
 }
-
-@media (prefers-color-scheme: dark) {
-
-	:root:not([data-theme]) .ag-logo-light {
-		display: none;
-	}
-
-	:root:not([data-theme]) .ag-logo-dark {
-		display: block;
-	}
-}

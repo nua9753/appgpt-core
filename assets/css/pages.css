@@ -1,3 +1,60 @@
+/*
+ * One palette for every managed page, taken from the site theme's own light and
+ * dark colours, so the header, page and footer never disagree.
+ */
+.appgpt-managed {
+	--size-site: 1228px;
+	--size-prose: 868px;
+	--background: #fff;
+	--foreground: #111318;
+	--card: #fff;
+	--card-foreground: #111318;
+	--muted: #f6f7f9;
+	--muted-foreground: #5b5f69;
+	--secondary: #f1f3f6;
+	--secondary-foreground: #111318;
+	--secondary-hover: #e4e7ec;
+	--border: #e4e7ec;
+	--primary: #111318;
+	--primary-foreground: #fff;
+	--ring: #6b6f78;
+	--agi-accent: #b3122e;
+	--ag-note: #b3122e;
+	--ag-ink: #0d0e12;
+	--ag-panel: #0d0e12;
+	--ag-panel-line: transparent;
+	--ag-wash: linear-gradient(160deg, #f6f7f9, #fff 60%);
+}
+
+:root[data-theme="dark"] .appgpt-managed,
+.appgpt-managed [data-theme="dark"] {
+	--background: #0d0e12;
+	--foreground: #f2f3f5;
+	--card: #16181d;
+	--card-foreground: #f2f3f5;
+	--muted: #1a1c22;
+	--muted-foreground: #a3a8b3;
+	--secondary: #1f2128;
+	--secondary-foreground: #f2f3f5;
+	--secondary-hover: #2a2d35;
+	--border: #2a2d35;
+	--primary: #f2f3f5;
+	--primary-foreground: #0d0e12;
+	--ring: #8e929c;
+	--ag-note: #ff8fa0;
+	--ag-wash: linear-gradient(160deg, #1a1c22, #16181d 60%);
+}
+
+:root[data-theme="dark"] .appgpt-managed {
+	--ag-panel: #16181d;
+	--ag-panel-line: #2a2d35;
+}
+
+/* The theme's logo is a black picture; a dark page needs it white. */
+:root[data-theme="dark"] .appgpt-managed :is(.hdr, .ftr, .drawer) img.mark {
+	filter: invert(1);
+}
+
 .appgpt-managed {
 	margin: 0;
 	line-height: 1.85;
@@ -75,7 +132,7 @@
 	position: relative;
 	padding: 28px 24px 24px;
 	border-radius: 24px;
-	background: linear-gradient(160deg, #f6faf7, #fff 60%);
+	background: var(--ag-wash);
 	counter-increment: agm;
 }
 
@@ -88,8 +145,8 @@
 	block-size: 40px;
 	margin-block-end: 12px;
 	border-radius: 14px;
-	background: #0a0a0a;
-	color: #fff;
+	background: var(--primary);
+	color: var(--primary-foreground);
 	font-weight: 800;
 }
 
@@ -193,10 +250,6 @@
 }
 
 /* /ai-image landing (follows the approved V3 design) */
-#main:has(.agi-hero, .agh-app) {
-	--agi-accent: #b3122e;
-}
-
 #main:has(.agi-hero, .agh-app) .ag-section {
 	padding-block: var(--space-10);
 }
@@ -224,33 +277,77 @@
 #main:has(.agi-hero) .ag-section-dark {
 	padding-block: 0;
 	overflow: hidden;
-	background: #0a0a0a;
+	background: var(--ag-ink);
 }
 
-/* «اپ را نصب کنید» band: padding and a centred column. */
+/* «اپ را نصب کنید»: one rounded panel, copy beside the stores. */
 #main #get-app.ag-section-dark {
-	padding-block: 56px;
-	text-align: center;
+	padding-block: var(--space-8);
+	background: none;
 }
 
-#main #get-app.ag-section-dark :is(.ag-stores, .ag-stores + .ag-btn) {
-	margin-inline: auto;
+#main #get-app > .ag-section-site {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	column-gap: 48px;
+	align-items: center;
+	inline-size: min(100% - 2 * var(--space-6), var(--size-site) - 2 * var(--space-6));
+	padding: 40px;
+	border: 1px solid var(--ag-panel-line);
+	border-radius: 28px;
+	background: var(--ag-panel);
 }
 
-#main #get-app.ag-section-dark .ag-store {
-	text-align: start;
+#main #get-app .ag-section-site > :is(h2, p, .ag-btn) {
+	grid-column: 1;
+	margin: 0;
 }
 
-#main #get-app.ag-section-dark p {
-	max-inline-size: 56ch;
-	margin-inline: auto;
-	color: rgb(255 255 255 / 72%);
+#main #get-app .ag-section-site > h2 {
+	align-self: end;
 }
 
-@media (max-width: 640px) {
+#main #get-app .ag-section-site > p:not(.ag-btn) {
+	margin-block: 8px 20px;
+	color: #b9bdc7;
+	font-size: 16px;
+	line-height: 30px;
+}
 
-	#main #get-app.ag-section-dark {
-		padding-block: 40px;
+#main #get-app .ag-stores {
+	grid-column: 2;
+	grid-row: 1 / span 3;
+	max-inline-size: none;
+}
+
+#main #get-app .ag-stores + .ag-btn {
+	align-self: start;
+	justify-self: start;
+	inline-size: auto;
+	min-block-size: 48px;
+	padding-inline: 28px;
+	border-radius: 999px;
+	font-size: 15px;
+	box-shadow: none;
+}
+
+@media (max-width: 767px) {
+
+	#main #get-app > .ag-section-site {
+		grid-template-columns: minmax(0, 1fr);
+		inline-size: calc(100% - 2 * var(--space-4));
+		padding: 28px 20px;
+		border-radius: 22px;
+	}
+
+	#main #get-app .ag-stores {
+		grid-column: 1;
+		grid-row: auto;
+	}
+
+	#main #get-app .ag-stores + .ag-btn {
+		justify-self: stretch;
+		margin-block-start: 12px;
 	}
 }
 
@@ -261,8 +358,8 @@
 	max-inline-size: none;
 	margin: 0;
 	padding-block: 20px 0;
-	padding-inline: max(var(--space-6), (100% - var(--size-site)) / 2);
-	background: #0a0a0a;
+	padding-inline: max(var(--space-6), (100% - var(--size-site)) / 2 + var(--space-6));
+	background: var(--ag-ink);
 }
 
 #main:has(.agi-hero) > .ag-crumb ol {
@@ -296,7 +393,7 @@
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 48px;
-	max-inline-size: var(--size-site);
+	max-inline-size: calc(var(--size-site) - 2 * var(--space-6));
 	margin-inline: auto;
 	padding-block: 56px;
 }
@@ -548,9 +645,10 @@
 	gap: 40px;
 	padding: 48px 40px;
 	overflow: hidden;
+	border: 1px solid var(--ag-panel-line);
 	border-radius: 28px;
-	background: #0a0a0a;
-	color: #fafafa;
+	background: var(--ag-panel);
+	color: #f2f3f5;
 }
 
 .agi-dark > * {
@@ -667,7 +765,7 @@
 	padding: 40px;
 	border: 1px solid var(--border);
 	border-radius: 28px;
-	background: linear-gradient(160deg, #fafafa, #fff 60%);
+	background: var(--ag-wash);
 }
 
 .agd-split > * {
@@ -764,16 +862,18 @@
 }
 
 .agr-checklist li {
-	display: flex;
-	gap: 10px;
+	position: relative;
 	padding: 12px 16px;
+	padding-inline-start: 42px;
 	border: 1px solid var(--border);
 	border-radius: 14px;
 }
 
 .agr-checklist li::before {
 	content: "✓";
-	color: var(--agi-accent);
+	position: absolute;
+	inset-inline-start: 16px;
+	color: var(--ag-note);
 	font-weight: 800;
 }
 
@@ -877,7 +977,7 @@
 		margin: 0;
 		padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
 		border-block-start: 1px solid var(--border);
-		background: rgb(255 255 255 / 0.93);
+		background: var(--card);
 	}
 
 	.agi-sticky p {
@@ -979,9 +1079,9 @@
 	padding: 8px;
 	border: 1px solid var(--border);
 	border-radius: 999px;
-	background: rgb(255 255 255 / 92%);
-	backdrop-filter: blur(8px);
+	background: var(--card);
 	overflow-x: auto;
+	scrollbar-width: none;
 	flex-wrap: nowrap;
 }
 
@@ -1001,7 +1101,7 @@
 	padding: 28px;
 	border: 1px solid var(--border);
 	border-radius: 28px;
-	background: linear-gradient(160deg, #fafafa, #fff 55%);
+	background: var(--ag-wash);
 }
 
 .agt-group-head {
@@ -1032,8 +1132,8 @@
 	inline-size: 48px;
 	block-size: 48px;
 	border-radius: 16px;
-	background: #0a0a0a;
-	color: #fff;
+	background: var(--primary);
+	color: var(--primary-foreground);
 }
 
 .agt-grid {
@@ -1044,7 +1144,7 @@
 
 .agt-grid .ag-tool {
 	margin: 0;
-	background: #fff;
+	background: var(--card);
 }
 
 @media (max-width: 960px) {
@@ -1339,4 +1439,66 @@
 	color: var(--muted-foreground, #525252);
 	font-size: 14px;
 	line-height: 1.9;
+}
+
+/* Shared rhythm of the landings: one column, one heading scale. */
+.appgpt-managed #main > .ag-cta {
+	inline-size: min(100% - 2 * var(--space-6), var(--size-site) - 2 * var(--space-6));
+	margin-block: var(--space-8) var(--space-16);
+	padding: 40px;
+	border-radius: 28px;
+}
+
+#main:has(.agi-hero) .ag-section-site > p {
+	margin: 0 0 var(--space-6);
+	color: var(--muted-foreground);
+	font-size: 15px;
+	line-height: 28px;
+}
+
+#main:has(.agi-hero) .ag-section-site > h2 {
+	margin: 0 0 var(--space-5);
+	font-size: 28px;
+	line-height: 44px;
+}
+
+#main:has(.agi-hero) .ag-section-site > h2:has(+ p) {
+	margin-block-end: var(--space-1);
+}
+
+#main:has(.agi-hero) .ag-section-prose > :first-child {
+	margin-block-start: 0;
+}
+
+#main:has(.agh-app) .ag-table-wrap {
+	margin-block-end: var(--space-8);
+}
+
+@media (max-width: 767px) {
+
+	#main #get-app .ag-store-text strong {
+		font-size: 14px;
+		white-space: normal;
+	}
+
+	.appgpt-managed #main > .ag-cta {
+		inline-size: calc(100% - 2 * var(--space-4));
+		margin-block-end: var(--space-10);
+		padding: 28px 20px;
+		border-radius: 22px;
+	}
+
+	#main:has(.agi-hero) .ag-section-site > h2 {
+		font-size: 22px;
+		line-height: 36px;
+	}
+
+	/* Heroes without a mobile strip keep a short version of the wall. */
+	.agi-hero:not(:has(.agi-strip)) > .agi-wall {
+		display: grid;
+		flex-basis: 100%;
+		order: 2;
+		gap: 10px;
+		block-size: 300px;
+	}
 }

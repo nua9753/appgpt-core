@@ -9,6 +9,9 @@
 	--ag-comp-strong: #0a0a0a;
 	--ag-comp-icon: #525252;
 	--ag-comp-hover: #f2f2f2;
+	--ag-comp-pill: #fff;
+	--ag-comp-on: #fff;
+	--ag-comp-focus: #bdbdbd;
 	position: relative;
 	display: flex;
 	flex-direction: column;
@@ -27,8 +30,24 @@
 	transition: box-shadow 0.15s, border-color 0.15s;
 }
 
+/* The page is dark, not just the hero: the box turns dark with it. */
+:root[data-theme="dark"] .ag-comp {
+	--ag-comp-line: #2a2d35;
+	--ag-comp-line3: #3a3e48;
+	--ag-comp-card: #16181d;
+	--ag-comp-tray: #1f2128;
+	--ag-comp-muted: #a3a8b3;
+	--ag-comp-fg: #f2f3f5;
+	--ag-comp-strong: #f2f3f5;
+	--ag-comp-icon: #b9bdc7;
+	--ag-comp-hover: #1f2128;
+	--ag-comp-pill: #2a2d35;
+	--ag-comp-on: #0d0e12;
+	--ag-comp-focus: #6b6f78;
+}
+
 .ag-comp:focus-within {
-	border-color: #bdbdbd;
+	border-color: var(--ag-comp-focus);
 	box-shadow: 0 0 0 4px #0000000a, 0 12px 32px -20px #00000040;
 }
 
@@ -108,13 +127,13 @@
 }
 
 .ag-mt:has(.ag-mt-input:checked) {
-	background: var(--ag-comp-card);
+	background: var(--ag-comp-pill);
 	box-shadow: 0 1px 2px #0000001a, 0 4px 12px -8px #0003;
 }
 
 .ag-mt:has(.ag-mt-input:checked) .ag-pv {
 	background: var(--ag-comp-strong);
-	color: #fff;
+	color: var(--ag-comp-on);
 }
 
 .ag-mt:has(.ag-mt-input:checked) .ag-tx {
@@ -174,7 +193,7 @@
 }
 
 .ag-comp textarea::placeholder {
-	color: #a3a3a3;
+	color: var(--ag-comp-muted);
 }
 
 .ag-comp-bar {
@@ -225,12 +244,12 @@
 	border: 0;
 	border-radius: 9999px;
 	background: var(--ag-comp-strong);
-	color: #fff;
+	color: var(--ag-comp-on);
 	cursor: pointer;
 }
 
 .ag-send:hover {
-	background: #262626;
+	opacity: 0.86;
 }
 
 .ag-send:focus-visible {

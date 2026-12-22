@@ -334,7 +334,7 @@
 	display: flex;
 	gap: 6px;
 	align-items: center;
-	color: var(--agi-accent, #b3122e);
+	color: var(--ag-note, #b3122e);
 	font-size: 12px;
 	font-weight: 600;
 }
