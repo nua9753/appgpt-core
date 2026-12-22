@@ -117,9 +117,10 @@ return static function ( View $view, array $attributes ): string {
 			$cards = '';
 			foreach ( $items as $item ) {
 				$href   = $view->link( $view->value( $item, 'href' ) );
-				$cards .= '<figure class="agi-card">' . $tile( $item, 'is-flat' ) . '<figcaption><strong>' . $view->text( $item, 'label' ) . '</strong>'
-					. $view->paragraph( $item, 'prompt', 'agi-prompt' ) . '<div class="agi-actions">'
-					. '<button hidden type="button" class="ag-btn ag-btn-outline ag-btn-sm ag-btn-round" data-agi-copy>' . $view->icon( 'copy', 14 ) . '<span>کپی پرامپت</span></button>'
+				$prompt = $view->paragraph( $item, 'prompt', 'agi-prompt' );
+				$cards .= '<figure class="agi-card"' . ( empty( $item['picked'] ) ? '' : ' data-agi-picked' ) . '>' . $tile( $item, 'is-flat' ) . '<figcaption><strong>' . $view->text( $item, 'label' ) . '</strong>'
+					. $prompt . '<div class="agi-actions">'
+					. ( '' !== $prompt ? '<button hidden type="button" class="ag-btn ag-btn-outline ag-btn-sm ag-btn-round" data-agi-copy>' . $view->icon( 'copy', 14 ) . '<span>کپی پرامپت</span></button>' : '' )
 					. ( '' !== $href ? '<a class="ag-btn ag-btn-default ag-btn-sm ag-btn-round" href="' . esc_url( $href ) . '">همین را بساز</a>' : '' )
 					. '</div></figcaption></figure>';
 			}
@@ -130,7 +131,7 @@ return static function ( View $view, array $attributes ): string {
 			foreach ( $items as $item ) {
 				$href   = $view->link( $view->value( $item, 'href' ) );
 				$tag    = '' !== $href ? 'a' : 'div';
-				$cards .= '<' . $tag . ' class="agi-card is-plain"' . ( '' !== $href ? ' href="' . esc_url( $href ) . '"' : '' ) . '>' . $tile( $item )
+				$cards .= '<' . $tag . ' class="agi-card is-plain"' . ( empty( $item['picked'] ) ? '' : ' data-agi-picked' ) . ( '' !== $href ? ' href="' . esc_url( $href ) . '"' : '' ) . '>' . $tile( $item )
 					. '<span class="agi-card-label"><span>' . $view->text( $item, 'label' ) . '</span>' . ( '' !== $href ? $view->icon( 'arrow-left', 16, 'agi-nudge' ) : '' ) . '</span></' . $tag . '>';
 			}
 			return '<div class="agi-cards">' . $cards . '</div>';

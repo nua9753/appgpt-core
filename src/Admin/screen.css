@@ -947,6 +947,399 @@
 	font-weight: 600;
 }
 
+/* Template picker. */
+.appgpt-admin .appgpt-crumbs {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 12px;
+	margin-block-end: 20px;
+	color: var(--appgpt-muted);
+	font-size: 14px;
+}
+
+.appgpt-admin .appgpt-layout.is-templates {
+	grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+}
+
+.appgpt-admin .appgpt-gallery {
+	min-inline-size: 0;
+}
+
+.appgpt-admin .appgpt-gallery-tools {
+	display: flex;
+	gap: 12px;
+	margin-block-end: 12px;
+}
+
+.appgpt-admin .appgpt-gallery-tools .appgpt-search {
+	flex: 1;
+	max-inline-size: none;
+	margin: 0;
+}
+
+.appgpt-admin .appgpt-gallery-status {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 4px 12px;
+	min-block-size: 38px;
+	margin-block: 8px 10px;
+	color: var(--appgpt-muted);
+	font-size: 13px;
+}
+
+.appgpt-admin .appgpt-gallery-status .components-button {
+	color: var(--appgpt-text);
+	font-size: 13px;
+	font-weight: 400;
+}
+
+.appgpt-admin .appgpt-tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+	gap: 18px 14px;
+}
+
+.appgpt-admin .appgpt-tile {
+	display: block;
+	min-inline-size: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--appgpt-ink);
+	text-align: start;
+	cursor: pointer;
+}
+
+.appgpt-admin .appgpt-tile:disabled {
+	opacity: 0.55;
+	cursor: default;
+}
+
+.appgpt-admin .appgpt-tile-cover {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	margin-block-end: 8px;
+	border-radius: 10px;
+	background: #e4e6ea;
+}
+
+.appgpt-admin .appgpt-tile-cover img {
+	display: block;
+	inline-size: 100%;
+	aspect-ratio: 3 / 4;
+	object-fit: cover;
+}
+
+.appgpt-admin .appgpt-tile:hover:not(:disabled) img {
+	filter: brightness(0.92);
+}
+
+.appgpt-admin .appgpt-tile[aria-pressed="true"] .appgpt-tile-cover {
+	outline: 3px solid var(--appgpt-ink);
+	outline-offset: 2px;
+}
+
+.appgpt-admin .appgpt-tile-cover span {
+	position: absolute;
+	inset-block-start: 8px;
+	inset-inline-start: 8px;
+	display: grid;
+	place-items: center;
+	min-inline-size: 28px;
+	block-size: 28px;
+	border-radius: 14px;
+	background: #fff;
+	font-size: 14px;
+	font-weight: 700;
+}
+
+.appgpt-admin .appgpt-tile[aria-pressed="true"] .appgpt-tile-cover span {
+	background: var(--appgpt-ink);
+	color: #fff;
+}
+
+.appgpt-admin .appgpt-tile strong {
+	display: block;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.6;
+	overflow-wrap: anywhere;
+}
+
+.appgpt-admin .appgpt-tile small {
+	color: var(--appgpt-muted);
+	font-size: 13px;
+}
+
+.appgpt-admin .appgpt-gallery-more {
+	display: flex;
+	margin: 26px auto 0;
+}
+
+.appgpt-admin .appgpt-chosen {
+	padding: 20px;
+}
+
+.appgpt-admin .appgpt-chosen .appgpt-segments {
+	margin-block: 12px;
+}
+
+.appgpt-admin .appgpt-chosen .appgpt-warning {
+	margin-block-start: 8px;
+}
+
+.appgpt-admin .appgpt-chosen > .components-button {
+	justify-content: center;
+	inline-size: 100%;
+	margin-block-start: 12px;
+}
+
+.appgpt-admin .appgpt-chosen ol {
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.appgpt-admin .appgpt-chosen li {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding-block: 8px;
+	border-block-start: 1px solid #eceef1;
+}
+
+.appgpt-admin .appgpt-chosen li img {
+	flex: none;
+	inline-size: 42px;
+	block-size: 56px;
+	border-radius: 6px;
+	background: #e4e6ea;
+	object-fit: cover;
+}
+
+.appgpt-admin .appgpt-chosen li.is-gone input {
+	border-color: var(--appgpt-amber);
+}
+
+.appgpt-admin .appgpt-chosen li input {
+	flex: 1;
+	min-inline-size: 0;
+	min-block-size: 42px;
+	margin: 0;
+	padding-inline: 10px;
+	border: 1px solid var(--appgpt-control);
+	border-radius: 8px;
+	color: var(--appgpt-ink);
+	font-size: 14px;
+}
+
+.appgpt-admin .appgpt-chosen .appgpt-order {
+	display: flex;
+	flex-direction: column;
+}
+
+.appgpt-admin .appgpt-chosen li .components-button.has-icon {
+	min-inline-size: 32px;
+	min-block-size: 28px;
+	block-size: 28px;
+}
+
+/* Announcement. */
+.appgpt-admin .appgpt-layout.is-announce {
+	grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+}
+
+.appgpt-admin .is-announce h3 {
+	margin: 24px 0 0;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.appgpt-admin .is-announce .appgpt-presets {
+	margin-block: 10px 0;
+}
+
+.appgpt-admin .is-announce .appgpt-swatch {
+	padding: 0;
+	border: 0;
+}
+
+.appgpt-admin .appgpt-choices {
+	margin: 0;
+}
+
+.appgpt-admin .appgpt-choices legend {
+	float: inline-start;
+	inline-size: 100%;
+	margin-block-end: 6px;
+	padding: 0;
+	font-size: 17px;
+	font-weight: 700;
+}
+
+.appgpt-admin .appgpt-choices label {
+	display: flex;
+	flex-wrap: wrap;
+	clear: both;
+	align-items: center;
+	gap: 2px 10px;
+	min-block-size: 44px;
+}
+
+.appgpt-admin .appgpt-choices input {
+	margin: 0;
+}
+
+.appgpt-admin .appgpt-choices small {
+	color: var(--appgpt-muted);
+	font-size: 13px;
+}
+
+.appgpt-admin .appgpt-site {
+	overflow: hidden;
+	border: 1px solid #e4e7ec;
+	border-radius: 12px;
+	background: #fff;
+	color: var(--appgpt-ink);
+}
+
+.appgpt-admin .appgpt-site.is-dark {
+	border-color: #2a2d35;
+	background: #0d0e12;
+	color: #f3f4f6;
+}
+
+.appgpt-admin .appgpt-site.is-phone {
+	max-inline-size: 330px;
+	margin: 20px auto 14px;
+}
+
+.appgpt-admin .appgpt-site i {
+	display: block;
+	inline-size: 44px;
+	block-size: 8px;
+	border-radius: 4px;
+	background: #e4e7ec;
+}
+
+.appgpt-admin .appgpt-site.is-dark :is(i, u) {
+	background: #2a2d35;
+}
+
+.appgpt-admin .appgpt-site-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 6px 14px;
+	padding: 6px 14px;
+	background: #15171c;
+	color: #fff;
+}
+
+.appgpt-admin .appgpt-site-bar.is-red {
+	background: #b3122e;
+}
+
+.appgpt-admin .appgpt-site-bar.is-teal {
+	background: #0b5f5c;
+}
+
+.appgpt-admin .appgpt-site-bar.is-yellow {
+	background: #ffd84d;
+	color: #15171c;
+}
+
+.appgpt-admin .appgpt-site-bar strong {
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+.appgpt-admin .appgpt-site-bar b {
+	padding: 4px 14px;
+	border-radius: 7px;
+	background: #fff;
+	color: #15171c;
+}
+
+.appgpt-admin .appgpt-site-bar.is-yellow b {
+	background: #15171c;
+	color: #fff;
+}
+
+.appgpt-admin .is-phone .appgpt-site-bar {
+	justify-content: flex-start;
+}
+
+.appgpt-admin .is-phone .appgpt-site-bar strong {
+	flex: 1 1 calc(100% - 56px);
+}
+
+.appgpt-admin .is-phone .appgpt-site-bar :is(span, b) {
+	order: 2;
+}
+
+.appgpt-admin .is-phone .appgpt-site-bar b {
+	margin-inline-start: auto;
+}
+
+.appgpt-admin .appgpt-site-head {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 12px 16px;
+	border-block-end: 1px solid #e4e7ec;
+}
+
+.appgpt-admin .is-dark .appgpt-site-head {
+	border-color: #2a2d35;
+}
+
+.appgpt-admin .appgpt-site-head strong {
+	margin-inline-end: auto;
+}
+
+.appgpt-admin .appgpt-site-body {
+	display: grid;
+	grid-template-columns: 4fr 1fr 1fr 1fr;
+	align-items: center;
+	gap: 8px;
+	padding: 20px 16px;
+}
+
+.appgpt-admin .is-phone .appgpt-site-body {
+	grid-template-columns: repeat(3, 1fr);
+}
+
+.appgpt-admin .is-phone .appgpt-site-body div {
+	grid-column: 1 / -1;
+}
+
+.appgpt-admin .appgpt-site-body strong {
+	font-size: 17px;
+	font-weight: 800;
+}
+
+.appgpt-admin .appgpt-site-body i {
+	inline-size: 80%;
+	margin-block-start: 10px;
+}
+
+.appgpt-admin .appgpt-site-body i:last-child {
+	inline-size: 56%;
+}
+
+.appgpt-admin .appgpt-site-body u {
+	aspect-ratio: 3 / 4;
+	border-radius: 6px;
+	background: #e4e7ec;
+}
+
 /* Claude connection. */
 .appgpt-admin .appgpt-mcp > .notice {
 	margin: 0;
@@ -1151,6 +1544,11 @@
 	direction: rtl;
 }
 
+.appgpt-modal.is-wide {
+	inline-size: min(960px, calc(100vw - 32px));
+	max-inline-size: none;
+}
+
 .appgpt-modal .components-modal__header-heading {
 	font-size: 17px;
 	font-weight: 700;
@@ -1174,7 +1572,7 @@
 
 @media (max-width: 1100px) {
 
-	.appgpt-admin .appgpt-layout:is(.is-brand, .is-policy, .is-trend),
+	.appgpt-admin .appgpt-layout:is(.is-brand, .is-policy, .is-trend, .is-templates, .is-announce),
 	.appgpt-admin .appgpt-pair {
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -1185,6 +1583,11 @@
 
 	.appgpt-admin .appgpt-side {
 		position: static;
+	}
+
+	/* What is on the page now comes before the long gallery. */
+	.appgpt-admin .appgpt-chosen {
+		order: -1;
 	}
 }
 
@@ -1200,6 +1603,10 @@
 
 	.appgpt-admin .components-button.has-icon {
 		min-inline-size: 44px;
+	}
+
+	.appgpt-admin .appgpt-tiles {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
 	.appgpt-admin .appgpt-fields {

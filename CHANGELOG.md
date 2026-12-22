@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.14.0]
+
+- «قالب‌های این برگه» in the row menu of landings with template cards: pick the cards from the app's own gallery, with search, topics, sort order, reordering, editable card labels and one-click filling with the most used ones. Cover and link come from the app.
+- The choice is stored apart from the page content, so «بازسازی از قالب» keeps it. Clearing the list brings the page's own cards back. A chosen template that was removed from the app is hidden on the page and reported in the dashboard.
+- The same gallery opens for the cards of «باکس ترند»; a card with a template cover and no prompt opens that template.
+- New section «اعلان»: one thin bar above the header with text, button, four colours, start and end dates, optional days left, and a choice of all pages, landings, or blog and news. It follows its dates on cached pages too, does not move the page while loading, and stays closed for a visitor until the next announcement. Off and empty by default.
+- Headings, texts and keywords are unchanged. No rebuild needed.
+
 ## [1.13.0]
 
 - New look for «اپ جی‌پی‌تی» in the WordPress dashboard: one header and one menu for all five sections, including «اتصال Claude», instead of two stacked tab bars. Every section has its own address, so a reload stays where you were.

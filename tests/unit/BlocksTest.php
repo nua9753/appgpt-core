@@ -7,6 +7,8 @@
 
 use AppGPT\Core\Blocks\Pricing;
 use AppGPT\Core\Pages\Manager;
+use AppGPT\Core\Pages\Templates;
+use AppGPT\Core\Seo\Provider;
 use AppGPT\Core\Settings\Enamad;
 use AppGPT\Core\Settings\Settings;
 use PHPUnit\Framework\TestCase;
@@ -143,5 +145,156 @@ final class BlocksTest extends TestCase {
 		self::assertTrue( class_exists( IntlCalendar::class ) );
 		$start = new DateTimeImmutable( '2024-03-20 10:00:00', new DateTimeZone( 'Asia/Tehran' ) );
 		self::assertSame( '2024-04-20 10:00:00', Pricing::end_date( $start, 1 )->format( 'Y-m-d H:i:s' ) );
+	}
+
+	public function test_announcement_settings_are_off_and_validated(): void {
+		$this->load_wordpress();
+		$settings = new Settings();
+		$previous = get_option( 'appgpt_core_announce' );
+		delete_option( 'appgpt_core_announce' );
+		try {
+			self::assertFalse( $settings->get( 'announce' )['enabled'] );
+			self::assertSame( '', $settings->get( 'announce' )['text'] );
+			foreach ( array(
+				array( 'tone' => 'pink' ),
+				array( 'where' => '' ),
+				array( 'href' => 'javascript:alert(1)' ),
+				array( 'href' => '//example.com' ),
+				array(
+					'start' => '2027-02-14',
+					'end'   => '2027-02-07',
+				),
+			) as $input ) {
+				self::assertInstanceOf( WP_Error::class, $settings->save( 'announce', $input ) );
+			}
+			$saved = $settings->save(
+				'announce',
+				array(
+					'enabled' => true,
+					'text'    => 'اعلان <b>آزمایشی</b>',
+					'href'    => '/chat?tpl=tpl-image-a',
+					'start'   => '2027-02-07',
+					'end'     => '2027-02-07',
+				)
+			);
+			self::assertSame( 'اعلان آزمایشی', $saved['text'] );
+			self::assertSame( '/chat?tpl=tpl-image-a', $saved['href'] );
+		} finally {
+			false === $previous ? delete_option( 'appgpt_core_announce' ) : update_option( 'appgpt_core_announce', $previous );
+		}
+	}
+
+	public function test_template_choices_survive_a_content_change(): void {
+		$this->load_wordpress();
+		$admins = get_users(
+			array(
+				'role'   => 'administrator',
+				'number' => 1,
+				'fields' => 'ID',
+			)
+		);
+		wp_set_current_user( (int) $admins[0] );
+		$items   = static fn ( string ...$slugs ): array => array_map(
+			static fn ( string $slug ): array => array(
+				'label' => 'کارت ' . $slug,
+				'ratio' => '3 / 4',
+				'href'  => '/chat?tpl=' . $slug,
+			),
+			$slugs
+		);
+		$content = static fn ( array $cards ): string => serialize_block(
+			array(
+				'blockName'    => 'appgpt/art',
+				'attrs'        => array(
+					'variant' => 'cards',
+					'items'   => $cards,
+				),
+				'innerContent' => array(),
+			)
+		);
+		$found   = get_page_by_path( 'ai-logo', OBJECT, 'page' );
+		self::assertNull( $found );
+		$id       = wp_insert_post(
+			wp_slash(
+				array(
+					'post_type'    => 'page',
+					'post_status'  => 'publish',
+					'post_title'   => 'Templates fixture',
+					'post_name'    => 'ai-logo',
+					'post_content' => $content( $items( 'a', 'b' ) ),
+					'meta_input'   => array(
+						Manager::KEY    => 'ai-logo',
+						Manager::ACTIVE => '1',
+					),
+				)
+			)
+		);
+		$previous = get_option( 'appgpt_core_templates' );
+		$pages    = new Manager( sys_get_temp_dir(), Provider::active(), new Settings() );
+		$apply    = static fn ( array $cards ): array => ( new Templates( $pages ) )->apply(
+			get_post( $id ),
+			array(
+				'variant' => 'cards',
+				'items'   => $cards,
+			)
+		)['items'];
+		try {
+			$templates = new Templates( $pages );
+			self::assertSame( $items( 'a', 'b' ), $apply( $items( 'a', 'b' ) ) );
+			self::assertInstanceOf(
+				WP_Error::class,
+				$templates->save(
+					'ai-logo',
+					array(
+						'cards' => array(
+							array(
+								'slug'  => '../x',
+								'label' => 'بد',
+							),
+						),
+					)
+				)
+			);
+			self::assertInstanceOf( WP_Error::class, $templates->save( 'ai-logo', array( 'examples' => array() ) ) );
+			self::assertIsArray(
+				$templates->save(
+					'ai-logo',
+					array(
+						'cards' => array(
+							array(
+								'slug'  => 'c',
+								'label' => 'تازه',
+							),
+							array(
+								'slug'  => 'a',
+								'label' => 'کوتاه',
+							),
+						),
+					)
+				)
+			);
+
+			$rebuilt = $items( 'd', 'e', 'f' );
+			wp_update_post(
+				wp_slash(
+					array(
+						'ID'           => $id,
+						'post_content' => $content( $rebuilt ),
+					)
+				)
+			);
+			$cards = $apply( $rebuilt );
+			self::assertSame( array( 'تازه', 'کوتاه' ), array_column( $cards, 'label' ) );
+			self::assertSame( '/chat?tpl=c', $cards[0]['href'] );
+			self::assertSame( '3 / 4', $cards[0]['ratio'] );
+			$other = array( array( 'label' => 'کارت دیگر' ) );
+			self::assertSame( $other, $apply( $other ) );
+
+			( new Templates( $pages ) )->save( 'ai-logo', array( 'cards' => array() ) );
+			self::assertSame( $rebuilt, $apply( $rebuilt ) );
+		} finally {
+			false === $previous ? delete_option( 'appgpt_core_templates' ) : update_option( 'appgpt_core_templates', $previous );
+			wp_delete_post( $id, true );
+		}
 	}
 }

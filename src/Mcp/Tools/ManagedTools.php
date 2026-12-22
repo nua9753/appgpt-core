@@ -15,7 +15,7 @@ use WP_Error;
 use WP_Post;
 
 final class ManagedTools {
-	private const GROUPS = array( 'brand', 'policy', 'trend' );
+	private const GROUPS = array( 'brand', 'policy', 'trend', 'announce' );
 
 	public function __construct( private Manager $pages, private Settings $settings, private Adapter $seo, private Confirmations $confirmations ) {}
 

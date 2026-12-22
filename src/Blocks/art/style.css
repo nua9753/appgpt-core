@@ -118,6 +118,10 @@
 	transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
 }
 
+.agi-card[hidden] {
+	display: none;
+}
+
 .agi-card figcaption {
 	display: flex;
 	flex: 1;

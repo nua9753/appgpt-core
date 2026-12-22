@@ -27,6 +27,7 @@
 		brand: 'برند و تماس',
 		policy: 'ضمانت بازگشت وجه',
 		trend: 'باکس ترند',
+		announce: 'اعلان',
 	};
 	// Pages missing from these groups are listed under «سایر».
 	const pageGroups = [
@@ -179,6 +180,10 @@
 	const number = new Intl.NumberFormat( 'fa-IR' );
 	const root = document.getElementById( 'appgpt-core' );
 	const current = root?.dataset.tab in tabs ? root.dataset.tab : 'pages';
+	const PAGES_URL = 'admin.php?page=appgpt-core';
+	const templatesPage = new URLSearchParams( window.location.search ).get(
+		'appgpt_templates'
+	);
 
 	const request = ( path, data ) =>
 		wp.apiFetch( {
@@ -322,7 +327,7 @@
 							icon: icon( 'edit' ),
 							label: 'ویرایش ' + row.label,
 						} ),
-					more.length > 0 &&
+					( more.length > 0 || row.templates ) &&
 						h(
 							DropdownMenu,
 							{
@@ -338,6 +343,19 @@
 								h(
 									MenuGroup,
 									null,
+									row.templates &&
+										h(
+											MenuItem,
+											{
+												onClick: () =>
+													window.location.assign(
+														PAGES_URL +
+															'&appgpt_templates=' +
+															row.key
+													),
+											},
+											'قالب‌های این برگه'
+										),
 									more.map( ( action ) =>
 										h(
 											MenuItem,
@@ -1147,6 +1165,7 @@
 		const [ values, setValues ] = useState( null );
 		// Kept apart from the stored text, so a half-typed card is not trimmed or dropped.
 		const [ cards, updateCards ] = useState( [] );
+		const [ picking, setPicking ] = useState( null );
 
 		useEffect( () => {
 			let active = true;
@@ -1496,6 +1515,11 @@
 									} ),
 									h( TextareaControl, {
 										label: 'پرامپت (با کلیک، همین در اپ ساخته می‌شود)',
+										help:
+											! card.prompt &&
+											coverSlug( card.image )
+												? 'خالی است؛ با کلیک، همان قالب در اپ باز می‌شود.'
+												: undefined,
 										rows: 2,
 										value: card.prompt,
 										disabled: busy,
@@ -1506,6 +1530,17 @@
 									h(
 										'div',
 										{ className: 'appgpt-media' },
+										h(
+											Button,
+											{
+												variant: 'secondary',
+												size: 'compact',
+												disabled: busy,
+												onClick: () =>
+													setPicking( index ),
+											},
+											'از قالب‌های اپ'
+										),
 										h(
 											Button,
 											{
@@ -1586,7 +1621,925 @@
 					h( TrendPreview, { values, cards } )
 				)
 			),
-			h( SaveBar, { dirty, busy } )
+			h( SaveBar, { dirty, busy } ),
+			picking !== null &&
+				h( TemplateDialog, {
+					chosen: [ coverSlug( cards[ picking ].image ) ],
+					close: () => setPicking( null ),
+					onPick: ( { slug, title } ) => {
+						setCard( picking, {
+							title,
+							image: cover( slug ),
+							prompt: '',
+						} );
+						setPicking( null );
+					},
+				} )
+		);
+	}
+
+	// The gallery is public and on the same site; only the browser reads it, never the server.
+	const GALLERY = '/api/public/template-gallery';
+	const GALLERY_CACHE = 'appgpt-gallery';
+	const GALLERY_HOURS = 12;
+	const GALLERY_STEP = 24;
+	const TOPICS = [
+		[ 'همه', /./ ],
+		[ 'یلدا', /یلدا/ ],
+		[ 'مادر', /مادر|مامان/ ],
+		[ 'زوج', /زوج|کاپل|دونفره|دو نفره|عاشقانه|عروس|نامزد/ ],
+		[ 'کودک', /کودک|بچه|نوزاد|فرزند|دختربچه|پسربچه/ ],
+		[ 'پرتره', /پرتره/ ],
+		[ 'کلاژ', /کلاژ/ ],
+		[ 'اینستاگرام', /اینستا/ ],
+	];
+	const cover = ( slug ) => GALLERY + '/' + slug + '/cover?format=webp';
+	const coverSlug = ( image ) =>
+		/\/template-gallery\/([\w-]+)\/cover/.exec( image )?.[ 1 ] || '';
+	const plain = ( text ) =>
+		text
+			.replace( /ي/g, 'ی' )
+			.replace( /ك/g, 'ک' )
+			.replace( /\u200c/g, ' ' )
+			.toLowerCase();
+
+	function cachedGallery() {
+		try {
+			const saved = JSON.parse(
+				window.localStorage.getItem( GALLERY_CACHE )
+			);
+			return Date.now() - saved.at < GALLERY_HOURS * 3600000
+				? saved.items
+				: null;
+		} catch {
+			return null;
+		}
+	}
+
+	async function readGallery( onItems, isActive ) {
+		const found = new Map();
+		let page = 1;
+		let done = false;
+		const worker = async () => {
+			while ( ! done && isActive() ) {
+				const index = page++;
+				const response = await window.fetch(
+					GALLERY + '?page=' + index
+				);
+				if ( ! response.ok ) {
+					throw new Error( String( response.status ) );
+				}
+				const { groups, more } = await response.json();
+				for ( const item of groups.image ) {
+					found.set( item.slug, {
+						slug: item.slug,
+						title: item.title,
+						uses: item.useCount || 0,
+						// A cover version starts with its creation time.
+						added: String( item.coverVersion || '' ).slice( 1, 9 ),
+					} );
+				}
+				done = done || ! more.image;
+				if ( index === 1 || index % 12 === 0 ) {
+					onItems( [ ...found.values() ] );
+				}
+			}
+		};
+		await Promise.all( Array.from( { length: 6 }, worker ) );
+		return [ ...found.values() ];
+	}
+
+	function useGallery() {
+		const [ state, setState ] = useState( {
+			items: [],
+			loading: true,
+			failed: false,
+		} );
+		const [ round, setRound ] = useState( 0 );
+		useEffect( () => {
+			let active = true;
+			const show = ( next ) =>
+				active &&
+				setState( ( previous ) => ( { ...previous, ...next } ) );
+			const saved = round === 0 && cachedGallery();
+			if ( saved ) {
+				show( { items: saved, loading: false } );
+				return undefined;
+			}
+			show( { loading: true, failed: false } );
+			readGallery(
+				( items ) => show( { items } ),
+				() => active
+			)
+				.then( ( items ) => {
+					if ( ! active ) {
+						return;
+					}
+					show( { items, loading: false } );
+					try {
+						window.localStorage.setItem(
+							GALLERY_CACHE,
+							JSON.stringify( { at: Date.now(), items } )
+						);
+					} catch {
+						// Without storage the list is read again next time.
+					}
+				} )
+				.catch( () => show( { loading: false, failed: true } ) );
+			return () => {
+				active = false;
+			};
+		}, [ round ] );
+		return { ...state, refresh: () => setRound( round + 1 ) };
+	}
+
+	function filterGallery( items, { search, topic, sort } ) {
+		const words = plain( search ).split( /\s+/ ).filter( Boolean );
+		const pattern = TOPICS.find( ( [ name ] ) => name === topic )[ 1 ];
+		const byAge = ( a, b ) => ( a.added < b.added ? 1 : -1 );
+		return items
+			.filter( ( item ) => {
+				const title = plain( item.title );
+				return (
+					pattern.test( title ) &&
+					words.every( ( word ) => title.includes( word ) )
+				);
+			} )
+			.sort( ( a, b ) =>
+				sort === 'new'
+					? byAge( a, b )
+					: b.uses - a.uses || byAge( a, b )
+			);
+	}
+
+	// Searchable covers; `chosen` holds the picked slugs in page order.
+	function Gallery( { gallery, view, setView, chosen, full, onPick } ) {
+		const [ shown, setShown ] = useState( GALLERY_STEP );
+		const change = ( patch ) => {
+			setView( { ...view, ...patch } );
+			setShown( GALLERY_STEP );
+		};
+		const list = filterGallery( gallery.items, view );
+		let status = number.format( list.length ) + ' قالب';
+		if ( gallery.loading ) {
+			status =
+				number.format( gallery.items.length ) +
+				' قالب خوانده شد؛ بقیه در حال خواندن است…';
+		} else if ( gallery.failed ) {
+			status = gallery.items.length
+				? 'همه‌ی قالب‌ها خوانده نشد؛ دوباره بخوانید.'
+				: 'گالری اپ در دسترس نیست. کمی بعد دوباره بخوانید.';
+		}
+		return h(
+			'section',
+			{ className: 'appgpt-gallery', 'aria-label': 'گالری اپ' },
+			h(
+				'div',
+				{ className: 'appgpt-gallery-tools' },
+				h(
+					'label',
+					{ className: 'appgpt-search' },
+					icon( 'search' ),
+					h( 'input', {
+						type: 'search',
+						'aria-label': 'جستجوی قالب',
+						placeholder: 'جستجو در قالب‌های اپ',
+						value: view.search,
+						// Enter must not save the surrounding form.
+						onKeyDown: ( event ) =>
+							event.key === 'Enter' && event.preventDefault(),
+						onChange: ( event ) =>
+							change( { search: event.target.value } ),
+					} )
+				),
+				h( SelectControl, {
+					label: 'مرتب‌سازی',
+					hideLabelFromVision: true,
+					value: view.sort,
+					options: [
+						{ value: 'uses', label: 'پراستفاده‌ترین' },
+						{ value: 'new', label: 'تازه‌ترین' },
+					],
+					onChange: ( sort ) => change( { sort } ),
+					__nextHasNoMarginBottom: true,
+					__next40pxDefaultSize: true,
+				} )
+			),
+			h(
+				'div',
+				{
+					className: 'appgpt-segments',
+					role: 'group',
+					'aria-label': 'موضوع',
+				},
+				TOPICS.map( ( [ topic ] ) =>
+					h(
+						'button',
+						{
+							key: topic,
+							type: 'button',
+							'aria-pressed': topic === view.topic,
+							onClick: () => change( { topic } ),
+						},
+						topic
+					)
+				)
+			),
+			h(
+				'div',
+				{ className: 'appgpt-gallery-status' },
+				h( 'span', { role: 'status' }, status ),
+				! gallery.loading &&
+					h(
+						Button,
+						{ variant: 'link', onClick: gallery.refresh },
+						'خواندن دوباره از اپ'
+					)
+			),
+			h(
+				'div',
+				{ className: 'appgpt-tiles' },
+				list.slice( 0, shown ).map( ( item ) => {
+					const index = chosen.indexOf( item.slug );
+					return h(
+						'button',
+						{
+							key: item.slug,
+							type: 'button',
+							className: 'appgpt-tile',
+							'aria-pressed': index >= 0,
+							disabled: full && index < 0,
+							onClick: () => onPick( item ),
+						},
+						h(
+							'span',
+							{ className: 'appgpt-tile-cover' },
+							h( 'img', {
+								src: cover( item.slug ),
+								alt: '',
+								loading: 'lazy',
+							} ),
+							h(
+								'span',
+								{ 'aria-hidden': true },
+								index < 0 ? '+' : number.format( index + 1 )
+							)
+						),
+						h( 'strong', null, item.title ),
+						item.uses > 0 &&
+							h(
+								'small',
+								null,
+								number.format( item.uses ) + ' بار استفاده'
+							)
+					);
+				} )
+			),
+			! gallery.loading &&
+				gallery.items.length > 0 &&
+				! list.length &&
+				h(
+					'p',
+					{ className: 'appgpt-empty' },
+					'قالبی با این مشخصات پیدا نشد.'
+				),
+			list.length > shown &&
+				h(
+					Button,
+					{
+						variant: 'secondary',
+						className: 'appgpt-gallery-more',
+						onClick: () => setShown( shown + GALLERY_STEP ),
+					},
+					'قالب‌های بیشتر'
+				)
+		);
+	}
+
+	const GALLERY_VIEW = { search: '', topic: TOPICS[ 0 ][ 0 ], sort: 'uses' };
+
+	function Templates( { page, notify, busy, setBusy, dirty, setDirty } ) {
+		const [ data, setData ] = useState( null );
+		const [ lists, setLists ] = useState( {} );
+		const [ open, setOpen ] = useState( 0 );
+		const [ gone, setGone ] = useState( [] );
+		const [ view, setView ] = useState( GALLERY_VIEW );
+		const gallery = useGallery();
+		const load = useCallback( ( result ) => {
+			setData( result );
+			setLists(
+				Object.fromEntries(
+					result.places.map( ( place ) => [ place.id, place.items ] )
+				)
+			);
+		}, [] );
+		useEffect( () => {
+			let active = true;
+			request( 'pages/' + page + '/templates' )
+				.then( ( result ) => active && load( result ) )
+				.catch( ( error ) => {
+					if ( active ) {
+						setData( { places: [] } );
+						notify( error.message, 'error' );
+					}
+				} );
+			return () => {
+				active = false;
+			};
+		}, [ page, notify, load ] );
+
+		if ( ! data ) {
+			return h( Spinner );
+		}
+		const place = data.places[ open ];
+		if ( ! place ) {
+			return h( 'a', { href: PAGES_URL }, 'برگشت به برگه‌ها' );
+		}
+		const items = lists[ place.id ];
+		const put = ( next ) => {
+			setLists( { ...lists, [ place.id ]: next } );
+			setDirty( true );
+		};
+		const move = ( index, step ) => {
+			const next = items.slice();
+			const [ item ] = next.splice( index, 1 );
+			next.splice( index + step, 0, item );
+			put( next );
+		};
+		const toCard = ( { slug, title } ) => ( { slug, label: title } );
+		const pick = ( item ) =>
+			put(
+				items.some( ( { slug } ) => slug === item.slug )
+					? items.filter( ( { slug } ) => slug !== item.slug )
+					: [ ...items, toCard( item ) ]
+			);
+		const popular = filterGallery( gallery.items, {
+			...view,
+			sort: 'uses',
+		} ).slice( 0, place.original.length );
+		const missing = items.filter( ( { slug } ) => gone.includes( slug ) );
+
+		async function save( event ) {
+			event.preventDefault();
+			setBusy( true );
+			try {
+				load(
+					await request( 'pages/' + page + '/templates', {
+						places: lists,
+					} )
+				);
+				setDirty( false );
+				notify( 'قالب‌ها ذخیره شد و روی برگه نشست.', 'success' );
+			} catch ( error ) {
+				notify( error.message, 'error' );
+			} finally {
+				setBusy( false );
+			}
+		}
+
+		return h(
+			'form',
+			{ onSubmit: save },
+			h(
+				'nav',
+				{ className: 'appgpt-crumbs', 'aria-label': 'مسیر' },
+				h( 'a', { href: PAGES_URL }, tabs.pages ),
+				h( 'span', { 'aria-hidden': true }, '/' ),
+				h( 'h2', null, 'قالب‌های «' + data.label + '»' ),
+				h( 'bdi', { dir: 'ltr' }, data.path )
+			),
+			h(
+				'div',
+				{ className: 'appgpt-layout is-templates' },
+				h( Gallery, {
+					gallery,
+					view,
+					setView,
+					chosen: items.map( ( { slug } ) => slug ),
+					full: busy || items.length >= data.limit,
+					onPick: pick,
+				} ),
+				h(
+					'section',
+					{
+						className: 'appgpt-side appgpt-card appgpt-chosen',
+						'aria-label': 'روی این برگه',
+					},
+					h( 'h2', null, 'روی این برگه' ),
+					h(
+						'div',
+						{
+							className: 'appgpt-segments',
+							role: 'group',
+							'aria-label': 'بخش برگه',
+						},
+						data.places.map( ( { id, title }, index ) =>
+							h(
+								'button',
+								{
+									key: id,
+									type: 'button',
+									'aria-pressed': index === open,
+									onClick: () => setOpen( index ),
+								},
+								title +
+									' ' +
+									number.format( lists[ id ].length )
+							)
+						)
+					),
+					h(
+						'p',
+						{ className: 'appgpt-note' },
+						'کاور و لینک از خود اپ می‌آید. عنوان کارت را اگر خواستید کوتاه کنید.',
+						place.examples &&
+							' متن پرامپت فقط زیر نمونه‌های اصلی برگه نشان داده می‌شود.'
+					),
+					missing.length > 0 &&
+						h(
+							'p',
+							{ className: 'appgpt-warning', role: 'status' },
+							'کاور ' +
+								number.format( missing.length ) +
+								' قالب باز نشد. اگر از اپ حذف شده‌اند، کارتشان روی سایت پنهان می‌ماند؛ جایگزین انتخاب کنید.'
+						),
+					h(
+						'ol',
+						null,
+						items.map( ( { slug, label }, index ) =>
+							h(
+								'li',
+								{
+									key: slug,
+									className: gone.includes( slug )
+										? 'is-gone'
+										: undefined,
+								},
+								h( 'img', {
+									src: cover( slug ),
+									alt: '',
+									onError: () =>
+										setGone( ( previous ) => [
+											...previous,
+											slug,
+										] ),
+								} ),
+								h( 'input', {
+									type: 'text',
+									required: true,
+									'aria-label':
+										'عنوان کارت ' +
+										number.format( index + 1 ),
+									value: label,
+									disabled: busy,
+									onChange: ( event ) =>
+										put(
+											items.map( ( item, i ) =>
+												i === index
+													? {
+															slug,
+															label: event.target
+																.value,
+														}
+													: item
+											)
+										),
+								} ),
+								h(
+									'span',
+									{ className: 'appgpt-order' },
+									h( Button, {
+										icon: icon( 'up' ),
+										label: 'بالا بردن ' + label,
+										disabled: busy || index === 0,
+										onClick: () => move( index, -1 ),
+									} ),
+									h( Button, {
+										icon: icon( 'down' ),
+										label: 'پایین بردن ' + label,
+										disabled:
+											busy || index === items.length - 1,
+										onClick: () => move( index, 1 ),
+									} )
+								),
+								h( Button, {
+									icon: icon( 'close' ),
+									label: 'برداشتن ' + label,
+									disabled: busy,
+									onClick: () => pick( { slug } ),
+								} )
+							)
+						)
+					),
+					! items.length &&
+						h(
+							'p',
+							{ className: 'appgpt-note' },
+							'قالبی انتخاب نشده است. اگر همین‌طور ذخیره کنید، کارت‌های اصلی برگه برمی‌گردند.'
+						),
+					h(
+						Button,
+						{
+							variant: 'secondary',
+							disabled:
+								busy || gallery.loading || ! popular.length,
+							onClick: () => put( popular.map( toCard ) ),
+						},
+						view.topic === TOPICS[ 0 ][ 0 ]
+							? 'پر کردن با پراستفاده‌ترین‌ها'
+							: 'پر کردن با پراستفاده‌ترین‌های «' +
+									view.topic +
+									'»'
+					)
+				)
+			),
+			h(
+				SaveBar,
+				{ dirty, busy },
+				h(
+					Button,
+					{
+						variant: 'secondary',
+						href: data.view,
+						target: '_blank',
+					},
+					'دیدن برگه'
+				)
+			)
+		);
+	}
+
+	function TemplateDialog( { chosen, onPick, close } ) {
+		const gallery = useGallery();
+		const [ view, setView ] = useState( GALLERY_VIEW );
+		return h(
+			Modal,
+			{
+				title: 'انتخاب از قالب‌های اپ',
+				className: 'appgpt-modal is-wide',
+				onRequestClose: close,
+			},
+			h(
+				'div',
+				{ className: 'appgpt-admin' },
+				h( Gallery, {
+					gallery,
+					view,
+					setView,
+					chosen,
+					full: false,
+					onPick,
+				} )
+			)
+		);
+	}
+
+	// Names match the classes of the bar on the site.
+	const TONES = {
+		ink: 'مشکی',
+		red: 'اناری',
+		teal: 'فیروزه‌ای',
+		yellow: 'زرد',
+	};
+	const PLACES = {
+		all: [ 'همه‌ی صفحه‌ها' ],
+		landings: [ 'فقط لندینگ‌ها', 'ساخت عکس، لوگو، ویدیو و بقیه' ],
+		blog: [ 'فقط بلاگ و اخبار' ],
+	};
+
+	function persianDate( date, full ) {
+		const parts = {};
+		// Built from parts: the browser's own order puts the year first.
+		new Intl.DateTimeFormat( 'fa-IR-u-ca-persian', {
+			weekday: 'long',
+			day: 'numeric',
+			month: 'long',
+			year: 'numeric',
+		} )
+			.formatToParts( new Date( date + 'T00:00' ) )
+			.forEach( ( { type, value } ) => {
+				parts[ type ] = value;
+			} );
+		const short = parts.day + ' ' + parts.month;
+		return full ? parts.weekday + ' ' + short + ' ' + parts.year : short;
+	}
+
+	function announceState( { enabled, text, start, end } ) {
+		if ( ! enabled ) {
+			return 'اعلان خاموش است';
+		}
+		if ( ! text.trim() ) {
+			return 'متن اعلان را بنویسید';
+		}
+		if ( start && end && start > end ) {
+			return 'تاریخ‌ها را درست کنید';
+		}
+		if ( end && daysUntil( end ) < 0 ) {
+			return 'تمام شده است';
+		}
+		const until = end ? ' تا ' + persianDate( end ) : '';
+		if ( start && daysUntil( start ) > 0 ) {
+			return 'زمان‌بندی شده: از ' + persianDate( start ) + until;
+		}
+		return 'روی سایت است' + until;
+	}
+
+	function AnnouncePreview( { values } ) {
+		const [ dark, setDark ] = useState( false );
+		const { text, button, href, tone, start, end, timer } = values;
+		let left = '';
+		if ( timer && end ) {
+			const days =
+				daysUntil( end ) - Math.max( 0, daysUntil( start ) || 0 );
+			left =
+				days > 0 ? number.format( days ) + ' روز مانده' : 'آخرین روز';
+		}
+		const site = ( name ) =>
+			h(
+				'div',
+				{
+					className:
+						'appgpt-site is-' + name + ( dark ? ' is-dark' : '' ),
+				},
+				h(
+					'div',
+					{ className: 'appgpt-site-bar is-' + tone },
+					h( 'strong', null, text || 'متن اعلان این‌جا می‌آید' ),
+					left && h( 'span', null, left ),
+					button.trim() && href.trim() && h( 'b', null, button ),
+					icon( 'close' )
+				),
+				h(
+					'div',
+					{ className: 'appgpt-site-head' },
+					h( 'strong', null, 'اپ جی‌پی‌تی' ),
+					h( 'i' ),
+					name === 'desktop' && [
+						h( 'i', { key: 1 } ),
+						h( 'i', { key: 2 } ),
+					]
+				),
+				h(
+					'div',
+					{ className: 'appgpt-site-body' },
+					h(
+						'div',
+						null,
+						h( 'strong', null, 'ساخت عکس با هوش مصنوعی' ),
+						h( 'i' ),
+						h( 'i' )
+					),
+					h( 'u' ),
+					h( 'u' ),
+					h( 'u' )
+				)
+			);
+		return h(
+			'aside',
+			{ className: 'appgpt-side', 'aria-label': 'پیش‌نمایش زنده' },
+			h(
+				'div',
+				{ className: 'appgpt-side-head' },
+				h( 'h2', null, 'پیش‌نمایش زنده' ),
+				h(
+					'div',
+					{
+						className: 'appgpt-segments',
+						role: 'group',
+						'aria-label': 'حالت سایت',
+					},
+					[
+						[ false, 'روشن' ],
+						[ true, 'تاریک' ],
+					].map( ( [ value, label ] ) =>
+						h(
+							'button',
+							{
+								key: label,
+								type: 'button',
+								'aria-pressed': value === dark,
+								onClick: () => setDark( value ),
+							},
+							label
+						)
+					)
+				)
+			),
+			site( 'desktop' ),
+			site( 'phone' ),
+			h(
+				'p',
+				{ className: 'appgpt-note' },
+				'هر کس نوار را ببندد، تا اعلان بعدی آن را نمی‌بیند.'
+			)
+		);
+	}
+
+	function Announce( { notify, busy, setBusy, dirty, setDirty } ) {
+		const [ values, setValues ] = useState( null );
+		useEffect( () => {
+			let active = true;
+			request( 'settings/announce' )
+				.then( ( data ) => active && setValues( data.values ) )
+				.catch(
+					( error ) => active && notify( error.message, 'error' )
+				);
+			return () => {
+				active = false;
+			};
+		}, [ notify ] );
+
+		if ( ! values ) {
+			return h( Spinner );
+		}
+		const set = ( patch ) => {
+			setValues( ( previous ) => ( { ...previous, ...patch } ) );
+			setDirty( true );
+		};
+
+		async function save( event ) {
+			event.preventDefault();
+			setBusy( true );
+			try {
+				setValues( await request( 'settings/announce', { values } ) );
+				setDirty( false );
+				notify( 'اعلان ذخیره شد.', 'success' );
+			} catch ( error ) {
+				notify( error.message, 'error' );
+			} finally {
+				setBusy( false );
+			}
+		}
+
+		const { text, button, href, start, end } = values;
+		const wrong = start && end && start > end;
+		const field = ( key, label, help, props, className = '' ) =>
+			h(
+				'div',
+				{ className: 'appgpt-field ' + className },
+				h( TextControl, {
+					label,
+					help,
+					value: values[ key ],
+					disabled: busy,
+					onChange: ( value ) => set( { [ key ]: value } ),
+					__nextHasNoMarginBottom: true,
+					__next40pxDefaultSize: true,
+					...props,
+				} )
+			);
+		const date = ( key, label, empty ) =>
+			field(
+				key,
+				label,
+				values[ key ] ? persianDate( values[ key ], true ) : empty,
+				{ type: 'date', dir: 'ltr' }
+			);
+		return h(
+			'form',
+			{ onSubmit: save },
+			h(
+				'div',
+				{ className: 'appgpt-layout is-announce' },
+				h(
+					'div',
+					{ className: 'appgpt-stack' },
+					h(
+						'section',
+						{ className: 'appgpt-card is-slim' },
+						h( ToggleControl, {
+							label:
+								( dirty ? 'بعد از ذخیره: ' : '' ) +
+								announceState( values ),
+							help: 'نوار باریک بالای هدر، در صفحه‌های وردپرس. داخل خود اپ نشان داده نمی‌شود.',
+							checked: values.enabled,
+							disabled: busy,
+							onChange: ( value ) => set( { enabled: value } ),
+							__nextHasNoMarginBottom: true,
+						} )
+					),
+					h(
+						'section',
+						{ className: 'appgpt-card' },
+						h( 'h2', null, 'پیام' ),
+						h(
+							'div',
+							{ className: 'appgpt-fields' },
+							field(
+								'text',
+								'متن اعلان',
+								number.format( text.length ) +
+									( text.length > 70
+										? ' نویسه؛ در موبایل بلند می‌شود، کوتاه‌تر کنید.'
+										: ' نویسه' ),
+								{ required: values.enabled },
+								'is-wide'
+							),
+							field(
+								'button',
+								'متن دکمه',
+								'خالی بماند، دکمه نشان داده نمی‌شود.'
+							),
+							field(
+								'href',
+								'لینک دکمه',
+								button.trim() && ! href.trim()
+									? 'دکمه بدون لینک نشان داده نمی‌شود.'
+									: 'مثلاً \u2066/ai-image\u2069 یا نشانی کامل با https',
+								{ dir: 'ltr' },
+								button.trim() && ! href.trim() ? 'has-hint' : ''
+							)
+						),
+						h( 'h3', null, 'رنگ' ),
+						h(
+							'div',
+							{ className: 'appgpt-presets' },
+							Object.entries( TONES ).map( ( [ tone, label ] ) =>
+								h(
+									Button,
+									{
+										key: tone,
+										variant: 'secondary',
+										disabled: busy,
+										'aria-pressed': tone === values.tone,
+										onClick: () => set( { tone } ),
+									},
+									h( 'span', {
+										className:
+											'appgpt-swatch appgpt-site-bar is-' +
+											tone,
+									} ),
+									label
+								)
+							)
+						)
+					),
+					h(
+						'section',
+						{ className: 'appgpt-card' },
+						h( 'h2', null, 'زمان' ),
+						h(
+							'div',
+							{ className: 'appgpt-fields' },
+							date(
+								'start',
+								'شروع',
+								'خالی بماند، از همین حالا شروع می‌شود.'
+							),
+							date(
+								'end',
+								'پایان',
+								'خالی بماند، تا وقتی خاموشش کنید می‌ماند.'
+							),
+							wrong &&
+								h(
+									'p',
+									{
+										className:
+											'appgpt-warning appgpt-field is-wide',
+										role: 'alert',
+									},
+									'تاریخ پایان باید بعد از شروع باشد.'
+								),
+							h(
+								'div',
+								{ className: 'appgpt-field is-wide' },
+								h( ToggleControl, {
+									label: 'نمایش روزهای باقی‌مانده تا پایان',
+									checked: values.timer,
+									disabled: busy || ! end,
+									onChange: ( value ) =>
+										set( { timer: value } ),
+									__nextHasNoMarginBottom: true,
+								} )
+							)
+						)
+					),
+					h(
+						'fieldset',
+						{ className: 'appgpt-card appgpt-choices' },
+						h( 'legend', null, 'کجا نشان داده شود' ),
+						Object.entries( PLACES ).map(
+							( [ where, [ label, note ] ] ) =>
+								h(
+									'label',
+									{ key: where },
+									h( 'input', {
+										type: 'radio',
+										name: 'appgpt-where',
+										checked: where === values.where,
+										disabled: busy,
+										onChange: () => set( { where } ),
+									} ),
+									label,
+									note && h( 'small', null, note )
+								)
+						)
+					)
+				),
+				h( AnnouncePreview, { values } )
+			),
+			h( SaveBar, { dirty, busy: busy || wrong } )
 		);
 	}
 
@@ -1665,8 +2618,12 @@
 					},
 					h( 'div', { className: 'appgpt-message' }, notice.message )
 				),
-			current === 'pages' && h( Pages, props ),
+			current === 'pages' &&
+				( templatesPage
+					? h( Templates, { ...props, page: templatesPage } )
+					: h( Pages, props ) ),
 			current === 'trend' && h( Trend, props ),
+			current === 'announce' && h( Announce, props ),
 			[ 'brand', 'policy' ].includes( current ) &&
 				h( Settings, { ...props, group: current } ),
 			question && h( ConfirmDialog, question )

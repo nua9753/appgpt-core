@@ -332,9 +332,10 @@ final class OperationsTools {
 		$group = array_search(
 			$name,
 			array(
-				'brand'  => 'appgpt_core_brand',
-				'policy' => 'appgpt_core_policy',
-				'trend'  => 'appgpt_core_trend',
+				'brand'    => 'appgpt_core_brand',
+				'policy'   => 'appgpt_core_policy',
+				'trend'    => 'appgpt_core_trend',
+				'announce' => 'appgpt_core_announce',
 			),
 			true
 		);

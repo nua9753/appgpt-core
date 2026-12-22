@@ -8,6 +8,7 @@
 namespace AppGPT\Core\Admin;
 
 use AppGPT\Core\Pages\Manager;
+use AppGPT\Core\Pages\Templates;
 use AppGPT\Core\Mcp\Admin\Tab;
 use AppGPT\Core\Plugin;
 use AppGPT\Core\Seo\Adapter;
@@ -18,15 +19,16 @@ use WP_REST_Request;
 final class Screen {
 	private const CAPABILITY = 'manage_options';
 	private const TABS       = array(
-		'pages'  => 'برگه‌ها',
-		'brand'  => 'برند و تماس',
-		'policy' => 'ضمانت بازگشت وجه',
-		'trend'  => 'باکس ترند',
-		'mcp'    => 'اتصال Claude',
+		'pages'    => 'برگه‌ها',
+		'brand'    => 'برند و تماس',
+		'policy'   => 'ضمانت بازگشت وجه',
+		'trend'    => 'باکس ترند',
+		'announce' => 'اعلان',
+		'mcp'      => 'اتصال Claude',
 	);
 	private string $hook     = '';
 
-	public function __construct( private string $file, private Manager $pages, private Settings $settings, private Adapter $seo ) {}
+	public function __construct( private string $file, private Manager $pages, private Settings $settings, private Adapter $seo, private Templates $templates ) {}
 
 	public function register(): void {
 		add_action( 'admin_menu', array( $this, 'menu' ) );
@@ -131,7 +133,7 @@ final class Screen {
 			'/pages',
 			array(
 				'methods'             => 'GET',
-				'callback'            => fn (): array => $this->pages->rows(),
+				'callback'            => array( $this, 'page_rows' ),
 				'permission_callback' => $permission,
 			)
 		);
@@ -158,7 +160,29 @@ final class Screen {
 		);
 		register_rest_route(
 			'appgpt/v1',
-			'/settings/(?P<group>brand|policy|trend)',
+			'/pages/(?P<key>[a-z-]+)/templates',
+			array(
+				array(
+					'methods'             => 'GET',
+					'callback'            => fn ( WP_REST_Request $request ): array|WP_Error => $this->templates->get( (string) $request->get_url_params()['key'] ),
+					'permission_callback' => $permission,
+				),
+				array(
+					'methods'             => 'POST',
+					'callback'            => fn ( WP_REST_Request $request ): array|WP_Error => $this->templates->save( (string) $request->get_url_params()['key'], (array) $request['places'] ),
+					'permission_callback' => $permission,
+					'args'                => array(
+						'places' => array(
+							'type'     => 'object',
+							'required' => true,
+						),
+					),
+				),
+			)
+		);
+		register_rest_route(
+			'appgpt/v1',
+			'/settings/(?P<group>brand|policy|trend|announce)',
 			array(
 				array(
 					'methods'             => 'GET',
@@ -189,6 +213,17 @@ final class Screen {
 		);
 	}
 
+	/** @return list<array<string, mixed>> */
+	public function page_rows(): array {
+		return array_map(
+			function ( array $row ): array {
+				$post = $row['active'] && $row['editable'] ? $this->pages->find( $row['key'] ) : null;
+				return $row + array( 'templates' => $post && $this->templates->available( $post ) );
+			},
+			$this->pages->rows()
+		);
+	}
+
 	/** @param WP_REST_Request<array<string, mixed>> $request Current REST request. */
 	public function authorize( WP_REST_Request $request ): bool|WP_Error {
 		if ( ! current_user_can( self::CAPABILITY ) || ! wp_verify_nonce( $request->get_header( 'X-WP-Nonce' ) ?? '', 'wp_rest' ) ) {
@@ -204,7 +239,7 @@ final class Screen {
 	public function change_page( WP_REST_Request $request ): array|WP_Error {
 		$route  = $request->get_url_params();
 		$result = $this->pages->request( (string) $route['key'], (string) $request['action'], (string) $request['confirm'] );
-		return true === $result ? array( 'pages' => $this->pages->rows() ) : $result;
+		return true === $result ? array( 'pages' => $this->page_rows() ) : $result;
 	}
 
 	/**
