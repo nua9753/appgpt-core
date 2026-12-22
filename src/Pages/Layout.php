@@ -16,6 +16,7 @@ final class Layout {
 	public function __construct( private Manager $pages, private View $view ) {}
 
 	public function register(): void {
+		add_filter( 'body_class', array( $this, 'theme_class' ) );
 		add_filter( 'template_include', array( $this, 'template' ), 99 );
 		add_filter( 'appgpt_core_prepublish_errors', array( $this, 'validate' ), 10, 3 );
 		add_shortcode( 'appgpt_setting', array( $this, 'setting' ) );
@@ -28,6 +29,23 @@ final class Layout {
 	public function template( string $template ): string {
 		$post = get_queried_object();
 		return $post instanceof WP_Post && ( $this->pages->active_definition( $post ) || $this->pages->article_type( $post ) ) ? __DIR__ . '/page-shell.php' : $template;
+	}
+
+	/** @param list<string> $classes Existing body classes.
+	 * @return list<string>
+	 */
+	public function theme_class( array $classes ): array {
+		$theme = $this->theme();
+		if ( '' !== $theme ) {
+			$classes[] = 'appgpt-theme-' . $theme;
+		}
+		return $classes;
+	}
+
+	/** Visual theme named in the page's registry entry; empty for the default look. */
+	private function theme(): string {
+		$post = $this->current();
+		return $post ? sanitize_html_class( (string) ( $this->pages->active_definition( $post )['theme'] ?? '' ) ) : '';
 	}
 
 	/** @param array<string, mixed>|string $atts Supported setting display parameters. */
@@ -373,6 +391,10 @@ final class Layout {
 
 	public function enqueue(): void {
 		wp_enqueue_style( 'appgpt-pages', $this->view->asset( 'assets/css/pages.css' ), array( 'appgpt-block-base' ), Plugin::VERSION );
+		$theme = $this->theme();
+		if ( '' !== $theme ) {
+			wp_enqueue_style( 'appgpt-theme-' . $theme, $this->view->asset( 'assets/css/' . $theme . '.css' ), array( 'appgpt-pages' ), Plugin::VERSION );
+		}
 		$post = $this->current();
 		if ( $post && 'home' === get_post_meta( $post->ID, Manager::KEY, true ) ) {
 			wp_enqueue_script( 'appgpt-home', $this->view->asset( 'assets/js/home.js' ), array(), Plugin::VERSION, true );

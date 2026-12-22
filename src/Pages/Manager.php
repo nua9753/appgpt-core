@@ -13,7 +13,7 @@ use WP_Error;
 use WP_Post;
 
 /**
- * @phpstan-type Definition array{path: string, label: string, title: string, heading: string, description: string, keywords: list<string>, base: string, canonical?: string, robots?: list<string>}
+ * @phpstan-type Definition array{path: string, label: string, title: string, heading: string, description: string, keywords: list<string>, base: string, canonical?: string, robots?: list<string>, theme?: string}
  */
 final class Manager {
 	public const KEY       = '_appgpt_core_page';

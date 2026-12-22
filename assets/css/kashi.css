@@ -1,0 +1,1095 @@
+/*
+ * «کاشی»: tilework skin drawn from the four-pointed logo star.
+ * Loaded only on pages whose registry entry has "theme": "kashi".
+ * It restyles the existing blocks and never changes their content.
+ */
+body.appgpt-managed.appgpt-theme-kashi,
+body.appgpt-managed.appgpt-theme-kashi [data-theme="dark"] {
+	--background: #fff;
+	--foreground: #0d1444;
+	--card: #fff;
+	--card-foreground: #0d1444;
+	--muted: #e4f6f5;
+	--muted-foreground: #4a5178;
+	--secondary: #e4f6f5;
+	--secondary-foreground: #0d1444;
+	--secondary-hover: #cdeeec;
+	--border: #cdd5ec;
+	--primary: #1c2f9c;
+	--primary-foreground: #fff;
+	--ring: #bd1739;
+	--agi-accent: #bd1739;
+	--ag-note: #bd1739;
+	--ag-ink: var(--ks-field);
+	--ag-panel: var(--ks-lapis);
+	--ag-panel-line: transparent;
+	--ks-field: #3cc6c4;
+	--ks-on-field: #0b1247;
+	--ks-lapis: #1c2f9c;
+	--ks-pom: #bd1739;
+}
+
+:root[data-theme="dark"] body.appgpt-managed.appgpt-theme-kashi,
+:root[data-theme="dark"] body.appgpt-managed.appgpt-theme-kashi [data-theme="dark"] {
+	--background: #0a0f30;
+	--foreground: #eef2ff;
+	--card: #131b50;
+	--card-foreground: #eef2ff;
+	--muted: #111845;
+	--muted-foreground: #aeb7de;
+	--secondary: #131b50;
+	--secondary-foreground: #eef2ff;
+	--secondary-hover: #22349f;
+	--border: #2c3679;
+	--primary: #62dfd9;
+	--primary-foreground: #0a0f30;
+	--ring: #7be6e1;
+	--agi-accent: #a91a3a;
+	--ag-note: #7be6e1;
+	--ks-field: #0c6169;
+	--ks-on-field: #f1ffff;
+	--ks-lapis: #22349f;
+	--ks-pom: #a91a3a;
+}
+
+body.appgpt-managed.appgpt-theme-kashi {
+	--ks-edge: max(var(--space-6), (100% - var(--size-site)) / 2 + var(--space-6));
+}
+
+body.appgpt-theme-kashi #main {
+	position: relative;
+	overflow: clip;
+	background: var(--background);
+	color: var(--foreground);
+	font-size: 17px;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .ag-section {
+	position: relative;
+	padding-block: clamp(56px, 6vw, 88px);
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main :is(.agi-tile, .agi-card, .ag-tool, .ag-btn, .ag-table-wrap, .ag-faq, .ag-store, .ag-store-mark, .agi-try, .ag-comp, .ag-mtray, .ag-mt, .ag-pv, .ag-attach, .ag-send, .agi-trend, .agi-yalda, .ag-author, .ag-author-av) {
+	border-radius: 0;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .ag-section :focus-visible {
+	outline: 3px solid var(--ring);
+	outline-offset: 3px;
+}
+
+/* One heading scale. */
+body.appgpt-theme-kashi.appgpt-managed #main .ag-section :is(.ag-section-site > h2, .agi-head h2, .agi-dark h2),
+body.appgpt-theme-kashi.appgpt-managed #main #faq h2,
+body.appgpt-theme-kashi.appgpt-managed #main > .ag-cta h2 {
+	margin-block-start: 0;
+	font-size: clamp(27px, 3.2vw, 42px);
+	font-weight: 800;
+	line-height: 1.45;
+	text-wrap: balance;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .ag-section-site > p {
+	max-inline-size: 68ch;
+	font-size: 17px;
+	line-height: 1.85;
+}
+
+/* Hero: words on the turquoise field, photos set into the tiles beside them. */
+body.appgpt-theme-kashi.appgpt-managed #main > .ag-crumb {
+	position: absolute;
+	z-index: 1;
+	inset-block-start: 0;
+	inset-inline: 0;
+	inline-size: auto;
+	padding-block: 24px 0;
+	padding-inline: var(--ks-edge) calc(50% + 24px);
+	background: none;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main > .ag-crumb :is(ol, a, .is-current span) {
+	color: var(--ks-on-field);
+	font-size: 15px;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main > .ag-crumb a {
+	padding-inline: 0;
+	border: 0;
+	background: none;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .ag-section:has(.agi-hero) {
+	padding: 0;
+	background: var(--ks-field);
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main :is(.ag-section-full:has(.agi-hero), .ag-section-full:has(.ag-category-strip)) {
+	padding: 0;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .ag-section .agi-hero {
+	box-sizing: border-box;
+	min-block-size: min(50vw, 860px);
+	max-inline-size: none;
+	padding-block: 76px 40px;
+	padding-inline: var(--ks-edge) calc(50% + clamp(24px, 4vw, 64px));
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .agi-hero > .ag-hero {
+	flex-basis: 100%;
+	gap: 16px;
+	background: none;
+	color: var(--ks-on-field);
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .agi-hero .ag-hero-title {
+	color: var(--ks-on-field);
+	font-size: clamp(36px, 4.5vw, 64px);
+	font-weight: 900;
+	line-height: 1.3;
+	text-wrap: balance;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .agi-hero .ag-rotator {
+	color: var(--ks-on-field);
+	font-size: clamp(19px, 1.8vw, 25px);
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .agi-hero .ag-hero-lead {
+	max-inline-size: 58ch;
+	color: var(--ks-on-field);
+	font-size: 17px;
+	line-height: 1.85;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .agi-hero .ag-hero-chips {
+	order: 6;
+	gap: 6px 20px;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .agi-hero .ag-hero-chips li {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--ks-on-field);
+	font-size: 15px;
+	font-weight: 600;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .agi-hero .ag-hero-chips li::before {
+	content: "✦";
+	margin-inline-end: 8px;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .agi-checks {
+	color: var(--ks-on-field);
+	font-size: 15px;
+	font-weight: 600;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .agi-checks li::before {
+	color: inherit;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .agi-strip {
+	display: none;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .agi-wall {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-end: 0;
+	display: grid;
+	grid-template: repeat(4, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr));
+	gap: 0;
+	inline-size: 50%;
+	block-size: auto;
+	background: url(../patterns/hero.svg) center / 100% 100% no-repeat;
+	mask-image: none;
+}
+
+body.appgpt-theme-kashi #main .agi-wall :is(.agi-lane, .agi-track) {
+	display: contents;
+}
+
+body.appgpt-theme-kashi #main .agi-wall .agi-tile {
+	display: none;
+	aspect-ratio: auto !important;
+}
+
+body.appgpt-theme-kashi #main .agi-wall .agi-tile-label {
+	display: none;
+}
+
+/* Six wall photos sit in the mosaic; the lanes hold each photo twice. */
+body.appgpt-theme-kashi #main .agi-lane:nth-child(3) .agi-tile:nth-child(1) {
+	display: block;
+	grid-area: 1 / 1 / 3 / 3;
+}
+
+body.appgpt-theme-kashi #main .agi-lane:nth-child(1) .agi-tile:nth-child(4) {
+	display: block;
+	grid-area: 1 / 4;
+}
+
+body.appgpt-theme-kashi #main .agi-lane:nth-child(3) .agi-tile:nth-child(2) {
+	display: block;
+	grid-area: 2 / 3;
+}
+
+body.appgpt-theme-kashi #main .agi-lane:nth-child(2) .agi-tile:nth-child(2) {
+	display: block;
+	grid-area: 3 / 2;
+}
+
+body.appgpt-theme-kashi #main .agi-lane:nth-child(1) .agi-tile:nth-child(3) {
+	display: block;
+	grid-area: 3 / 4;
+}
+
+body.appgpt-theme-kashi #main .agi-lane:nth-child(3) .agi-tile:nth-child(3) {
+	display: block;
+	grid-area: 4 / 1;
+}
+
+/* Prompt box. */
+body.appgpt-theme-kashi.appgpt-managed #main .agi-try {
+	box-shadow: none;
+	animation: none !important;
+}
+
+body.appgpt-theme-kashi #main .ag-comp {
+	--ag-comp-line: transparent;
+	--ag-comp-line3: var(--border);
+	--ag-comp-card: var(--card);
+	--ag-comp-tray: transparent;
+	--ag-comp-muted: var(--muted-foreground);
+	--ag-comp-fg: var(--foreground);
+	--ag-comp-strong: var(--foreground);
+	--ag-comp-icon: var(--foreground);
+	--ag-comp-hover: var(--muted);
+	--ag-comp-pill: var(--muted);
+	--ag-comp-on: var(--card);
+	--ag-comp-focus: var(--ks-lapis);
+	padding: 6px;
+	box-shadow: none;
+}
+
+body.appgpt-theme-kashi #main .ag-mt {
+	block-size: 44px;
+	min-inline-size: 44px;
+	justify-content: center;
+	box-shadow: none;
+}
+
+body.appgpt-theme-kashi #main .ag-mt:has(:checked) .ag-pv {
+	background: none;
+	color: var(--foreground);
+}
+
+body.appgpt-theme-kashi #main .ag-mt:has(:checked) .ag-tx {
+	margin-inline-start: 2px;
+}
+
+body.appgpt-theme-kashi #main .ag-attach {
+	inline-size: 44px;
+	block-size: 44px;
+}
+
+body.appgpt-theme-kashi #main .ag-send {
+	inline-size: auto;
+	block-size: 50px;
+	gap: 10px;
+	padding-inline: 28px;
+	background: var(--primary);
+	color: var(--primary-foreground);
+	font: inherit;
+	font-size: 17px;
+	font-weight: 800;
+}
+
+body.appgpt-theme-kashi #main .ag-send::before {
+	content: attr(aria-label);
+}
+
+body.appgpt-theme-kashi #main .ag-send svg {
+	transform: rotate(-90deg);
+}
+
+/* Categories: one lapis band. */
+body.appgpt-theme-kashi.appgpt-managed #main .ag-section:has(> .ag-section-full > .ag-category-strip) {
+	padding: 0;
+	background: var(--ks-lapis);
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .ag-category-strip {
+	border: 0;
+	mask-image: none;
+}
+
+body.appgpt-theme-kashi #main .ag-category-track ul {
+	gap: 34px;
+	padding-block: 12px;
+	padding-inline: 0 34px;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .ag-category-chip {
+	min-block-size: 44px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: #fff;
+	font-size: 17px;
+	font-weight: 600;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main a.ag-category-chip:hover {
+	text-decoration: underline;
+	text-underline-offset: 6px;
+}
+
+/* Three promises. */
+body.appgpt-theme-kashi.appgpt-managed #main .ag-section:has(.agi-trio) {
+	padding-block-end: 0;
+}
+
+body.appgpt-theme-kashi #main .agi-trio {
+	gap: 24px 48px;
+}
+
+body.appgpt-theme-kashi #main .agi-trio .ag-tool {
+	padding: 18px 0 0;
+	border: 0;
+	border-block-start: 3px solid var(--ks-field);
+	background: none;
+	box-shadow: none;
+	transform: none;
+}
+
+body.appgpt-theme-kashi #main .agi-trio :is(.ag-tool-ic, .ag-tool-go) {
+	display: none;
+}
+
+body.appgpt-theme-kashi #main .agi-trio .ag-tool-title {
+	font-size: 21px;
+	font-weight: 800;
+	line-height: 1.6;
+}
+
+body.appgpt-theme-kashi #main .agi-trio .ag-tool-desc {
+	font-size: 16px;
+	line-height: 1.8;
+}
+
+/* Examples and ready templates. */
+body.appgpt-theme-kashi #main .agi-head {
+	margin-block-end: 32px;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .agi-head p {
+	align-items: center;
+	font-size: 15px;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .agi-head p a {
+	display: inline-flex;
+	align-items: center;
+	min-block-size: 44px;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .agi-head p a:first-child {
+	color: var(--primary);
+	font-size: 17px;
+	font-weight: 700;
+}
+
+body.appgpt-theme-kashi #main .agi-card {
+	border: 0;
+	background: none;
+	box-shadow: none;
+	transform: none;
+}
+
+body.appgpt-theme-kashi #main .agi-examples {
+	gap: 32px 20px;
+}
+
+body.appgpt-theme-kashi #main .agi-examples figcaption {
+	padding: 16px 0 0;
+}
+
+body.appgpt-theme-kashi #main .agi-examples strong {
+	font-size: 19px;
+	font-weight: 800;
+}
+
+body.appgpt-theme-kashi #main .agi-examples .agi-prompt {
+	display: block;
+	font-size: 16px;
+	line-height: 1.8;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .agi-examples .ag-btn {
+	min-block-size: 44px;
+	padding-inline: 18px;
+	font-size: 15px;
+	font-weight: 700;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main #templates {
+	background: var(--muted);
+}
+
+body.appgpt-theme-kashi #main .agi-cards {
+	gap: 0;
+	margin-block-start: 32px;
+}
+
+body.appgpt-theme-kashi #main .agi-cards .agi-card {
+	gap: 0;
+	background: var(--card);
+}
+
+body.appgpt-theme-kashi #main .agi-cards .agi-tile {
+	aspect-ratio: 1 !important;
+	box-shadow: none;
+}
+
+body.appgpt-theme-kashi #main .agi-cards .agi-tile img {
+	object-position: 50% 15%;
+}
+
+body.appgpt-theme-kashi #main .agi-card-label {
+	flex: 1;
+	padding: 14px 16px;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.6;
+}
+
+body.appgpt-theme-kashi #main a.agi-card:is(:hover, :focus-visible) {
+	background: var(--ks-lapis);
+	color: #fff;
+}
+
+/* Two-part bands: words on one half, a tile wall or a photo on the other. */
+body.appgpt-theme-kashi.appgpt-managed #main #get-app.ag-section-dark,
+body.appgpt-theme-kashi.appgpt-managed #main .ag-section:has(.agi-dark) {
+	display: flex;
+	align-items: center;
+	min-block-size: min(38vw, 640px);
+	padding: 0;
+	background: var(--ks-lapis);
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .ag-section:has(.agi-dark) {
+	min-block-size: min(44vw, 680px);
+	background: var(--ks-field);
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main #get-app > .ag-section-site,
+body.appgpt-theme-kashi.appgpt-managed #main .ag-section-site:has(> .agi-dark) {
+	display: block;
+	inline-size: 100%;
+	max-inline-size: none;
+	margin: 0;
+	padding-block: 56px;
+	padding-inline: var(--ks-edge) calc(50% + clamp(24px, 4vw, 64px));
+	border: 0;
+	border-radius: 0;
+	background: none;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main #get-app::after,
+body.appgpt-theme-kashi.appgpt-managed #main > .ag-cta::after {
+	content: "";
+	position: absolute;
+	inset-block: 0;
+	inset-inline-end: 0;
+	inline-size: 50%;
+	background: url(../patterns/wall.svg) center / 100% 100% no-repeat;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main #get-app .ag-section-site > h2 {
+	margin-block-end: 8px;
+	color: #fff;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main #get-app .ag-section-site > p:not(.ag-btn) {
+	color: #fff;
+	font-size: 17px;
+	line-height: 1.85;
+}
+
+body.appgpt-theme-kashi #main .ag-stores {
+	gap: 12px;
+}
+
+body.appgpt-theme-kashi #main .ag-store {
+	min-block-size: 72px;
+	border: 2px solid rgb(255 255 255 / 45%);
+	background: none;
+	backdrop-filter: none;
+	text-decoration: none;
+	transform: none;
+}
+
+body.appgpt-theme-kashi #main .ag-store.is-soon {
+	border-style: dashed;
+}
+
+body.appgpt-theme-kashi #main .ag-store small {
+	color: #dfe5ff;
+	font-size: 14px;
+}
+
+body.appgpt-theme-kashi #main .ag-store strong {
+	font-size: 17px;
+	white-space: normal;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main #get-app .ag-stores + .ag-btn {
+	display: inline-flex;
+	min-block-size: 52px;
+	margin-block-start: 20px;
+	border-radius: 0;
+	background: #fff;
+	color: #1c2f9c;
+	font-size: 17px;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .agi-dark {
+	display: block;
+	overflow: visible;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	color: var(--ks-on-field);
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .agi-dark :is(h2, p) {
+	color: var(--ks-on-field);
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .agi-dark p {
+	font-size: 17px;
+	line-height: 1.85;
+}
+
+body.appgpt-theme-kashi #main .agi-pills {
+	flex-direction: column;
+	gap: 6px;
+}
+
+body.appgpt-theme-kashi #main .agi-pills li {
+	padding: 0;
+	border: 0;
+	font-size: 17px;
+	font-weight: 700;
+}
+
+body.appgpt-theme-kashi #main .agi-pills li::before {
+	content: "✓";
+	margin-inline-end: 10px;
+}
+
+body.appgpt-theme-kashi #main .agi-dark .agi-compare {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-end: 0;
+	inline-size: 50%;
+}
+
+body.appgpt-theme-kashi #main .agi-dark .agi-compare-frame {
+	max-inline-size: none;
+	aspect-ratio: auto;
+	border-radius: 0;
+}
+
+body.appgpt-theme-kashi #main .agi-compare-frame .agi-tile {
+	aspect-ratio: auto !important;
+	inline-size: 100%;
+}
+
+body.appgpt-theme-kashi #main .agi-compare-line {
+	inline-size: 4px;
+	margin-inline: -2px;
+	box-shadow: none;
+}
+
+body.appgpt-theme-kashi #main .agi-compare-tag {
+	top: 16px;
+	padding: 4px 14px;
+	border-radius: 0;
+	background: #0d1444;
+	font-size: 15px;
+	font-weight: 700;
+}
+
+body.appgpt-theme-kashi #main .agi-compare-tag.is-before {
+	left: 16px;
+}
+
+body.appgpt-theme-kashi #main .agi-compare-tag.is-after {
+	right: 16px;
+}
+
+/* Steps, numbered in eight-pointed stars. */
+body.appgpt-theme-kashi #main .agi-steps {
+	display: block;
+}
+
+body.appgpt-theme-kashi #main .agi-steps > .agi-demo {
+	display: none;
+}
+
+body.appgpt-theme-kashi #main .agi-steps .ag-steps {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 40px 48px;
+	margin-block-start: 36px;
+}
+
+body.appgpt-theme-kashi #main .ag-steps li {
+	flex-direction: column;
+	gap: 18px;
+	padding: 0;
+	border: 0;
+}
+
+body.appgpt-theme-kashi #main .ag-steps-n {
+	inline-size: 88px;
+	block-size: 88px;
+	border-radius: 0;
+	background: var(--ks-lapis);
+	clip-path: polygon(50% 0, 64.6% 14.6%, 85.4% 14.6%, 85.4% 35.4%, 100% 50%, 85.4% 64.6%, 85.4% 85.4%, 64.6% 85.4%, 50% 100%, 35.4% 85.4%, 14.6% 85.4%, 14.6% 64.6%, 0 50%, 14.6% 35.4%, 14.6% 14.6%, 35.4% 14.6%);
+	color: #fff;
+	font-size: 34px;
+	font-weight: 900;
+}
+
+body.appgpt-theme-kashi #main .ag-steps li:nth-child(3n + 2) .ag-steps-n {
+	background: var(--ks-field);
+	color: var(--ks-on-field);
+}
+
+body.appgpt-theme-kashi #main .ag-steps li:nth-child(3n) .ag-steps-n {
+	background: var(--ks-pom);
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .ag-steps h3 {
+	margin-block-end: 6px;
+	font-size: 22px;
+	font-weight: 800;
+	line-height: 1.6;
+}
+
+body.appgpt-theme-kashi #main .ag-steps p {
+	max-inline-size: 34ch;
+	font-size: 17px;
+	line-height: 1.85;
+}
+
+/* Tool list: four ruled lists instead of thirty cards. */
+body.appgpt-theme-kashi #main #tools > .ag-section-site {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 56px;
+	align-items: start;
+}
+
+body.appgpt-theme-kashi #main #tools .agi-head {
+	grid-column: 1 / -1;
+	margin-block-end: 8px;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .agi-tool-group {
+	gap: 14px;
+	margin: 32px 0 0;
+	padding-block-end: 14px;
+	border-block-end: 3px solid var(--foreground);
+	font-size: 21px;
+	font-weight: 800;
+}
+
+body.appgpt-theme-kashi #main .agi-tool-group::before {
+	flex: none;
+	inline-size: 48px;
+	block-size: 48px;
+	border-radius: 0;
+	background: url(../patterns/tile-l1.svg) center / cover;
+}
+
+body.appgpt-theme-kashi #main .agi-tool-group.is-2::before {
+	background-image: url(../patterns/tile-p2.svg);
+}
+
+body.appgpt-theme-kashi #main .agi-tool-group.is-3::before {
+	background-image: url(../patterns/tile-t3.svg);
+}
+
+body.appgpt-theme-kashi #main .agi-tool-group.is-4::before {
+	background-image: url(../patterns/tile-w2.svg);
+}
+
+body.appgpt-theme-kashi #main .agi-tools {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+}
+
+body.appgpt-theme-kashi #main .agi-tools .ag-tool {
+	min-block-size: 52px;
+	padding: 10px 0;
+	border: 0;
+	border-block-end: 1px solid var(--border);
+	background: none;
+	box-shadow: none;
+	transform: none;
+}
+
+body.appgpt-theme-kashi #main .agi-tools :is(.ag-tool-ic, .ag-tool-go) {
+	display: none;
+}
+
+body.appgpt-theme-kashi #main .agi-tools .ag-tool-text {
+	flex-direction: row;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0 20px;
+}
+
+body.appgpt-theme-kashi #main .agi-tools .ag-tool-title {
+	font-size: 17px;
+	font-weight: 700;
+	line-height: 1.8;
+}
+
+body.appgpt-theme-kashi #main .agi-tools .ag-tool-desc {
+	display: block;
+	font-size: 15px;
+	line-height: 1.8;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .agi-tools a.ag-tool:hover .ag-tool-title {
+	color: var(--primary);
+	text-decoration: underline;
+	text-underline-offset: 5px;
+}
+
+/* Guide and questions: heading on one side, its text on the other. */
+body.appgpt-theme-kashi.appgpt-managed #main .ag-section:has(> .ag-section-prose):not(#faq)::before {
+	content: "";
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline: 0;
+	block-size: 56px;
+	background: url(../patterns/frieze.svg) center / auto 100% repeat-x;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .ag-section:has(> .ag-section-prose):not(#faq) {
+	padding-block-start: calc(56px + clamp(56px, 6vw, 88px));
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .ag-section-prose {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+	gap: 16px 56px;
+	max-inline-size: var(--size-site);
+	font-size: 17px;
+	line-height: 1.85;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .ag-section-prose > * {
+	grid-column: 2;
+	margin: 0;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .ag-section-prose > h2 {
+	grid-column: 1;
+	font-size: clamp(21px, 2vw, 26px);
+	font-weight: 800;
+	line-height: 1.6;
+	text-wrap: balance;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .ag-section-prose > h2:not(:first-child),
+body.appgpt-theme-kashi.appgpt-managed #main .ag-section-prose > h2:not(:first-child) + * {
+	margin-block-start: 56px;
+}
+
+body.appgpt-theme-kashi #main .ag-section-prose > h2:not(:first-child)::before {
+	content: "";
+	position: absolute;
+	inset-inline: var(--space-6);
+	block-size: 1px;
+	margin-block-start: -36px;
+	background: var(--border);
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .ag-section-prose p a {
+	color: var(--primary);
+}
+
+body.appgpt-theme-kashi #main .ag-table-wrap {
+	border: 0;
+}
+
+body.appgpt-theme-kashi #main .ag-table {
+	font-size: 16px;
+	line-height: 1.75;
+}
+
+body.appgpt-theme-kashi #main .ag-table caption {
+	padding: 8px 0 12px;
+	border: 0;
+	font-weight: 700;
+}
+
+body.appgpt-theme-kashi #main .ag-table thead th {
+	background: var(--ks-lapis);
+	color: #fff;
+	font-size: 16px;
+}
+
+body.appgpt-theme-kashi #main .ag-table tbody th {
+	font-weight: 700;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .ag-section-prose > .ag-author {
+	margin-block-start: 32px;
+}
+
+/* Closing call. */
+body.appgpt-theme-kashi.appgpt-managed #main > .ag-cta {
+	position: relative;
+	box-sizing: border-box;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: center;
+	inline-size: 100%;
+	max-inline-size: none;
+	min-block-size: min(25vw, 480px);
+	margin: 0;
+	padding-block: 56px;
+	padding-inline: var(--ks-edge) calc(50% + clamp(24px, 4vw, 64px));
+	border: 0;
+	border-radius: 0;
+	background: var(--ks-pom);
+	color: #fff;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main > .ag-cta::after {
+	background-image: url(../patterns/wall-low.svg);
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main > .ag-cta p {
+	font-size: 18px;
+	line-height: 1.8;
+	opacity: 1;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .ag-cta-btn {
+	min-block-size: 52px;
+	background: #fff;
+	color: #0d1444;
+	font-size: 17px;
+	font-weight: 800;
+}
+
+/* Questions. */
+body.appgpt-theme-kashi #main .ag-faq {
+	border: 0;
+	border-block-start: 3px solid var(--foreground);
+}
+
+body.appgpt-theme-kashi #main .ag-faq details {
+	border: 0;
+	border-block-end: 1px solid var(--border);
+}
+
+body.appgpt-theme-kashi #main .ag-faq summary {
+	min-block-size: 64px;
+	box-sizing: border-box;
+	padding: 12px 0;
+	font-size: 18px;
+	font-weight: 700;
+	line-height: 1.7;
+}
+
+body.appgpt-theme-kashi #main .ag-faq-a {
+	max-inline-size: 68ch;
+	padding: 0 0 22px;
+	font-size: 17px;
+	line-height: 1.85;
+}
+
+body.appgpt-theme-kashi.appgpt-managed #main .agi-sticky .ag-btn {
+	min-block-size: 44px;
+	font-weight: 800;
+}
+
+@media (min-width: 1024px) {
+
+	body.appgpt-theme-kashi #main .agi-tool-group.is-1 {
+		grid-area: 2 / 1;
+	}
+
+	body.appgpt-theme-kashi #main .agi-tool-group.is-1 + .agi-tools {
+		grid-area: 3 / 1;
+	}
+
+	body.appgpt-theme-kashi #main .agi-tool-group.is-2 {
+		grid-area: 2 / 2;
+	}
+
+	body.appgpt-theme-kashi #main .agi-tool-group.is-2 + .agi-tools {
+		grid-area: 3 / 2;
+	}
+
+	body.appgpt-theme-kashi #main .agi-tool-group.is-3 {
+		grid-area: 4 / 1;
+	}
+
+	body.appgpt-theme-kashi #main .agi-tool-group.is-3 + .agi-tools {
+		grid-area: 5 / 1;
+	}
+
+	body.appgpt-theme-kashi #main .agi-tool-group.is-4 {
+		grid-area: 4 / 2;
+	}
+
+	body.appgpt-theme-kashi #main .agi-tool-group.is-4 + .agi-tools {
+		grid-area: 5 / 2;
+	}
+}
+
+/* Phones and tablets: the picture half moves under the words. */
+@media (max-width: 1023px) {
+
+	body.appgpt-managed.appgpt-theme-kashi {
+		--ks-edge: var(--space-6);
+	}
+
+	body.appgpt-theme-kashi.appgpt-managed #main > .ag-crumb {
+		padding-inline: var(--ks-edge);
+	}
+
+	body.appgpt-theme-kashi.appgpt-managed #main .ag-section .agi-hero {
+		display: block;
+		padding: 0;
+	}
+
+	body.appgpt-theme-kashi.appgpt-managed #main .agi-hero > .ag-hero {
+		padding: 68px var(--ks-edge) 32px;
+	}
+
+	body.appgpt-theme-kashi.appgpt-managed #main .agi-wall {
+		position: static;
+		inline-size: 100%;
+		block-size: auto;
+		aspect-ratio: 1;
+	}
+
+	body.appgpt-theme-kashi.appgpt-managed #main #get-app.ag-section-dark,
+	body.appgpt-theme-kashi.appgpt-managed #main .ag-section:has(.agi-dark) {
+		display: block;
+		min-block-size: 0;
+	}
+
+	body.appgpt-theme-kashi.appgpt-managed #main #get-app > .ag-section-site,
+	body.appgpt-theme-kashi.appgpt-managed #main .ag-section-site:has(> .agi-dark) {
+		padding-block: 48px;
+		padding-inline: var(--ks-edge);
+	}
+
+	body.appgpt-theme-kashi.appgpt-managed #main #get-app::after,
+	body.appgpt-theme-kashi.appgpt-managed #main > .ag-cta::after {
+		position: static;
+		display: block;
+		inline-size: 100%;
+		aspect-ratio: 2;
+		background-image: url(../patterns/wall-low.svg);
+	}
+
+	body.appgpt-theme-kashi.appgpt-managed #main .ag-section-site:has(> .agi-dark) {
+		padding-block-end: 0;
+	}
+
+	body.appgpt-theme-kashi #main .agi-dark .agi-compare {
+		position: relative;
+		inset: auto;
+		inline-size: auto;
+		block-size: min(115vw, 620px);
+		margin-block-start: 40px;
+		margin-inline: calc(-1 * var(--ks-edge));
+	}
+
+	body.appgpt-theme-kashi.appgpt-managed #main > .ag-cta {
+		align-items: stretch;
+		gap: 24px;
+		min-block-size: 0;
+		padding: 48px 0 0;
+	}
+
+	body.appgpt-theme-kashi.appgpt-managed #main > .ag-cta > * {
+		margin-inline: var(--ks-edge);
+	}
+
+	body.appgpt-theme-kashi.appgpt-managed #main > .ag-cta > .ag-cta-btn {
+		align-self: flex-start;
+		margin-block-end: 24px;
+	}
+
+	body.appgpt-theme-kashi #main #tools > .ag-section-site,
+	body.appgpt-theme-kashi.appgpt-managed #main .ag-section-prose {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	body.appgpt-theme-kashi.appgpt-managed #main .ag-section-prose > :is(*, h2) {
+		grid-column: 1;
+	}
+
+	body.appgpt-theme-kashi.appgpt-managed #main .ag-section-prose > h2:not(:first-child) + * {
+		margin-block-start: 0;
+	}
+}
+
+@media (max-width: 767px) {
+
+	body.appgpt-managed.appgpt-theme-kashi {
+		--ks-edge: var(--space-4);
+	}
+
+	body.appgpt-theme-kashi #main :is(.agi-trio, .agi-steps .ag-steps) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	body.appgpt-theme-kashi #main .agi-cards {
+		margin-inline: calc(-1 * var(--space-4));
+	}
+
+	body.appgpt-theme-kashi #main .agi-card-label .ag-icon {
+		display: none;
+	}
+
+	body.appgpt-theme-kashi #main .agi-examples {
+		gap: 28px 12px;
+	}
+
+	body.appgpt-theme-kashi #main .ag-section-prose > h2:not(:first-child)::before {
+		inset-inline: var(--space-4);
+	}
+
+	body.appgpt-theme-kashi #main .ag-table :is(th, td) {
+		padding-inline: 8px;
+		font-size: 15px;
+	}
+
+	body.appgpt-theme-kashi.appgpt-managed #main #get-app .ag-stores + .ag-btn {
+		inline-size: 100%;
+	}
+}

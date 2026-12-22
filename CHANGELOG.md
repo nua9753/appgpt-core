@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.13.0]
+
+- New «کاشی» visual theme, drawn as Persian tilework from the logo star, in light and dark. A page opts in with `"theme": "kashi"` in `src/Pages/registry.json`; only `/ai-image` does for now, and every other page keeps its current look.
+- The theme is one extra stylesheet (`assets/css/kashi.css`) and nine small SVG patterns, loaded only on pages that use it. Titles, headings, texts, links and schema are unchanged. No rebuild needed; to go back, remove the `theme` line.
+
 ## [1.12.1]
 
 - Fixed the updater installing the repository source instead of the release zip when GitHub's latest release could not be read. That source has no updater and another main file, so WordPress switched the live plugin off after the 1.12.0 update. Now the updater waits for the release zip and never falls back to the source.

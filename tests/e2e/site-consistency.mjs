@@ -40,6 +40,11 @@ for (const [key,spec] of Object.entries(registry)) {
 	assert(response.ok,spec.path);
 	const document=new JSDOM(await response.text(),{url:url.href}).window.document;
 	htmlByKey[key]=document;
+	const themes=[...document.body.classList].filter(name=>name.startsWith('appgpt-theme-'));
+	assert.deepEqual(themes,spec.theme?['appgpt-theme-'+spec.theme]:[],spec.path+' theme class');
+	for (const theme of new Set(Object.values(registry).map(page=>page.theme).filter(Boolean))) {
+		assert.equal(Boolean(document.querySelector('link[href*="assets/css/'+theme+'.css"]')),spec.theme===theme,spec.path+' theme stylesheet');
+	}
 	assert.equal(document.title,spec.title,spec.path);
 	assert.equal(document.querySelector('meta[name=description]')?.content,spec.description,spec.path);
 	assert.deepEqual([...document.querySelectorAll('h1')].map(node=>node.textContent),[spec.heading],spec.path);
