@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.13.0]
+
+- New look for «اپ جی‌پی‌تی» in the WordPress dashboard: one header and one menu for all five sections, including «اتصال Claude», instead of two stacked tab bars. Every section has its own address, so a reload stays where you were.
+- «برگه‌ها»: pages are grouped, can be searched and filtered by status. «بازسازی از قالب» and «غیرفعال‌سازی» moved into the row menu and ask in a dialog. The group actions appear once pages are selected.
+- «برند و تماس»: one group at a time with a count of filled settings, and a note where an empty setting changes the site.
+- «ضمانت بازگشت وجه» and «باکس ترند»: live preview beside the form, and a warning when the trend date has passed.
+- «اتصال Claude»: advanced settings are folded, scopes are checkboxes, connections are a table, and revoking asks first.
+- Fixed trend cards that dropped a trailing space while typing and vanished when their title was cleared.
+- Only the dashboard changes. No template changes, no rebuild needed.
+
 ## [1.12.1]
 
 - Fixed the updater installing the repository source instead of the release zip when GitHub's latest release could not be read. That source has no updater and another main file, so WordPress switched the live plugin off after the 1.12.0 update. Now the updater waits for the release zip and never falls back to the source.

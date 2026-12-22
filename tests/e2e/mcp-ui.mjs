@@ -51,13 +51,23 @@ try {
 	assert.equal((await page.locator('main strong bdi').innerText()).trim(), 'claude.ai');
 	assert.equal(await page.locator('input[name="approved[]"]').count(), 6);
 
-	// The MCP tab of the admin screen loads without console errors.
+	// Every tab of the admin screen loads without console errors.
 	const problems = [];
 	page.on('console', (message) => message.type() === 'error' && problems.push(message.text()));
 	page.on('pageerror', (error) => problems.push(String(error)));
-	await page.goto(`${APPGPT_TEST_URL}/wp-admin/admin.php?page=appgpt-core&appgpt_tab=mcp`);
-	await page.getByRole('heading', { level: 1, name: 'اتصال Claude (MCP)' }).waitFor();
-	await page.waitForLoadState('networkidle');
+	for (const [tab, title, content] of [
+		['pages', 'برگه‌ها', '.appgpt-pages'],
+		['brand', 'برند و تماس', '.appgpt-savebar'],
+		['policy', 'ضمانت بازگشت وجه', '.appgpt-policy'],
+		['trend', 'باکس ترند', '.appgpt-trend-preview'],
+		['mcp', 'اتصال Claude (MCP)', '#appgpt-mcp-url'],
+	]) {
+		await page.goto(`${APPGPT_TEST_URL}/wp-admin/admin.php?page=appgpt-core&appgpt_tab=${tab}`);
+		await page.getByRole('heading', { level: 1, name: title }).waitFor();
+		await page.locator(content).first().waitFor();
+		assert.equal(await page.locator('.appgpt-nav [aria-current="page"]').count(), 1);
+		await page.waitForLoadState('networkidle');
+	}
 	assert.deepEqual(problems, []);
 } catch (error) {
 	console.log(`::error title=MCP UI test::${String(error.message ?? error).replace(/\s+/g, ' ').slice(0, 900)}`);

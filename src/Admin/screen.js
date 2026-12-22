@@ -1,16 +1,25 @@
 ( function ( wp ) {
 	'use strict';
 
-	const { createElement: h, createRoot, useEffect, useState } = wp.element;
+	const {
+		createElement: h,
+		createRoot,
+		useCallback,
+		useEffect,
+		useState,
+	} = wp.element;
 	const {
 		Button,
+		DropdownMenu,
+		MenuGroup,
+		MenuItem,
+		Modal,
 		Notice,
 		SelectControl,
 		Spinner,
 		TextControl,
 		TextareaControl,
 		ToggleControl,
-		ColorPalette,
 	} = wp.components;
 	// Prices are managed in the app and its pricing page, not here.
 	const tabs = {
@@ -19,12 +28,41 @@
 		policy: 'ضمانت بازگشت وجه',
 		trend: 'باکس ترند',
 	};
-	const tabHints = {
-		pages: 'فعال‌سازی، انتشار و بازسازی برگه‌های سایت',
-		brand: 'اطلاعاتی که در سربرگ، پابرگ، تماس و دانلود نمایش داده می‌شود',
-		policy: 'متن‌های صفحه‌ی ضمانت بازگشت وجه',
-		trend: 'باکس مناسبتی صفحه‌ی ساخت عکس',
-	};
+	// Pages missing from these groups are listed under «سایر».
+	const pageGroups = [
+		[
+			'برگه‌های اصلی',
+			[
+				'home',
+				'new-home',
+				'tools',
+				'models',
+				'pricing',
+				'download',
+				'iranian-ai',
+			],
+		],
+		[
+			'ساخت با هوش مصنوعی',
+			[
+				'ai-image',
+				'ai-logo',
+				'photo-to-anime',
+				'photo-enhancer',
+				'animate-photo',
+				'ai-video',
+				'ai-animation',
+				'ai-music',
+				'birthday-song',
+				'yalda',
+			],
+		],
+		[
+			'اعتماد و قوانین',
+			[ 'about', 'contact', 'terms', 'privacy', 'money-back' ],
+		],
+		[ 'بلاگ و اخبار', [ 'blog', 'news' ] ],
+	];
 	// Brand fields shown as labelled cards instead of one long form.
 	const brandSections = [
 		[
@@ -93,14 +131,54 @@
 			],
 		],
 	];
+	// What visitors see while a setting is still empty.
+	const storeHint = 'تا پر نشود، دکمه‌اش در سایت «به‌زودی» می‌ماند.';
+	const privacyHint =
+		'تا پر نشود، بخش مربوط به آن در صفحه‌ی حریم خصوصی پنهان است.';
+	const emptyHints = {
+		bazaar_url: storeHint,
+		myket_url: storeHint,
+		apk_url: storeHint,
+		analytics: privacyHint,
+		data_retention: privacyHint,
+		privacy_security: privacyHint,
+		privacy_contact: privacyHint,
+		refund_window: 'هنوز پر نشده است.',
+		payout_time: 'هنوز پر نشده است.',
+	};
+	const ltrTypes = [
+		'url',
+		'path',
+		'email',
+		'enamad',
+		'date',
+		'optional-number',
+	];
 	const labels = {
 		activate: 'فعال‌سازی',
 		publish: 'انتشار',
 		deactivate: 'غیرفعال‌سازی',
 		rebuild: 'بازسازی از قالب',
 	};
+	const states = {
+		live: 'منتشرشده',
+		draft: 'فعال، پیش‌نویس',
+		ready: 'آماده‌ی فعال‌سازی',
+		off: 'غیرفعال',
+		waiting: 'در انتظار قالب',
+	};
+	const icons = {
+		search: 'M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14M20 20l-4-4',
+		view: 'M2 12s4-7 10-7s10 7 10 7s-4 7-10 7s-10-7-10-7M12 9a3 3 0 1 0 0 6a3 3 0 0 0 0-6',
+		edit: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',
+		more: 'M5 12h.01M12 12h.01M19 12h.01',
+		up: 'M6 14l6-6 6 6',
+		down: 'M6 10l6 6 6-6',
+		close: 'M6 6l12 12M18 6L6 18',
+	};
 	const number = new Intl.NumberFormat( 'fa-IR' );
 	const root = document.getElementById( 'appgpt-core' );
+	const current = root?.dataset.tab in tabs ? root.dataset.tab : 'pages';
 
 	const request = ( path, data ) =>
 		wp.apiFetch( {
@@ -110,16 +188,18 @@
 			headers: { 'X-WP-Nonce': window.appgptCore.nonce },
 		} );
 
-	function confirmAction( message ) {
-		// eslint-disable-next-line no-alert -- Use a browser-native confirmation for explicit admin actions.
-		return window.confirm( message );
-	}
-
-	function displayValue( value ) {
-		if ( value === true ) {
-			return 'روشن';
-		}
-		return typeof value === 'number' ? number.format( value ) : value;
+	function icon( name ) {
+		return h(
+			'svg',
+			{
+				viewBox: '0 0 24 24',
+				width: 20,
+				height: 20,
+				className: 'appgpt-icon is-' + name,
+				'aria-hidden': true,
+			},
+			h( 'path', { d: icons[ name ] } )
+		);
 	}
 
 	function validAction( row, action ) {
@@ -137,48 +217,170 @@
 	}
 
 	function pageState( row ) {
-		if ( row.active && row.published ) {
-			return [ 'منتشرشده', 'is-live' ];
-		}
 		if ( row.active ) {
-			return [ 'فعال، پیش‌نویس', 'is-draft' ];
+			return row.published ? 'live' : 'draft';
 		}
 		if ( row.managed ) {
-			return [ 'غیرفعال', 'is-off' ];
+			return 'off';
 		}
-		return row.ready
-			? [ 'آماده‌ی فعال‌سازی', 'is-ready' ]
-			: [ 'در انتظار قالب', 'is-off' ];
+		return row.ready ? 'ready' : 'waiting';
 	}
 
-	function Pill( { state } ) {
+	function grouped( items, groups, keyOf ) {
+		const used = new Set( groups.flatMap( ( [ , keys ] ) => keys ) );
+		return [
+			...groups.map( ( [ title, keys ] ) => [
+				title,
+				keys
+					.map( ( key ) =>
+						items.find( ( item ) => keyOf( item ) === key )
+					)
+					.filter( Boolean ),
+			] ),
+			[ 'سایر', items.filter( ( item ) => ! used.has( keyOf( item ) ) ) ],
+		].filter( ( [ , list ] ) => list.length );
+	}
+
+	function PageRow( { row, busy, selected, onSelect, change } ) {
+		const state = pageState( row );
+		const main = [ 'publish', 'activate' ].filter( ( action ) =>
+			validAction( row, action )
+		);
+		const more = [ 'rebuild', 'deactivate' ].filter( ( action ) =>
+			validAction( row, action )
+		);
 		return h(
-			'span',
-			{ className: 'appgpt-pill ' + state[ 1 ] },
-			state[ 0 ]
+			'tr',
+			{ className: selected ? 'is-selected' : undefined },
+			h(
+				'td',
+				{ className: 'appgpt-cell-check' },
+				h( 'input', {
+					type: 'checkbox',
+					'aria-label': 'انتخاب ' + row.label,
+					checked: selected,
+					disabled: busy || ! row.managed,
+					onChange: ( event ) => onSelect( event.target.checked ),
+				} )
+			),
+			h(
+				'th',
+				{ scope: 'row', className: 'appgpt-cell-page' },
+				h( 'strong', null, row.label ),
+				' ',
+				h( 'bdi', { dir: 'ltr' }, row.path ),
+				h( 'span', null, row.title || '—' )
+			),
+			h(
+				'td',
+				{ className: 'appgpt-cell-state' },
+				h(
+					'span',
+					{ className: 'appgpt-state is-' + state },
+					states[ state ]
+				),
+				// WordPress can still show a page the plugin does not manage.
+				state !== 'live' &&
+					row.existing &&
+					h( 'small', null, 'وردپرس: ' + row.status )
+			),
+			h(
+				'td',
+				{ className: 'appgpt-cell-date' },
+				row.updated.replace( /[0-9]/g, ( digit ) =>
+					number.format( digit )
+				) || '—'
+			),
+			h(
+				'td',
+				{ className: 'appgpt-cell-actions' },
+				h(
+					'div',
+					null,
+					main.map( ( action ) =>
+						h(
+							Button,
+							{
+								key: action,
+								variant: 'secondary',
+								disabled: busy,
+								onClick: () => change( [ row ], action ),
+							},
+							labels[ action ]
+						)
+					),
+					row.view &&
+						h( Button, {
+							href: row.view,
+							target: '_blank',
+							icon: icon( 'view' ),
+							label: 'مشاهده‌ی ' + row.label,
+						} ),
+					row.edit &&
+						h( Button, {
+							href: row.edit,
+							icon: icon( 'edit' ),
+							label: 'ویرایش ' + row.label,
+						} ),
+					more.length > 0 &&
+						h(
+							DropdownMenu,
+							{
+								icon: icon( 'more' ),
+								label: 'کارهای بیشتر برای ' + row.label,
+								toggleProps: { disabled: busy },
+								popoverProps: {
+									className: 'appgpt-popover',
+									placement: 'bottom-end',
+								},
+							},
+							( { onClose } ) =>
+								h(
+									MenuGroup,
+									null,
+									more.map( ( action ) =>
+										h(
+											MenuItem,
+											{
+												key: action,
+												isDestructive:
+													action === 'deactivate',
+												onClick: () => {
+													onClose();
+													change( [ row ], action );
+												},
+											},
+											labels[ action ]
+										)
+									)
+								)
+						)
+				)
+			)
 		);
 	}
 
-	function Pages( { notify, busy, setBusy } ) {
+	function Pages( { notify, confirm, busy, setBusy } ) {
 		const [ rows, setRows ] = useState( null );
 		const [ selected, setSelected ] = useState( [] );
-		const [ bulk, setBulk ] = useState( '' );
+		const [ filter, setFilter ] = useState( 'all' );
+		const [ search, setSearch ] = useState( '' );
 		useEffect( () => {
-			let current = true;
+			let active = true;
 			request( 'pages' )
 				.then( ( data ) => {
-					if ( current ) {
+					if ( active ) {
 						setRows( data );
 					}
 				} )
 				.catch( ( error ) => {
-					if ( current ) {
+					if ( active ) {
 						setRows( [] );
 						notify( error.message, 'error' );
 					}
 				} );
 			return () => {
-				current = false;
+				active = false;
 			};
 		}, [ notify ] );
 
@@ -191,7 +393,13 @@
 					const path = 'pages/' + row.key;
 					let result = await request( path, { action } );
 					if ( result.confirmation ) {
-						if ( ! confirmAction( result.message ) ) {
+						const agreed = await confirm( {
+							title: labels[ action ] + ' «' + row.label + '»',
+							message: result.message,
+							button: labels[ action ],
+							destructive: action === 'deactivate',
+						} );
+						if ( ! agreed ) {
 							continue;
 						}
 						result = await request( path, {
@@ -210,189 +418,301 @@
 			} else if ( count ) {
 				notify( 'تغییرات ذخیره شد.', 'success' );
 			}
+			setSelected( [] );
 			setBusy( false );
 		}
 
 		if ( ! rows ) {
 			return h( Spinner );
 		}
-		const targets = rows.filter(
-			( row ) =>
-				selected.includes( row.key ) &&
-				validAction( row, bulk ) &&
-				row.managed
-		);
-		const count = ( test ) => rows.filter( test ).length;
-		const stats = [
-			[ 'منتشرشده', count( ( row ) => row.active && row.published ) ],
-			[
-				'پیش‌نویس فعال',
-				count( ( row ) => row.active && ! row.published ),
-			],
-			[
-				'آماده‌ی فعال‌سازی',
-				count( ( row ) => ! row.active && row.ready ),
-			],
-			[ 'همه‌ی برگه‌ها', rows.length ],
+		const count = ( state ) =>
+			rows.filter( ( row ) => pageState( row ) === state ).length;
+		const filters = [
+			[ 'all', 'همه', rows.length ],
+			...Object.entries( states )
+				.map( ( [ state, label ] ) => [ state, label, count( state ) ] )
+				.filter( ( [ state, , total ] ) => total || state === filter ),
 		];
+		const term = search.trim().toLowerCase();
+		const groups = grouped(
+			rows.filter(
+				( row ) =>
+					( filter === 'all' || pageState( row ) === filter ) &&
+					[ row.label, row.path, row.title ]
+						.join( ' ' )
+						.toLowerCase()
+						.includes( term )
+			),
+			pageGroups,
+			( row ) => row.key
+		);
+		const targets = ( action ) =>
+			rows.filter(
+				( row ) =>
+					selected.includes( row.key ) && validAction( row, action )
+			);
 		return h(
 			'section',
-			{ 'aria-label': tabs.pages, className: 'appgpt-pages' },
-			h(
-				'ul',
-				{ className: 'appgpt-stats' },
-				stats.map( ( [ label, value ] ) =>
-					h(
-						'li',
-						{ key: label },
-						h( 'strong', null, number.format( value ) ),
-						label
-					)
-				)
-			),
+			{ 'aria-label': tabs.pages },
 			h(
 				'div',
-				{ className: 'appgpt-bulk' },
-				h( SelectControl, {
-					label: 'کار گروهی روی برگه‌های انتخاب‌شده',
-					value: bulk,
-					options: [
-						{ label: 'انتخاب عملیات', value: '' },
-						...[ 'activate', 'publish', 'deactivate' ].map(
-							( value ) => ( { label: labels[ value ], value } )
-						),
-					],
-					onChange: setBulk,
-					disabled: busy,
-					__nextHasNoMarginBottom: true,
-				} ),
+				{ className: 'appgpt-toolbar' },
 				h(
-					Button,
+					'div',
 					{
-						variant: 'secondary',
-						disabled: busy || ! targets.length,
-						onClick: () => change( targets, bulk ),
+						className: 'appgpt-segments',
+						role: 'group',
+						'aria-label': 'فیلتر وضعیت',
 					},
-					'اعمال' +
-						( targets.length
-							? ' روی ' + number.format( targets.length )
-							: '' )
+					filters.map( ( [ state, label, total ] ) =>
+						h(
+							'button',
+							{
+								key: state,
+								type: 'button',
+								'aria-pressed': state === filter,
+								onClick: () => setFilter( state ),
+							},
+							label + ' ' + number.format( total )
+						)
+					)
+				),
+				h(
+					'label',
+					{ className: 'appgpt-search' },
+					icon( 'search' ),
+					h( 'input', {
+						type: 'search',
+						'aria-label': 'جستجوی برگه',
+						placeholder: 'جستجوی نام یا نشانی برگه',
+						value: search,
+						onChange: ( event ) => setSearch( event.target.value ),
+					} )
 				)
 			),
-			h(
-				'ul',
-				{ className: 'appgpt-rows' },
-				rows.map( ( row ) =>
+			! groups.length &&
+				h(
+					'p',
+					{ className: 'appgpt-empty' },
+					'برگه‌ای با این مشخصات پیدا نشد.'
+				),
+			groups.map( ( [ title, list ] ) =>
+				h(
+					'section',
+					{ key: title, className: 'appgpt-group' },
+					h( 'h2', null, title ),
 					h(
-						'li',
-						{
-							key: row.key,
-							className:
-								'appgpt-row' +
-								( selected.includes( row.key )
-									? ' is-selected'
-									: '' ),
-						},
-						h( 'input', {
-							type: 'checkbox',
-							className: 'appgpt-check',
-							'aria-label': 'انتخاب ' + row.label,
-							checked: selected.includes( row.key ),
-							disabled: busy || ! row.managed,
-							onChange: ( event ) => {
-								const on = event.target.checked;
-								setSelected( ( previous ) =>
-									on
-										? [ ...previous, row.key ]
-										: previous.filter(
-												( key ) => key !== row.key
-											)
-								);
-							},
-						} ),
+						'table',
+						{ className: 'appgpt-table appgpt-pages' },
 						h(
-							'div',
-							{ className: 'appgpt-row-main' },
+							'thead',
+							null,
 							h(
-								'div',
-								{ className: 'appgpt-row-head' },
-								h( 'strong', null, row.label ),
-								h( Pill, { state: pageState( row ) } ),
+								'tr',
+								null,
 								h(
-									'bdi',
-									{ dir: 'ltr', className: 'appgpt-path' },
-									row.path
+									'th',
+									{
+										scope: 'col',
+										className: 'appgpt-cell-check',
+									},
+									h(
+										'span',
+										{ className: 'screen-reader-text' },
+										'انتخاب'
+									)
+								),
+								h( 'th', { scope: 'col' }, 'برگه' ),
+								h(
+									'th',
+									{
+										scope: 'col',
+										className: 'appgpt-cell-state',
+									},
+									'وضعیت'
+								),
+								h(
+									'th',
+									{
+										scope: 'col',
+										className: 'appgpt-cell-date',
+									},
+									'آخرین تغییر'
+								),
+								h(
+									'th',
+									{
+										scope: 'col',
+										className: 'appgpt-cell-actions',
+									},
+									h(
+										'span',
+										{ className: 'screen-reader-text' },
+										'کارها'
+									)
 								)
-							),
-							h(
-								'p',
-								{ className: 'appgpt-row-title' },
-								row.title || '—'
-							),
-							h(
-								'p',
-								{ className: 'appgpt-row-meta' },
-								'وردپرس: ' +
-									( row.status || '—' ) +
-									' · آخرین تغییر: ' +
-									( row.updated.replace(
-										/[0-9]/g,
-										( digit ) => number.format( digit )
-									) || '—' )
 							)
 						),
 						h(
+							'tbody',
+							null,
+							list.map( ( row ) =>
+								h( PageRow, {
+									key: row.key,
+									row,
+									busy,
+									change,
+									selected: selected.includes( row.key ),
+									onSelect: ( on ) =>
+										setSelected( ( previous ) =>
+											on
+												? [ ...previous, row.key ]
+												: previous.filter(
+														( key ) =>
+															key !== row.key
+													)
+										),
+								} )
+							)
+						)
+					)
+				)
+			),
+			selected.length > 0 &&
+				h(
+					'div',
+					{
+						className: 'appgpt-bulk',
+						role: 'region',
+						'aria-label': 'کار گروهی',
+					},
+					h(
+						'strong',
+						null,
+						number.format( selected.length ) + ' برگه انتخاب شده'
+					),
+					[ 'activate', 'publish', 'deactivate' ].map( ( action ) => {
+						const items = targets( action );
+						return h(
+							Button,
+							{
+								key: action,
+								variant: 'secondary',
+								disabled: busy || ! items.length,
+								onClick: () => change( items, action ),
+							},
+							labels[ action ] +
+								( items.length
+									? ' (' + number.format( items.length ) + ')'
+									: '' )
+						);
+					} ),
+					h( Button, {
+						icon: icon( 'close' ),
+						label: 'لغو انتخاب',
+						disabled: busy,
+						onClick: () => setSelected( [] ),
+					} )
+				)
+		);
+	}
+
+	function SaveBar( { dirty, busy, children } ) {
+		return h(
+			'div',
+			{ className: 'appgpt-savebar' },
+			h(
+				Button,
+				{
+					type: 'submit',
+					variant: 'primary',
+					disabled: busy || ! dirty,
+				},
+				'ذخیره‌ی تغییرات'
+			),
+			h(
+				'span',
+				{ role: 'status' },
+				dirty ? 'تغییر ذخیره‌نشده دارید.' : 'همه‌چیز ذخیره است.'
+			),
+			children
+		);
+	}
+
+	function Field( { name, field, value, busy, onChange } ) {
+		const props = {
+			label: field.label,
+			disabled: busy,
+			onChange,
+			__nextHasNoMarginBottom: true,
+		};
+		if ( field.type === 'switch' ) {
+			return h(
+				'div',
+				{ className: 'appgpt-field is-wide' },
+				h( ToggleControl, { ...props, checked: !! value } )
+			);
+		}
+		const empty = String( value ?? '' ).trim() === '';
+		const area = [ 'textarea', 'enamad' ].includes( field.type );
+		const hint = empty && emptyHints[ name ];
+		return h(
+			'div',
+			{
+				className:
+					'appgpt-field' +
+					( area ? ' is-wide' : '' ) +
+					( hint ? ' has-hint' : '' ),
+			},
+			h( area ? TextareaControl : TextControl, {
+				...props,
+				value: value ?? '',
+				help: hint || undefined,
+				dir: ltrTypes.includes( field.type ) ? 'ltr' : undefined,
+				...( area
+					? {}
+					: {
+							type: field.type === 'date' ? 'date' : 'text',
+							__next40pxDefaultSize: true,
+						} ),
+			} )
+		);
+	}
+
+	function PolicyPreview( { fields, values } ) {
+		const texts = fields.filter( ( [ , field ] ) => field.type !== 'text' );
+		const facts = fields.filter( ( [ , field ] ) => field.type === 'text' );
+		return h(
+			'aside',
+			{ className: 'appgpt-side', 'aria-label': 'پیش‌نمایش متن‌ها' },
+			h(
+				'div',
+				{ className: 'appgpt-side-head' },
+				h( 'h2', null, 'پیش‌نمایش متن‌ها' ),
+				h( 'bdi', { dir: 'ltr' }, '/money-back' )
+			),
+			h(
+				'div',
+				{ className: 'appgpt-card appgpt-policy' },
+				texts
+					.filter( ( [ key ] ) => values[ key ] )
+					.map( ( [ key, field ] ) =>
+						h(
 							'div',
-							{ className: 'appgpt-actions' },
-							[
-								row.active ? 'deactivate' : 'activate',
-								'publish',
-								'rebuild',
-							]
-								.filter( ( action ) =>
-									validAction( row, action )
-								)
-								.map( ( action ) =>
-									h(
-										Button,
-										{
-											key: action,
-											size: 'compact',
-											variant:
-												action === 'publish' ||
-												action === 'activate'
-													? 'primary'
-													: 'secondary',
-											isDestructive:
-												action === 'deactivate',
-											disabled: busy,
-											onClick: () =>
-												change( [ row ], action ),
-										},
-										labels[ action ]
-									)
-								),
-							row.edit &&
-								h(
-									Button,
-									{
-										href: row.edit,
-										size: 'compact',
-										variant: 'tertiary',
-									},
-									'ویرایش'
-								),
-							row.view &&
-								h(
-									Button,
-									{
-										href: row.view,
-										size: 'compact',
-										variant: 'tertiary',
-										target: '_blank',
-									},
-									'مشاهده'
-								)
+							{ key },
+							h( 'h3', null, field.label ),
+							h( 'p', null, values[ key ] )
+						)
+					),
+				h(
+					'dl',
+					null,
+					facts.map( ( [ key, field ] ) =>
+						h(
+							'div',
+							{ key },
+							h( 'dt', null, field.label ),
+							h( 'dd', null, values[ key ] || '—' )
 						)
 					)
 				)
@@ -400,48 +720,36 @@
 		);
 	}
 
-	function sections( group, fields ) {
-		if ( group !== 'brand' ) {
-			return [ [ tabs[ group ], fields ] ];
-		}
-		const byKey = Object.fromEntries( fields );
-		const used = new Set();
-		const out = brandSections
-			.map( ( [ title, keys ] ) => [
-				title,
-				keys
-					.filter( ( key ) => byKey[ key ] )
-					.map( ( key ) => {
-						used.add( key );
-						return [ key, byKey[ key ] ];
-					} ),
-			] )
-			.filter( ( [ , list ] ) => list.length );
-		const rest = fields.filter( ( [ key ] ) => ! used.has( key ) );
-		return rest.length ? [ ...out, [ 'سایر', rest ] ] : out;
-	}
-
-	function Settings( { group, notify, busy, setBusy, setDirty } ) {
+	function Settings( {
+		group,
+		notify,
+		confirm,
+		busy,
+		setBusy,
+		dirty,
+		setDirty,
+	} ) {
 		const [ settings, setSettings ] = useState( null );
 		const [ values, setValues ] = useState( {} );
+		const [ open, setOpen ] = useState( 0 );
 
 		useEffect( () => {
-			let current = true;
+			let active = true;
 			request( 'settings/' + group )
 				.then( ( data ) => {
-					if ( current ) {
+					if ( active ) {
 						setSettings( data );
 						setValues( data.values );
 					}
 				} )
 				.catch( ( error ) => {
-					if ( current ) {
+					if ( active ) {
 						setSettings( { fields: {} } );
 						notify( error.message, 'error' );
 					}
 				} );
 			return () => {
-				current = false;
+				active = false;
 			};
 		}, [ group, notify ] );
 
@@ -461,11 +769,13 @@
 		}
 
 		async function sync() {
-			if (
-				! confirmAction(
-					'تنظیمات هویت سراسری سایت در افزونه‌ی سئو با مقادیر ذخیره‌شده‌ی برند به‌روز شود؟'
-				)
-			) {
+			const agreed = await confirm( {
+				title: 'به‌روزرسانی هویت سایت',
+				message:
+					'تنظیمات هویت سراسری سایت در افزونه‌ی سئو با مقادیر ذخیره‌شده‌ی برند به‌روز شود؟',
+				button: 'به‌روزرسانی',
+			} );
+			if ( ! agreed ) {
 				return;
 			}
 			setBusy( true );
@@ -486,44 +796,85 @@
 		if ( ! fields.length ) {
 			return null;
 		}
-		const previews = {
-			brand: 'خلاصه‌ی مقدارهای پرشده',
-			policy: 'خلاصه‌ی متن‌های ضمانت',
+		const groups =
+			group === 'brand'
+				? grouped( fields, brandSections, ( [ key ] ) => key )
+				: [
+						[
+							'متن‌های ضمانت بازگشت وجه',
+							// Short answers first, long texts after them.
+							[
+								...fields.filter(
+									( [ , field ] ) => field.type === 'text'
+								),
+								...fields.filter(
+									( [ , field ] ) => field.type !== 'text'
+								),
+							],
+						],
+					];
+		const progress = ( list ) => {
+			const inputs = list.filter(
+				( [ , field ] ) => field.type !== 'switch'
+			);
+			const filled = inputs.filter(
+				( [ key ] ) => String( values[ key ] ?? '' ).trim() !== ''
+			);
+			return (
+				number.format( filled.length ) +
+				' از ' +
+				number.format( inputs.length )
+			);
 		};
+		const [ title, list ] = groups[ open ];
 		return h(
-			'div',
-			{ className: 'appgpt-settings' },
+			'form',
+			{ onSubmit: save },
 			h(
-				'form',
-				{ onSubmit: save },
-				sections( group, fields ).map( ( [ title, list ] ) =>
+				'div',
+				{ className: 'appgpt-layout is-' + group },
+				group === 'brand' &&
 					h(
-						'fieldset',
-						{ key: title, className: 'appgpt-card' },
-						h( 'legend', null, title ),
-						list.map( ( [ key, field ] ) => {
-							const control =
+						'nav',
+						{
+							className: 'appgpt-segments is-column',
+							'aria-label': 'گروه تنظیمات',
+						},
+						groups.map( ( [ name, items ], index ) =>
+							h(
+								'button',
 								{
-									textarea: TextareaControl,
-									enamad: TextareaControl,
-									switch: ToggleControl,
-								}[ field.type ] || TextControl;
-							const props =
-								field.type === 'switch'
-									? { checked: values[ key ] }
-									: {
-											value: values[ key ] ?? '',
-											type:
-												field.type === 'date'
-													? 'date'
-													: 'text',
-										};
-							return h( control, {
-								...props,
+									key: name,
+									type: 'button',
+									'aria-pressed': index === open,
+									onClick: () => setOpen( index ),
+								},
+								name,
+								h( 'small', null, progress( items ) )
+							)
+						)
+					),
+				h(
+					'section',
+					{ className: 'appgpt-card' },
+					h( 'h2', null, title ),
+					h(
+						'p',
+						{ className: 'appgpt-note' },
+						group === 'brand'
+							? progress( list ) + ' مورد پر شده است.'
+							: 'هر تغییر را همان لحظه در پیش‌نمایش می‌بینید.'
+					),
+					h(
+						'div',
+						{ className: 'appgpt-fields' },
+						list.map( ( [ key, field ] ) =>
+							h( Field, {
 								key,
-								label: field.label,
-								disabled: busy,
-								__nextHasNoMarginBottom: true,
+								name: key,
+								field,
+								busy,
+								value: values[ key ],
 								onChange: ( value ) => {
 									setValues( ( previous ) => ( {
 										...previous,
@@ -531,70 +882,31 @@
 									} ) );
 									setDirty( true );
 								},
-							} );
-						} )
+							} )
+						)
 					)
 				),
-				h(
-					'div',
-					{ className: 'appgpt-savebar' },
-					h(
-						Button,
-						{ type: 'submit', variant: 'primary', disabled: busy },
-						'ذخیره‌ی تنظیمات'
-					),
-					group === 'brand' &&
-						settings.seo &&
-						h(
-							Button,
-							{
-								type: 'button',
-								variant: 'secondary',
-								disabled: busy,
-								onClick: sync,
-							},
-							'به‌روزرسانی هویت سایت در افزونه‌ی سئو'
-						)
-				)
+				group === 'policy' && h( PolicyPreview, { fields, values } )
 			),
 			h(
-				'aside',
-				{ 'aria-label': 'پیش‌نمایش', className: 'appgpt-preview' },
-				h( 'h2', null, previews[ group ] ),
-				h(
-					'dl',
-					null,
-					fields
-						.filter(
-							( [ key ] ) =>
-								values[ key ] !== '' && values[ key ] !== false
-						)
-						.map( ( [ key, field ] ) =>
-							h(
-								'div',
-								{ key },
-								h( 'dt', null, field.label ),
-								h( 'dd', null, displayValue( values[ key ] ) )
-							)
-						)
-				)
+				SaveBar,
+				{ dirty, busy },
+				group === 'brand' &&
+					settings.seo &&
+					h(
+						Button,
+						{
+							type: 'button',
+							variant: 'secondary',
+							disabled: busy,
+							onClick: sync,
+						},
+						'به‌روزرسانی هویت سایت در افزونه‌ی سئو'
+					)
 			)
 		);
 	}
 
-	const TREND_PALETTE = [
-		{ name: 'انار یلدا', color: '#b3122e' },
-		{ name: 'شرابی', color: '#7a0f22' },
-		{ name: 'سبز نوروز', color: '#0f766e' },
-		{ name: 'سبزه', color: '#15803d' },
-		{ name: 'صورتی', color: '#be185d' },
-		{ name: 'بنفش', color: '#6d28d9' },
-		{ name: 'آبی شب', color: '#1e3a8a' },
-		{ name: 'نارنجی', color: '#c2410c' },
-		{ name: 'طلایی', color: '#facc15' },
-		{ name: 'مشکی', color: '#0a0a0a' },
-		{ name: 'سفید', color: '#ffffff' },
-	];
 	const TREND_PRESETS = [
 		{
 			label: 'یلدا',
@@ -708,27 +1020,28 @@
 		return Math.ceil( ( target - today ) / 86400000 );
 	}
 
+	function tileBackground( card, fallback ) {
+		return card.image
+			? 'url("' + card.image + '") center / cover'
+			: 'linear-gradient(165deg, ' +
+					( card.from || '#f2c48d' ) +
+					', ' +
+					( card.to || fallback ) +
+					')';
+	}
+
 	function ColorField( { label, value, onChange, disabled } ) {
 		return h(
-			'div',
+			'label',
 			{ className: 'appgpt-color' },
-			h(
-				'span',
-				{ className: 'appgpt-color-label' },
-				label,
-				h( 'span', {
-					className: 'appgpt-swatch',
-					style: { background: value },
-				} ),
-				h( 'bdi', null, value )
-			),
-			h( ColorPalette, {
-				colors: TREND_PALETTE,
+			label,
+			h( 'input', {
+				type: 'color',
 				value,
-				disableCustomColors: !! disabled,
-				clearable: false,
-				onChange: ( color ) => color && onChange( color ),
-			} )
+				disabled,
+				onChange: ( event ) => onChange( event.target.value ),
+			} ),
+			h( 'bdi', { dir: 'ltr' }, value )
 		);
 	}
 
@@ -796,7 +1109,7 @@
 							{ className: 'appgpt-trend-chip' },
 							values.chip
 						),
-					h( 'h3', null, values.title ),
+					h( 'strong', null, values.title ),
 					h( 'p', null, values.text )
 				),
 				counter
@@ -811,13 +1124,7 @@
 						h( 'div', {
 							className: 'appgpt-trend-tile',
 							style: {
-								background: card.image
-									? 'url("' + card.image + '") center / cover'
-									: 'linear-gradient(165deg, ' +
-										( card.from || '#f2c48d' ) +
-										', ' +
-										( card.to || values.bg ) +
-										')',
+								background: tileBackground( card, values.bg ),
 							},
 						} ),
 						h(
@@ -836,30 +1143,39 @@
 		);
 	}
 
-	function Trend( { notify, busy, setBusy, setDirty } ) {
+	function Trend( { notify, busy, setBusy, dirty, setDirty } ) {
 		const [ values, setValues ] = useState( null );
+		// Kept apart from the stored text, so a half-typed card is not trimmed or dropped.
+		const [ cards, updateCards ] = useState( [] );
 
 		useEffect( () => {
-			let current = true;
+			let active = true;
 			request( 'settings/trend' )
-				.then( ( data ) => current && setValues( data.values ) )
+				.then( ( data ) => {
+					if ( active ) {
+						setValues( data.values );
+						updateCards( parseCards( data.values.cards ) );
+					}
+				} )
 				.catch(
-					( error ) => current && notify( error.message, 'error' )
+					( error ) => active && notify( error.message, 'error' )
 				);
 			return () => {
-				current = false;
+				active = false;
 			};
 		}, [ notify ] );
 
 		if ( ! values ) {
 			return h( Spinner );
 		}
-		const cards = parseCards( values.cards );
 		const set = ( patch ) => {
 			setValues( ( previous ) => ( { ...previous, ...patch } ) );
 			setDirty( true );
 		};
-		const setCards = ( next ) => set( { cards: serializeCards( next ) } );
+		const setCards = ( next ) => {
+			updateCards( next );
+			setDirty( true );
+		};
 		const setCard = ( index, patch ) =>
 			setCards(
 				cards.map( ( card, i ) =>
@@ -877,8 +1193,11 @@
 			event.preventDefault();
 			setBusy( true );
 			try {
-				const saved = await request( 'settings/trend', { values } );
+				const saved = await request( 'settings/trend', {
+					values: { ...values, cards: serializeCards( cards ) },
+				} );
 				setValues( saved );
+				updateCards( parseCards( saved.cards ) );
 				setDirty( false );
 				notify(
 					'ترند ذخیره شد و روی صفحه‌ی ساخت عکس نشست.',
@@ -891,347 +1210,435 @@
 			}
 		}
 
-		const section = ( title, ...children ) =>
+		const text = ( key, label, help, area ) =>
 			h(
-				'fieldset',
-				{ className: 'appgpt-trend-group' },
-				h( 'legend', null, title ),
-				...children
+				'div',
+				{ className: 'appgpt-field' + ( area ? ' is-wide' : '' ) },
+				h( area === 'text' ? TextareaControl : TextControl, {
+					label,
+					help,
+					value: values[ key ] ?? '',
+					disabled: busy,
+					onChange: ( value ) => set( { [ key ]: value } ),
+					__nextHasNoMarginBottom: true,
+					...( area === 'text'
+						? {}
+						: { __next40pxDefaultSize: true } ),
+				} )
 			);
-		const text = ( key, label, help, Control = TextControl ) =>
-			h( Control, {
+		const color = ( key, label ) =>
+			h( ColorField, {
 				label,
-				help,
-				value: values[ key ] ?? '',
+				value: values[ key ],
 				disabled: busy,
 				onChange: ( value ) => set( { [ key ]: value } ),
 			} );
+		const days = daysUntil( values.date );
+		const past = days !== null && days < 0;
 
 		return h(
-			'div',
-			{ className: 'appgpt-trend' },
+			'form',
+			{ onSubmit: save },
 			h(
-				'form',
-				{ onSubmit: save },
+				'div',
+				{ className: 'appgpt-layout is-trend' },
 				h(
-					'p',
-					{ className: 'description' },
-					'باکس مناسبتی صفحه‌ی «ساخت عکس با هوش مصنوعی». برای هر ترند تازه (نوروز، ولنتاین، حراج و …) متن، رنگ، تصویر، تاریخ و کارت‌ها را همین‌جا عوض کنید؛ بعد از ذخیره، صفحه بی‌نیاز از بازسازی به‌روز می‌شود.'
-				),
-				section(
-					'وضعیت',
-					h( ToggleControl, {
-						label: 'نمایش باکس ترند',
-						checked: !! values.enabled,
-						disabled: busy,
-						onChange: ( value ) => set( { enabled: value } ),
-					} ),
-					h( ToggleControl, {
-						label: 'بعد از گذشتن تاریخ، باکس خودکار پنهان شود',
-						checked: !! values.hide_after,
-						disabled: busy,
-						onChange: ( value ) => set( { hide_after: value } ),
-					} )
-				),
-				section(
-					'قالب آماده',
+					'div',
+					{ className: 'appgpt-stack' },
 					h(
-						'div',
-						{ className: 'appgpt-trend-presets' },
-						TREND_PRESETS.map( ( preset ) =>
-							h(
-								Button,
-								{
-									key: preset.label,
-									variant: 'secondary',
-									disabled: busy,
-									onClick: () => {
-										const { label, ...colors } = preset;
-										set( colors );
-									},
-								},
-								h( 'span', {
-									className: 'appgpt-swatch',
-									style: {
-										background:
-											'linear-gradient(135deg,' +
-											preset.bg +
-											',' +
-											preset.bg_to +
-											')',
-									},
-								} ),
-								preset.label
-							)
-						)
+						'section',
+						{ className: 'appgpt-card is-slim' },
+						h( ToggleControl, {
+							label: values.enabled
+								? 'باکس ترند روشن است'
+								: 'باکس ترند خاموش است',
+							help: 'باکس مناسبتی صفحه‌ی «ساخت عکس با هوش مصنوعی»؛ بعد از ذخیره، بدون بازسازی برگه به‌روز می‌شود.',
+							checked: !! values.enabled,
+							disabled: busy,
+							onChange: ( value ) => set( { enabled: value } ),
+							__nextHasNoMarginBottom: true,
+						} )
 					),
 					h(
-						'p',
-						{ className: 'description' },
-						'فقط رنگ‌ها و تصویرسازی را عوض می‌کند؛ متن‌ها دست نمی‌خورند.'
-					)
-				),
-				section(
-					'متن‌ها',
-					text(
-						'chip',
-						'برچسب بالای صفحه',
-						'اولین برچسب قرمز کنار تیتر اصلی صفحه.'
-					),
-					text(
-						'title',
-						'تیتر باکس (H2)',
-						'این تیتر برای گوگل مهم است؛ کلمه‌ی کلیدی ترند را در آن نگه دارید.'
-					),
-					text( 'text', 'متن باکس', '', TextareaControl )
-				),
-				section(
-					'تاریخ',
-					h( TextControl, {
-						label: 'تاریخ مناسبت',
-						type: 'date',
-						value: values.date || '',
-						disabled: busy,
-						onChange: ( value ) => set( { date: value } ),
-					} ),
-					text(
-						'date_note',
-						'متن کنار شمارش معکوس',
-						'مثلاً: روز تا شب یلدا، ۳۰ آذر'
-					),
-					text(
-						'date_today',
-						'متن روز مناسبت',
-						'روز خود مناسبت به جای عدد نمایش داده می‌شود.'
-					)
-				),
-				section(
-					'رنگ‌ها',
-					h( ColorField, {
-						label: 'رنگ زمینه',
-						value: values.bg,
-						disabled: busy,
-						onChange: ( color ) => set( { bg: color } ),
-					} ),
-					h( ColorField, {
-						label: 'رنگ دوم زمینه (گرادیان)',
-						value: values.bg_to,
-						disabled: busy,
-						onChange: ( color ) => set( { bg_to: color } ),
-					} ),
-					h( ColorField, {
-						label: 'رنگ متن',
-						value: values.color,
-						disabled: busy,
-						onChange: ( color ) => set( { color } ),
-					} ),
-					h( ColorField, {
-						label: 'رنگ تأکید (شمارنده و پیکان‌ها)',
-						value: values.accent,
-						disabled: busy,
-						onChange: ( color ) => set( { accent: color } ),
-					} )
-				),
-				section(
-					'تصویر',
-					h(
-						'div',
-						{ className: 'appgpt-trend-media' },
-						values.image &&
-							h( 'img', { src: values.image, alt: '' } ),
+						'section',
+						{ className: 'appgpt-card' },
+						h( 'h2', null, 'رنگ و حال‌وهوا' ),
 						h(
-							Button,
-							{
-								variant: 'secondary',
-								disabled: busy,
-								onClick: () =>
-									pickImage( ( url ) =>
-										set( { image: url } )
-									),
-							},
-							values.image
-								? 'عوض کردن تصویر زمینه'
-								: 'انتخاب تصویر زمینه'
+							'p',
+							{ className: 'appgpt-note' },
+							'قالب آماده فقط رنگ‌ها و تصویرسازی را عوض می‌کند؛ متن‌ها دست نمی‌خورند.'
 						),
-						values.image &&
-							h(
-								Button,
-								{
-									variant: 'tertiary',
-									isDestructive: true,
-									disabled: busy,
-									onClick: () => set( { image: '' } ),
-								},
-								'حذف تصویر'
-							)
-					),
-					h( SelectControl, {
-						label: 'تصویرسازی کارت‌های بدون عکس',
-						value: values.art,
-						options: ART_KINDS,
-						disabled: busy,
-						onChange: ( value ) => set( { art: value } ),
-					} )
-				),
-				section(
-					'کارت‌ها (حداکثر ۸)',
-					cards.map( ( card, index ) =>
 						h(
 							'div',
-							{ className: 'appgpt-trend-card', key: index },
-							h( 'div', {
-								className: 'appgpt-trend-thumb',
-								style: {
-									background: card.image
-										? 'url("' +
-											card.image +
-											'") center / cover'
-										: 'linear-gradient(165deg, ' +
-											( card.from || '#f2c48d' ) +
-											', ' +
-											( card.to || values.bg ) +
-											')',
-								},
-							} ),
+							{ className: 'appgpt-presets' },
+							TREND_PRESETS.map( ( preset ) => {
+								const { label, ...colors } = preset;
+								return h(
+									Button,
+									{
+										key: label,
+										variant: 'secondary',
+										disabled: busy,
+										'aria-pressed':
+											values.bg === preset.bg &&
+											values.bg_to === preset.bg_to,
+										onClick: () => set( colors ),
+									},
+									h( 'span', {
+										className: 'appgpt-swatch',
+										style: {
+											background: preset.accent,
+											borderColor: preset.bg,
+										},
+									} ),
+									label
+								);
+							} )
+						),
+						h(
+							'div',
+							{ className: 'appgpt-colors' },
+							color( 'bg', 'زمینه' ),
+							color( 'bg_to', 'رنگ دوم زمینه' ),
+							color( 'color', 'متن' ),
+							color( 'accent', 'تأکید' )
+						),
+						h(
+							'div',
+							{ className: 'appgpt-fields' },
 							h(
 								'div',
-								{ className: 'appgpt-trend-card-fields' },
-								h( TextControl, {
-									label: 'عنوان کارت',
-									value: card.title,
-									disabled: busy,
-									onChange: ( value ) =>
-										setCard( index, { title: value } ),
-								} ),
-								h( TextareaControl, {
-									label: 'پرامپت (با کلیک، همین در اپ ساخته می‌شود)',
-									rows: 2,
-									value: card.prompt,
-									disabled: busy,
-									onChange: ( value ) =>
-										setCard( index, { prompt: value } ),
-								} ),
+								{ className: 'appgpt-field' },
+								h(
+									'span',
+									{ className: 'appgpt-label' },
+									'تصویر زمینه'
+								),
 								h(
 									'div',
-									{ className: 'appgpt-actions' },
+									{ className: 'appgpt-media' },
+									values.image &&
+										h( 'img', {
+											src: values.image,
+											alt: '',
+										} ),
 									h(
 										Button,
 										{
 											variant: 'secondary',
-											size: 'small',
 											disabled: busy,
 											onClick: () =>
 												pickImage( ( url ) =>
-													setCard( index, {
-														image: url,
-													} )
+													set( { image: url } )
 												),
 										},
-										card.image ? 'عوض کردن عکس' : 'عکس کارت'
+										values.image
+											? 'عوض کردن'
+											: 'انتخاب تصویر'
 									),
-									card.image &&
+									values.image &&
 										h(
 											Button,
 											{
 												variant: 'tertiary',
-												size: 'small',
+												isDestructive: true,
 												disabled: busy,
 												onClick: () =>
-													setCard( index, {
-														image: '',
-													} ),
+													set( { image: '' } ),
 											},
-											'برگشت به تصویرسازی'
-										),
-									h(
-										Button,
-										{
-											variant: 'tertiary',
-											size: 'small',
-											disabled: busy || index === 0,
-											onClick: () =>
-												moveCard( index, -1 ),
-										},
-										'بالا'
-									),
-									h(
-										Button,
-										{
-											variant: 'tertiary',
-											size: 'small',
-											disabled:
-												busy ||
-												index === cards.length - 1,
-											onClick: () => moveCard( index, 1 ),
-										},
-										'پایین'
-									),
-									h(
-										Button,
-										{
-											variant: 'tertiary',
-											size: 'small',
-											isDestructive: true,
-											disabled: busy,
-											onClick: () =>
-												setCards(
-													cards.filter(
-														( _, i ) => i !== index
-													)
-												),
-										},
-										'حذف'
-									)
+											'حذف تصویر'
+										)
 								)
+							),
+							h(
+								'div',
+								{ className: 'appgpt-field' },
+								h( SelectControl, {
+									label: 'تصویرسازی کارت‌های بدون عکس',
+									value: values.art,
+									options: ART_KINDS,
+									disabled: busy,
+									onChange: ( value ) =>
+										set( { art: value } ),
+									__nextHasNoMarginBottom: true,
+									__next40pxDefaultSize: true,
+								} )
 							)
 						)
 					),
-					cards.length < 8 &&
+					h(
+						'section',
+						{ className: 'appgpt-card' },
+						h( 'h2', null, 'متن و تاریخ' ),
 						h(
-							Button,
-							{
-								variant: 'secondary',
-								disabled: busy,
-								onClick: () =>
-									setCards( [
-										...cards,
-										{
-											title: 'کارت تازه',
-											prompt: '',
-											image: '',
-											from: '',
-											to: '',
-											kind: '',
-										},
-									] ),
-							},
-							'+ کارت تازه'
+							'div',
+							{ className: 'appgpt-fields' },
+							text(
+								'title',
+								'تیتر باکس (H2)',
+								'این تیتر برای گوگل مهم است؛ کلمه‌ی کلیدی ترند را در آن نگه دارید.',
+								'wide'
+							),
+							text( 'text', 'متن باکس', undefined, 'text' ),
+							text(
+								'chip',
+								'برچسب بالای صفحه',
+								'اولین برچسب کنار تیتر اصلی صفحه.'
+							),
+							text(
+								'date_today',
+								'متن روز مناسبت',
+								'روز خود مناسبت به جای عدد نمایش داده می‌شود.'
+							),
+							h(
+								'div',
+								{
+									className:
+										'appgpt-field' +
+										( past ? ' has-hint' : '' ),
+								},
+								h( TextControl, {
+									label: 'تاریخ مناسبت',
+									type: 'date',
+									dir: 'ltr',
+									help: past
+										? 'این تاریخ گذشته است؛ برای مناسبت بعدی عوضش کنید.'
+										: 'شمارش معکوس تا این روز نمایش داده می‌شود.',
+									value: values.date || '',
+									disabled: busy,
+									onChange: ( value ) =>
+										set( { date: value } ),
+									__nextHasNoMarginBottom: true,
+									__next40pxDefaultSize: true,
+								} )
+							),
+							text(
+								'date_note',
+								'متن کنار شمارش معکوس',
+								'مثلاً: روز تا شب یلدا، ۳۰ آذر'
+							),
+							h(
+								'div',
+								{ className: 'appgpt-field is-wide' },
+								h( ToggleControl, {
+									label: 'بعد از گذشتن تاریخ، باکس خودکار پنهان شود',
+									checked: !! values.hide_after,
+									disabled: busy,
+									onChange: ( value ) =>
+										set( { hide_after: value } ),
+									__nextHasNoMarginBottom: true,
+								} )
+							)
 						)
+					),
+					h(
+						'section',
+						{ className: 'appgpt-card' },
+						h(
+							'div',
+							{ className: 'appgpt-card-head' },
+							h(
+								'h2',
+								null,
+								'کارت‌ها ',
+								h(
+									'small',
+									null,
+									number.format( cards.length ) + ' از ۸'
+								)
+							),
+							h(
+								Button,
+								{
+									variant: 'secondary',
+									disabled: busy || cards.length >= 8,
+									onClick: () =>
+										setCards( [
+											...cards,
+											{
+												title: 'کارت تازه',
+												prompt: '',
+												image: '',
+												from: '',
+												to: '',
+												kind: '',
+											},
+										] ),
+								},
+								'+ کارت تازه'
+							)
+						),
+						cards.map( ( card, index ) =>
+							h(
+								'div',
+								{ className: 'appgpt-trend-card', key: index },
+								h( 'div', {
+									className: 'appgpt-trend-thumb',
+									style: {
+										background: tileBackground(
+											card,
+											values.bg
+										),
+									},
+								} ),
+								h(
+									'div',
+									{ className: 'appgpt-trend-card-fields' },
+									h( TextControl, {
+										label: 'عنوان کارت',
+										value: card.title,
+										required: true,
+										disabled: busy,
+										onChange: ( value ) =>
+											setCard( index, { title: value } ),
+										__nextHasNoMarginBottom: true,
+										__next40pxDefaultSize: true,
+									} ),
+									h( TextareaControl, {
+										label: 'پرامپت (با کلیک، همین در اپ ساخته می‌شود)',
+										rows: 2,
+										value: card.prompt,
+										disabled: busy,
+										onChange: ( value ) =>
+											setCard( index, { prompt: value } ),
+										__nextHasNoMarginBottom: true,
+									} ),
+									h(
+										'div',
+										{ className: 'appgpt-media' },
+										h(
+											Button,
+											{
+												variant: 'secondary',
+												size: 'compact',
+												disabled: busy,
+												onClick: () =>
+													pickImage( ( url ) =>
+														setCard( index, {
+															image: url,
+														} )
+													),
+											},
+											card.image
+												? 'عوض کردن عکس'
+												: 'عکس کارت'
+										),
+										card.image &&
+											h(
+												Button,
+												{
+													variant: 'tertiary',
+													size: 'compact',
+													disabled: busy,
+													onClick: () =>
+														setCard( index, {
+															image: '',
+														} ),
+												},
+												'برگشت به تصویرسازی'
+											)
+									)
+								),
+								h(
+									'div',
+									{ className: 'appgpt-trend-card-tools' },
+									h( Button, {
+										icon: icon( 'up' ),
+										label: 'بالا بردن کارت',
+										disabled: busy || index === 0,
+										onClick: () => moveCard( index, -1 ),
+									} ),
+									h( Button, {
+										icon: icon( 'down' ),
+										label: 'پایین بردن کارت',
+										disabled:
+											busy || index === cards.length - 1,
+										onClick: () => moveCard( index, 1 ),
+									} ),
+									h( Button, {
+										icon: icon( 'close' ),
+										label: 'حذف کارت',
+										isDestructive: true,
+										disabled: busy,
+										onClick: () =>
+											setCards(
+												cards.filter(
+													( _, i ) => i !== index
+												)
+											),
+									} )
+								)
+							)
+						)
+					)
+				),
+				h(
+					'aside',
+					{
+						className: 'appgpt-side',
+						'aria-label': 'پیش‌نمایش زنده',
+					},
+					h(
+						'div',
+						{ className: 'appgpt-side-head' },
+						h( 'h2', null, 'پیش‌نمایش زنده' )
+					),
+					h( TrendPreview, { values, cards } )
+				)
+			),
+			h( SaveBar, { dirty, busy } )
+		);
+	}
+
+	function ConfirmDialog( { title, message, button, destructive, answer } ) {
+		return h(
+			Modal,
+			{
+				title,
+				className: 'appgpt-modal',
+				onRequestClose: () => answer( false ),
+			},
+			h( 'p', null, message ),
+			h(
+				'div',
+				{ className: 'appgpt-modal-actions' },
+				h(
+					Button,
+					{
+						variant: 'primary',
+						isDestructive: !! destructive,
+						onClick: () => answer( true ),
+					},
+					button
 				),
 				h(
 					Button,
-					{ type: 'submit', variant: 'primary', disabled: busy },
-					'ذخیره‌ی ترند'
+					{ variant: 'secondary', onClick: () => answer( false ) },
+					'انصراف'
 				)
-			),
-			h(
-				'aside',
-				{ className: 'appgpt-trend-side' },
-				h( 'h2', null, 'پیش‌نمایش زنده' ),
-				h( TrendPreview, { values, cards } )
 			)
 		);
 	}
 
 	function App() {
-		const [ tab, setTab ] = useState( 'pages' );
 		const [ notice, setNotice ] = useState( null );
+		const [ question, setQuestion ] = useState( null );
 		const [ dirty, setDirty ] = useState( false );
 		const [ busy, setBusy ] = useState( false );
-		const notify = wp.element.useCallback(
+		const notify = useCallback(
 			( message, status ) => setNotice( { message, status } ),
 			[]
 		);
+		const confirm = ( options ) =>
+			new Promise( ( resolve ) =>
+				setQuestion( {
+					...options,
+					answer: ( agreed ) => {
+						setQuestion( null );
+						resolve( agreed );
+					},
+				} )
+			);
 
 		useEffect( () => {
 			if ( ! dirty ) {
@@ -1245,66 +1652,10 @@
 			return () => window.removeEventListener( 'beforeunload', guard );
 		}, [ dirty ] );
 
-		function switchTab( target ) {
-			if (
-				tab === target ||
-				( dirty &&
-					! confirmAction( 'تغییرات ذخیره‌نشده کنار گذاشته شود؟' ) )
-			) {
-				return;
-			}
-			setTab( target );
-			setNotice( null );
-			setDirty( false );
-		}
-
+		const props = { notify, confirm, busy, setBusy, dirty, setDirty };
 		return h(
 			wp.element.Fragment,
 			null,
-			h(
-				'header',
-				{ className: 'appgpt-head' },
-				h(
-					'span',
-					{ className: 'appgpt-logo', 'aria-hidden': true },
-					'✦'
-				),
-				h(
-					'div',
-					null,
-					h( 'h1', null, 'اپ جی‌پی‌تی' ),
-					h( 'p', null, tabHints[ tab ] )
-				),
-				h(
-					'span',
-					{ className: 'appgpt-version' },
-					document.getElementById( 'appgpt-core-version' )
-						?.textContent || ''
-				)
-			),
-			h(
-				'nav',
-				{
-					className: 'appgpt-tabs',
-					'aria-label': 'مدیریت اپ جی‌پی‌تی',
-					role: 'tablist',
-				},
-				Object.entries( tabs ).map( ( [ key, label ] ) =>
-					h(
-						'button',
-						{
-							key,
-							type: 'button',
-							role: 'tab',
-							className: 'appgpt-tab',
-							'aria-selected': key === tab,
-							disabled: busy,
-							onClick: () => switchTab( key ),
-						},
-						label
-					)
-				)
-			),
 			notice &&
 				h(
 					Notice,
@@ -1314,18 +1665,11 @@
 					},
 					h( 'div', { className: 'appgpt-message' }, notice.message )
 				),
-			tab === 'pages' && h( Pages, { notify, busy, setBusy } ),
-			tab === 'trend' && h( Trend, { notify, busy, setBusy, setDirty } ),
-			tab !== 'pages' &&
-				tab !== 'trend' &&
-				h( Settings, {
-					key: tab,
-					group: tab,
-					notify,
-					busy,
-					setBusy,
-					setDirty,
-				} )
+			current === 'pages' && h( Pages, props ),
+			current === 'trend' && h( Trend, props ),
+			[ 'brand', 'policy' ].includes( current ) &&
+				h( Settings, { ...props, group: current } ),
+			question && h( ConfirmDialog, question )
 		);
 	}
 
