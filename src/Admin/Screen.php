@@ -17,6 +17,13 @@ use WP_REST_Request;
 
 final class Screen {
 	private const CAPABILITY = 'manage_options';
+	private const TABS       = array(
+		'pages'  => 'برگه‌ها',
+		'brand'  => 'برند و تماس',
+		'policy' => 'ضمانت بازگشت وجه',
+		'trend'  => 'باکس ترند',
+		'mcp'    => 'اتصال Claude',
+	);
 	private string $hook     = '';
 
 	public function __construct( private string $file, private Manager $pages, private Settings $settings, private Adapter $seo ) {}
@@ -56,13 +63,44 @@ final class Screen {
 		if ( ! current_user_can( self::CAPABILITY ) ) {
 			return;
 		}
-		Tab::navigation();
+		$tab = $this->tab();
+		echo '<div class="wrap appgpt-admin" lang="fa-IR" dir="rtl">';
+		$this->header( $tab );
 		if ( Tab::selected() ) {
 			( new Tab() )->render();
-			return;
+		} else {
+			echo '<h1 class="screen-reader-text">' . esc_html( self::TABS[ $tab ] ) . '</h1>';
+			echo '<div id="appgpt-core" data-tab="' . esc_attr( $tab ) . '"><noscript>برای مدیریت برگه‌های اپ جی‌پی‌تی، جاوااسکریپت را فعال کنید.</noscript></div>';
 		}
-		echo '<div class="wrap" id="appgpt-core" lang="fa-IR" dir="rtl"><noscript>برای مدیریت برگه‌های اپ جی‌پی‌تی، جاوااسکریپت را فعال کنید.</noscript></div>';
-		echo '<p class="description" id="appgpt-core-version"><bdi>v' . esc_html( Plugin::VERSION ) . '</bdi></p>';
+		echo '</div>';
+	}
+
+	private function tab(): string {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only tab selection.
+		$tab = isset( $_GET['appgpt_tab'] ) && is_string( $_GET['appgpt_tab'] ) ? sanitize_key( $_GET['appgpt_tab'] ) : '';
+		return isset( self::TABS[ $tab ] ) ? $tab : 'pages';
+	}
+
+	/** One header and one menu for every section; WordPress moves admin notices below its last line. */
+	private function header( string $current ): void {
+		$url = admin_url( 'admin.php?page=appgpt-core' );
+		?>
+		<header class="appgpt-head">
+			<div class="appgpt-brand">
+				<img src="<?php echo esc_url( plugins_url( 'assets/logo/appgpt-star.svg', $this->file ) ); ?>" alt="" width="44" height="44">
+				<strong>اپ جی‌پی‌تی</strong>
+				<span id="appgpt-core-version"><bdi>v<?php echo esc_html( Plugin::VERSION ); ?></bdi></span>
+				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank" rel="noopener">دیدن سایت</a>
+			</div>
+			<nav class="appgpt-nav" aria-label="بخش‌های اپ جی‌پی‌تی">
+				<?php foreach ( self::TABS as $key => $label ) : ?>
+					<a href="<?php echo esc_url( 'pages' === $key ? $url : add_query_arg( 'appgpt_tab', $key, $url ) ); ?>"<?php echo $key === $current ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $label ); ?></a>
+				<?php endforeach; ?>
+			</nav>
+		</header>
+		<script>document.querySelector( '.appgpt-nav [aria-current]' ).scrollIntoView( { block: 'nearest', inline: 'center' } );</script>
+		<hr class="wp-header-end">
+		<?php
 	}
 
 	public function dependency_notice(): void {

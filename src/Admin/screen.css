@@ -1,507 +1,876 @@
-#appgpt-core {
-	--appgpt-ink: #0a0a0a;
-	--appgpt-soft: #f6f6f7;
-	--appgpt-line: #e7e7ea;
-	--appgpt-muted: #6b6b72;
-	--wp-admin-theme-color: #0a0a0a;
-	--wp-admin-theme-color-darker-10: #262626;
-	--wp-admin-theme-color-darker-20: #404040;
-	max-inline-size: 1240px;
-	margin-block-start: 20px;
-	color: var(--appgpt-ink);
-	font-family: var(--font-sans);
-	text-align: start;
+/* Admin screens load no block styles, so the font is declared here too. */
+@font-face {
+	font-family: Vazirmatn;
+	src: url(../../assets/fonts/Vazirmatn.woff2) format("woff2");
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
 }
 
-/* Header and tabs. */
-#appgpt-core .appgpt-head {
+/* Dialogs and menus render outside the screen, in the page body. */
+.appgpt-admin,
+.appgpt-modal,
+.appgpt-popover {
+	--appgpt-ink: #15171c;
+	--appgpt-text: #454b57;
+	--appgpt-muted: #5b616e;
+	--appgpt-line: #e1e3e8;
+	--appgpt-control: #c3c8d1;
+	--appgpt-soft: #f5f6f8;
+	--appgpt-green: #0f6b43;
+	--appgpt-blue: #2447b5;
+	--appgpt-amber: #874600;
+	--appgpt-red: #a81c1c;
+	--wp-admin-theme-color: #15171c;
+	--wp-admin-theme-color--rgb: 21, 23, 28;
+	--wp-admin-theme-color-darker-10: #343944;
+	--wp-admin-theme-color-darker-20: #454b57;
+	--wp-components-color-accent: #15171c;
+	--wp-components-color-accent-darker-10: #343944;
+	--wp-components-color-accent-darker-20: #454b57;
+
+	color: var(--appgpt-ink);
+	font-family: var(--font-sans);
+	font-size: 14px;
+	line-height: 1.75;
+}
+
+/* The header reaches the edges of the WordPress content area. */
+.wrap.appgpt-admin {
+	--appgpt-gutter: clamp(16px, 2.6vw, 36px);
+
+	margin: 0;
+	margin-inline-start: -20px;
+}
+
+.appgpt-admin *,
+.appgpt-modal * {
+	box-sizing: border-box;
+}
+
+.appgpt-admin :is(h1, h2, h3, input, textarea, select, button, .button, .components-button),
+.appgpt-modal :is(h1, .components-button),
+.appgpt-popover :is(.components-dropdown-menu__menu, .components-button) {
+	font-family: inherit;
+}
+
+.appgpt-admin > :not(.appgpt-head, .screen-reader-text, .wp-header-end) {
+	max-inline-size: calc(1168px + 2 * var(--appgpt-gutter));
+	margin-inline: auto;
+	padding-inline: var(--appgpt-gutter);
+}
+
+.appgpt-admin > .notice {
+	max-inline-size: 1168px;
+	inline-size: calc(100% - 2 * var(--appgpt-gutter));
+	margin-block: 20px 0;
+	padding-inline: 14px;
+}
+
+.appgpt-admin .wp-header-end {
+	margin: 0;
+	border: 0;
+}
+
+/* Header and sections. */
+.appgpt-admin .appgpt-head {
+	padding: 20px max(var(--appgpt-gutter), calc((100% - 1168px) / 2)) 0;
+	border-block-end: 1px solid var(--appgpt-line);
+	background: #fff;
+}
+
+.appgpt-admin .appgpt-brand {
 	display: flex;
 	align-items: center;
 	gap: 14px;
-	padding: 22px 24px;
-	border-radius: 22px;
-	background:
-		radial-gradient(90% 140% at 0% 0%, rgb(179 18 46 / 35%), transparent 60%),
-		radial-gradient(80% 120% at 100% 100%, rgb(109 40 217 / 30%), transparent 60%),
-		#0a0a0a;
-	color: #fff;
+	margin-block-end: 14px;
 }
 
-#appgpt-core .appgpt-head h1 {
-	margin: 0;
-	padding: 0;
-	color: #fff;
-	font-size: 22px;
-	font-weight: 800;
-	line-height: 1.6;
-}
-
-#appgpt-core .appgpt-head p {
-	margin: 0;
-	color: rgb(255 255 255 / 70%);
-	font-size: 13px;
-}
-
-#appgpt-core .appgpt-logo {
-	display: inline-flex;
-	flex: none;
-	align-items: center;
-	justify-content: center;
-	inline-size: 46px;
-	block-size: 46px;
-	border-radius: 14px;
-	background: #fff;
-	color: #0a0a0a;
-	font-size: 22px;
-}
-
-#appgpt-core .appgpt-version {
-	margin-inline-start: auto;
-	padding: 4px 12px;
-	border-radius: 999px;
-	background: rgb(255 255 255 / 12%);
-	font-size: 12px;
-	direction: ltr;
-}
-
-#appgpt-core-version {
-	display: none;
-}
-
-#appgpt-core .appgpt-tabs {
-	display: flex;
-	gap: 4px;
-	margin: 16px 0;
-	padding: 4px;
-	overflow-x: auto;
-	border: 1px solid var(--appgpt-line);
-	border-radius: 999px;
-	background: #fff;
-}
-
-#appgpt-core .appgpt-tab {
-	flex: none;
-	padding: 8px 18px;
-	border: 0;
-	border-radius: 999px;
-	background: transparent;
-	color: var(--appgpt-muted);
-	font: inherit;
-	font-size: 14px;
-	font-weight: 600;
-	cursor: pointer;
-}
-
-#appgpt-core .appgpt-tab:hover {
-	background: var(--appgpt-soft);
-	color: var(--appgpt-ink);
-}
-
-#appgpt-core .appgpt-tab[aria-selected="true"] {
+.appgpt-admin .appgpt-brand img {
+	padding: 8px;
+	border-radius: 10px;
 	background: var(--appgpt-ink);
-	color: #fff;
 }
 
-#appgpt-core .appgpt-tab:focus-visible {
-	outline: 2px solid var(--appgpt-ink);
-	outline-offset: 2px;
-}
-
-#appgpt-core .components-notice {
-	margin: 0 0 16px;
-	border-radius: 12px;
-}
-
-#appgpt-core .appgpt-message {
-	white-space: pre-wrap;
-	overflow-wrap: anywhere;
-}
-
-/* Pages. */
-#appgpt-core .appgpt-stats {
-	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: 12px;
-	margin: 0 0 16px;
-	padding: 0;
-	list-style: none;
-}
-
-#appgpt-core .appgpt-stats li {
-	display: grid;
-	margin: 0;
-	padding: 14px 18px;
-	border: 1px solid var(--appgpt-line);
-	border-radius: 18px;
-	background: #fff;
-	color: var(--appgpt-muted);
-	font-size: 13px;
-}
-
-#appgpt-core .appgpt-stats strong {
-	color: var(--appgpt-ink);
-	font-size: 26px;
+.appgpt-admin .appgpt-brand strong {
+	font-size: 22px;
 	font-weight: 800;
 	line-height: 1.5;
 }
 
-#appgpt-core .appgpt-bulk {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: flex-end;
-	gap: 8px;
-	margin-block-end: 12px;
-}
-
-#appgpt-core .appgpt-rows {
-	display: grid;
-	gap: 8px;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-
-#appgpt-core .appgpt-row {
-	display: flex;
-	align-items: center;
-	gap: 14px;
-	margin: 0;
-	padding: 14px 18px;
-	border: 1px solid var(--appgpt-line);
-	border-radius: 18px;
-	background: #fff;
-	transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-#appgpt-core .appgpt-row:hover {
-	border-color: #cfcfd4;
-	box-shadow: 0 8px 24px -18px rgb(0 0 0 / 35%);
-}
-
-#appgpt-core .appgpt-row.is-selected {
-	border-color: var(--appgpt-ink);
-}
-
-#appgpt-core .appgpt-check {
-	flex: none;
-	inline-size: 18px;
-	block-size: 18px;
-	margin: 0;
-	border-radius: 6px;
-	accent-color: var(--appgpt-ink);
-}
-
-#appgpt-core .appgpt-row-main {
-	flex: 1;
-	min-inline-size: 0;
-}
-
-#appgpt-core .appgpt-row-head {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 8px;
-}
-
-#appgpt-core .appgpt-row-head strong {
-	font-size: 15px;
-}
-
-#appgpt-core .appgpt-path {
-	padding: 1px 8px;
-	border-radius: 6px;
-	background: var(--appgpt-soft);
+.appgpt-admin .appgpt-brand span {
 	color: var(--appgpt-muted);
-	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-	font-size: 12px;
-}
-
-#appgpt-core .appgpt-row-title,
-#appgpt-core .appgpt-row-meta {
-	margin: 4px 0 0;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
-}
-
-#appgpt-core .appgpt-row-title {
-	color: #3f3f46;
 	font-size: 13px;
 }
 
-#appgpt-core .appgpt-row-meta {
-	color: var(--appgpt-muted);
-	font-size: 12px;
+.appgpt-admin .appgpt-brand a {
+	margin-inline-start: auto;
+	color: var(--appgpt-text);
+	text-underline-offset: 4px;
 }
 
-#appgpt-core .appgpt-pill {
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	padding: 2px 10px;
-	border-radius: 999px;
-	font-size: 12px;
-	font-weight: 600;
+.appgpt-admin .appgpt-nav {
+	display: flex;
+	gap: 4px;
+	overflow-x: auto;
+	scrollbar-width: none;
 }
 
-#appgpt-core .appgpt-pill::before {
-	content: "";
-	inline-size: 6px;
-	block-size: 6px;
-	border-radius: 50%;
-	background: currentcolor;
-}
-
-#appgpt-core .appgpt-pill.is-live {
-	background: #dcfce7;
-	color: #166534;
-}
-
-#appgpt-core .appgpt-pill.is-draft {
-	background: #fef3c7;
-	color: #92400e;
-}
-
-#appgpt-core .appgpt-pill.is-ready {
-	background: #e0e7ff;
-	color: #3730a3;
-}
-
-#appgpt-core .appgpt-pill.is-off {
-	background: var(--appgpt-soft);
-	color: var(--appgpt-muted);
-}
-
-#appgpt-core .appgpt-actions {
+.appgpt-admin .appgpt-nav a {
 	display: flex;
 	flex: none;
-	flex-wrap: wrap;
 	align-items: center;
-	justify-content: flex-end;
-	gap: 6px;
-	max-inline-size: 540px;
+	min-block-size: 48px;
+	padding-inline: 14px;
+	border-block-end: 3px solid transparent;
+	color: #565c69;
+	font-size: 15px;
+	text-decoration: none;
 }
 
-#appgpt-core .components-button {
-	border-radius: 10px;
+.appgpt-admin .appgpt-nav a:hover {
+	color: var(--appgpt-ink);
 }
 
-/* Settings. */
-#appgpt-core .appgpt-settings {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) 340px;
-	gap: 20px;
-	align-items: start;
+.appgpt-admin .appgpt-nav a[aria-current] {
+	border-color: var(--appgpt-ink);
+	color: var(--appgpt-ink);
+	font-weight: 700;
 }
 
-#appgpt-core .appgpt-settings form {
-	display: grid;
-	gap: 16px;
+.appgpt-admin :is(a, button, summary, input[type="checkbox"], input[type="color"]):focus-visible {
+	outline: 2px solid #2f55d4;
+	outline-offset: 2px;
+	box-shadow: none;
 }
 
-#appgpt-core .appgpt-card {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 16px 20px;
+.appgpt-admin .appgpt-nav a:focus-visible {
+	outline-offset: -4px;
+}
+
+.appgpt-admin #appgpt-core,
+.appgpt-admin .appgpt-mcp {
+	padding-block-start: 24px;
+}
+
+/* Shared parts. */
+.appgpt-admin h2 {
 	margin: 0;
-	padding: 20px 22px 22px;
+	padding: 0;
+	color: var(--appgpt-ink);
+	font-size: 17px;
+	font-weight: 700;
+	line-height: 1.6;
+}
+
+.appgpt-admin h2 small,
+.appgpt-admin summary small {
+	margin-inline-start: 6px;
+	color: var(--appgpt-muted);
+	font-size: 13px;
+	font-weight: 400;
+}
+
+.appgpt-admin .appgpt-note {
+	margin: 0;
+	color: var(--appgpt-muted);
+	font-size: 13px;
+}
+
+.appgpt-admin .appgpt-empty {
+	margin: 32px 0;
+	color: var(--appgpt-muted);
+	font-size: 14px;
+	text-align: center;
+}
+
+.appgpt-admin .appgpt-card {
+	min-inline-size: 0;
+	padding: clamp(18px, 2vw, 28px);
 	border: 1px solid var(--appgpt-line);
-	border-radius: 20px;
+	border-radius: 12px;
 	background: #fff;
 }
 
-#appgpt-core .appgpt-card legend {
-	float: inline-start;
-	grid-column: 1 / -1;
-	inline-size: 100%;
-	margin-block-end: 4px;
-	padding: 0;
-	font-size: 15px;
-	font-weight: 800;
+.appgpt-admin .appgpt-card.is-slim {
+	padding-block: 18px;
 }
 
-#appgpt-core .appgpt-card > .components-textarea-control,
-#appgpt-core .appgpt-card > .components-base-control:has(textarea) {
-	grid-column: 1 / -1;
-}
-
-#appgpt-core .components-text-control__input,
-#appgpt-core .components-textarea-control__input {
-	border-color: var(--appgpt-line);
-	border-radius: 10px;
-}
-
-#appgpt-core .components-base-control__label {
-	color: #3f3f46;
-	font-weight: 600;
-	text-transform: none;
-}
-
-#appgpt-core .appgpt-savebar {
-	position: sticky;
-	inset-block-end: 12px;
-	z-index: 5;
+.appgpt-admin .appgpt-card-head {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 8px;
-	padding: 10px;
-	border: 1px solid var(--appgpt-line);
-	border-radius: 16px;
-	background: rgb(255 255 255 / 94%);
-	backdrop-filter: blur(6px);
-	box-shadow: 0 10px 30px -20px rgb(0 0 0 / 40%);
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-block-end: 14px;
 }
 
-#appgpt-core .appgpt-preview {
-	position: sticky;
-	inset-block-start: 48px;
-	max-block-size: calc(100vh - 80px);
-	overflow: auto;
-	padding: 18px 20px;
-	border: 1px solid var(--appgpt-line);
-	border-radius: 20px;
-	background: var(--appgpt-soft);
+.appgpt-admin .appgpt-icon,
+.appgpt-popover .appgpt-icon {
+	flex: none;
+	fill: none;
+	stroke: currentcolor;
+	stroke-width: 1.7;
+	stroke-linecap: round;
+	stroke-linejoin: round;
 }
 
-#appgpt-core .appgpt-preview h2 {
-	margin: 0 0 12px;
-	font-size: 14px;
+.appgpt-admin .appgpt-icon.is-more {
+	stroke-width: 3;
 }
 
-#appgpt-core .appgpt-preview dt {
-	color: var(--appgpt-muted);
-	font-size: 12px;
+.appgpt-admin .components-notice {
+	margin: 0 0 20px;
+	border-radius: 8px;
 }
 
-#appgpt-core .appgpt-preview dd {
-	margin: 0 0 10px;
+.appgpt-admin .appgpt-message {
 	white-space: pre-wrap;
 	overflow-wrap: anywhere;
-	font-size: 13px;
 }
 
-@media (max-width: 1100px) {
-
-	#appgpt-core .appgpt-settings {
-		grid-template-columns: minmax(0, 1fr);
-	}
-
-	#appgpt-core .appgpt-preview {
-		position: static;
-		max-block-size: none;
-	}
+.appgpt-admin :is(.components-button, .button),
+.appgpt-modal .components-button {
+	min-block-size: 38px;
+	border-radius: 8px;
+	font-size: 14px;
+	font-weight: 600;
 }
 
-@media (max-width: 782px) {
-
-	#appgpt-core .appgpt-stats {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-
-	#appgpt-core .appgpt-row {
-		flex-wrap: wrap;
-	}
-
-	#appgpt-core .appgpt-actions {
-		justify-content: flex-start;
-		inline-size: 100%;
-		max-inline-size: none;
-	}
-
-	#appgpt-core .appgpt-card {
-		grid-template-columns: minmax(0, 1fr);
-	}
-}
-
-/* Trend editor. */
-#appgpt-core .appgpt-trend {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-	gap: var(--space-6);
-	max-width: var(--size-site);
-	align-items: start;
-}
-
-#appgpt-core .appgpt-trend-side {
-	position: sticky;
-	top: 48px;
-}
-
-#appgpt-core .appgpt-trend-group {
-	margin: 0 0 16px;
-	padding: 18px 20px;
-	border: 1px solid var(--appgpt-line);
-	border-radius: 20px;
+.appgpt-admin :is(.components-button.is-secondary, .button:not(.button-primary)) {
+	padding-inline: 14px;
+	border: 1px solid #cdd1d9;
 	background: #fff;
+	box-shadow: none;
+	color: var(--appgpt-ink);
 }
 
-#appgpt-core .appgpt-trend-group legend {
-	float: inline-start;
-	inline-size: 100%;
-	margin-block-end: 10px;
+.appgpt-admin :is(.components-button.is-secondary, .button:not(.button-primary)):hover:not(:disabled) {
+	border-color: #9aa0ac;
+	background: var(--appgpt-soft);
+	color: var(--appgpt-ink);
+}
+
+.appgpt-admin .components-button.is-secondary:disabled {
+	border-color: var(--appgpt-line);
+	color: #686e7a;
+	opacity: 1;
+}
+
+.appgpt-admin .button-primary {
+	padding-inline: 16px;
+	border-color: var(--appgpt-ink);
+	background: var(--appgpt-ink);
+	color: #fff;
+}
+
+.appgpt-admin .button-primary:is(:hover, :focus) {
+	border-color: #343944;
+	background: #343944;
+	color: #fff;
+}
+
+.appgpt-admin .components-button.is-primary:disabled {
+	background: #eceef1;
+	color: #686e7a;
+	opacity: 1;
+}
+
+.appgpt-admin .button.is-danger:not(.button-primary),
+.appgpt-admin .button.is-danger:not(.button-primary):hover {
+	border-color: #e2b9b9;
+	color: var(--appgpt-red);
+}
+
+.appgpt-admin .components-button.has-icon {
+	justify-content: center;
+	min-inline-size: 38px;
+	block-size: 38px;
 	padding: 0;
-	font-size: 15px;
-	font-weight: 800;
+	color: var(--appgpt-text);
 }
 
-#appgpt-core .appgpt-trend-presets,
-#appgpt-core .appgpt-trend-media {
+.appgpt-admin .components-button.has-icon:hover:not(:disabled) {
+	background: #eceef1;
+	color: var(--appgpt-ink);
+}
+
+/* Pages. */
+.appgpt-admin .appgpt-toolbar {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: var(--space-2);
+	gap: 14px;
+	margin-block-end: 20px;
 }
 
-#appgpt-core .appgpt-trend-media img {
-	width: 120px;
-	height: 72px;
-	border-radius: 10px;
-	object-fit: cover;
+.appgpt-admin .appgpt-segments {
+	display: flex;
+	gap: 4px;
+	max-inline-size: 100%;
+	overflow-x: auto;
+	scrollbar-width: none;
 }
 
-#appgpt-core .appgpt-swatch {
-	display: inline-block;
-	width: 16px;
-	height: 16px;
-	margin-inline: 6px;
-	border: 1px solid rgb(0 0 0 / 0.15);
-	border-radius: 999px;
+.appgpt-admin .appgpt-segments button {
+	flex: none;
+	min-block-size: 38px;
+	padding: 0 14px;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: #4e5461;
+	font-size: 14px;
+	cursor: pointer;
+}
+
+.appgpt-admin .appgpt-segments button:hover {
+	background: #e4e6ea;
+}
+
+.appgpt-admin .appgpt-segments button[aria-pressed="true"] {
+	background: var(--appgpt-ink);
+	color: #fff;
+	font-weight: 600;
+}
+
+.appgpt-admin .appgpt-segments button:focus-visible {
+	outline-offset: -4px;
+}
+
+.appgpt-admin .appgpt-search {
+	display: flex;
+	flex: 1 1 220px;
+	align-items: center;
+	gap: 8px;
+	max-inline-size: 340px;
+	margin-inline-start: auto;
+	padding-inline: 12px;
+	border: 1px solid var(--appgpt-control);
+	border-radius: 8px;
+	background: #fff;
+	color: var(--appgpt-muted);
+}
+
+.appgpt-admin .appgpt-search:focus-within {
+	border-color: var(--appgpt-ink);
+	box-shadow: 0 0 0 1px var(--appgpt-ink);
+}
+
+.appgpt-admin .appgpt-search input {
+	flex: 1;
+	min-inline-size: 0;
+	min-block-size: 40px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	color: var(--appgpt-ink);
+	outline: 0;
+}
+
+.appgpt-admin .appgpt-group {
+	margin-block-end: 26px;
+}
+
+.appgpt-admin .appgpt-group h2 {
+	margin-block-end: 8px;
+	font-size: 16px;
+}
+
+.appgpt-admin .appgpt-table {
+	inline-size: 100%;
+	border: 1px solid var(--appgpt-line);
+	border-collapse: separate;
+	border-spacing: 0;
+	border-radius: 12px;
+	background: #fff;
+}
+
+.appgpt-admin .appgpt-table :is(th, td) {
+	padding: 11px 12px;
+	border-block-end: 1px solid #eceef1;
+	font-size: 14px;
+	text-align: start;
 	vertical-align: middle;
 }
 
-#appgpt-core .appgpt-color {
-	margin-block-end: var(--space-4);
-}
-
-#appgpt-core .appgpt-color-label {
-	display: flex;
-	align-items: center;
-	margin-block-end: var(--space-2);
+.appgpt-admin .appgpt-table thead th {
+	padding-block: 9px;
+	color: var(--appgpt-muted);
+	font-size: 13px;
 	font-weight: 600;
 }
 
-#appgpt-core .appgpt-trend-card {
+.appgpt-admin .appgpt-table tbody tr:last-child > * {
+	border-block-end: 0;
+}
+
+.appgpt-admin .appgpt-pages {
+	table-layout: fixed;
+}
+
+.appgpt-admin .appgpt-pages tbody tr:is(:hover, .is-selected) > * {
+	background: #fafbfc;
+}
+
+.appgpt-admin .appgpt-pages tbody tr:last-child > :first-child {
+	border-end-start-radius: 12px;
+}
+
+.appgpt-admin .appgpt-pages tbody tr:last-child > :last-child {
+	border-end-end-radius: 12px;
+}
+
+.appgpt-admin .appgpt-pages thead .appgpt-cell-check {
+	inline-size: 46px;
+}
+
+.appgpt-admin .appgpt-pages thead .appgpt-cell-state {
+	inline-size: 160px;
+}
+
+.appgpt-admin .appgpt-pages thead .appgpt-cell-date {
+	inline-size: 170px;
+}
+
+.appgpt-admin .appgpt-pages tbody .appgpt-cell-date {
+	color: #4e5461;
+	font-size: 13px;
+}
+
+.appgpt-admin .appgpt-pages thead .appgpt-cell-actions {
+	inline-size: 240px;
+}
+
+.appgpt-admin .appgpt-cell-actions > div {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 2px;
+}
+
+.appgpt-admin .appgpt-cell-actions .is-secondary {
+	margin-inline-end: 6px;
+}
+
+.appgpt-admin .appgpt-cell-page {
+	font-weight: 400;
+	overflow-wrap: anywhere;
+}
+
+.appgpt-admin .appgpt-cell-page strong {
+	margin-inline-end: 6px;
+	font-size: 15px;
+	font-weight: 700;
+}
+
+.appgpt-admin .appgpt-cell-page :is(bdi, span) {
+	color: var(--appgpt-muted);
+	font-size: 13px;
+}
+
+.appgpt-admin .appgpt-cell-page span,
+.appgpt-admin .appgpt-cell-state small {
+	display: block;
+}
+
+.appgpt-admin .appgpt-cell-state small {
+	color: var(--appgpt-muted);
+	font-size: 12px;
+}
+
+.appgpt-admin .appgpt-state {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	color: #666c78;
+	font-size: 13px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.appgpt-admin .appgpt-state::before {
+	content: "";
+	inline-size: 8px;
+	block-size: 8px;
+	border: 2px solid currentcolor;
+	border-radius: 50%;
+}
+
+.appgpt-admin .appgpt-state.is-live {
+	color: var(--appgpt-green);
+}
+
+.appgpt-admin .appgpt-state.is-live::before {
+	background: currentcolor;
+}
+
+.appgpt-admin .appgpt-state.is-draft {
+	color: var(--appgpt-amber);
+}
+
+.appgpt-admin .appgpt-state.is-ready {
+	color: var(--appgpt-blue);
+}
+
+.appgpt-admin .appgpt-bulk {
+	position: sticky;
+	inset-block-end: 16px;
+	z-index: 5;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 18px;
+	border-radius: 12px;
+	background: var(--appgpt-ink);
+	color: #fff;
+}
+
+.appgpt-admin .appgpt-bulk strong {
+	margin-inline-end: auto;
+}
+
+.appgpt-admin .appgpt-bulk .is-secondary:disabled {
+	border-color: #454b57;
+	background: transparent;
+	color: #b4b9c3;
+}
+
+.appgpt-admin .appgpt-bulk .has-icon {
+	color: #fff;
+}
+
+/* Settings. */
+.appgpt-admin .appgpt-layout {
 	display: grid;
-	grid-template-columns: 88px minmax(0, 1fr);
-	gap: var(--space-3);
-	margin-block-end: var(--space-4);
-	padding-block-end: var(--space-4);
-	border-block-end: 1px dashed var(--border);
+	gap: 24px;
+	align-items: start;
 }
 
-#appgpt-core .appgpt-trend-thumb {
+.appgpt-admin .appgpt-layout.is-brand {
+	grid-template-columns: 230px minmax(0, 1fr);
+}
+
+.appgpt-admin .appgpt-layout:is(.is-policy, .is-trend) {
+	grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+}
+
+.appgpt-admin .appgpt-segments.is-column {
+	flex-direction: column;
+}
+
+.appgpt-admin .appgpt-segments.is-column button {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px;
+}
+
+.appgpt-admin .appgpt-segments small {
+	font-size: 13px;
+	font-weight: 400;
+}
+
+.appgpt-admin .appgpt-stack,
+.appgpt-admin .appgpt-mcp,
+.appgpt-admin #appgpt-mcp-settings {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 18px;
+}
+
+.appgpt-admin .appgpt-fields {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 22px 24px;
+	margin-block-start: 22px;
+}
+
+.appgpt-admin .appgpt-field {
+	min-inline-size: 0;
+}
+
+.appgpt-admin .appgpt-field.is-wide {
+	grid-column: 1 / -1;
+}
+
+.appgpt-admin .appgpt-label,
+.appgpt-admin .components-select-control.components-select-control label,
+.appgpt-admin .components-base-control__label {
+	display: block;
+	max-inline-size: none;
+	margin-block-end: 6px;
+	padding: 0;
+	color: var(--appgpt-ink);
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.75;
+	text-transform: none;
+	white-space: normal;
+}
+
+.appgpt-admin .components-base-control {
+	font-family: inherit;
+}
+
+.appgpt-admin :is(.appgpt-field, .appgpt-trend-card, .appgpt-copy, .appgpt-audit-tools) :is(input:not([type="checkbox"], [type="hidden"]), textarea) {
+	inline-size: 100%;
+	max-inline-size: none;
+	min-block-size: 42px;
+	margin: 0;
+	padding: 8px 12px;
+	border: 1px solid var(--appgpt-control);
+	border-radius: 8px;
+	background: #fff;
+	color: var(--appgpt-ink);
+	font-size: 14px;
+	line-height: 1.75;
+}
+
+.appgpt-admin :is(.appgpt-field, .appgpt-trend-card, .appgpt-copy, .appgpt-audit-tools) :is(input, textarea):not([type="checkbox"]):focus {
+	border-color: var(--appgpt-ink);
+	box-shadow: 0 0 0 1px var(--appgpt-ink);
+}
+
+.appgpt-admin .appgpt-field textarea {
+	min-block-size: 88px;
+}
+
+.appgpt-admin .components-base-control__help,
+.appgpt-admin .appgpt-field > small {
+	display: block;
+	margin: 4px 0 0;
+	color: var(--appgpt-muted);
+	font-size: 13px;
+}
+
+.appgpt-admin .has-hint .components-base-control__help {
+	color: var(--appgpt-amber);
+}
+
+.appgpt-admin .components-select-control .components-input-control__container {
+	border-radius: 8px;
+}
+
+.appgpt-admin .components-select-control .components-input-control__backdrop {
+	border-color: var(--appgpt-control);
+	border-radius: 8px;
+}
+
+.appgpt-admin .components-form-toggle .components-form-toggle__track {
+	border-color: #8b919d;
+	background-color: #8b919d;
+}
+
+.appgpt-admin .components-form-toggle .components-form-toggle__thumb {
+	border-color: #fff;
+	background-color: #fff;
+}
+
+.appgpt-admin .components-form-toggle.is-checked .components-form-toggle__track {
+	border-color: #127a4c;
+	background-color: #127a4c;
+}
+
+.appgpt-admin .components-toggle-control__label {
+	font-size: 14px;
+	line-height: 1.75;
+}
+
+.appgpt-admin .is-slim .components-toggle-control__label {
+	font-size: 15px;
+	font-weight: 700;
+}
+
+.appgpt-admin .appgpt-savebar {
+	position: sticky;
+	inset-block-end: 0;
+	z-index: 5;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin-block-start: 24px;
+	padding: 12px 18px;
+	border: 1px solid var(--appgpt-line);
+	border-radius: 12px;
+	background: #fff;
+}
+
+.appgpt-admin .appgpt-savebar > span {
+	color: var(--appgpt-muted);
+}
+
+.appgpt-admin .appgpt-savebar .is-secondary {
+	margin-inline-start: auto;
+}
+
+.appgpt-admin .appgpt-side {
+	position: sticky;
+	inset-block-start: 52px;
+	min-inline-size: 0;
+}
+
+.appgpt-admin .appgpt-side-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-block-end: 8px;
+	color: var(--appgpt-muted);
+	font-size: 13px;
+}
+
+.appgpt-admin .appgpt-side-head h2 {
+	font-size: 15px;
+}
+
+.appgpt-admin .appgpt-policy > div {
+	margin-block-end: 18px;
+}
+
+.appgpt-admin .appgpt-policy h3 {
+	margin: 0 0 4px;
+	font-size: 15px;
+}
+
+.appgpt-admin .appgpt-policy p {
+	margin: 0;
+	color: var(--appgpt-text);
+	font-size: 14px;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.appgpt-admin .appgpt-policy dl {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding-block-start: 16px;
+	border-block-start: 1px solid var(--appgpt-line);
+}
+
+.appgpt-admin .appgpt-policy dl div {
+	display: flex;
+	gap: 16px;
+}
+
+.appgpt-admin .appgpt-policy dt {
+	color: var(--appgpt-muted);
+}
+
+.appgpt-admin .appgpt-policy dd {
+	margin: 0;
+	font-weight: 600;
+}
+
+/* Trend editor. */
+.appgpt-admin .appgpt-presets,
+.appgpt-admin .appgpt-media {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.appgpt-admin .appgpt-presets {
+	margin-block: 14px 22px;
+}
+
+.appgpt-admin .appgpt-presets .components-button {
+	gap: 8px;
+}
+
+.appgpt-admin .appgpt-presets .components-button[aria-pressed="true"] {
+	border-color: var(--appgpt-ink);
+	background: #fff;
+	box-shadow: 0 0 0 1px var(--appgpt-ink);
+	color: var(--appgpt-ink);
+}
+
+.appgpt-admin .appgpt-swatch {
+	inline-size: 20px;
+	block-size: 20px;
+	border: 5px solid;
+	border-radius: 50%;
+}
+
+.appgpt-admin .appgpt-colors {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+	gap: 16px;
+}
+
+.appgpt-admin .appgpt-color {
+	font-weight: 600;
+}
+
+.appgpt-admin .appgpt-color input {
+	display: block;
+	inline-size: 100%;
+	block-size: 42px;
+	margin-block-start: 6px;
+	padding: 4px;
+	border: 1px solid var(--appgpt-control);
+	border-radius: 8px;
+	background: #fff;
+	cursor: pointer;
+}
+
+.appgpt-admin .appgpt-color bdi {
+	color: var(--appgpt-muted);
+	font-size: 12px;
+	font-weight: 400;
+}
+
+.appgpt-admin .appgpt-media img {
+	inline-size: 72px;
+	block-size: 42px;
+	border-radius: 8px;
+	object-fit: cover;
+}
+
+.appgpt-admin .appgpt-trend-card {
+	display: grid;
+	grid-template-columns: 56px minmax(0, 1fr) auto;
+	gap: 14px;
+	padding-block: 16px;
+	border-block-start: 1px solid #eceef1;
+}
+
+.appgpt-admin .appgpt-trend-card:last-child {
+	padding-block-end: 0;
+}
+
+.appgpt-admin .appgpt-trend-card-fields {
+	display: grid;
+	gap: 12px;
+}
+
+.appgpt-admin .appgpt-trend-card-tools {
+	display: flex;
+	flex-direction: column;
+}
+
+.appgpt-admin .appgpt-trend-card-tools .is-destructive {
+	color: var(--appgpt-red);
+}
+
+.appgpt-admin .appgpt-trend-thumb {
 	aspect-ratio: 4 / 5;
-	border-radius: 14px;
+	margin-block-start: 30px;
+	border-radius: 8px;
 }
 
-#appgpt-core .appgpt-trend-preview {
-	position: relative;
+.appgpt-admin .appgpt-trend-preview {
 	overflow: hidden;
-	padding: 28px;
-	border-radius: 20px;
+	padding: 24px;
+	border-radius: 16px;
 }
 
-#appgpt-core .appgpt-trend-off {
+.appgpt-admin .appgpt-trend-off {
 	display: inline-block;
 	margin-block-end: 12px;
 	padding: 2px 10px;
@@ -511,7 +880,7 @@
 	font-size: 12px;
 }
 
-#appgpt-core .appgpt-trend-head {
+.appgpt-admin .appgpt-trend-head {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: flex-end;
@@ -520,19 +889,21 @@
 	margin-block-end: 18px;
 }
 
-#appgpt-core .appgpt-trend-head h3 {
+.appgpt-admin .appgpt-trend-head div > strong {
+	display: block;
 	margin: 8px 0 6px;
 	color: inherit;
-	font-size: 20px;
-	line-height: 32px;
+	font-size: 22px;
+	font-weight: 800;
+	line-height: 1.5;
 }
 
-#appgpt-core .appgpt-trend-head p {
+.appgpt-admin .appgpt-trend-head p {
 	margin: 0;
 	opacity: 0.88;
 }
 
-#appgpt-core .appgpt-trend-chip {
+.appgpt-admin .appgpt-trend-chip {
 	display: inline-block;
 	padding: 2px 10px;
 	border-radius: 999px;
@@ -540,7 +911,7 @@
 	font-size: 12px;
 }
 
-#appgpt-core .appgpt-trend-count {
+.appgpt-admin .appgpt-trend-count {
 	display: flex;
 	align-items: center;
 	gap: 8px;
@@ -550,39 +921,338 @@
 	background: rgb(0 0 0 / 0.2);
 }
 
-#appgpt-core .appgpt-trend-count strong {
+.appgpt-admin .appgpt-trend-count strong {
 	font-size: 26px;
 }
 
-#appgpt-core .appgpt-trend-cards {
+.appgpt-admin .appgpt-trend-cards {
 	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: 10px;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px;
 }
 
-#appgpt-core .appgpt-trend-cards figure {
+.appgpt-admin .appgpt-trend-cards figure {
 	margin: 0;
 }
 
-#appgpt-core .appgpt-trend-tile {
-	aspect-ratio: 4 / 5;
+.appgpt-admin .appgpt-trend-tile {
+	aspect-ratio: 4 / 3;
 	border-radius: 12px;
 	box-shadow: 0 0 0 1px rgb(255 255 255 / 0.2);
 }
 
-#appgpt-core .appgpt-trend-cards figcaption {
+.appgpt-admin .appgpt-trend-cards figcaption {
 	margin-block-start: 6px;
-	font-size: 12px;
+	font-size: 13px;
 	font-weight: 600;
 }
 
-@media (max-width: 960px) {
+/* Claude connection. */
+.appgpt-admin .appgpt-mcp > .notice {
+	margin: 0;
+}
 
-	#appgpt-core .appgpt-trend {
+.appgpt-admin .appgpt-copy {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-block: 10px 6px;
+}
+
+.appgpt-admin .appgpt-copy input {
+	flex: 1 1 260px;
+	inline-size: auto;
+}
+
+.appgpt-admin .appgpt-pair {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+	gap: 18px;
+}
+
+.appgpt-admin .appgpt-switch {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding-block: 9px;
+}
+
+.appgpt-admin .appgpt-switch small {
+	display: block;
+	color: var(--appgpt-muted);
+	font-size: 13px;
+}
+
+.appgpt-admin .appgpt-switch input {
+	position: relative;
+	flex: none;
+	inline-size: 36px;
+	block-size: 20px;
+	margin: 2px 0 0;
+	border: 0;
+	border-radius: 10px;
+	background: #8b919d;
+	box-shadow: none;
+	appearance: none;
+}
+
+.appgpt-admin .appgpt-switch input::before {
+	content: "";
+	position: absolute;
+	inset-block-start: 3px;
+	inset-inline-start: 3px;
+	float: none;
+	inline-size: 14px;
+	block-size: 14px;
+	margin: 0;
+	border-radius: 50%;
+	background: #fff;
+}
+
+.appgpt-admin .appgpt-switch input:checked {
+	background: #127a4c;
+}
+
+.appgpt-admin .appgpt-switch input:checked::before {
+	inset-inline-start: 19px;
+}
+
+.appgpt-admin .appgpt-health {
+	margin: 0 0 12px;
+}
+
+.appgpt-admin .appgpt-health div {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	padding-block: 8px;
+	border-block-start: 1px solid #eceef1;
+}
+
+.appgpt-admin .appgpt-health :is(dd, bdi) {
+	margin: 0;
+	color: var(--appgpt-muted);
+}
+
+.appgpt-admin .appgpt-health bdi {
+	font-size: 13px;
+}
+
+.appgpt-admin .appgpt-warning {
+	margin: 0 0 12px;
+	color: var(--appgpt-amber);
+	overflow-wrap: anywhere;
+}
+
+.appgpt-admin summary {
+	cursor: pointer;
+}
+
+.appgpt-admin #appgpt-mcp-advanced > summary {
+	font-size: 17px;
+	font-weight: 700;
+}
+
+.appgpt-admin #appgpt-mcp-settings .appgpt-savebar {
+	margin: 0;
+}
+
+.appgpt-admin .appgpt-newkey {
+	margin-block: 12px 18px;
+}
+
+.appgpt-admin .appgpt-newkey > summary {
+	display: inline-flex;
+	align-items: center;
+}
+
+.appgpt-admin .appgpt-newkey > form {
+	margin-block-start: 14px;
+	padding: 4px 20px 20px;
+	border-radius: 10px;
+	background: var(--appgpt-soft);
+}
+
+.appgpt-admin .appgpt-newkey .appgpt-fields {
+	margin-block-end: 20px;
+}
+
+.appgpt-admin .appgpt-newkey .appgpt-note {
+	margin-inline-start: 10px;
+}
+
+.appgpt-admin .appgpt-scopes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.appgpt-admin .appgpt-scopes label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-block-size: 38px;
+	padding-inline: 12px;
+	border: 1px solid #cdd1d9;
+	border-radius: 8px;
+	background: #fff;
+}
+
+.appgpt-admin :is(.appgpt-scopes, .appgpt-cell-check) input {
+	margin: 0;
+	accent-color: var(--appgpt-ink);
+}
+
+/* Positioned, so hidden labels inside a wide table cannot widen the page. */
+.appgpt-admin .appgpt-scroll {
+	position: relative;
+	overflow-x: auto;
+}
+
+.appgpt-admin .appgpt-scroll .appgpt-table {
+	min-inline-size: 640px;
+}
+
+.appgpt-admin .appgpt-kill {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-block-start: 18px;
+}
+
+.appgpt-admin .appgpt-audit-tools,
+.appgpt-admin .appgpt-audit-tools form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+.appgpt-admin .appgpt-audit-tools {
+	margin-block: 10px 14px;
+}
+
+.appgpt-admin .appgpt-audit-tools input[type="search"] {
+	inline-size: 220px;
+}
+
+.appgpt-admin .appgpt-copy .button,
+.appgpt-admin .appgpt-audit-tools .button {
+	display: inline-flex;
+	align-items: center;
+}
+
+/* Dialogs and row menus. */
+.appgpt-modal {
+	max-inline-size: 460px;
+	border-radius: 14px;
+	direction: rtl;
+}
+
+.appgpt-modal .components-modal__header-heading {
+	font-size: 17px;
+	font-weight: 700;
+}
+
+.appgpt-modal p {
+	margin: 0 0 20px;
+	color: var(--appgpt-text);
+	font-size: 14px;
+	line-height: 1.85;
+}
+
+.appgpt-modal .appgpt-modal-actions {
+	display: flex;
+	gap: 10px;
+}
+
+.appgpt-popover {
+	direction: rtl;
+}
+
+@media (max-width: 1100px) {
+
+	.appgpt-admin .appgpt-layout:is(.is-brand, .is-policy, .is-trend),
+	.appgpt-admin .appgpt-pair {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
-	#appgpt-core .appgpt-trend-side {
+	.appgpt-admin .appgpt-segments.is-column {
+		flex-direction: row;
+	}
+
+	.appgpt-admin .appgpt-side {
 		position: static;
+	}
+}
+
+@media (max-width: 782px) {
+
+	.wrap.appgpt-admin {
+		margin-inline-start: -10px;
+	}
+
+	.appgpt-admin :is(.components-button, .components-button.has-icon, .button, .appgpt-segments button, .appgpt-scopes label) {
+		min-block-size: 44px;
+	}
+
+	.appgpt-admin .components-button.has-icon {
+		min-inline-size: 44px;
+	}
+
+	.appgpt-admin .appgpt-fields {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.appgpt-admin .appgpt-search {
+		max-inline-size: none;
+	}
+
+	/* Each page becomes a small card instead of a squeezed table row. */
+	.appgpt-admin .appgpt-pages,
+	.appgpt-admin .appgpt-pages tbody {
+		display: block;
+	}
+
+	.appgpt-admin .appgpt-pages thead {
+		display: none;
+	}
+
+	.appgpt-admin .appgpt-pages tbody tr {
+		position: relative;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 6px 10px;
+		padding-block: 14px 10px;
+		padding-inline: 48px 12px;
+		border-block-end: 1px solid #eceef1;
+	}
+
+	.appgpt-admin .appgpt-pages tbody tr:last-child {
+		border-block-end: 0;
+	}
+
+	.appgpt-admin .appgpt-pages tbody tr > :is(th, td) {
+		inline-size: auto;
+		padding: 0;
+		border: 0;
+		background: none;
+	}
+
+	.appgpt-admin .appgpt-pages tbody .appgpt-cell-check {
+		position: absolute;
+		inset-block-start: 14px;
+		inset-inline-start: 12px;
+	}
+
+	.appgpt-admin .appgpt-pages tbody .appgpt-cell-page {
+		flex: 1 1 100%;
+	}
+
+	.appgpt-admin .appgpt-pages tbody .appgpt-cell-actions {
+		margin-inline-start: auto;
 	}
 }

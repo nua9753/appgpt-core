@@ -8,9 +8,10 @@
 
 $root    = $_SERVER['DOCUMENT_ROOT'];
 $request = rawurldecode( explode( '?', $_SERVER['REQUEST_URI'], 2 )[0] );
-$file    = realpath( $root . $request );
+$file    = $root . $request;
 
-if ( false !== $file && str_starts_with( $file, realpath( $root ) ) && ( is_file( $file ) || ( is_dir( $file ) && is_file( $file . '/index.php' ) ) ) ) {
+// The plugin is a symlink to the checkout, so its real path is outside the docroot; only reject "..".
+if ( ! in_array( '..', explode( '/', $request ), true ) && ( is_file( $file ) || ( is_dir( $file ) && is_file( $file . '/index.php' ) ) ) ) {
 	return false;
 }
 
