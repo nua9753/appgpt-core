@@ -50,7 +50,7 @@
 	--ag-panel-line: #2a2d35;
 }
 
-/* The theme's logo is a black picture; on a dark page it needs to turn white. */
+/* The theme's logo is a black picture; a dark page needs it white. */
 :root[data-theme="dark"] .appgpt-managed :is(.hdr, .ftr, .drawer) img.mark {
 	filter: invert(1);
 }
@@ -280,7 +280,7 @@
 	background: var(--ag-ink);
 }
 
-/* «اپ را نصب کنید»: one rounded panel, copy on one side and stores on the other. */
+/* «اپ را نصب کنید»: one rounded panel, copy beside the stores. */
 #main #get-app.ag-section-dark {
 	padding-block: var(--space-8);
 	background: none;
@@ -1442,7 +1442,7 @@
 	line-height: 1.9;
 }
 
-/* Shared rhythm of the landings: one column edge, one heading scale, one panel. */
+/* Shared rhythm of the landings: one column, one heading scale. */
 .appgpt-managed #main > .ag-cta {
 	inline-size: min(100% - 2 * var(--space-6), var(--size-site) - 2 * var(--space-6));
 	margin-block: var(--space-8) var(--space-16);

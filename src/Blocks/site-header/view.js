@@ -12,7 +12,11 @@
 		choice.addEventListener( 'change', () => {
 			const theme = choice.value;
 			if ( theme === 'system' ) {
-				document.documentElement.dataset.theme = window.matchMedia( '(prefers-color-scheme: dark)' ).matches ? 'dark' : 'light';
+				document.documentElement.dataset.theme = window.matchMedia(
+					'(prefers-color-scheme: dark)'
+				).matches
+					? 'dark'
+					: 'light';
 			} else {
 				document.documentElement.dataset.theme = theme;
 			}
