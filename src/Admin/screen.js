@@ -2750,6 +2750,13 @@
 					row.outdated ||
 					( ready && row.source === 'text' ) )
 		);
+		let allLabel = 'همه خلاصه دارند';
+		if ( step ) {
+			allLabel = 'در حال ساخت، ' + step;
+		} else if ( waiting.length ) {
+			allLabel =
+				'ساخت خلاصه برای ' + number.format( waiting.length ) + ' مطلب';
+		}
 		const field = ( key, label, help, props = {} ) =>
 			h(
 				'div',
@@ -2862,13 +2869,7 @@
 								disabled: busy || dirty || ! waiting.length,
 								onClick: () => run( waiting ),
 							},
-							step
-								? 'در حال ساخت، ' + step
-								: waiting.length
-									? 'ساخت خلاصه برای ' +
-										number.format( waiting.length ) +
-										' مطلب'
-									: 'همه خلاصه دارند'
+							allLabel
 						)
 					),
 					! rows.length &&
