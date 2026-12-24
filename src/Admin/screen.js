@@ -28,6 +28,7 @@
 		policy: 'ضمانت بازگشت وجه',
 		trend: 'باکس ترند',
 		announce: 'اعلان',
+		summary: 'خلاصه‌ی مطالب',
 	};
 	// Pages missing from these groups are listed under «سایر».
 	const pageGroups = [
@@ -2543,6 +2544,354 @@
 		);
 	}
 
+	const SUMMARY_SOURCES = {
+		ai: 'هوش مصنوعی',
+		text: 'از جمله‌های خود متن',
+		manual: 'نوشته‌ی شما',
+	};
+
+	function SummaryRow( { row, busy, build, save } ) {
+		const [ draft, setDraft ] = useState( null );
+		return h(
+			'article',
+			{ className: 'appgpt-summary' },
+			h(
+				'header',
+				null,
+				h(
+					'a',
+					{ href: row.view, target: '_blank', rel: 'noopener' },
+					row.title
+				),
+				h(
+					'small',
+					null,
+					( row.news ? 'خبر · ' : 'مقاله · ' ) +
+						( SUMMARY_SOURCES[ row.source ] ||
+							( row.short
+								? 'کوتاه است و خلاصه لازم ندارد'
+								: 'خلاصه ندارد' ) ) +
+						( row.outdated ? ' · متن مطلب عوض شده' : '' )
+				)
+			),
+			draft === null
+				? row.text && h( 'p', null, row.text )
+				: h( TextareaControl, {
+						label: 'متن خلاصه، هر جمله در یک خط',
+						rows: 4,
+						value: draft,
+						disabled: busy,
+						onChange: setDraft,
+						__nextHasNoMarginBottom: true,
+					} ),
+			h(
+				'div',
+				{ className: 'appgpt-media' },
+				draft === null
+					? [
+							h(
+								Button,
+								{
+									key: 'build',
+									variant: 'secondary',
+									size: 'compact',
+									disabled: busy || row.short,
+									onClick: () => build( row ),
+								},
+								row.text ? 'دوباره بساز' : 'بساز'
+							),
+							h(
+								Button,
+								{
+									key: 'edit',
+									variant: 'tertiary',
+									size: 'compact',
+									disabled: busy,
+									onClick: () => setDraft( row.text ),
+								},
+								row.text ? 'ویرایش' : 'خودم می‌نویسم'
+							),
+						]
+					: [
+							h(
+								Button,
+								{
+									key: 'save',
+									variant: 'primary',
+									size: 'compact',
+									disabled: busy || ! draft.trim(),
+									onClick: async () =>
+										( await save( row, draft ) ) &&
+										setDraft( null ),
+								},
+								'ذخیره‌ی خلاصه'
+							),
+							h(
+								Button,
+								{
+									key: 'cancel',
+									variant: 'tertiary',
+									size: 'compact',
+									disabled: busy,
+									onClick: () => setDraft( null ),
+								},
+								'انصراف'
+							),
+						]
+			)
+		);
+	}
+
+	function Summaries( { notify, confirm, busy, setBusy, dirty, setDirty } ) {
+		const [ values, setValues ] = useState( null );
+		const [ rows, setRows ] = useState( [] );
+		const [ step, setStep ] = useState( '' );
+		useEffect( () => {
+			let active = true;
+			request( 'summaries' )
+				.then( ( data ) => {
+					if ( active ) {
+						setValues( { ...data.settings, key: '' } );
+						setRows( data.posts );
+					}
+				} )
+				.catch(
+					( error ) => active && notify( error.message, 'error' )
+				);
+			return () => {
+				active = false;
+			};
+		}, [ notify ] );
+
+		if ( ! values ) {
+			return h( Spinner );
+		}
+		const set = ( patch ) => {
+			setValues( ( previous ) => ( { ...previous, ...patch } ) );
+			setDirty( true );
+		};
+
+		async function save( event, extra = {} ) {
+			event?.preventDefault();
+			setBusy( true );
+			try {
+				const saved = await request( 'summaries', {
+					values: { ...values, ...extra },
+				} );
+				setValues( { ...saved, key: '' } );
+				setDirty( false );
+				notify( 'تنظیمات خلاصه ذخیره شد.', 'success' );
+			} catch ( error ) {
+				notify( error.message, 'error' );
+			} finally {
+				setBusy( false );
+			}
+		}
+
+		// Posts are sent one by one, so a slow service never hits a server time limit.
+		async function run( list, data = {} ) {
+			setBusy( true );
+			const problems = [];
+			let done = 0;
+			for ( const row of list ) {
+				setStep(
+					number.format( done + problems.length + 1 ) +
+						' از ' +
+						number.format( list.length )
+				);
+				try {
+					const saved = await request( 'summaries/' + row.id, data );
+					setRows( ( previous ) =>
+						previous.map( ( item ) =>
+							item.id === saved.id ? saved : item
+						)
+					);
+					done++;
+					if ( saved.notice ) {
+						problems.push( row.title + ' — ' + saved.notice );
+					}
+				} catch ( error ) {
+					problems.push( row.title + ' — ' + error.message );
+				}
+			}
+			setStep( '' );
+			setBusy( false );
+			if ( problems.length ) {
+				notify( problems.join( '\n' ), done ? 'warning' : 'error' );
+			} else {
+				notify(
+					'خلاصه‌ی ' + number.format( done ) + ' مطلب ذخیره شد.',
+					'success'
+				);
+			}
+			return done > 0;
+		}
+
+		async function build( row ) {
+			if (
+				row.source === 'manual' &&
+				! ( await confirm( {
+					title: 'ساخت دوباره‌ی خلاصه',
+					message:
+						'خلاصه‌ای که خودتان نوشته‌اید با متن خودکار عوض می‌شود.',
+					button: 'دوباره بساز',
+				} ) )
+			) {
+				return;
+			}
+			run( [ row ] );
+		}
+
+		const ready = values.has_key && values.endpoint && values.model;
+		const waiting = rows.filter(
+			( row ) =>
+				! row.short &&
+				( ! row.text ||
+					row.outdated ||
+					( ready && row.source === 'text' ) )
+		);
+		const field = ( key, label, help, props = {} ) =>
+			h(
+				'div',
+				{ className: 'appgpt-field' },
+				h( TextControl, {
+					label,
+					help,
+					value: values[ key ],
+					dir: 'ltr',
+					autoComplete: 'off',
+					disabled: busy,
+					onChange: ( value ) => set( { [ key ]: value } ),
+					__nextHasNoMarginBottom: true,
+					__next40pxDefaultSize: true,
+					...props,
+				} )
+			);
+		return h(
+			'form',
+			{ onSubmit: save },
+			h(
+				'div',
+				{ className: 'appgpt-layout is-summary' },
+				h(
+					'div',
+					{ className: 'appgpt-stack' },
+					h(
+						'section',
+						{ className: 'appgpt-card is-slim' },
+						h( ToggleControl, {
+							label: values.enabled
+								? '«خلاصه در ۳۰ ثانیه» روشن است'
+								: '«خلاصه در ۳۰ ثانیه» خاموش است',
+							help: 'بالای هر مقاله و خبر نشان داده می‌شود و برای هر مطلب تازه خودکار ساخته می‌شود.',
+							checked: values.enabled,
+							disabled: busy,
+							onChange: ( enabled ) => set( { enabled } ),
+							__nextHasNoMarginBottom: true,
+						} )
+					),
+					h(
+						'section',
+						{ className: 'appgpt-card' },
+						h( 'h2', null, 'هوش مصنوعی' ),
+						h(
+							'p',
+							{ className: 'appgpt-note' },
+							ready
+								? 'وصل است؛ خلاصه‌ها را هوش مصنوعی می‌نویسد.'
+								: 'تا این سه مورد پر نشود، خلاصه از مهم‌ترین جمله‌های خود متن ساخته می‌شود.'
+						),
+						h(
+							'div',
+							{ className: 'appgpt-fields' },
+							field(
+								'endpoint',
+								'آدرس API',
+								'هر سرویس سازگار با OpenAI، تا قبل از ‎/chat/completions‎',
+								{ placeholder: 'https://…/v1' }
+							),
+							field(
+								'model',
+								'نام مدل',
+								'همان نامی که سرویس اعلام کرده است.'
+							),
+							field(
+								'key',
+								'کلید API',
+								values.has_key
+									? 'کلید ذخیره شده و دیگر نمایش داده نمی‌شود. برای عوض کردن، کلید تازه را بنویسید.'
+									: 'رمزگذاری‌شده ذخیره می‌شود. اگر آدرس API عوض شود، کلید را دوباره بنویسید.',
+								{
+									type: 'password',
+									autoComplete: 'new-password',
+								}
+							)
+						),
+						values.has_key &&
+							h(
+								Button,
+								{
+									type: 'button',
+									variant: 'tertiary',
+									isDestructive: true,
+									disabled: busy,
+									onClick: () =>
+										save( null, { forget: true, key: '' } ),
+								},
+								'پاک کردن کلید'
+							)
+					)
+				),
+				h(
+					'section',
+					{ className: 'appgpt-card' },
+					h(
+						'div',
+						{ className: 'appgpt-card-head' },
+						h(
+							'h2',
+							null,
+							'مطلب‌ها ',
+							h( 'small', null, number.format( rows.length ) )
+						),
+						h(
+							Button,
+							{
+								type: 'button',
+								variant: 'secondary',
+								disabled: busy || dirty || ! waiting.length,
+								onClick: () => run( waiting ),
+							},
+							step
+								? 'در حال ساخت، ' + step
+								: waiting.length
+									? 'ساخت خلاصه برای ' +
+										number.format( waiting.length ) +
+										' مطلب'
+									: 'همه خلاصه دارند'
+						)
+					),
+					! rows.length &&
+						h(
+							'p',
+							{ className: 'appgpt-empty' },
+							'هنوز مطلبی منتشر نشده است.'
+						),
+					rows.map( ( row ) =>
+						h( SummaryRow, {
+							key: row.id,
+							row,
+							busy,
+							build,
+							save: ( item, text ) => run( [ item ], { text } ),
+						} )
+					)
+				)
+			),
+			h( SaveBar, { dirty, busy } )
+		);
+	}
+
 	function ConfirmDialog( { title, message, button, destructive, answer } ) {
 		return h(
 			Modal,
@@ -2624,6 +2973,7 @@
 					: h( Pages, props ) ),
 			current === 'trend' && h( Trend, props ),
 			current === 'announce' && h( Announce, props ),
+			current === 'summary' && h( Summaries, props ),
 			[ 'brand', 'policy' ].includes( current ) &&
 				h( Settings, { ...props, group: current } ),
 			question && h( ConfirmDialog, question )

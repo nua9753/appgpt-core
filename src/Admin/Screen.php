@@ -7,6 +7,7 @@
 
 namespace AppGPT\Core\Admin;
 
+use AppGPT\Core\Blog\Summary;
 use AppGPT\Core\Pages\Manager;
 use AppGPT\Core\Pages\Templates;
 use AppGPT\Core\Mcp\Admin\Tab;
@@ -24,11 +25,12 @@ final class Screen {
 		'policy'   => 'ضمانت بازگشت وجه',
 		'trend'    => 'باکس ترند',
 		'announce' => 'اعلان',
+		'summary'  => 'خلاصه‌ی مطالب',
 		'mcp'      => 'اتصال Claude',
 	);
 	private string $hook     = '';
 
-	public function __construct( private string $file, private Manager $pages, private Settings $settings, private Adapter $seo, private Templates $templates ) {}
+	public function __construct( private string $file, private Manager $pages, private Settings $settings, private Adapter $seo, private Templates $templates, private Summary $summary ) {}
 
 	public function register(): void {
 		add_action( 'admin_menu', array( $this, 'menu' ) );
@@ -128,6 +130,7 @@ final class Screen {
 
 	public function routes(): void {
 		$permission = array( $this, 'authorize' );
+		$this->summary->routes( $permission );
 		register_rest_route(
 			'appgpt/v1',
 			'/pages',
