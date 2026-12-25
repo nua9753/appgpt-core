@@ -19,7 +19,10 @@ use WP_REST_Response;
  */
 final class Wheel {
 	public const SLOTS = 6;
-	public const ICONS = array( 'photo', 'photos', 'album', 'wallet' );
+	public const ICONS = array( 'photo', 'photos', 'album', 'wallet', 'none' );
+
+	/** The shape of a slice that wins nothing and needs no code. */
+	public const BLANK = 'none';
 
 	private const COUNTS = 'appgpt_core_wheel_counts';
 	private const COOKIE = 'appgpt_wheel';
@@ -51,7 +54,7 @@ final class Wheel {
 		);
 	}
 
-	/** Prizes that have a name, a code and a chance, keyed by slot.
+	/** Slices that have a name, a chance and, unless blank, a code, keyed by slot.
 	 *
 	 * @return array<string, Prize>
 	 */
@@ -60,14 +63,15 @@ final class Wheel {
 		$counts = $this->counts();
 		$prizes = array();
 		for ( $slot = 1; $slot <= self::SLOTS; $slot++ ) {
-			$key = 'p' . $slot;
-			if ( '' === $values[ $key . '_name' ] || '' === $values[ $key . '_code' ] || (int) $values[ $key . '_chance' ] < 1 ) {
+			$key   = 'p' . $slot;
+			$blank = self::BLANK === $values[ $key . '_icon' ];
+			if ( '' === $values[ $key . '_name' ] || ( ! $blank && '' === $values[ $key . '_code' ] ) || (int) $values[ $key . '_chance' ] < 1 ) {
 				continue;
 			}
 			$prizes[ $key ] = array(
 				'name'   => (string) $values[ $key . '_name' ],
 				'icon'   => (string) $values[ $key . '_icon' ],
-				'code'   => (string) $values[ $key . '_code' ],
+				'code'   => $blank ? '' : (string) $values[ $key . '_code' ],
 				'chance' => (int) $values[ $key . '_chance' ],
 				'limit'  => (int) $values[ $key . '_limit' ],
 				'won'    => $counts[ $key ] ?? 0,
@@ -84,11 +88,11 @@ final class Wheel {
 		return array_filter( $this->prizes(), static fn ( array $prize ): bool => 0 === $prize['limit'] || $prize['won'] < $prize['limit'] );
 	}
 
-	/** A wheel needs at least two different prizes to be a wheel. */
+	/** A wheel needs two different slices, and something to win on one of them. */
 	public function open(): bool {
 		$values = $this->settings->get( 'wheel' );
 		$end    = \DateTimeImmutable::createFromFormat( '!Y-m-d', (string) $values['end'], wp_timezone() );
-		return true === $values['enabled'] && count( $this->prizes() ) > 1 && $this->available() && ( ! $end || time() < $end->modify( '+1 day' )->getTimestamp() );
+		return true === $values['enabled'] && count( $this->prizes() ) > 1 && array_filter( array_column( $this->available(), 'code' ) ) && ( ! $end || time() < $end->modify( '+1 day' )->getTimestamp() );
 	}
 
 	/** @return array<string, int> */
@@ -160,7 +164,8 @@ final class Wheel {
 		} finally {
 			$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) );
 		}
-		return $this->result( $key, $prizes[ $key ], time() + (int) $this->settings->get( 'wheel' )['days'] * DAY_IN_SECONDS, true );
+		$days = $this->settings->get( 'wheel' )[ self::BLANK === $prizes[ $key ]['icon'] ? 'retry' : 'days' ];
+		return $this->result( $key, $prizes[ $key ], time() + (int) $days * DAY_IN_SECONDS, true );
 	}
 
 	/** Signed note of what a visitor won, so a second spin gives the same prize. */

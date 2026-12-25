@@ -73,10 +73,10 @@ final class Settings {
 		if ( 'wheel' === $group && true === $values['enabled'] ) {
 			$ready = 0;
 			for ( $slot = 1; $slot <= Wheel::SLOTS; $slot++ ) {
-				$ready += '' !== $values[ "p{$slot}_name" ] && '' !== $values[ "p{$slot}_code" ] && $values[ "p{$slot}_chance" ] > 0 ? 1 : 0;
+				$ready += '' !== $values[ "p{$slot}_name" ] && '' !== $values[ "p{$slot}_code" ] && Wheel::BLANK !== $values[ "p{$slot}_icon" ] && $values[ "p{$slot}_chance" ] > 0 ? 1 : 0;
 			}
-			if ( $ready < 2 ) {
-				return new WP_Error( 'appgpt_wheel', 'برای روشن کردن گردونه، دست‌کم دو جایزه باید نام، کد و شانس داشته باشند.', array( 'status' => 400 ) );
+			if ( $ready < 1 ) {
+				return new WP_Error( 'appgpt_wheel', 'برای روشن کردن گردونه، دست‌کم یک جایزه باید نام، کد و شانس داشته باشد.', array( 'status' => 400 ) );
 			}
 		}
 		$option = 'appgpt_core_' . $group;
@@ -276,17 +276,18 @@ final class Settings {
 				'enabled' => array( 'گردونه روشن', 'switch', false ),
 				'end'     => array( 'پایان کمپین', 'date', '' ),
 				'days'    => array( 'هر نفر بعد از چند روز دوباره بچرخاند', 'positive', 30 ),
+				'retry'   => array( 'بعد از پوچ، چند روز بعد دوباره بچرخاند', 'positive', 1 ),
 				'href'    => array( 'لینک دکمه‌ی «استفاده از جایزه»', 'link', '/chat/pricing' ),
 				'howto'   => array( 'راهنمای استفاده از کد', 'textarea', 'کد را در صفحه شارژ کیف پول، بخش «کد تخفیف دارید؟» بزنید.' ),
 				'rules'   => array( 'قانون‌ها', 'textarea', '' ),
 			);
 			// Codes start empty: a prize shows on the wheel only after its code is set.
 			foreach ( array(
-				array( '1 عکس', 'photo', 70 ),
-				array( 'شارژ کیف پول', 'wallet', 10 ),
-				array( '5 عکس', 'photos', 18 ),
+				array( '1 عکس', 'photo', 40 ),
+				array( 'شارژ کیف پول', 'wallet', 8 ),
+				array( '5 عکس', 'photos', 10 ),
 				array( '20 عکس', 'album', 2 ),
-				array( '', 'photo', 0 ),
+				array( 'پوچ', 'none', 40 ),
 				array( '', 'photo', 0 ),
 			) as $index => list( $name, $icon, $chance ) ) {
 				$slot                        = $index + 1;

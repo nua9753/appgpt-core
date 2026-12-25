@@ -201,6 +201,7 @@ final class BlocksTest extends TestCase {
 				array(
 					'enabled'   => true,
 					'p1_code'   => 'ONE',
+					'p5_chance' => 0,
 					'p1_chance' => 1,
 					'p4_code'   => 'TWENTY',
 					'p4_chance' => 1000000,
@@ -224,7 +225,19 @@ final class BlocksTest extends TestCase {
 			self::assertSame( 'ONE', $wheel->spin( array( 'p1' ), 'p4.' . $until . '.forged' )['code'] );
 			self::assertSame( 'ONE', $wheel->spin( array( 'p1' ), $wheel->ticket( 'p4', time() - 1 ) )['code'] );
 
-			$settings->save( 'wheel', array( 'end' => '2020-01-01' ) );
+			$settings->save( 'wheel', array( 'p5_chance' => 1 ) );
+			$blank = $wheel->spin( array( 'p5' ) );
+			self::assertSame( array( 'p5', 'none', '' ), array( $blank['key'], $blank['icon'], $blank['code'] ) );
+			self::assertLessThan( time() + 2 * DAY_IN_SECONDS, $blank['until'] );
+			$settings->save( 'wheel', array( 'p1_code' => '' ) );
+			self::assertTrue( 2 === count( $wheel->prizes() ) && ! $wheel->open(), 'Only blanks are left once the limit is reached.' );
+			$settings->save(
+				'wheel',
+				array(
+					'p1_code' => 'ONE',
+					'end'     => '2020-01-01',
+				)
+			);
 			self::assertFalse( $wheel->open() );
 			self::assertInstanceOf( WP_Error::class, $wheel->spin( array( 'p1' ) ) );
 		} finally {

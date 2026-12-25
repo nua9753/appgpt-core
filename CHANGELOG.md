@@ -5,7 +5,8 @@
 - New page `/lucky-wheel` for ad campaigns: an animated wheel that visitors spin with the button, the star, or by throwing it. The result shows the prize, its discount code with a copy button, and a link into the app that keeps the ad's `utm_` tags. The page is noindex.
 - New section «گردونه شانس»: up to six prizes, each with name, drawing, discount code, chance and an optional limit; campaign end date, days until the same visitor may spin again, how-to text and rules. The real chance of each prize is shown on the page.
 - The server picks the prize. Codes are never in the page source, a visitor gets the same prize until the waiting days pass, and a prize never goes past its limit.
-- Off by default: it opens only after at least two prizes have a code. Other pages are unchanged. No rebuild needed.
+- A slice can be blank («پوچ»): it needs no code, and that visitor may spin again after its own, shorter wait.
+- Off by default: it opens only after a prize has a code. Other pages are unchanged. No rebuild needed.
 
 ## [1.14.0]
 

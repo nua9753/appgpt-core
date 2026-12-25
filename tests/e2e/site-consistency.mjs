@@ -59,7 +59,7 @@ for (const [key,spec] of Object.entries(registry)) {
 	const graph=JSON.parse(schema[0].textContent)['@graph'];
 	if (process.env.APPGPT_SEO_PROVIDER === 'yoast') {
 		assert(schema[0].classList.contains('yoast-schema-graph'), spec.path);
-		if (!['home', 'new-home', 'lucky-wheel'].includes(key)) {
+		if (key !== 'home' && key !== 'new-home') {
 			const visible = document.querySelector('.ag-crumb');
 			const crumbs = graph.find(node => node['@type'] === 'BreadcrumbList');
 			assert(visible && crumbs, spec.path + ' breadcrumbs');

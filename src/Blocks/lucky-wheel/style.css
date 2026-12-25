@@ -1,12 +1,12 @@
-/* Yellow, ink and white only. One look in both site themes. */
+/* One rounded colour panel, like the other landings: blue, white and yellow. */
 .agw {
-	--agw-yellow: #ffc02e;
+	--agw-blue: #2446e0;
+	--agw-deep: #1d39ba;
+	--agw-tint: #dfe6ff;
+	--agw-yellow: #ffb82e;
 	--agw-ink: #14161c;
-	--agw-white: #fff;
 	position: relative;
-	overflow: clip;
-	background: var(--agw-yellow);
-	color: var(--agw-ink);
+	color: var(--foreground, #14161c);
 	font-family: var(--font-sans);
 	font-size: 17px;
 	line-height: 1.8;
@@ -14,54 +14,80 @@
 	direction: rtl;
 }
 
-.appgpt-managed #main > .agw:not(.ag-section) {
-	max-width: none;
-	margin: 0;
-	padding: 0;
-}
-
-#main .agw :is(h1, h2, p, ol, ul, li) {
-	margin: 0;
-	padding: 0;
-	max-width: none;
-	list-style: none;
-	color: inherit;
-	font-family: inherit;
-	text-align: inherit;
-}
-
-#main .agw button,
-#main .agw a {
-	font: inherit;
-	letter-spacing: 0;
-	cursor: pointer;
-}
-
 .agw * {
 	box-sizing: border-box;
 }
 
-#main .agw :is(button, a, summary):focus-visible {
-	outline: 3px solid var(--agw-ink);
-	outline-offset: 4px;
+.appgpt-managed #main > .agw {
+	max-width: none;
+	margin: 0;
+	padding: 0 clamp(8px, 1.5vw, 20px) 40px;
+}
+
+#main .agw :is(h1, h2, p, ol, ul, li) {
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	color: inherit;
+	font-family: inherit;
+	letter-spacing: 0;
+	text-align: inherit;
+}
+
+#main .agw :is(button, a) {
+	font-family: inherit;
+	letter-spacing: 0;
+	cursor: pointer;
+}
+
+.agw :is(button, a, summary):focus-visible {
+	outline: 3px solid var(--agw-yellow);
+	outline-offset: 3px;
+}
+
+.agw-panel {
+	overflow: clip;
+	border-radius: clamp(28px, 3.4vw, 46px);
+	background: var(--agw-blue);
+	color: #fff;
 }
 
 .agw-stage {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+	grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
 	align-items: center;
-	gap: clamp(24px, 5vw, 80px);
+	gap: clamp(28px, 5vw, 80px);
 	max-width: 1228px;
-	min-height: min(760px, calc(100svh - 72px));
 	margin-inline: auto;
-	padding: 44px 24px 36px;
+	padding: 48px 24px 36px;
+}
+
+.agw-pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+#main .agw .agw-pills li {
+	padding: 3px 14px;
+	border: 1.5px solid currentcolor;
+	border-radius: 99px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+#main .agw .agw-pills li:first-child {
+	border-color: #fff;
+	background: #fff;
+	color: var(--agw-blue);
 }
 
 #main .agw h1 {
-	font-size: clamp(38px, 4.3vw, 58px);
-	font-weight: 900;
-	line-height: 1.25;
-	letter-spacing: 0;
+	margin-top: 14px;
+	font-size: clamp(33px, 4vw, 54px);
+	font-weight: 800;
+	line-height: 1.35;
 }
 
 .agw h1 span {
@@ -69,10 +95,9 @@
 }
 
 #main .agw .agw-lead {
-	max-width: 30ch;
-	margin-top: 14px;
-	font-size: clamp(18px, 1.7vw, 22px);
-	font-weight: 500;
+	max-width: 44ch;
+	margin-top: 8px;
+	font-size: 17.5px;
 	text-wrap: balance;
 }
 
@@ -80,45 +105,40 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	min-width: 230px;
-	min-height: 72px;
-	margin-top: 30px;
-	padding: 8px 40px;
+	min-width: 210px;
+	min-height: 62px;
+	margin-top: 24px;
+	padding: 6px 34px;
 	border: 0;
-	border-radius: 999px;
-	background: var(--agw-ink);
-	color: var(--agw-white);
-	font-size: 25px;
+	border-radius: 20px;
+	background: var(--agw-yellow);
+	color: var(--agw-ink);
+	font-size: 21px;
 	font-weight: 800;
 	text-decoration: none;
 	transition: transform 0.15s;
 }
 
 #main .agw .agw-go:hover {
-	transform: scale(1.04);
+	transform: translateY(-2px);
 }
 
-#main .agw .agw-go:active {
-	transform: scale(0.96);
-}
-
+#main .agw .agw-go:active,
 #main .agw .agw-go[aria-disabled="true"] {
-	cursor: default;
-	transform: scale(0.96);
+	transform: scale(0.97);
 }
 
 #main .agw .agw-status {
 	min-height: 1.8em;
-	margin-top: 12px;
-	font-size: 15.5px;
+	margin-top: 8px;
+	font-size: 15px;
 	font-weight: 500;
 }
 
 .agw-wheel {
 	position: relative;
 	width: 100%;
-	max-width: min(620px, calc(100svh - 170px));
-	min-width: min(100%, 420px);
+	max-width: 460px;
 	aspect-ratio: 1;
 	margin-inline: auto;
 	touch-action: pan-y;
@@ -129,7 +149,8 @@
 	display: block;
 	width: 100%;
 	height: 100%;
-	overflow: visible;
+	border-radius: 50%;
+	box-shadow: 0 30px 60px -20px rgba(8, 16, 66, 0.55);
 	cursor: grab;
 }
 
@@ -142,19 +163,15 @@
 }
 
 .agw-rim {
-	fill: var(--agw-ink);
-}
-
-.agw-pegs {
-	fill: var(--agw-yellow);
+	fill: #fff;
 }
 
 .agw .is-white .s {
-	fill: var(--agw-white);
+	fill: #fff;
 }
 
-.agw .is-ink .s {
-	fill: var(--agw-ink);
+.agw .is-tint .s {
+	fill: var(--agw-tint);
 }
 
 .agw-turn text {
@@ -165,42 +182,46 @@
 	direction: rtl;
 }
 
-.agw .is-ink text {
-	fill: var(--agw-white);
-}
-
-.agw svg .w {
-	fill: var(--agw-white);
-	stroke: var(--agw-ink);
-	stroke-width: 4;
+.agw svg .f {
+	fill: #fff;
+	filter: drop-shadow(0 2px 3px rgba(8, 16, 66, 0.3));
 }
 
 .agw svg .y {
 	fill: var(--agw-yellow);
-	stroke: var(--agw-ink);
-	stroke-width: 4;
+}
+
+.agw svg .k {
+	fill: var(--agw-ink);
+}
+
+.agw svg .g {
+	fill: #aab6e6;
+	stroke: #aab6e6;
+	stroke-width: 16;
+	stroke-linejoin: round;
 }
 
 .agw svg .l {
 	fill: none;
 	stroke: var(--agw-ink);
-	stroke-width: 4.5;
+	stroke-width: 7;
 	stroke-linecap: round;
 }
 
 .agw-hub {
 	position: absolute;
-	inset: 37%;
-	width: 26%;
-	height: 26%;
+	inset: 38%;
+	width: 24%;
+	height: 24%;
 	overflow: visible;
 	cursor: pointer;
 }
 
 .agw-hub-ring {
-	fill: var(--agw-ink);
-	stroke: var(--agw-white);
-	stroke-width: 9;
+	fill: var(--agw-blue);
+	stroke: #fff;
+	stroke-width: 14;
 }
 
 .agw-star > path:first-child {
@@ -228,7 +249,7 @@
 	transform: scaleY(0.1);
 }
 
-.agw :is(.agw-dizzy, .agw-joy, .agw-smile) {
+.agw :is(.agw-dizzy, .agw-joy, .agw-smile, .agw-sad) {
 	fill: none;
 	stroke: var(--agw-ink);
 	stroke-width: 6;
@@ -239,14 +260,16 @@
 	fill: var(--agw-ink);
 }
 
-.agw :is(.agw-dizzy, .agw-joy, .agw-wow),
+.agw :is(.agw-dizzy, .agw-joy, .agw-wow, .agw-sad),
 .agw.is-spinning :is(.agw-open, .agw-smile),
-.agw.is-won .agw-open {
+.agw.is-won .agw-open,
+.agw.is-lost .agw-smile {
 	display: none;
 }
 
 .agw.is-spinning :is(.agw-dizzy, .agw-wow),
-.agw.is-won .agw-joy {
+.agw.is-won .agw-joy,
+.agw.is-lost .agw-sad {
 	display: inline;
 }
 
@@ -255,7 +278,7 @@
 }
 
 .agw.is-won .agw-star {
-	transform: scale(1.14) rotate(8deg);
+	transform: scale(1.1) rotate(8deg);
 }
 
 @keyframes agw-shake {
@@ -272,44 +295,40 @@
 
 .agw-pin {
 	position: absolute;
-	top: -5.6%;
-	left: 45.3%;
-	width: 9.4%;
+	top: -5%;
+	left: 45.4%;
+	width: 9.2%;
 	overflow: visible;
 	transform-origin: 50% 25%;
+	filter: drop-shadow(0 4px 6px rgba(8, 16, 66, 0.35));
 	pointer-events: none;
 }
 
 .agw-pin path {
-	fill: var(--agw-white);
-	stroke: var(--agw-ink);
-	stroke-width: 9;
+	fill: var(--agw-yellow);
+	stroke: #fff;
+	stroke-width: 8;
 	stroke-linejoin: round;
-}
-
-.agw-pin circle {
-	fill: var(--agw-ink);
 }
 
 #main .agw .agw-sound {
 	position: absolute;
-	inset-block-end: 0;
-	inset-inline-start: 0;
+	inset-block-end: -4px;
+	inset-inline-start: -4px;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: 48px;
-	height: 48px;
+	width: 46px;
+	height: 46px;
 	padding: 0;
 	border: 0;
-	border-radius: 50%;
 	background: none;
-	color: var(--agw-ink);
+	color: #fff;
 }
 
 .agw-sound svg,
 .agw-close svg {
-	width: 26px;
+	width: 24px;
 	fill: none;
 	stroke: currentcolor;
 	stroke-width: 2;
@@ -326,106 +345,84 @@
 	display: inline;
 }
 
-.agw-how {
-	padding: 34px 24px 40px;
-	background: var(--agw-ink);
-	color: var(--agw-white);
-}
-
-.agw-how > * {
-	max-width: 1180px !important;
-	margin-inline: auto !important;
-}
-
-.agw-how ol {
-	display: grid;
-	grid-template-columns: repeat(3, auto);
-	justify-content: space-between;
-	gap: 20px;
-}
-
-.agw-how ol li {
+#main .agw .agw-how {
 	display: flex;
-	align-items: center;
-	gap: 14px;
-	font-size: 19px;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 4px clamp(20px, 5vw, 72px);
+	padding: 14px 24px;
+	background: var(--agw-deep);
+	font-size: 15.5px;
 	font-weight: 600;
 }
 
-.agw-how ol b {
+.agw-how li {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+}
+
+.agw-how b {
 	color: var(--agw-yellow);
-	font-size: 46px;
-	font-weight: 900;
-	line-height: 1.2;
+	font-size: 24px;
+	font-weight: 800;
+	line-height: 1.5;
 }
 
-.agw-how :is(ol, details) {
-	width: 100%;
+.agw-rules {
+	max-width: 1228px;
+	margin: 14px auto 0;
+	padding-inline: 24px;
+	font-size: 15px;
 }
 
-.agw-how details {
-	margin-top: 22px;
-	font-size: 15.5px;
-}
-
-.agw-how summary {
+.agw-rules summary {
 	display: inline-block;
 	min-height: 44px;
 	padding-block: 8px;
-	text-decoration: underline;
-	text-underline-offset: 7px;
+	font-weight: 600;
 	cursor: pointer;
 }
 
-.agw-how :focus-visible {
-	outline-color: var(--agw-yellow);
-}
-
-.agw-how details p {
-	max-width: 70ch;
-	margin-top: 8px;
-}
-
-.agw-how details ul {
+.agw-rules ul {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 4px 28px;
+	gap: 2px 28px;
 }
 
 .agw-win {
-	box-sizing: border-box;
-	width: min(430px, calc(100vw - 32px));
+	width: min(400px, calc(100vw - 32px));
 	max-height: calc(100dvh - 24px);
 	margin: auto;
-	padding: 30px 28px 28px;
+	padding: 26px 24px 24px;
 	overflow: auto;
 	border: 0;
-	border-radius: 34px;
-	background: var(--agw-white);
+	border-radius: 30px;
+	background: #fff;
 	color: var(--agw-ink);
 	text-align: center;
 }
 
 .agw-win[open] {
-	animation: agw-pop 0.5s cubic-bezier(0.2, 1.5, 0.4, 1);
+	animation: agw-pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
 }
 
 .agw-win::backdrop {
-	background: rgba(20, 22, 28, 0.62);
+	background: rgba(8, 12, 40, 0.6);
 }
 
 @keyframes agw-pop {
 
 	from {
 		opacity: 0;
-		transform: translateY(60px) scale(0.8);
+		transform: translateY(40px) scale(0.86);
 	}
 }
 
 #main .agw .agw-close {
 	position: absolute;
-	inset-block-start: 14px;
-	inset-inline-end: 14px;
+	inset-block-start: 12px;
+	inset-inline-end: 12px;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -439,29 +436,39 @@
 
 .agw-gift svg {
 	width: 168px;
-	height: 168px;
+	height: 158px;
 }
 
 #main .agw .agw-win h2 {
 	outline: 0;
-	font-size: 42px;
-	font-weight: 900;
-	line-height: 1.4;
+	font-size: 34px;
+	font-weight: 800;
+	line-height: 1.5;
+}
+
+.agw-win p {
+	font-size: 15.5px;
+	text-wrap: balance;
+}
+
+.agw.is-lost .agw-won,
+.agw:not(.is-lost) .agw-lost {
+	display: none;
 }
 
 .agw-code {
 	display: flex;
 	align-items: center;
 	gap: 8px;
-	margin-top: 16px;
-	padding: 8px;
-	border: 2px dashed var(--agw-ink);
-	border-radius: 20px;
+	margin-block: 12px;
+	padding: 7px;
+	border-radius: 18px;
+	background: var(--agw-tint);
 }
 
 .agw-code bdi {
 	flex: 1;
-	font-size: 23px;
+	font-size: 21px;
 	font-weight: 800;
 	letter-spacing: 0.04em;
 	overflow-wrap: anywhere;
@@ -470,32 +477,27 @@
 
 #main .agw .agw-code button {
 	flex: none;
-	min-width: 104px;
-	min-height: 50px;
+	min-width: 98px;
+	min-height: 48px;
 	padding: 4px 16px;
 	border: 0;
-	border-radius: 14px;
-	background: var(--agw-yellow);
+	border-radius: 13px;
+	background: #fff;
 	color: var(--agw-ink);
+	font-size: 16px;
 	font-weight: 700;
-}
-
-#main .agw .agw-howto {
-	text-wrap: balance;
-	margin-top: 14px;
-	font-size: 15.5px;
 }
 
 #main .agw .agw-use {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	min-height: 62px;
+	min-height: 58px;
 	margin-top: 16px;
-	border-radius: 999px;
-	background: var(--agw-ink);
-	color: var(--agw-white);
-	font-size: 19px;
+	border-radius: 18px;
+	background: var(--agw-blue);
+	color: #fff;
+	font-size: 18px;
 	font-weight: 700;
 	text-decoration: none;
 }
@@ -513,8 +515,7 @@
 	.agw-stage {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 0;
-		min-height: 0;
-		padding: 22px 16px 24px;
+		padding: 22px 18px 16px;
 		text-align: center;
 	}
 
@@ -523,53 +524,71 @@
 		display: contents;
 	}
 
-	#main .agw h1 {
+	#main .agw .agw-pills {
+		justify-content: center;
 		order: 1;
-		font-size: clamp(31px, 9.4vw, 52px);
+	}
+
+	#main .agw .agw-pills li {
+		padding-block: 1px;
+		font-size: 13px;
+	}
+
+	#main .agw h1 {
+		order: 2;
+		margin-top: 8px;
+		font-size: clamp(26px, 7.6vw, 40px);
 	}
 
 	#main .agw .agw-lead {
-		order: 2;
-		max-width: none;
-		margin-top: 4px;
-		font-size: 16px;
+		order: 3;
+		margin: 2px auto 0;
+		font-size: 15px;
 	}
 
 	.agw-wheel {
-		order: 3;
-		width: min(100%, 54svh);
-		min-width: min(100%, 300px);
-		margin-top: 34px;
+		order: 4;
+		width: min(100%, 48svh);
+		min-width: min(100%, 280px);
+		margin-top: 28px;
 	}
 
 	#main .agw .agw-go {
-		order: 4;
+		order: 5;
+		position: relative;
 		justify-self: center;
 		width: min(100%, 420px);
-		min-height: 66px;
-		margin-top: 20px;
+		min-height: 58px;
+		margin-top: 18px;
 	}
 
 	#main .agw .agw-status {
-		order: 5;
-		margin-top: 8px;
+		order: 6;
+		min-height: 0;
+		margin-top: 6px;
+		font-size: 14px;
 	}
 
-	#main .agw .agw-sound {
-		inset-block-end: -14px;
+	#main .agw .agw-status:empty {
+		display: none;
 	}
 
-	.agw-how ol {
-		grid-template-columns: minmax(0, 1fr);
-		gap: 6px;
+	#main .agw .agw-how {
+		justify-content: space-between;
+		gap: 4px 8px;
+		padding: 10px 18px;
+		font-size: 13px;
 	}
 
-	.agw-how ol li {
-		font-size: 17px;
+	.agw-how li {
+		gap: 5px;
 	}
 
-	.agw-how ol b {
-		min-width: 34px;
-		font-size: 38px;
+	.agw-how b {
+		font-size: 18px;
+	}
+
+	.agw-rules {
+		padding-inline: 14px;
 	}
 }

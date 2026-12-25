@@ -2550,6 +2550,7 @@
 		photos: 'چند عکس',
 		album: 'یک دسته عکس',
 		wallet: 'کیف پول',
+		none: 'پوچ (بدون کد)',
 	};
 
 	function Wheel( { notify, confirm, busy, setBusy, dirty, setDirty } ) {
@@ -2586,11 +2587,14 @@
 				),
 				10
 			) || 0;
+		const blank = ( slot ) => values[ slot + '_icon' ] === 'none';
 		const ready = ( slot ) =>
 			String( values[ slot + '_name' ] ).trim() &&
-			String( values[ slot + '_code' ] ).trim() &&
+			( blank( slot ) || String( values[ slot + '_code' ] ).trim() ) &&
 			amount( slot, '_chance' ) > 0;
 		const playing = slots.filter( ready );
+		const short =
+			playing.length < 2 || playing.every( ( slot ) => blank( slot ) );
 		const total = playing.reduce(
 			( sum, slot ) => sum + amount( slot, '_chance' ),
 			0
@@ -2625,7 +2629,7 @@
 			const agreed = await confirm( {
 				title: 'صفر کردن شمارنده',
 				message:
-					'تعداد برنده‌ها صفر می‌شود و سقف جایزه‌ها از نو شمرده می‌شود. برگشت ندارد.',
+					'تعداد چرخش‌ها صفر می‌شود و سقف جایزه‌ها از نو شمرده می‌شود. برگشت ندارد.',
 				button: 'صفر شود',
 				destructive: true,
 			} );
@@ -2696,13 +2700,11 @@
 					{ className: 'appgpt-card is-slim' },
 					h( ToggleControl, {
 						label: 'گردونه روشن باشد',
-						help:
-							playing.length < 2
-								? 'اول کد تخفیف دست‌کم دو جایزه را وارد کنید.'
-								: 'صفحه‌اش را از «برگه‌ها» فعال و منتشر کنید: \u2066/lucky-wheel\u2069',
+						help: short
+							? 'اول کد تخفیف دست‌کم یک جایزه را وارد کنید.'
+							: 'صفحه‌اش را از «برگه‌ها» فعال و منتشر کنید: \u2066/lucky-wheel\u2069',
 						checked: values.enabled,
-						disabled:
-							busy || ( playing.length < 2 && ! values.enabled ),
+						disabled: busy || ( short && ! values.enabled ),
 						onChange: ( value ) => set( { enabled: value } ),
 						__nextHasNoMarginBottom: true,
 					} )
@@ -2717,7 +2719,7 @@
 						h(
 							'span',
 							null,
-							'برنده‌ها تا حالا: ' + number.format( wins ),
+							'چرخش تا حالا: ' + number.format( wins ),
 							wins > 0 &&
 								h(
 									Button,
@@ -2746,7 +2748,7 @@
 									'وزن شانس',
 									'سقف تعداد',
 									'شانس واقعی',
-									'برنده‌ها',
+									'تعداد',
 								].map( ( label ) =>
 									h(
 										'th',
@@ -2797,7 +2799,14 @@
 										input(
 											slot + '_code',
 											'کد تخفیف' + which,
-											{ dir: 'ltr' }
+											blank( slot )
+												? {
+														value: '',
+														placeholder:
+															'لازم نیست',
+														disabled: true,
+													}
+												: { dir: 'ltr' }
 										)
 									),
 									cell(
@@ -2821,7 +2830,7 @@
 									),
 									cell( 'شانس واقعی', prizeState( slot ) ),
 									cell(
-										'برنده‌ها',
+										'تعداد',
 										number.format( counts[ slot ] || 0 )
 									)
 								);
@@ -2853,6 +2862,12 @@
 							'days',
 							'هر نفر بعد از چند روز دوباره بچرخاند',
 							'تا آن موقع، همان جایزه‌ی قبلی را می‌بیند.',
+							{ inputMode: 'numeric' }
+						),
+						field(
+							'retry',
+							'بعد از پوچ، چند روز بعد دوباره بچرخاند',
+							'پوچ گرفته‌ها زودتر برمی‌گردند.',
 							{ inputMode: 'numeric' }
 						),
 						field(

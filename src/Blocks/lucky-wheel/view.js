@@ -110,6 +110,19 @@
 			);
 		}
 
+		function persian( text ) {
+			return text.replace( /[0-9]/g, ( digit ) =>
+				new Intl.NumberFormat( 'fa-IR' ).format( digit )
+			);
+		}
+
+		function wait() {
+			const days = Math.ceil(
+				( prize.until - Date.now() / 1000 ) / 86400
+			);
+			return days > 1 ? persian( String( days ) ) + ' روز دیگر' : 'فردا';
+		}
+
 		function showPrize() {
 			const art = find( 'template[data-icon="' + prize.icon + '"]' );
 			const gift = find( '.agw-gift' );
@@ -117,19 +130,23 @@
 			if ( art ) {
 				gift.append( art.content.cloneNode( true ) );
 			}
-			const persian = new Intl.NumberFormat( 'fa-IR' );
-			find( '#agw-prize' ).textContent = prize.name.replace(
-				/[0-9]/g,
-				( digit ) => persian.format( digit )
-			);
+			const lost = prize.icon === 'none';
+			root.classList.toggle( 'is-lost', lost );
+			find( '#agw-prize' ).textContent = lost
+				? 'این بار پوچ بود'
+				: persian( prize.name );
 			find( '.agw-code bdi' ).textContent = prize.code;
+			find( '.agw-lost p' ).textContent = wait() + ' دوباره شانس دارید.';
 			win.showModal();
 		}
 
 		function remember() {
-			button.textContent = 'دیدن جایزه';
-			status.textContent = 'جایزه شما اینجا می ماند.';
-			root.classList.add( 'is-won' );
+			const lost = prize.icon === 'none';
+			button.textContent = lost ? wait() + ' بیا' : 'دیدن جایزه';
+			status.textContent = lost
+				? 'این بار پوچ بود.'
+				: persian( prize.name ) + ' برای شماست.';
+			root.classList.add( lost ? 'is-lost' : 'is-won' );
 		}
 
 		function confetti() {
@@ -151,7 +168,7 @@
 					vy: Math.sin( way ) * force - 320,
 					size: 7 + Math.random() * 9,
 					turn: Math.random() * 6,
-					color: index % 2 ? '#fff' : '#14161c',
+					color: index % 2 ? '#fff' : '#ffb82e',
 				};
 			} );
 			const clock = { last: 0, end: 0 };
@@ -197,12 +214,16 @@
 			}
 			save();
 			remember();
-			status.textContent = 'بردید! ' + prize.name;
-			[ 523, 659, 784, 1047 ].forEach( ( note, index ) =>
-				tone( note, index * 0.1, 0.3, 0.12 )
-			);
-			navigator.vibrate?.( [ 40, 50, 90 ] );
-			confetti();
+			if ( prize.icon === 'none' ) {
+				tone( 330, 0, 0.3, 0.1 );
+				tone( 247, 0.22, 0.5, 0.1 );
+			} else {
+				[ 523, 659, 784, 1047 ].forEach( ( note, index ) =>
+					tone( note, index * 0.1, 0.3, 0.12 )
+				);
+				navigator.vibrate?.( [ 40, 50, 90 ] );
+				confetti();
+			}
 			window.setTimeout( showPrize, 900 );
 			track( 'wheel_win_' + prize.key );
 		}
@@ -237,7 +258,7 @@
 			track( 'wheel_spin' );
 			root.classList.add( 'is-spinning' );
 			button.setAttribute( 'aria-disabled', 'true' );
-			status.textContent = 'وای، سرم گیج رفت...';
+			status.textContent = 'وای، سرم گیج رفت…';
 			if ( window.AudioContext ) {
 				audio = audio || new window.AudioContext();
 				audio.resume();
@@ -353,10 +374,9 @@
 				track( 'wheel_copy' );
 			}
 		);
-		const use = find( '.agw-use' );
-		if ( use ) {
-			// Keep the ad's own tags on the way into the app.
-			const target = new URL( use.href, window.location.href );
+		// Keep the ad's own tags on the way into the app.
+		root.querySelectorAll( '.agw-use' ).forEach( ( link ) => {
+			const target = new URL( link.href, window.location.href );
 			new URLSearchParams( window.location.search ).forEach(
 				( value, key ) => {
 					if ( key.startsWith( 'utm_' ) ) {
@@ -364,9 +384,9 @@
 					}
 				}
 			);
-			use.href = target.href;
-			use.addEventListener( 'click', () => track( 'wheel_use' ) );
-		}
+			link.href = target.href;
+			link.addEventListener( 'click', () => track( 'wheel_use' ) );
+		} );
 
 		if ( ! button || ! slices.length ) {
 			return;
