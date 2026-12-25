@@ -82,7 +82,7 @@ return static function ( View $view, array $attributes ): string {
 		$icon .= '<template data-icon="' . esc_attr( $name ) . '"><svg viewBox="0 0 100 100" overflow="visible" aria-hidden="true">' . $drawing . '</svg></template>';
 	}
 
-	return '<div class="agw" data-prizes="' . esc_attr( implode( ',', $keys ) ) . '" data-api="' . esc_url( rest_url( 'appgpt/v1/wheel/spin' ) ) . '" data-retry="' . esc_attr( (string) $values['retry'] ) . '">'
+	return '<div class="agw" id="wheel" data-prizes="' . esc_attr( implode( ',', $keys ) ) . '" data-api="' . esc_url( rest_url( 'appgpt/v1/wheel/spin' ) ) . '" data-retry="' . esc_attr( (string) $values['retry'] ) . '">'
 		. '<section class="agw-panel"><div class="agw-stage"><div class="agw-copy">'
 		. '<ul class="agw-pills"><li>هر نفر یک چرخش</li>' . ( '' !== $end ? '<li>تا ' . esc_html( $end ) . '</li>' : '' ) . '</ul>' . $title
 		. '<p class="agw-lead">' . $view->text( $attributes, 'text' ) . '</p>'

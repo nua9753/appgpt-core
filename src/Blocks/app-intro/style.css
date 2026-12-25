@@ -1,0 +1,544 @@
+/* The same blue, tint, yellow and ink as the wheel above it. */
+.agx {
+	--agx-blue: #2446e0;
+	--agx-tint: #dfe6ff;
+	--agx-yellow: #ffb82e;
+	--agx-ink: #14161c;
+	color: var(--foreground, #14161c);
+	font-family: var(--font-sans);
+	font-size: 16.5px;
+	line-height: 1.85;
+	text-align: start;
+	direction: rtl;
+}
+
+.agx * {
+	box-sizing: border-box;
+}
+
+.appgpt-managed #main > .agx {
+	max-width: 1228px;
+	margin: 0 auto;
+	padding: 48px 24px 72px;
+}
+
+#main .agx :is(h2, h3, p, ol, ul, li) {
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	color: inherit;
+	font-family: inherit;
+	letter-spacing: 0;
+	text-align: inherit;
+}
+
+#main .agx a {
+	color: inherit;
+	letter-spacing: 0;
+}
+
+.agx a:focus-visible {
+	outline: 3px solid var(--agx-yellow);
+	outline-offset: 3px;
+}
+
+.agx img {
+	display: block;
+	max-width: none;
+	height: auto;
+}
+
+.agx-head {
+	display: grid;
+	grid-template-columns: 5fr 7fr;
+	align-items: center;
+	gap: 12px 40px;
+}
+
+#main .agx h2 {
+	font-size: clamp(28px, 3.2vw, 42px);
+	font-weight: 800;
+	line-height: 1.4;
+}
+
+.agx-head p {
+	font-size: 17.5px;
+}
+
+#main .agx .agx-cards {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: 16px;
+	margin-top: 32px;
+}
+
+.agx-card {
+	position: relative;
+	display: flex;
+	grid-column: span 7;
+	min-height: 330px;
+	overflow: hidden;
+	border-radius: 32px;
+}
+
+#main .agx .is-photo {
+	background: var(--agx-tint);
+	color: var(--agx-ink);
+}
+
+#main .agx .is-chat {
+	flex-direction: column;
+	grid-column: span 5;
+	background: var(--agx-blue);
+	color: #fff;
+}
+
+#main .agx .is-music {
+	flex-direction: column;
+	grid-column: span 5;
+	background: var(--agx-yellow);
+	color: var(--agx-ink);
+}
+
+#main .agx .is-video {
+	background: #0b0c10;
+	color: #fff;
+}
+
+.agx-text {
+	position: relative;
+	z-index: 1;
+	flex: none;
+	padding: 28px 28px 0;
+}
+
+.agx :is(.is-photo, .is-video) .agx-text {
+	width: 50%;
+	padding-bottom: 28px;
+}
+
+#main .agx h3 {
+	font-size: 23px;
+	font-weight: 800;
+	line-height: 1.5;
+}
+
+#main .agx h3 a {
+	text-decoration: none;
+}
+
+/* The whole card opens the page that its title names. */
+.agx h3 a::after {
+	position: absolute;
+	z-index: 2;
+	inset: 0;
+	content: "";
+}
+
+.agx-text:has(a) {
+	position: static;
+}
+
+#main .agx h3 a:hover {
+	text-decoration: underline;
+	text-underline-offset: 6px;
+}
+
+.agx-card p {
+	margin-top: 6px;
+	text-wrap: pretty;
+}
+
+.agx-art {
+	position: relative;
+	flex: 1;
+	min-width: 0;
+}
+
+.agx .is-photo img {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: min(42%, 170px);
+	border: 5px solid #fff;
+	border-radius: 18px;
+	box-shadow: 0 14px 30px -12px rgba(8, 16, 66, 0.5);
+	transform: translate(-50%, -50%) translateX(var(--x, 0)) rotate(var(--r, 0deg));
+	transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.agx .is-photo img:nth-child(1) {
+	--x: -56%;
+	--r: -10deg;
+}
+
+.agx .is-photo img:nth-child(2) {
+	--x: 56%;
+	--r: 10deg;
+}
+
+.agx .is-photo:hover img:nth-child(1) {
+	--x: -63%;
+	--r: -14deg;
+}
+
+.agx .is-photo:hover img:nth-child(2) {
+	--x: 63%;
+	--r: 14deg;
+}
+
+.agx-prompt,
+.agx-reply {
+	display: block;
+	width: fit-content;
+	max-width: 88%;
+	padding: 9px 18px;
+	border-radius: 20px;
+	font-size: 15.5px;
+	line-height: 1.75;
+}
+
+.agx-prompt {
+	border-start-start-radius: 6px;
+	background: #fff;
+	color: var(--agx-ink);
+	font-weight: 600;
+}
+
+.agx-reply {
+	margin-top: 10px;
+	margin-inline-start: auto;
+	border-end-end-radius: 6px;
+	background: #1d39ba;
+}
+
+.agx :is(.is-chat, .is-music) .agx-art {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	padding: 22px 28px 28px;
+}
+
+.agx-bars {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 74px;
+	margin-top: 16px;
+}
+
+.agx-bars i {
+	width: 6px;
+	border-radius: 6px;
+	background: var(--agx-ink);
+	animation: agx-bar 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes agx-bar {
+
+	from {
+		transform: scaleY(0.35);
+	}
+}
+
+.agx .is-video .agx-art {
+	position: absolute;
+	inset: 0;
+}
+
+.agx .is-video img {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-end: 0;
+	width: 66%;
+	height: 100%;
+	object-fit: cover;
+	mask-image: linear-gradient(to left, transparent, #000 42%);
+}
+
+.agx-play {
+	position: absolute;
+	inset-block-start: 24px;
+	inset-inline-end: 24px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 60px;
+	height: 60px;
+	border-radius: 50%;
+	background: var(--agx-yellow);
+	color: var(--agx-ink);
+}
+
+.agx-play path {
+	fill: currentcolor;
+}
+
+.agx .is-video .agx-prompt {
+	position: absolute;
+	inset-block-end: 26px;
+	inset-inline-start: 28px;
+}
+
+#main .agx .agx-more {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: 18px;
+}
+
+#main .agx .agx-more a {
+	display: flex;
+	align-items: center;
+	min-height: 46px;
+	padding: 4px 20px;
+	border: 1.5px solid color-mix(in srgb, currentcolor 22%, transparent);
+	border-radius: 99px;
+	font-size: 15.5px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+#main .agx .agx-more a:hover {
+	border-color: currentcolor;
+}
+
+#main .agx .agx-facts {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 24px 32px;
+	margin-block: 52px;
+	text-wrap: balance;
+	font-size: 15.5px;
+}
+
+.agx-facts strong {
+	display: block;
+	font-size: 20px;
+	font-weight: 800;
+}
+
+.agx-start {
+	display: grid;
+	grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+	gap: 40px;
+	overflow: hidden;
+	padding: 48px 48px 0;
+	border-radius: clamp(28px, 3.4vw, 46px);
+	background: var(--agx-blue);
+	color: #fff;
+}
+
+.agx-start > div:first-child {
+	align-self: center;
+	padding-bottom: 48px;
+}
+
+.agx-start ol {
+	counter-reset: step;
+}
+
+#main .agx .agx-start li {
+	display: flex;
+	gap: 16px;
+	margin-top: 16px;
+}
+
+.agx-start li::before {
+	flex: none;
+	width: 26px;
+	color: var(--agx-yellow);
+	font-size: 34px;
+	font-weight: 800;
+	line-height: 1.5;
+	content: counter(step, persian);
+	counter-increment: step;
+}
+
+.agx-start li strong {
+	display: block;
+	font-size: 18.5px;
+}
+
+.agx-go {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 28px;
+}
+
+#main .agx :is(.agx-go a, .agx-back) {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 58px;
+	padding: 6px 30px;
+	border-radius: 18px;
+	font-size: 18px;
+	font-weight: 700;
+	text-decoration: none;
+	transition: transform 0.15s;
+}
+
+#main .agx :is(.agx-go a, .agx-back):hover {
+	transform: translateY(-2px);
+}
+
+#main .agx .agx-go a {
+	border: 1.5px solid rgba(255, 255, 255, 0.6);
+}
+
+#main .agx .agx-go .is-main,
+#main .agx .agx-back {
+	border-color: var(--agx-yellow);
+	background: var(--agx-yellow);
+	color: var(--agx-ink);
+}
+
+.agx-phones {
+	position: relative;
+	min-height: 440px;
+}
+
+.agx-phones img {
+	position: absolute;
+	top: 0;
+	right: 0;
+	width: min(56%, 256px);
+	border: 7px solid #0b0c10;
+	border-radius: 36px;
+	box-shadow: 0 24px 50px -18px rgba(8, 16, 66, 0.7);
+}
+
+.agx-phones img:first-child {
+	top: 56px;
+	right: auto;
+	left: 0;
+}
+
+#main .agx .agx-back {
+	width: fit-content;
+	min-width: 230px;
+	margin: 40px auto 0;
+}
+
+@media (max-width: 860px) {
+
+	.appgpt-managed #main > .agx {
+		padding: 32px 14px 48px;
+	}
+
+	.agx-head {
+		grid-template-columns: minmax(0, 1fr);
+		padding-inline: 4px;
+	}
+
+	.agx-head p {
+		font-size: 16.5px;
+	}
+
+	#main .agx .agx-cards {
+		gap: 12px;
+		margin-top: 22px;
+	}
+
+	#main .agx .agx-card {
+		flex-direction: column;
+		grid-column: 1 / -1;
+		min-height: 0;
+		border-radius: 26px;
+	}
+
+	#main .agx .agx-text {
+		width: auto;
+		padding: 22px 20px 0;
+	}
+
+	#main .agx h3 {
+		font-size: 21px;
+	}
+
+	.agx .is-photo .agx-art {
+		flex: none;
+		height: 236px;
+	}
+
+	.agx .is-photo img {
+		width: 132px;
+	}
+
+	.agx :is(.is-chat, .is-music) .agx-art {
+		padding: 18px 20px 22px;
+	}
+
+	.agx .is-video .agx-art {
+		position: relative;
+		inset: auto;
+		flex: none;
+		height: 270px;
+	}
+
+	.agx .is-video img {
+		width: 100%;
+		mask-image: linear-gradient(transparent, #000 40%);
+	}
+
+	.agx-play {
+		inset-block-start: 50%;
+		inset-inline-end: calc(50% - 30px);
+		margin-top: -30px;
+	}
+
+	.agx .is-video .agx-prompt {
+		inset-block-end: 20px;
+		inset-inline-start: 20px;
+	}
+
+	#main .agx .agx-more {
+		gap: 8px;
+	}
+
+	#main .agx .agx-more a {
+		padding-inline: 15px;
+		font-size: 14.5px;
+	}
+
+	#main .agx .agx-facts {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 22px 16px;
+		margin-block: 34px;
+		padding-inline: 4px;
+		font-size: 14.5px;
+	}
+
+	.agx-facts strong {
+		font-size: 17.5px;
+	}
+
+	.agx-start {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+		padding: 28px 20px 0;
+	}
+
+	.agx-start > div:first-child {
+		padding-bottom: 32px;
+	}
+
+	.agx-go a {
+		flex: 1 1 auto;
+	}
+
+	.agx-phones {
+		width: 100%;
+		max-width: 400px;
+		min-height: 340px;
+		margin-inline: auto;
+	}
+
+	#main .agx .agx-back {
+		width: 100%;
+		margin-top: 24px;
+	}
+}
