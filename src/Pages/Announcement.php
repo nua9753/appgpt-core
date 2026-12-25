@@ -14,7 +14,7 @@ use WP_Post;
 
 final class Announcement {
 	/** Managed pages that are not landings. */
-	private const OTHER = array( 'home', 'new-home', 'blog', 'news', 'about', 'contact', 'terms', 'privacy', 'money-back' );
+	private const OTHER = array( 'home', 'new-home', 'blog', 'news', 'about', 'contact', 'terms', 'privacy', 'money-back', 'lucky-wheel' );
 
 	private const STYLE = '.appgpt-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;padding:6px 14px;font-size:14px;line-height:1.7;background:#15171c;color:#fff}'
 		. '.appgpt-bar[hidden],.appgpt-bar [hidden]{display:none}.appgpt-bar.is-red{background:#b3122e}.appgpt-bar.is-teal{background:#0b5f5c}.appgpt-bar.is-yellow{background:#ffd84d;color:#15171c}'

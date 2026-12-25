@@ -7,10 +7,11 @@
 
 namespace AppGPT\Core\Settings;
 
+use AppGPT\Core\Pages\Wheel;
 use WP_Error;
 
 final class Settings {
-	public const GROUPS = array( 'pricing', 'brand', 'policy', 'trend', 'announce' );
+	public const GROUPS = array( 'pricing', 'brand', 'policy', 'trend', 'announce', 'wheel' );
 
 	/**
 	 * Return the editable field definitions.
@@ -69,6 +70,15 @@ final class Settings {
 		if ( 'announce' === $group && '' !== $values['start'] && '' !== $values['end'] && $values['start'] > $values['end'] ) {
 			return new WP_Error( 'appgpt_range', 'تاریخ پایان باید بعد از شروع باشد.', array( 'status' => 400 ) );
 		}
+		if ( 'wheel' === $group && true === $values['enabled'] ) {
+			$ready = 0;
+			for ( $slot = 1; $slot <= Wheel::SLOTS; $slot++ ) {
+				$ready += '' !== $values[ "p{$slot}_name" ] && '' !== $values[ "p{$slot}_code" ] && $values[ "p{$slot}_chance" ] > 0 ? 1 : 0;
+			}
+			if ( $ready < 2 ) {
+				return new WP_Error( 'appgpt_wheel', 'برای روشن کردن گردونه، دست‌کم دو جایزه باید نام، کد و شانس داشته باشند.', array( 'status' => 400 ) );
+			}
+		}
 		$option = 'appgpt_core_' . $group;
 		if ( ! update_option( $option, $values, false ) && $values !== $this->get( $group ) ) {
 			return new WP_Error( 'appgpt_settings_write', 'ذخیره‌ی تنظیمات انجام نشد.', array( 'status' => 500 ) );
@@ -98,7 +108,7 @@ final class Settings {
 			return ( 'percent' === $type && $value > 100 ) || ( 'positive' === $type && 0 === $value ) ? null : $value;
 		}
 		if ( '' === $text ) {
-			return in_array( $type, array( 'tone', 'where' ), true ) ? null : '';
+			return in_array( $type, array( 'tone', 'where', 'prize' ), true ) ? null : '';
 		}
 		switch ( $type ) {
 			case 'url':
@@ -125,6 +135,8 @@ final class Settings {
 				return in_array( $text, array( 'ink', 'red', 'teal', 'yellow' ), true ) ? $text : null;
 			case 'where':
 				return in_array( $text, array( 'all', 'landings', 'blog' ), true ) ? $text : null;
+			case 'prize':
+				return in_array( $text, Wheel::ICONS, true ) ? $text : null;
 			case 'enamad':
 				return Enamad::sanitize( $text );
 			default:
@@ -258,6 +270,33 @@ final class Settings {
 				'timer'   => array( 'نمایش روزهای باقی‌مانده تا پایان', 'switch', false ),
 				'where'   => array( 'کجا نشان داده شود', 'where', 'all' ),
 			);
+		}
+		if ( 'wheel' === $group ) {
+			$fields = array(
+				'enabled' => array( 'گردونه روشن', 'switch', false ),
+				'end'     => array( 'پایان کمپین', 'date', '' ),
+				'days'    => array( 'هر نفر بعد از چند روز دوباره بچرخاند', 'positive', 30 ),
+				'href'    => array( 'لینک دکمه‌ی «استفاده از جایزه»', 'link', '/chat/pricing' ),
+				'howto'   => array( 'راهنمای استفاده از کد', 'textarea', 'کد را در صفحه شارژ کیف پول، بخش «کد تخفیف دارید؟» بزنید.' ),
+				'rules'   => array( 'قانون‌ها', 'textarea', '' ),
+			);
+			// Codes start empty: a prize shows on the wheel only after its code is set.
+			foreach ( array(
+				array( '1 عکس', 'photo', 70 ),
+				array( 'شارژ کیف پول', 'wallet', 10 ),
+				array( '5 عکس', 'photos', 18 ),
+				array( '20 عکس', 'album', 2 ),
+				array( '', 'photo', 0 ),
+				array( '', 'photo', 0 ),
+			) as $index => list( $name, $icon, $chance ) ) {
+				$slot                        = $index + 1;
+				$fields[ "p{$slot}_name" ]   = array( "نام جایزه‌ی $slot", 'text', $name );
+				$fields[ "p{$slot}_icon" ]   = array( "شکل جایزه‌ی $slot", 'prize', $icon );
+				$fields[ "p{$slot}_code" ]   = array( "کد تخفیف جایزه‌ی $slot", 'text', '' );
+				$fields[ "p{$slot}_chance" ] = array( "شانس جایزه‌ی $slot", 'number', $chance );
+				$fields[ "p{$slot}_limit" ]  = array( "سقف جایزه‌ی $slot", 'optional-number', '' );
+			}
+			return $fields;
 		}
 		return array();
 	}

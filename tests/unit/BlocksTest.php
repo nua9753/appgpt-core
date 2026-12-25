@@ -8,6 +8,7 @@
 use AppGPT\Core\Blocks\Pricing;
 use AppGPT\Core\Pages\Manager;
 use AppGPT\Core\Pages\Templates;
+use AppGPT\Core\Pages\Wheel;
 use AppGPT\Core\Seo\Provider;
 use AppGPT\Core\Settings\Enamad;
 use AppGPT\Core\Settings\Settings;
@@ -27,7 +28,7 @@ final class BlocksTest extends TestCase {
 		$this->load_wordpress();
 		$blocks = WP_Block_Type_Registry::get_instance()->get_all_registered();
 		$appgpt = array_filter( $blocks, static fn ( WP_Block_Type $block ): bool => str_starts_with( $block->name, 'appgpt/' ) );
-		self::assertCount( 35, $appgpt );
+		self::assertCount( 36, $appgpt );
 		foreach ( $appgpt as $block ) {
 			self::assertTrue( $block->is_dynamic() );
 		}
@@ -181,6 +182,55 @@ final class BlocksTest extends TestCase {
 			self::assertSame( '/chat?tpl=tpl-image-a', $saved['href'] );
 		} finally {
 			false === $previous ? delete_option( 'appgpt_core_announce' ) : update_option( 'appgpt_core_announce', $previous );
+		}
+	}
+
+	public function test_wheel_hands_out_one_prize_per_visitor_within_limits(): void {
+		$this->load_wordpress();
+		$settings = new Settings();
+		$wheel    = new Wheel( $settings );
+		$previous = array( get_option( 'appgpt_core_wheel' ), get_option( 'appgpt_core_wheel_counts' ) );
+		delete_option( 'appgpt_core_wheel' );
+		$wheel->reset();
+		try {
+			self::assertInstanceOf( WP_Error::class, $settings->save( 'wheel', array( 'enabled' => true ) ) );
+			self::assertInstanceOf( WP_Error::class, $settings->save( 'wheel', array( 'p1_icon' => 'car' ) ) );
+			self::assertFalse( $wheel->open() );
+			$settings->save(
+				'wheel',
+				array(
+					'enabled'   => true,
+					'p1_code'   => 'ONE',
+					'p1_chance' => 1,
+					'p4_code'   => 'TWENTY',
+					'p4_chance' => 1000000,
+					'p4_limit'  => 2,
+				)
+			);
+			self::assertSame( array( 'p1', 'p4' ), array_keys( $wheel->prizes() ) );
+			$won = array();
+			for ( $i = 0; $i < 30; $i++ ) {
+				$result = $wheel->spin( array( 'p1', 'p4' ) );
+				self::assertIsArray( $result );
+				$won[] = $result['code'];
+			}
+			self::assertSame( 2, array_count_values( $won )['TWENTY'] );
+			self::assertSame( 30, array_sum( $wheel->counts() ) );
+			self::assertInstanceOf( WP_Error::class, $wheel->spin( array( 'p2' ) ) );
+
+			$until = time() + 60;
+			$again = $wheel->spin( array( 'p1' ), $wheel->ticket( 'p4', $until ) );
+			self::assertSame( array( 'TWENTY', false ), array( $again['code'], $again['new'] ) );
+			self::assertSame( 'ONE', $wheel->spin( array( 'p1' ), 'p4.' . $until . '.forged' )['code'] );
+			self::assertSame( 'ONE', $wheel->spin( array( 'p1' ), $wheel->ticket( 'p4', time() - 1 ) )['code'] );
+
+			$settings->save( 'wheel', array( 'end' => '2020-01-01' ) );
+			self::assertFalse( $wheel->open() );
+			self::assertInstanceOf( WP_Error::class, $wheel->spin( array( 'p1' ) ) );
+		} finally {
+			foreach ( array( 'appgpt_core_wheel', 'appgpt_core_wheel_counts' ) as $index => $option ) {
+				false === $previous[ $index ] ? delete_option( $option ) : update_option( $option, $previous[ $index ], false );
+			}
 		}
 	}
 

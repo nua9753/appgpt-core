@@ -16,12 +16,13 @@ use AppGPT\Core\Pages\Layout;
 use AppGPT\Core\Pages\Catalog;
 use AppGPT\Core\Pages\Archive;
 use AppGPT\Core\Pages\Templates;
+use AppGPT\Core\Pages\Wheel;
 use AppGPT\Core\Seo\Provider;
 use AppGPT\Core\Settings\Settings;
 use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
 
 final class Plugin {
-	public const VERSION = '1.14.0';
+	public const VERSION = '1.15.0';
 
 	public function __construct( private string $file ) {}
 
@@ -31,9 +32,11 @@ final class Plugin {
 		$pages    = new Manager( plugin_dir_path( $this->file ) . 'templates/pages', $seo, $settings );
 
 		$templates = new Templates( $pages );
+		$wheel     = new Wheel( $settings );
 
 		$seo->register( $pages );
-		( new Screen( $this->file, $pages, $settings, $seo, $templates ) )->register();
+		( new Screen( $this->file, $pages, $settings, $seo, $templates, $wheel ) )->register();
+		$wheel->register();
 		( new Mcp\Module( $pages, $seo, $settings, plugin_dir_path( $this->file ) ) )->register();
 		$view = new View( $this->file, $settings, $seo );
 		( new Library( $this->file, $pages, $view, $templates ) )->register();

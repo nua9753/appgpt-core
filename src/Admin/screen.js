@@ -28,6 +28,7 @@
 		policy: 'ضمانت بازگشت وجه',
 		trend: 'باکس ترند',
 		announce: 'اعلان',
+		wheel: 'گردونه شانس',
 	};
 	// Pages missing from these groups are listed under «سایر».
 	const pageGroups = [
@@ -63,6 +64,7 @@
 			[ 'about', 'contact', 'terms', 'privacy', 'money-back' ],
 		],
 		[ 'بلاگ و اخبار', [ 'blog', 'news' ] ],
+		[ 'کمپین', [ 'lucky-wheel' ] ],
 	];
 	// Brand fields shown as labelled cards instead of one long form.
 	const brandSections = [
@@ -2543,6 +2545,343 @@
 		);
 	}
 
+	const PRIZE_ICONS = {
+		photo: 'یک عکس',
+		photos: 'چند عکس',
+		album: 'یک دسته عکس',
+		wallet: 'کیف پول',
+	};
+
+	function Wheel( { notify, confirm, busy, setBusy, dirty, setDirty } ) {
+		const [ values, setValues ] = useState( null );
+		const [ counts, setCounts ] = useState( {} );
+		useEffect( () => {
+			let active = true;
+			Promise.all( [
+				request( 'settings/wheel' ),
+				request( 'wheel/counts' ),
+			] )
+				.then( ( [ settings, wins ] ) => {
+					if ( active ) {
+						setCounts( wins.counts );
+						setValues( settings.values );
+					}
+				} )
+				.catch(
+					( error ) => active && notify( error.message, 'error' )
+				);
+			return () => {
+				active = false;
+			};
+		}, [ notify ] );
+
+		if ( ! values ) {
+			return h( Spinner );
+		}
+		const slots = [ 'p1', 'p2', 'p3', 'p4', 'p5', 'p6' ];
+		const amount = ( slot, key ) =>
+			parseInt(
+				String( values[ slot + key ] ).replace( /[۰-۹]/g, ( digit ) =>
+					'۰۱۲۳۴۵۶۷۸۹'.indexOf( digit )
+				),
+				10
+			) || 0;
+		const ready = ( slot ) =>
+			String( values[ slot + '_name' ] ).trim() &&
+			String( values[ slot + '_code' ] ).trim() &&
+			amount( slot, '_chance' ) > 0;
+		const playing = slots.filter( ready );
+		const total = playing.reduce(
+			( sum, slot ) => sum + amount( slot, '_chance' ),
+			0
+		);
+		const wins = Object.values( counts ).reduce(
+			( sum, count ) => sum + count,
+			0
+		);
+		const set = ( patch ) => {
+			setValues( ( previous ) => ( { ...previous, ...patch } ) );
+			setDirty( true );
+		};
+
+		async function save( event ) {
+			event.preventDefault();
+			setBusy( true );
+			try {
+				setValues( await request( 'settings/wheel', { values } ) );
+				setDirty( false );
+				notify(
+					'گردونه ذخیره شد. اگر سایت کش دارد، کش صفحه‌ی گردونه را پاک کنید.',
+					'success'
+				);
+			} catch ( error ) {
+				notify( error.message, 'error' );
+			} finally {
+				setBusy( false );
+			}
+		}
+
+		async function reset() {
+			const agreed = await confirm( {
+				title: 'صفر کردن شمارنده',
+				message:
+					'تعداد برنده‌ها صفر می‌شود و سقف جایزه‌ها از نو شمرده می‌شود. برگشت ندارد.',
+				button: 'صفر شود',
+				destructive: true,
+			} );
+			if ( ! agreed ) {
+				return;
+			}
+			try {
+				setCounts( ( await request( 'wheel/counts', {} ) ).counts );
+			} catch ( error ) {
+				notify( error.message, 'error' );
+			}
+		}
+
+		const input = ( key, label, props ) =>
+			h( TextControl, {
+				label,
+				hideLabelFromVision: true,
+				value: String( values[ key ] ),
+				disabled: busy,
+				onChange: ( value ) => set( { [ key ]: value } ),
+				__nextHasNoMarginBottom: true,
+				__next40pxDefaultSize: true,
+				...props,
+			} );
+		const field = ( key, label, help, props, wide ) =>
+			h(
+				'div',
+				{ className: 'appgpt-field' + ( wide ? ' is-wide' : '' ) },
+				h( wide ? TextareaControl : TextControl, {
+					label,
+					help,
+					value: String( values[ key ] ),
+					disabled: busy,
+					onChange: ( value ) => set( { [ key ]: value } ),
+					__nextHasNoMarginBottom: true,
+					...( wide ? {} : { __next40pxDefaultSize: true } ),
+					...props,
+				} )
+			);
+		const prizeState = ( slot ) => {
+			const limit = amount( slot, '_limit' );
+			if ( ready( slot ) ) {
+				if ( limit && ( counts[ slot ] || 0 ) >= limit ) {
+					return 'تمام شد';
+				}
+				return (
+					new Intl.NumberFormat( 'fa-IR', {
+						maximumFractionDigits: 1,
+					} ).format( ( 100 * amount( slot, '_chance' ) ) / total ) +
+					'٪'
+				);
+			}
+			if ( ! String( values[ slot + '_name' ] ).trim() ) {
+				return 'خالی';
+			}
+			return String( values[ slot + '_code' ] ).trim()
+				? 'بدون شانس'
+				: 'کد ندارد';
+		};
+		return h(
+			'form',
+			{ onSubmit: save },
+			h(
+				'div',
+				{ className: 'appgpt-stack appgpt-wheel' },
+				h(
+					'section',
+					{ className: 'appgpt-card is-slim' },
+					h( ToggleControl, {
+						label: 'گردونه روشن باشد',
+						help:
+							playing.length < 2
+								? 'اول کد تخفیف دست‌کم دو جایزه را وارد کنید.'
+								: 'صفحه‌اش را از «برگه‌ها» فعال و منتشر کنید: \u2066/lucky-wheel\u2069',
+						checked: values.enabled,
+						disabled:
+							busy || ( playing.length < 2 && ! values.enabled ),
+						onChange: ( value ) => set( { enabled: value } ),
+						__nextHasNoMarginBottom: true,
+					} )
+				),
+				h(
+					'section',
+					{ className: 'appgpt-card' },
+					h(
+						'div',
+						{ className: 'appgpt-card-head' },
+						h( 'h2', null, 'جایزه‌ها' ),
+						h(
+							'span',
+							null,
+							'برنده‌ها تا حالا: ' + number.format( wins ),
+							wins > 0 &&
+								h(
+									Button,
+									{
+										variant: 'link',
+										disabled: busy,
+										onClick: reset,
+									},
+									'صفر کردن'
+								)
+						)
+					),
+					h(
+						'table',
+						{ className: 'appgpt-table appgpt-prizes' },
+						h(
+							'thead',
+							null,
+							h(
+								'tr',
+								null,
+								[
+									'نام روی گردونه',
+									'شکل',
+									'کد تخفیف',
+									'وزن شانس',
+									'سقف تعداد',
+									'شانس واقعی',
+									'برنده‌ها',
+								].map( ( label ) =>
+									h(
+										'th',
+										{ key: label, scope: 'col' },
+										label
+									)
+								)
+							)
+						),
+						h(
+							'tbody',
+							null,
+							slots.map( ( slot, index ) => {
+								const which =
+									' جایزه‌ی ' + number.format( index + 1 );
+								const cell = ( label, child ) =>
+									h( 'td', { 'data-label': label }, child );
+								return h(
+									'tr',
+									{ key: slot },
+									cell(
+										'نام',
+										input( slot + '_name', 'نام' + which )
+									),
+									cell(
+										'شکل',
+										h( SelectControl, {
+											label: 'شکل' + which,
+											hideLabelFromVision: true,
+											value: values[ slot + '_icon' ],
+											disabled: busy,
+											options: Object.entries(
+												PRIZE_ICONS
+											).map( ( [ value, label ] ) => ( {
+												value,
+												label,
+											} ) ),
+											onChange: ( value ) =>
+												set( {
+													[ slot + '_icon' ]: value,
+												} ),
+											__nextHasNoMarginBottom: true,
+											__next40pxDefaultSize: true,
+										} )
+									),
+									cell(
+										'کد تخفیف',
+										input(
+											slot + '_code',
+											'کد تخفیف' + which,
+											{ dir: 'ltr' }
+										)
+									),
+									cell(
+										'وزن شانس',
+										input(
+											slot + '_chance',
+											'وزن شانس' + which,
+											{ inputMode: 'numeric' }
+										)
+									),
+									cell(
+										'سقف تعداد',
+										input(
+											slot + '_limit',
+											'سقف تعداد' + which,
+											{
+												inputMode: 'numeric',
+												placeholder: 'بدون سقف',
+											}
+										)
+									),
+									cell( 'شانس واقعی', prizeState( slot ) ),
+									cell(
+										'برنده‌ها',
+										number.format( counts[ slot ] || 0 )
+									)
+								);
+							} )
+						)
+					),
+					h(
+						'p',
+						{ className: 'appgpt-note' },
+						'کدها در سورس صفحه دیده نمی‌شوند و فقط به برنده می‌رسند. چون هر کد برای همه‌ی برنده‌های آن جایزه یکی است، در پنل اپ برایش سقف کل و «هر کاربر یک بار» بگذارید.'
+					)
+				),
+				h(
+					'section',
+					{ className: 'appgpt-card' },
+					h( 'h2', null, 'کمپین' ),
+					h(
+						'div',
+						{ className: 'appgpt-fields' },
+						field(
+							'end',
+							'پایان کمپین',
+							values.end
+								? persianDate( values.end, true )
+								: 'خالی بماند، تا وقتی خاموشش کنید می‌ماند.',
+							{ type: 'date', dir: 'ltr' }
+						),
+						field(
+							'days',
+							'هر نفر بعد از چند روز دوباره بچرخاند',
+							'تا آن موقع، همان جایزه‌ی قبلی را می‌بیند.',
+							{ inputMode: 'numeric' }
+						),
+						field(
+							'href',
+							'لینک دکمه‌ی «استفاده از جایزه»',
+							'برچسب‌های تبلیغ (utm) خودکار به آن اضافه می‌شوند.',
+							{ dir: 'ltr' }
+						),
+						field(
+							'howto',
+							'راهنمای استفاده از کد',
+							'زیر کد جایزه نشان داده می‌شود.',
+							{ rows: 2 },
+							true
+						),
+						field(
+							'rules',
+							'قانون‌ها',
+							'زیر درصد شانس‌ها می‌آید؛ مثلاً مهلت استفاده از کد.',
+							{ rows: 3 },
+							true
+						)
+					)
+				)
+			),
+			h( SaveBar, { dirty, busy } )
+		);
+	}
+
 	function ConfirmDialog( { title, message, button, destructive, answer } ) {
 		return h(
 			Modal,
@@ -2624,6 +2963,7 @@
 					: h( Pages, props ) ),
 			current === 'trend' && h( Trend, props ),
 			current === 'announce' && h( Announce, props ),
+			current === 'wheel' && h( Wheel, props ),
 			[ 'brand', 'policy' ].includes( current ) &&
 				h( Settings, { ...props, group: current } ),
 			question && h( ConfirmDialog, question )

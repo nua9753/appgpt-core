@@ -1570,6 +1570,32 @@
 	direction: rtl;
 }
 
+/* Lucky wheel. */
+.appgpt-admin .appgpt-prizes :is(th, td) {
+	padding-inline: 0 14px;
+}
+
+.appgpt-admin .appgpt-prizes :is(th, td):first-child {
+	padding-inline-start: 14px;
+}
+
+.appgpt-admin .appgpt-prizes + .appgpt-note {
+	margin-block-start: 14px;
+}
+
+.appgpt-admin .appgpt-wheel .appgpt-card-head .components-button {
+	margin-inline-start: 12px;
+}
+
+.appgpt-admin .appgpt-prizes td:nth-child(4),
+.appgpt-admin .appgpt-prizes td:nth-child(5) {
+	inline-size: 110px;
+}
+
+.appgpt-admin .appgpt-prizes td:nth-child(n + 6) {
+	white-space: nowrap;
+}
+
 @media (max-width: 1100px) {
 
 	.appgpt-admin .appgpt-layout:is(.is-brand, .is-policy, .is-trend, .is-templates, .is-announce),
@@ -1615,6 +1641,36 @@
 
 	.appgpt-admin .appgpt-search {
 		max-inline-size: none;
+	}
+
+	.appgpt-admin .appgpt-prizes,
+	.appgpt-admin .appgpt-prizes tbody {
+		display: block;
+	}
+
+	.appgpt-admin .appgpt-prizes thead {
+		display: none;
+	}
+
+	.appgpt-admin .appgpt-prizes tr {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 10px;
+		padding: 16px 14px;
+		border-block-end: 1px solid var(--appgpt-line);
+	}
+
+	.appgpt-admin .appgpt-prizes tr td {
+		inline-size: auto;
+		padding: 0;
+		border: 0;
+	}
+
+	.appgpt-admin .appgpt-prizes td::before {
+		content: attr(data-label);
+		display: block;
+		color: var(--appgpt-muted);
+		font-size: 13px;
 	}
 
 	/* Each page becomes a small card instead of a squeezed table row. */

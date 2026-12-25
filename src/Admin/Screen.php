@@ -9,6 +9,7 @@ namespace AppGPT\Core\Admin;
 
 use AppGPT\Core\Pages\Manager;
 use AppGPT\Core\Pages\Templates;
+use AppGPT\Core\Pages\Wheel;
 use AppGPT\Core\Mcp\Admin\Tab;
 use AppGPT\Core\Plugin;
 use AppGPT\Core\Seo\Adapter;
@@ -24,11 +25,12 @@ final class Screen {
 		'policy'   => 'ضمانت بازگشت وجه',
 		'trend'    => 'باکس ترند',
 		'announce' => 'اعلان',
+		'wheel'    => 'گردونه شانس',
 		'mcp'      => 'اتصال Claude',
 	);
 	private string $hook     = '';
 
-	public function __construct( private string $file, private Manager $pages, private Settings $settings, private Adapter $seo, private Templates $templates ) {}
+	public function __construct( private string $file, private Manager $pages, private Settings $settings, private Adapter $seo, private Templates $templates, private Wheel $wheel ) {}
 
 	public function register(): void {
 		add_action( 'admin_menu', array( $this, 'menu' ) );
@@ -182,7 +184,7 @@ final class Screen {
 		);
 		register_rest_route(
 			'appgpt/v1',
-			'/settings/(?P<group>brand|policy|trend|announce)',
+			'/settings/(?P<group>brand|policy|trend|announce|wheel)',
 			array(
 				array(
 					'methods'             => 'GET',
@@ -199,6 +201,25 @@ final class Screen {
 							'required' => true,
 						),
 					),
+				),
+			)
+		);
+		register_rest_route(
+			'appgpt/v1',
+			'/wheel/counts',
+			array(
+				array(
+					'methods'             => 'GET',
+					'callback'            => fn (): array => array( 'counts' => (object) $this->wheel->counts() ),
+					'permission_callback' => $permission,
+				),
+				array(
+					'methods'             => 'POST',
+					'callback'            => function (): array {
+						$this->wheel->reset();
+						return array( 'counts' => (object) $this->wheel->counts() );
+					},
+					'permission_callback' => $permission,
 				),
 			)
 		);

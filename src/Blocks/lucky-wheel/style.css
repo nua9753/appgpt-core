@@ -1,0 +1,575 @@
+/* Yellow, ink and white only. One look in both site themes. */
+.agw {
+	--agw-yellow: #ffc02e;
+	--agw-ink: #14161c;
+	--agw-white: #fff;
+	position: relative;
+	overflow: clip;
+	background: var(--agw-yellow);
+	color: var(--agw-ink);
+	font-family: var(--font-sans);
+	font-size: 17px;
+	line-height: 1.8;
+	text-align: start;
+	direction: rtl;
+}
+
+.appgpt-managed #main > .agw:not(.ag-section) {
+	max-width: none;
+	margin: 0;
+	padding: 0;
+}
+
+#main .agw :is(h1, h2, p, ol, ul, li) {
+	margin: 0;
+	padding: 0;
+	max-width: none;
+	list-style: none;
+	color: inherit;
+	font-family: inherit;
+	text-align: inherit;
+}
+
+#main .agw button,
+#main .agw a {
+	font: inherit;
+	letter-spacing: 0;
+	cursor: pointer;
+}
+
+.agw * {
+	box-sizing: border-box;
+}
+
+#main .agw :is(button, a, summary):focus-visible {
+	outline: 3px solid var(--agw-ink);
+	outline-offset: 4px;
+}
+
+.agw-stage {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+	align-items: center;
+	gap: clamp(24px, 5vw, 80px);
+	max-width: 1228px;
+	min-height: min(760px, calc(100svh - 72px));
+	margin-inline: auto;
+	padding: 44px 24px 36px;
+}
+
+#main .agw h1 {
+	font-size: clamp(38px, 4.3vw, 58px);
+	font-weight: 900;
+	line-height: 1.25;
+	letter-spacing: 0;
+}
+
+.agw h1 span {
+	display: inline-block;
+}
+
+#main .agw .agw-lead {
+	max-width: 30ch;
+	margin-top: 14px;
+	font-size: clamp(18px, 1.7vw, 22px);
+	font-weight: 500;
+	text-wrap: balance;
+}
+
+#main .agw .agw-go {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 230px;
+	min-height: 72px;
+	margin-top: 30px;
+	padding: 8px 40px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--agw-ink);
+	color: var(--agw-white);
+	font-size: 25px;
+	font-weight: 800;
+	text-decoration: none;
+	transition: transform 0.15s;
+}
+
+#main .agw .agw-go:hover {
+	transform: scale(1.04);
+}
+
+#main .agw .agw-go:active {
+	transform: scale(0.96);
+}
+
+#main .agw .agw-go[aria-disabled="true"] {
+	cursor: default;
+	transform: scale(0.96);
+}
+
+#main .agw .agw-status {
+	min-height: 1.8em;
+	margin-top: 12px;
+	font-size: 15.5px;
+	font-weight: 500;
+}
+
+.agw-wheel {
+	position: relative;
+	width: 100%;
+	max-width: min(620px, calc(100svh - 170px));
+	min-width: min(100%, 420px);
+	aspect-ratio: 1;
+	margin-inline: auto;
+	touch-action: pan-y;
+	user-select: none;
+}
+
+.agw-disc {
+	display: block;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	cursor: grab;
+}
+
+.agw-disc:active {
+	cursor: grabbing;
+}
+
+.agw-turn {
+	will-change: transform;
+}
+
+.agw-rim {
+	fill: var(--agw-ink);
+}
+
+.agw-pegs {
+	fill: var(--agw-yellow);
+}
+
+.agw .is-white .s {
+	fill: var(--agw-white);
+}
+
+.agw .is-ink .s {
+	fill: var(--agw-ink);
+}
+
+.agw-turn text {
+	fill: var(--agw-ink);
+	font-family: var(--font-sans);
+	font-weight: 800;
+	text-anchor: middle;
+	direction: rtl;
+}
+
+.agw .is-ink text {
+	fill: var(--agw-white);
+}
+
+.agw svg .w {
+	fill: var(--agw-white);
+	stroke: var(--agw-ink);
+	stroke-width: 4;
+}
+
+.agw svg .y {
+	fill: var(--agw-yellow);
+	stroke: var(--agw-ink);
+	stroke-width: 4;
+}
+
+.agw svg .l {
+	fill: none;
+	stroke: var(--agw-ink);
+	stroke-width: 4.5;
+	stroke-linecap: round;
+}
+
+.agw-hub {
+	position: absolute;
+	inset: 37%;
+	width: 26%;
+	height: 26%;
+	overflow: visible;
+	cursor: pointer;
+}
+
+.agw-hub-ring {
+	fill: var(--agw-ink);
+	stroke: var(--agw-white);
+	stroke-width: 9;
+}
+
+.agw-star > path:first-child {
+	fill: var(--agw-yellow);
+	stroke: var(--agw-yellow);
+	stroke-width: 16;
+	stroke-linejoin: round;
+}
+
+.agw-star {
+	transition: transform 0.5s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+.agw-eyes {
+	transition: transform 0.12s linear;
+}
+
+.agw-open {
+	fill: var(--agw-ink);
+	transform-origin: 0 -8px;
+	transition: transform 0.09s;
+}
+
+.agw.is-blink .agw-open {
+	transform: scaleY(0.1);
+}
+
+.agw :is(.agw-dizzy, .agw-joy, .agw-smile) {
+	fill: none;
+	stroke: var(--agw-ink);
+	stroke-width: 6;
+	stroke-linecap: round;
+}
+
+.agw-wow {
+	fill: var(--agw-ink);
+}
+
+.agw :is(.agw-dizzy, .agw-joy, .agw-wow),
+.agw.is-spinning :is(.agw-open, .agw-smile),
+.agw.is-won .agw-open {
+	display: none;
+}
+
+.agw.is-spinning :is(.agw-dizzy, .agw-wow),
+.agw.is-won .agw-joy {
+	display: inline;
+}
+
+.agw.is-spinning .agw-star {
+	animation: agw-shake 0.24s linear infinite;
+}
+
+.agw.is-won .agw-star {
+	transform: scale(1.14) rotate(8deg);
+}
+
+@keyframes agw-shake {
+
+	0%,
+	100% {
+		transform: rotate(-5deg);
+	}
+
+	50% {
+		transform: rotate(5deg);
+	}
+}
+
+.agw-pin {
+	position: absolute;
+	top: -5.6%;
+	left: 45.3%;
+	width: 9.4%;
+	overflow: visible;
+	transform-origin: 50% 25%;
+	pointer-events: none;
+}
+
+.agw-pin path {
+	fill: var(--agw-white);
+	stroke: var(--agw-ink);
+	stroke-width: 9;
+	stroke-linejoin: round;
+}
+
+.agw-pin circle {
+	fill: var(--agw-ink);
+}
+
+#main .agw .agw-sound {
+	position: absolute;
+	inset-block-end: 0;
+	inset-inline-start: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	color: var(--agw-ink);
+}
+
+.agw-sound svg,
+.agw-close svg {
+	width: 26px;
+	fill: none;
+	stroke: currentcolor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.agw-sound .off,
+.agw-sound[aria-pressed="false"] .on {
+	display: none;
+}
+
+.agw-sound[aria-pressed="false"] .off {
+	display: inline;
+}
+
+.agw-how {
+	padding: 34px 24px 40px;
+	background: var(--agw-ink);
+	color: var(--agw-white);
+}
+
+.agw-how > * {
+	max-width: 1180px !important;
+	margin-inline: auto !important;
+}
+
+.agw-how ol {
+	display: grid;
+	grid-template-columns: repeat(3, auto);
+	justify-content: space-between;
+	gap: 20px;
+}
+
+.agw-how ol li {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	font-size: 19px;
+	font-weight: 600;
+}
+
+.agw-how ol b {
+	color: var(--agw-yellow);
+	font-size: 46px;
+	font-weight: 900;
+	line-height: 1.2;
+}
+
+.agw-how :is(ol, details) {
+	width: 100%;
+}
+
+.agw-how details {
+	margin-top: 22px;
+	font-size: 15.5px;
+}
+
+.agw-how summary {
+	display: inline-block;
+	min-height: 44px;
+	padding-block: 8px;
+	text-decoration: underline;
+	text-underline-offset: 7px;
+	cursor: pointer;
+}
+
+.agw-how :focus-visible {
+	outline-color: var(--agw-yellow);
+}
+
+.agw-how details p {
+	max-width: 70ch;
+	margin-top: 8px;
+}
+
+.agw-how details ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 28px;
+}
+
+.agw-win {
+	box-sizing: border-box;
+	width: min(430px, calc(100vw - 32px));
+	max-height: calc(100dvh - 24px);
+	margin: auto;
+	padding: 30px 28px 28px;
+	overflow: auto;
+	border: 0;
+	border-radius: 34px;
+	background: var(--agw-white);
+	color: var(--agw-ink);
+	text-align: center;
+}
+
+.agw-win[open] {
+	animation: agw-pop 0.5s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+.agw-win::backdrop {
+	background: rgba(20, 22, 28, 0.62);
+}
+
+@keyframes agw-pop {
+
+	from {
+		opacity: 0;
+		transform: translateY(60px) scale(0.8);
+	}
+}
+
+#main .agw .agw-close {
+	position: absolute;
+	inset-block-start: 14px;
+	inset-inline-end: 14px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+}
+
+.agw-gift svg {
+	width: 168px;
+	height: 168px;
+}
+
+#main .agw .agw-win h2 {
+	outline: 0;
+	font-size: 42px;
+	font-weight: 900;
+	line-height: 1.4;
+}
+
+.agw-code {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 16px;
+	padding: 8px;
+	border: 2px dashed var(--agw-ink);
+	border-radius: 20px;
+}
+
+.agw-code bdi {
+	flex: 1;
+	font-size: 23px;
+	font-weight: 800;
+	letter-spacing: 0.04em;
+	overflow-wrap: anywhere;
+	user-select: all;
+}
+
+#main .agw .agw-code button {
+	flex: none;
+	min-width: 104px;
+	min-height: 50px;
+	padding: 4px 16px;
+	border: 0;
+	border-radius: 14px;
+	background: var(--agw-yellow);
+	color: var(--agw-ink);
+	font-weight: 700;
+}
+
+#main .agw .agw-howto {
+	text-wrap: balance;
+	margin-top: 14px;
+	font-size: 15.5px;
+}
+
+#main .agw .agw-use {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 62px;
+	margin-top: 16px;
+	border-radius: 999px;
+	background: var(--agw-ink);
+	color: var(--agw-white);
+	font-size: 19px;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.agw-confetti {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+
+@media (max-width: 860px) {
+
+	.agw-stage {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+		min-height: 0;
+		padding: 22px 16px 24px;
+		text-align: center;
+	}
+
+	/* Title, wheel, button: the thumb reaches the button on the first screen. */
+	.agw-copy {
+		display: contents;
+	}
+
+	#main .agw h1 {
+		order: 1;
+		font-size: clamp(31px, 9.4vw, 52px);
+	}
+
+	#main .agw .agw-lead {
+		order: 2;
+		max-width: none;
+		margin-top: 4px;
+		font-size: 16px;
+	}
+
+	.agw-wheel {
+		order: 3;
+		width: min(100%, 54svh);
+		min-width: min(100%, 300px);
+		margin-top: 34px;
+	}
+
+	#main .agw .agw-go {
+		order: 4;
+		justify-self: center;
+		width: min(100%, 420px);
+		min-height: 66px;
+		margin-top: 20px;
+	}
+
+	#main .agw .agw-status {
+		order: 5;
+		margin-top: 8px;
+	}
+
+	#main .agw .agw-sound {
+		inset-block-end: -14px;
+	}
+
+	.agw-how ol {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 6px;
+	}
+
+	.agw-how ol li {
+		font-size: 17px;
+	}
+
+	.agw-how ol b {
+		min-width: 34px;
+		font-size: 38px;
+	}
+}

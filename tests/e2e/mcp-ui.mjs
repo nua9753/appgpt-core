@@ -64,6 +64,7 @@ try {
 		['policy', 'ضمانت بازگشت وجه', '.appgpt-policy'],
 		['trend', 'باکس ترند', '.appgpt-trend-preview'],
 		['announce', 'اعلان', '.appgpt-site'],
+		['wheel', 'گردونه شانس', '.appgpt-prizes'],
 		['mcp', 'اتصال Claude (MCP)', '#appgpt-mcp-url'],
 	]) {
 		await page.goto(`${APPGPT_TEST_URL}/wp-admin/admin.php?page=appgpt-core&appgpt_tab=${tab}`);

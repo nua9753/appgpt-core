@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/block.json",
+  "apiVersion": 3,
+  "name": "appgpt/lucky-wheel",
+  "title": "گردونه‌ی شانس",
+  "description": "گردونه‌ی کمپین تبلیغاتی. جایزه‌ها، شانس‌ها و کدها از «اپ جی‌پی‌تی › گردونه شانس» خوانده می‌شود.",
+  "category": "appgpt",
+  "textdomain": "appgpt-core",
+  "supports": {
+    "html": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "",
+      "description": "عنوان اصلی صفحه (H1)"
+    },
+    "text": {
+      "type": "string",
+      "default": "",
+      "description": "متن زیر عنوان"
+    }
+  }
+}

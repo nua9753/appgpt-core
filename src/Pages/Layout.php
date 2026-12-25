@@ -108,7 +108,7 @@ final class Layout {
 			if ( 'appgpt/section' === $name && ! ( $atts['enabled'] ?? true ) ) {
 				continue;
 			}
-			if ( 'appgpt/page-hero' === $name ) {
+			if ( in_array( $name, array( 'appgpt/page-hero', 'appgpt/lucky-wheel' ), true ) ) {
 				$titles[] = (string) ( $atts['title'] ?? '' );
 			}
 			$titles = array_merge( $titles, $this->hero_titles( $block['innerBlocks'] ?? array() ) );
