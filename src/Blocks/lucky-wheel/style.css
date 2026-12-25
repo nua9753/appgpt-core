@@ -2,6 +2,7 @@
 .agw {
 	--agw-blue: #2446e0;
 	--agw-deep: #1d39ba;
+	--agw-night: #14226e;
 	--agw-tint: #dfe6ff;
 	--agw-yellow: #ffb82e;
 	--agw-ink: #14161c;
@@ -55,7 +56,7 @@
 
 .agw-stage {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+	grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
 	align-items: center;
 	gap: clamp(28px, 5vw, 80px);
 	max-width: 1228px;
@@ -138,7 +139,7 @@
 .agw-wheel {
 	position: relative;
 	width: 100%;
-	max-width: 460px;
+	max-width: 480px;
 	aspect-ratio: 1;
 	margin-inline: auto;
 	touch-action: pan-y;
@@ -163,15 +164,65 @@
 }
 
 .agw-rim {
+	fill: url(#agw-gold);
+	stroke: #fff3cf;
+	stroke-width: 4;
+}
+
+.agw-edge {
+	fill: var(--agw-night);
+}
+
+.agw-shade {
+	fill: url(#agw-shade);
+	pointer-events: none;
+}
+
+.agw-peg {
+	fill: var(--agw-yellow);
+	stroke: var(--agw-night);
+	stroke-width: 5;
+}
+
+/* Two sets of bulbs take turns; they hurry while the wheel spins. */
+.agw-bulbs circle {
 	fill: #fff;
+	animation: agw-bulb 1.6s steps(1) infinite;
+}
+
+.agw-bulbs circle:nth-child(2n) {
+	animation-delay: -0.8s;
+}
+
+.agw.is-spinning .agw-bulbs circle {
+	animation-duration: 0.36s;
+}
+
+.agw.is-spinning .agw-bulbs circle:nth-child(2n) {
+	animation-delay: -0.18s;
+}
+
+@keyframes agw-bulb {
+
+	50% {
+		fill: #d98200;
+	}
 }
 
 .agw .is-white .s {
 	fill: #fff;
 }
 
-.agw .is-tint .s {
-	fill: var(--agw-tint);
+.agw .is-sky .s {
+	fill: #b9c8ff;
+}
+
+.agw .is-gold .s {
+	fill: #ffc94f;
+}
+
+.agw .is-navy .s {
+	fill: var(--agw-night);
 }
 
 .agw-turn text {
@@ -182,6 +233,10 @@
 	direction: rtl;
 }
 
+.agw-turn .is-navy text {
+	fill: #fff;
+}
+
 .agw svg .f {
 	fill: #fff;
 	filter: drop-shadow(0 2px 3px rgba(8, 16, 66, 0.3));
@@ -189,6 +244,10 @@
 
 .agw svg .y {
 	fill: var(--agw-yellow);
+}
+
+.agw svg .b {
+	fill: var(--agw-blue);
 }
 
 .agw svg .k {
@@ -295,9 +354,9 @@
 
 .agw-pin {
 	position: absolute;
-	top: -5%;
-	left: 45.4%;
-	width: 9.2%;
+	top: -6%;
+	left: 44.4%;
+	width: 11.2%;
 	overflow: visible;
 	transform-origin: 50% 25%;
 	filter: drop-shadow(0 4px 6px rgba(8, 16, 66, 0.35));
@@ -305,9 +364,9 @@
 }
 
 .agw-pin path {
-	fill: var(--agw-yellow);
-	stroke: #fff;
-	stroke-width: 8;
+	fill: #fff;
+	stroke: var(--agw-night);
+	stroke-width: 5;
 	stroke-linejoin: round;
 }
 
