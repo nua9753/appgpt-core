@@ -1,235 +1,2004 @@
-<!-- wp:appgpt/breadcrumb /-->
-<!-- wp:appgpt/section {"width":"full","background":"dark"} -->
-<!-- wp:group {"className":"agi-hero","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-hero">
-<!-- wp:appgpt/page-hero {"title":"ساخت آهنگ با هوش مصنوعی","lead":"موضوع آهنگ را به فارسی بنویسید یا شعر خودتان را بدهید؛ هوش مصنوعی آهنگ ساز اپ جی‌پی‌تی آهنگ کامل فارسی با ملودی و خواننده می‌سازد. مدل انتخاب نمی‌کنید، فیلترشکن نمی‌خواهد و پرداخت ریالی است.","theme":"dark","align":"start","chips":["آهنگ فارسی","با شعر خودتان","بدون فیلترشکن","پرداخت ریالی"]} -->
-<!-- wp:appgpt/rotating-words {"prefix":"آهنگ","words":["تولد برای مامان","عاشقانه برای سالگرد","شاد برای ریلز","سنتی با شعر حافظ","لالایی برای کودک"]} /-->
-<!-- wp:group {"className":"agi-try","layout":{"type":"default"},"anchor":"appgpt-try"} -->
-<div id="appgpt-try" class="wp-block-group agi-try">
-<!-- wp:appgpt/try-box {"mode":"music","prompt":"یک آهنگ پاپ شاد فارسی برای تولد مامان، با ریتم گرم و صدای زن","cta":"بساز"} /-->
+<!-- wp:html -->
+<nav class="appgpt-breadcrumb appgpt-wrap" aria-label="مسیر صفحه">
+	<a href="/"
+		><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-home" /></svg>اپ جی‌پی‌تی</a
+	><span aria-hidden="true">‹</span><b>ساخت آهنگ با هوش مصنوعی</b>
+</nav>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-band appgpt-hero">
+	<div class="appgpt-wrap appgpt-hero-grid">
+		<div class="appgpt-hero-text">
+			<ul class="appgpt-pills">
+				<li>آهنگ فارسی</li>
+				<li>با شعر خودتان</li>
+				<li>بدون فیلترشکن</li>
+				<li>پرداخت ریالی</li>
+			</ul>
+			<h1>ساخت آهنگ با هوش مصنوعی</h1>
+			<p class="appgpt-rotating">
+				<span class="appgpt-visually-hidden">آهنگ تولد برای مامان، عاشقانه برای سالگرد، شاد برای ریلز، سنتی با شعر حافظ، لالایی برای کودک</span
+				><span aria-hidden="true"
+					>آهنگ
+					<b class="appgpt-rotating-words"
+						><i class="is-on" data-show="sample:0">تولد برای مامان</i><i data-show="sample:1">عاشقانه برای سالگرد</i><i data-show="sample:2">شاد برای ریلز</i
+						><i data-show="sample:3">سنتی با شعر حافظ</i><i data-show="sample:4">لالایی برای کودک</i></b
+					></span
+				>
+			</p>
+			<p class="appgpt-lead">
+				بنویسید آهنگ برای کیست و چه حالی دارد، یا شعر خودتان را بدهید. هوش مصنوعی آهنگ ساز اپ جی‌پی‌تی آهنگ کامل فارسی با ملودی و خواننده می‌سازد؛ بدون فیلترشکن و با پرداخت ریالی.
+			</p>
+			<div class="appgpt-composer" role="group" aria-label="شروع ساخت با هوش مصنوعی">
+				<div class="appgpt-composer-head">
+					<div class="appgpt-modes" role="group" aria-label="نوع ساخت">
+						<a href="/chat?mode=auto" aria-label="خودکار" title="خودکار"
+							><i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-spark" /></svg></i></a
+						><a href="/chat?mode=chat" aria-label="گفتگو" title="گفتگو"
+							><i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-chat" /></svg></i></a
+						><a href="/chat?mode=image" aria-label="تصویر" title="تصویر"
+							><i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-image" /></svg></i></a
+						><a href="/chat?mode=video" aria-label="ویدئو" title="ویدئو"
+							><i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-video" /></svg></i></a
+						><button type="button" aria-pressed="true" aria-label="موسیقی">
+							<i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-music" /></svg></i
+							><span>موسیقی</span>
+						</button>
+					</div>
+					<span class="appgpt-composer-hint">با شعر فارسی یا بی کلام</span>
+				</div>
+				<div class="appgpt-prompt-field">
+					<textarea aria-label="دستور خود را بنویسید" data-prompt></textarea
+					><span
+						class="appgpt-typed-text"
+						aria-hidden="true"
+						data-typed='["یک آهنگ پاپ شاد فارسی برای تولد مامان، با ریتم گرم و صدای زن","آهنگ عاشقانه‌ی آرام با گیتار و پیانو برای سالگرد ازدواج، صدای مرد گرم","آهنگ شاد و پرانرژی ۳۰ ثانیه‌ای برای ریلز اینستاگرام، مناسب ویدیوی سفر","آهنگ سنتی ایرانی با تار و تنبک روی غزل «الا یا ایها الساقی» حافظ، آواز گرم","لالایی آرام فارسی برای خواب کودک با صدای زن نرم و ملودی ساده"]'
+						>یک آهنگ پاپ شاد فارسی برای تولد مامان، با ریتم گرم و صدای زن</span
+					>
+				</div>
+				<div class="appgpt-composer-foot">
+					<a class="appgpt-attach" href="/chat" aria-label="افزودن عکس یا فایل"
+						><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg></a
+					><button type="button" class="appgpt-improve" aria-pressed="false" data-toggle="improve"><i></i>بهبوددهندهٔ پرامپت</button
+					><span class="appgpt-chips"
+						><span class="appgpt-chip"
+							><bdi>Lyria 3 Pro Preview</bdi><svg class="appgpt-icon" width="14" height="14" aria-hidden="true"><use href="#appgpt-icon-chevron" /></svg></span
+						><span class="appgpt-chip"
+							><bdi>با خواننده</bdi><svg class="appgpt-icon" width="14" height="14" aria-hidden="true"><use href="#appgpt-icon-chevron" /></svg></span></span
+					><span class="appgpt-cost">حدود {{prices.song}} تومان</span
+					><a
+						class="appgpt-send is-ready"
+						href="/chat?mode=music&q=%DB%8C%DA%A9%20%D8%A2%D9%87%D9%86%DA%AF%20%D9%BE%D8%A7%D9%BE%20%D8%B4%D8%A7%D8%AF%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%AA%D9%88%D9%84%D8%AF%20%D9%85%D8%A7%D9%85%D8%A7%D9%86%D8%8C%20%D8%A8%D8%A7%20%D8%B1%DB%8C%D8%AA%D9%85%20%DA%AF%D8%B1%D9%85%20%D9%88%20%D8%B5%D8%AF%D8%A7%DB%8C%20%D8%B2%D9%86"
+						aria-label="ارسال"
+						data-send="music"
+						><svg class="appgpt-icon" width="20" height="20" aria-hidden="true"><use href="#appgpt-icon-send" /></svg
+					></a>
+				</div>
+			</div>
+			<div data-sentinel>
+				<div class="appgpt-download" role="group" aria-label="دانلود اپ" data-download>
+					<button type="button" class="appgpt-download-toggle" aria-expanded="false" aria-label="دانلود اپ از بازار، مایکت یا مستقیم" data-toggle="download">
+						<span class="appgpt-download-icon"
+							><i class="appgpt-arrow-icon" data-motion="nudge"
+								><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-download" /></svg></i
+							><i class="appgpt-close-icon"
+								><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-close" /></svg></i></span
+						><span class="appgpt-download-label"><b>دانلود اپ</b><small>از بازار، مایکت یا مستقیم</small></span>
+					</button>
+					<div class="appgpt-download-stores">
+						<a href="https://cafebazaar.ir/app/chat.appgpt"
+							><svg class="appgpt-icon" width="30" height="32" aria-hidden="true"><use href="#appgpt-icon-bazaar" /></svg><b>بازار</b></a
+						><a href="https://myket.ir/app/chat.appgpt"
+							><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-myket" /></svg><b>مایکت</b></a
+						><a href="/download/"
+							><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-android" /></svg><b>مستقیم</b></a
+						>
+					</div>
+				</div>
+			</div>
+			<ul class="appgpt-ticks">
+				<li>
+					<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-check" /></svg>گفتگو رایگان
+				</li>
+				<li>
+					<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-check" /></svg>ضمانت بازگشت وجه
+				</li>
+				<li>
+					<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-check" /></svg>بسته‌ی دلخواه
+				</li>
+			</ul>
+		</div>
+		<div class="appgpt-ahang-player-wave">
+			<div class="appgpt-ahang-player">
+				<div class="appgpt-ahang-player-cover">
+					<span class="appgpt-ahang-vinyl" aria-hidden="true" data-motion="spin"></span
+					><span class="appgpt-ahang-cover" aria-hidden="true"
+						><svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-drawing" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+							<rect x="0" y="0" width="320" height="320" rx="0" fill="#ff94b4" />
+							<g data-motion="pulse"><circle cx="160" cy="120" r="118" fill="#fff" opacity=".2" /></g>
+							<g data-motion="bob"><rect x="40" y="60" width="9" height="16" rx="3" fill="#2446e0" transform="rotate(20 40 60)" /></g>
+							<g data-motion="bob"><rect x="270" y="50" width="9" height="16" rx="3" fill="#ffb82e" transform="rotate(-30 270 50)" /></g>
+							<g data-motion="bob"><rect x="62" y="150" width="9" height="16" rx="3" fill="#fff" transform="rotate(60 62 150)" /></g>
+							<g data-motion="bob"><rect x="262" y="140" width="9" height="16" rx="3" fill="#0b7d55" transform="rotate(15 262 140)" /></g>
+							<g data-motion="bob"><rect x="96" y="30" width="9" height="16" rx="3" fill="#fff" transform="rotate(-15 96 30)" /></g>
+							<g data-motion="bob"><rect x="222" y="24" width="9" height="16" rx="3" fill="#2446e0" transform="rotate(40 222 24)" /></g>
+							<path d="M28 292h264v28H28z" fill="#14161c" opacity=".12" />
+							<rect x="52" y="204" width="216" height="92" rx="18" fill="#fff6ea" />
+							<path
+								d="M52 224a18 18 0 0 1 18-20h180a18 18 0 0 1 18 20v14q-13 20-27 0-13 20-27 0-13 20-27 0-14 20-27 0-14 20-27 0-13 20-27 0-14 20-27 0-13 20-27 0z"
+								fill="#b3122e"
+							/>
+							<rect x="92" y="150" width="136" height="58" rx="14" fill="#ffe3cf" />
+							<path d="M92 166a14 14 0 0 1 14-16h108a14 14 0 0 1 14 16v8q-11 16-23 0-11 16-22 0-12 16-23 0-11 16-23 0-11 16-22 0-12 16-23 0z" fill="#2446e0" />
+							<rect x="115" y="106" width="14" height="46" rx="4" fill="#ff94b4" />
+							<path d="M115 120l14-8M115 136l14-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+							<path d="M122 106v-8" fill="none" stroke="#3b2418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+							<g data-motion="flame">
+								<path d="M122 66q14 18 8 28t-16 0 8-28z" fill="#ffb82e" />
+								<path d="M122 82q6 9 3 14t-6 0 3-14z" fill="#fff6c9" />
+							</g>
+							<rect x="153" y="94" width="14" height="58" rx="4" fill="#ffb82e" />
+							<path d="M153 108l14-8M153 124l14-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+							<path d="M160 94v-8" fill="none" stroke="#3b2418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+							<g data-motion="flame">
+								<path d="M160 54q14 18 8 28t-16 0 8-28z" fill="#ffb82e" />
+								<path d="M160 70q6 9 3 14t-6 0 3-14z" fill="#fff6c9" />
+							</g>
+							<rect x="191" y="106" width="14" height="46" rx="4" fill="#0b7d55" />
+							<path d="M191 120l14-8M191 136l14-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+							<path d="M198 106v-8" fill="none" stroke="#3b2418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+							<g data-motion="flame">
+								<path d="M198 66q14 18 8 28t-16 0 8-28z" fill="#ffb82e" />
+								<path d="M198 82q6 9 3 14t-6 0 3-14z" fill="#fff6c9" />
+							</g></svg
+					></span>
+				</div>
+				<div class="appgpt-ahang-player-title"><strong>تولدت مبارک مامان</strong><span>پاپ شاد · صدای زن</span></div>
+				<div class="appgpt-ahang-lyrics">
+					<p class="is-on" data-show="lyric:0">امشب همه جمعیم کنار تو</p>
+					<p data-show="lyric:1">شمع‌ها روشن، خنده‌ها با تو</p>
+					<p data-show="lyric:2">تولدت مبارک، ماه خونه</p>
+					<p data-show="lyric:3">دنیا بی تو یه شب بی ستاره ست</p>
+				</div>
+				<span class="appgpt-equalizer"
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-2"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-3"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-4"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-5"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-6"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-7"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-8"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-9"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-10"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-11"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-12"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-13"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-14"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-15"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-16"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-17"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-18"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-19"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-20"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-21"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-22"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-23"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-24"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-25"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-26"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-27"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-28"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-29"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-30"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-31"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-32"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-33"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-34"></i
+				></span>
+				<div class="appgpt-ahang-player-buttons">
+					<button type="button" aria-label="پخش یا توقف" data-toggle="motion">
+						<svg
+							aria-hidden="true"
+							width="22"
+							height="22"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.8"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							class="appgpt-while-moving appgpt-ahang-player-buttons-icon"
+						>
+							<path d="M8 5v14M16 5v14" /></svg
+						><svg
+							aria-hidden="true"
+							width="22"
+							height="22"
+							viewBox="0 0 24 24"
+							fill="currentColor"
+							stroke="currentColor"
+							stroke-width="1.8"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							class="appgpt-while-paused appgpt-ahang-player-buttons-icon"
+						>
+							<path d="M8 5l11 7-11 7z" />
+						</svg></button
+					><span class="appgpt-ahang-progress"><i data-progress></i></span>
+					<ul class="appgpt-pills">
+						<li>شعر فارسی</li>
+						<li>سبک دلخواه</li>
+						<li>بدون فیلترشکن</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="appgpt-sample-strip appgpt-ahang-style-strip">
+		<div class="appgpt-wrap">
+			<a
+				class="appgpt-ahang-style"
+				href="/chat?mode=music&amp;q=%DB%8C%DA%A9%20%D8%A2%D9%87%D9%86%DA%AF%20%D9%BE%D8%A7%D9%BE%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D8%A8%D8%B3%D8%A7%D8%B2"
+				style="--c: #ff94b4"
+				><span class="appgpt-equalizer"
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-35"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-15"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-36"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-16"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-37"></i></span
+				>پاپ</a
+			><a
+				class="appgpt-ahang-style"
+				href="/chat?mode=music&amp;q=%DB%8C%DA%A9%20%D8%A2%D9%87%D9%86%DA%AF%20%D8%B3%D9%86%D8%AA%DB%8C%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D8%A8%D8%B3%D8%A7%D8%B2"
+				style="--c: #8ea2ff"
+				><span class="appgpt-equalizer"
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-24"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-36"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-38"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-11"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-30"></i></span
+				>سنتی</a
+			><a
+				class="appgpt-ahang-style"
+				href="/chat?mode=music&amp;q=%DB%8C%DA%A9%20%D8%A2%D9%87%D9%86%DA%AF%20%D8%B1%D9%BE%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D8%A8%D8%B3%D8%A7%D8%B2"
+				style="--c: #5fd3a3"
+				><span class="appgpt-equalizer"
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-6"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-16"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-11"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-21"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-31"></i></span
+				>رپ</a
+			><a
+				class="appgpt-ahang-style"
+				href="/chat?mode=music&amp;q=%DB%8C%DA%A9%20%D8%A2%D9%87%D9%86%DA%AF%20%D8%B1%D8%A7%DA%A9%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D8%A8%D8%B3%D8%A7%D8%B2"
+				style="--c: #ffffff"
+				><span class="appgpt-equalizer"
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-36"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-37"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-30"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-31"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-17"></i></span
+				>راک</a
+			><a
+				class="appgpt-ahang-style"
+				href="/chat?mode=music&amp;q=%DB%8C%DA%A9%20%D8%A2%D9%87%D9%86%DA%AF%20%D9%84%D8%A7%D9%84%D8%A7%DB%8C%DB%8C%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D8%A8%D8%B3%D8%A7%D8%B2"
+				style="--c: #ffd98a"
+				><span class="appgpt-equalizer"
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-25"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-2"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-39"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-26"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-18"></i></span
+				>لالایی</a
+			><a
+				class="appgpt-ahang-style"
+				href="/chat?mode=music&amp;q=%DB%8C%DA%A9%20%D8%A2%D9%87%D9%86%DA%AF%20%D8%AA%D9%88%D9%84%D8%AF%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D8%A8%D8%B3%D8%A7%D8%B2"
+				style="--c: #ff9d7a"
+				><span class="appgpt-equalizer"
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-38"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-30"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-40"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-41"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-4"></i></span
+				>تولد</a
+			><a
+				class="appgpt-ahang-style"
+				href="/chat?mode=music&amp;q=%DB%8C%DA%A9%20%D8%A2%D9%87%D9%86%DA%AF%20%D8%B9%D8%A7%D8%B4%D9%82%D8%A7%D9%86%D9%87%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D8%A8%D8%B3%D8%A7%D8%B2"
+				style="--c: #ff94b4"
+				><span class="appgpt-equalizer"
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-37"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-42"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-17"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-43"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-44"></i></span
+				>عاشقانه</a
+			><a
+				class="appgpt-ahang-style"
+				href="/chat?mode=music&amp;q=%DB%8C%DA%A9%20%D8%A2%D9%87%D9%86%DA%AF%20%D8%B4%D8%A7%D8%AF%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D8%A8%D8%B3%D8%A7%D8%B2"
+				style="--c: #8ea2ff"
+				><span class="appgpt-equalizer"
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-11"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-31"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-41"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-45"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-46"></i></span
+				>شاد</a
+			><a
+				class="appgpt-ahang-style"
+				href="/chat?mode=music&amp;q=%DB%8C%DA%A9%20%D8%A2%D9%87%D9%86%DA%AF%20%D8%BA%D9%85%DA%AF%DB%8C%D9%86%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D8%A8%D8%B3%D8%A7%D8%B2"
+				style="--c: #5fd3a3"
+				><span class="appgpt-equalizer"
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-47"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-48"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-49"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-50"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-51"></i></span
+				>غمگین</a
+			><a
+				class="appgpt-ahang-style"
+				href="/chat?mode=music&amp;q=%DB%8C%DA%A9%20%D8%A2%D9%87%D9%86%DA%AF%20%D9%85%D8%AD%D9%84%DB%8C%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D8%A8%D8%B3%D8%A7%D8%B2"
+				style="--c: #ffffff"
+				><span class="appgpt-equalizer"
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-30"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-17"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-4"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-46"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-52"></i></span
+				>محلی</a
+			><a
+				class="appgpt-ahang-style"
+				href="/chat?mode=music&amp;q=%DB%8C%DA%A9%20%D8%A2%D9%87%D9%86%DA%AF%20%D8%A8%DB%8C%20%DA%A9%D9%84%D8%A7%D9%85%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D8%A8%D8%B3%D8%A7%D8%B2"
+				style="--c: #ffd98a"
+				><span class="appgpt-equalizer"
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-12"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-53"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-23"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-54"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-34"></i></span
+				>بی کلام</a
+			><a
+				class="appgpt-ahang-style"
+				href="/chat?mode=music&amp;q=%DB%8C%DA%A9%20%D8%A2%D9%87%D9%86%DA%AF%20%D8%AA%DB%8C%D8%AA%D8%B1%D8%A7%DA%98%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D8%A8%D8%B3%D8%A7%D8%B2"
+				style="--c: #ff9d7a"
+				><span class="appgpt-equalizer"
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-39"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-18"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-55"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-56"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-57"></i></span
+				>تیتراژ</a
+			>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-wrap appgpt-benefits" aria-label="خیال راحت">
+	<a href="/chat"
+		><span class="appgpt-icon-tile"
+			><svg class="appgpt-icon" width="21" height="21" aria-hidden="true"><use href="#appgpt-icon-chat" /></svg></span
+		><span><strong>گفتگو رایگان</strong>چت رایگان است و فقط برای ساخت آهنگ اعتبار می‌خرید.</span
+		><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+	><a href="/money-back/"
+		><span class="appgpt-icon-tile"
+			><svg class="appgpt-icon" width="21" height="21" aria-hidden="true"><use href="#appgpt-icon-refund" /></svg></span
+		><span><strong>ضمانت بازگشت وجه</strong>اگر آهنگی ساخته نشد، اعتبارش برمی‌گردد.</span
+		><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+	><a href="/chat/pricing"
+		><span class="appgpt-icon-tile"
+			><svg class="appgpt-icon" width="21" height="21" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg></span
+		><span><strong>بسته‌ی دلخواه</strong>هر چند آهنگ که لازم دارید، همان قدر بخرید.</span
+		><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+	></a>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap">
+	<div class="appgpt-section-head">
+		<h2>نمونه آهنگ‌هایی که می‌توانید بسازید</h2>
+		<p class="appgpt-muted">هر کدام به کارتان آمد بزنید تا درخواستش در اپ باز شود. اسم و سبک را همان‌جا عوض کنید.</p>
+	</div>
+	<div class="appgpt-example-grid appgpt-three-columns appgpt-ahang-music-cards">
+		<article class="appgpt-example appgpt-item-1">
+			<div class="appgpt-example-image">
+				<svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-drawing" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+					<rect x="0" y="0" width="320" height="320" rx="0" fill="#ff94b4" />
+					<g data-motion="pulse"><circle cx="160" cy="120" r="118" fill="#fff" opacity=".2" /></g>
+					<g data-motion="bob"><rect x="40" y="60" width="9" height="16" rx="3" fill="#2446e0" transform="rotate(20 40 60)" /></g>
+					<g data-motion="bob"><rect x="270" y="50" width="9" height="16" rx="3" fill="#ffb82e" transform="rotate(-30 270 50)" /></g>
+					<g data-motion="bob"><rect x="62" y="150" width="9" height="16" rx="3" fill="#fff" transform="rotate(60 62 150)" /></g>
+					<g data-motion="bob"><rect x="262" y="140" width="9" height="16" rx="3" fill="#0b7d55" transform="rotate(15 262 140)" /></g>
+					<g data-motion="bob"><rect x="96" y="30" width="9" height="16" rx="3" fill="#fff" transform="rotate(-15 96 30)" /></g>
+					<g data-motion="bob"><rect x="222" y="24" width="9" height="16" rx="3" fill="#2446e0" transform="rotate(40 222 24)" /></g>
+					<path d="M28 292h264v28H28z" fill="#14161c" opacity=".12" />
+					<rect x="52" y="204" width="216" height="92" rx="18" fill="#fff6ea" />
+					<path d="M52 224a18 18 0 0 1 18-20h180a18 18 0 0 1 18 20v14q-13 20-27 0-13 20-27 0-13 20-27 0-14 20-27 0-14 20-27 0-13 20-27 0-14 20-27 0-13 20-27 0z" fill="#b3122e" />
+					<rect x="92" y="150" width="136" height="58" rx="14" fill="#ffe3cf" />
+					<path d="M92 166a14 14 0 0 1 14-16h108a14 14 0 0 1 14 16v8q-11 16-23 0-11 16-22 0-12 16-23 0-11 16-23 0-11 16-22 0-12 16-23 0z" fill="#2446e0" />
+					<rect x="115" y="106" width="14" height="46" rx="4" fill="#ff94b4" />
+					<path d="M115 120l14-8M115 136l14-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+					<path d="M122 106v-8" fill="none" stroke="#3b2418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+					<g data-motion="flame">
+						<path d="M122 66q14 18 8 28t-16 0 8-28z" fill="#ffb82e" />
+						<path d="M122 82q6 9 3 14t-6 0 3-14z" fill="#fff6c9" />
+					</g>
+					<rect x="153" y="94" width="14" height="58" rx="4" fill="#ffb82e" />
+					<path d="M153 108l14-8M153 124l14-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+					<path d="M160 94v-8" fill="none" stroke="#3b2418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+					<g data-motion="flame">
+						<path d="M160 54q14 18 8 28t-16 0 8-28z" fill="#ffb82e" />
+						<path d="M160 70q6 9 3 14t-6 0 3-14z" fill="#fff6c9" />
+					</g>
+					<rect x="191" y="106" width="14" height="46" rx="4" fill="#0b7d55" />
+					<path d="M191 120l14-8M191 136l14-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+					<path d="M198 106v-8" fill="none" stroke="#3b2418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+					<g data-motion="flame">
+						<path d="M198 66q14 18 8 28t-16 0 8-28z" fill="#ffb82e" />
+						<path d="M198 82q6 9 3 14t-6 0 3-14z" fill="#fff6c9" />
+					</g>
+				</svg>
+			</div>
+			<div class="appgpt-example-text">
+				<strong>آهنگ تولد</strong>
+				<p>یک آهنگ پاپ شاد فارسی برای تولد مامان، با اسم «مریم» در ترانه و ریتم گرم</p>
+				<div>
+					<a
+						class="appgpt-button"
+						href="/chat?mode=music&amp;q=%DB%8C%DA%A9%20%D8%A2%D9%87%D9%86%DA%AF%20%D9%BE%D8%A7%D9%BE%20%D8%B4%D8%A7%D8%AF%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%AA%D9%88%D9%84%D8%AF%20%D9%85%D8%A7%D9%85%D8%A7%D9%86%D8%8C%20%D8%A8%D8%A7%20%D8%A7%D8%B3%D9%85%20%C2%AB%D9%85%D8%B1%DB%8C%D9%85%C2%BB%20%D8%AF%D8%B1%20%D8%AA%D8%B1%D8%A7%D9%86%D9%87%20%D9%88%20%D8%B1%DB%8C%D8%AA%D9%85%20%DA%AF%D8%B1%D9%85"
+						>همین را بساز</a
+					><button type="button" class="appgpt-button appgpt-outline" data-copy="یک آهنگ پاپ شاد فارسی برای تولد مامان، با اسم «مریم» در ترانه و ریتم گرم">
+						<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-copy" /></svg><span aria-live="polite">کپی پرامپت</span>
+					</button>
+				</div>
+			</div>
+		</article>
+		<article class="appgpt-example appgpt-item-2">
+			<div class="appgpt-example-image">
+				<svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-drawing-2" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+					<rect x="0" y="0" width="320" height="320" rx="0" fill="#4c0519" />
+					<g data-motion="pulse"><circle cx="160" cy="170" r="130" fill="#be185d" /></g>
+					<g data-motion="sway-s">
+						<path d="M128 118a58 58 0 1 0 .1 0" fill="none" stroke="#ffc83d" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+						<path d="M196 118a58 58 0 1 0 .1 0" fill="none" stroke="#ffe08a" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+						<path d="M128 86l-18 18 18 20 18-20z" fill="#d9f3ff" />
+					</g>
+					<g data-motion="bob"><path transform="translate(236 72) scale(2.2)" d="M0 12C-22-4-14-22-3-16 0-14 0-10 0-10s0-4 3-6c11-6 19 12-3 28z" fill="#ff94b4" /></g>
+					<g data-motion="bob"><path transform="translate(70 64) scale(1.4)" d="M0 12C-22-4-14-22-3-16 0-14 0-10 0-10s0-4 3-6c11-6 19 12-3 28z" fill="#ff94b4" /></g>
+				</svg>
+			</div>
+			<div class="appgpt-example-text">
+				<strong>عاشقانه برای سالگرد</strong>
+				<p>آهنگ عاشقانه‌ی آرام با گیتار و پیانو برای سالگرد ازدواج، صدای مرد گرم</p>
+				<div>
+					<a
+						class="appgpt-button"
+						href="/chat?mode=music&amp;q=%D8%A2%D9%87%D9%86%DA%AF%20%D8%B9%D8%A7%D8%B4%D9%82%D8%A7%D9%86%D9%87%20%DB%8C%20%D8%A2%D8%B1%D8%A7%D9%85%20%D8%A8%D8%A7%20%DA%AF%DB%8C%D8%AA%D8%A7%D8%B1%20%D9%88%20%D9%BE%DB%8C%D8%A7%D9%86%D9%88%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%B3%D8%A7%D9%84%DA%AF%D8%B1%D8%AF%20%D8%A7%D8%B2%D8%AF%D9%88%D8%A7%D8%AC%D8%8C%20%D8%B5%D8%AF%D8%A7%DB%8C%20%D9%85%D8%B1%D8%AF%20%DA%AF%D8%B1%D9%85"
+						>همین را بساز</a
+					><button type="button" class="appgpt-button appgpt-outline" data-copy="آهنگ عاشقانه‌ی آرام با گیتار و پیانو برای سالگرد ازدواج، صدای مرد گرم">
+						<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-copy" /></svg><span aria-live="polite">کپی پرامپت</span>
+					</button>
+				</div>
+			</div>
+		</article>
+		<article class="appgpt-example appgpt-item-3">
+			<div class="appgpt-example-image">
+				<svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-drawing-3" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+					<rect x="0" y="0" width="320" height="320" rx="0" fill="#3f2d12" />
+					<g data-motion="spin">
+						<circle cx="160" cy="160" r="148" fill="none" stroke="#e6c27a" stroke-width="2" opacity="0.5" />
+						<circle cx="160" cy="160" r="132" fill="none" stroke="#e6c27a" stroke-width="2" opacity="0.35" />
+						<circle cx="160" cy="160" r="112" fill="none" stroke="#e6c27a" stroke-width="2" opacity="0.5" />
+						<path transform="rotate(0 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+						<path transform="rotate(30 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+						<path transform="rotate(60 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+						<path transform="rotate(90 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+						<path transform="rotate(120 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+						<path transform="rotate(150 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+						<path transform="rotate(180 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+						<path transform="rotate(210 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+						<path transform="rotate(240 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+						<path transform="rotate(270 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+						<path transform="rotate(300 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+						<path transform="rotate(330 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+					</g>
+					<g data-motion="sway-s">
+						<path d="M160 300c-52 0-66-30-58-56 6-18 26-22 26-38s-18-16-18-36c0-22 24-34 50-34s50 12 50 34c0 20-18 20-18 36s20 20 26 38c8 26-6 56-58 56z" fill="#9c4a1c" />
+						<path d="M160 286c-36 0-46-20-40-38 6-16 26-20 40-20s34 4 40 20c6 18-4 38-40 38zM160 200c-20 0-32-12-32-28s14-24 32-24 32 8 32 24-12 28-32 28z" fill="#f6e3bd" />
+						<rect x="152" y="6" width="16" height="142" rx="4" fill="#5b2a0e" />
+						<rect x="142" y="4" width="36" height="20" rx="6" fill="#3b1a08" />
+						<g data-motion="string"><path d="M156 24v254M160 24v254M164 24v254" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></g>
+					</g>
+				</svg>
+			</div>
+			<div class="appgpt-example-text">
+				<strong>سنتی با شعر حافظ</strong>
+				<p>آهنگ سنتی ایرانی با تار و تنبک روی غزل «الا یا ایها الساقی» حافظ، آواز گرم</p>
+				<div>
+					<a
+						class="appgpt-button"
+						href="/chat?mode=music&amp;q=%D8%A2%D9%87%D9%86%DA%AF%20%D8%B3%D9%86%D8%AA%DB%8C%20%D8%A7%DB%8C%D8%B1%D8%A7%D9%86%DB%8C%20%D8%A8%D8%A7%20%D8%AA%D8%A7%D8%B1%20%D9%88%20%D8%AA%D9%86%D8%A8%DA%A9%20%D8%B1%D9%88%DB%8C%20%D8%BA%D8%B2%D9%84%20%C2%AB%D8%A7%D9%84%D8%A7%20%DB%8C%D8%A7%20%D8%A7%DB%8C%D9%87%D8%A7%20%D8%A7%D9%84%D8%B3%D8%A7%D9%82%DB%8C%C2%BB%20%D8%AD%D8%A7%D9%81%D8%B8%D8%8C%20%D8%A2%D9%88%D8%A7%D8%B2%20%DA%AF%D8%B1%D9%85"
+						>همین را بساز</a
+					><button type="button" class="appgpt-button appgpt-outline" data-copy="آهنگ سنتی ایرانی با تار و تنبک روی غزل «الا یا ایها الساقی» حافظ، آواز گرم">
+						<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-copy" /></svg><span aria-live="polite">کپی پرامپت</span>
+					</button>
+				</div>
+			</div>
+		</article>
+		<article class="appgpt-example appgpt-item-4">
+			<div class="appgpt-example-image">
+				<svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-drawing-4" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+					<rect x="0" y="0" width="320" height="320" rx="0" fill="#1c1147" />
+					<path d="M0 320L120 120 320 40V320z" fill="#6d28d9" />
+					<g data-motion="eq"><rect x="18" y="250" width="18" height="70" rx="6" fill="#ff94b4" /></g>
+					<g data-motion="eq"><rect x="48" y="200" width="18" height="120" rx="6" fill="#ffb82e" /></g>
+					<g data-motion="eq"><rect x="78" y="230" width="18" height="90" rx="6" fill="#ffb82e" /></g>
+					<g data-motion="eq"><rect x="108" y="170" width="18" height="150" rx="6" fill="#ff94b4" /></g>
+					<g data-motion="eq"><rect x="138" y="210" width="18" height="110" rx="6" fill="#ffb82e" /></g>
+					<g data-motion="eq"><rect x="168" y="150" width="18" height="170" rx="6" fill="#ffb82e" /></g>
+					<g data-motion="eq"><rect x="198" y="190" width="18" height="130" rx="6" fill="#ff94b4" /></g>
+					<g data-motion="eq"><rect x="228" y="130" width="18" height="190" rx="6" fill="#ffb82e" /></g>
+					<g data-motion="eq"><rect x="258" y="180" width="18" height="140" rx="6" fill="#ffb82e" /></g>
+					<g data-motion="eq"><rect x="288" y="220" width="18" height="100" rx="6" fill="#ff94b4" /></g>
+					<g data-motion="sway">
+						<g transform="rotate(28 160 150)">
+							<rect x="142" y="140" width="36" height="150" rx="14" fill="#0f1118" />
+							<rect x="136" y="128" width="48" height="26" rx="8" fill="#ffb82e" />
+							<circle cx="160" cy="88" r="50" fill="#d9dde8" />
+							<path
+								d="M122 66h76M114 88h92M122 110h76M140 42v92M160 38v100M180 42v92"
+								fill="none"
+								stroke="#8b93a7"
+								stroke-width="3"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							/>
+						</g>
+					</g>
+				</svg>
+			</div>
+			<div class="appgpt-example-text">
+				<strong>رپ فارسی</strong>
+				<p>رپ فارسی با بیت تند درباره‌ی تلاش و موفقیت، قافیه‌های محکم و کورس به‌یادماندنی</p>
+				<div>
+					<a
+						class="appgpt-button"
+						href="/chat?mode=music&amp;q=%D8%B1%D9%BE%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D8%A8%D8%A7%20%D8%A8%DB%8C%D8%AA%20%D8%AA%D9%86%D8%AF%20%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87%20%DB%8C%20%D8%AA%D9%84%D8%A7%D8%B4%20%D9%88%20%D9%85%D9%88%D9%81%D9%82%DB%8C%D8%AA%D8%8C%20%D9%82%D8%A7%D9%81%DB%8C%D9%87%20%D9%87%D8%A7%DB%8C%20%D9%85%D8%AD%DA%A9%D9%85%20%D9%88%20%DA%A9%D9%88%D8%B1%D8%B3%20%D8%A8%D9%87%20%DB%8C%D8%A7%D8%AF%D9%85%D8%A7%D9%86%D8%AF%D9%86%DB%8C"
+						>همین را بساز</a
+					><button type="button" class="appgpt-button appgpt-outline" data-copy="رپ فارسی با بیت تند درباره‌ی تلاش و موفقیت، قافیه‌های محکم و کورس به‌یادماندنی">
+						<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-copy" /></svg><span aria-live="polite">کپی پرامپت</span>
+					</button>
+				</div>
+			</div>
+		</article>
+		<article class="appgpt-example appgpt-item-5">
+			<div class="appgpt-example-image">
+				<svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-drawing-5" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+					<rect x="0" y="0" width="320" height="320" rx="0" fill="#1e3a8a" />
+					<g data-motion="tw"><circle cx="40" cy="50" r="3" fill="#fff" /></g>
+					<g data-motion="tw"><circle cx="90" cy="96" r="2.4" fill="#fff" /></g>
+					<g data-motion="tw"><circle cx="270" cy="130" r="3" fill="#fff" /></g>
+					<g data-motion="tw"><circle cx="240" cy="40" r="2.4" fill="#fff" /></g>
+					<g data-motion="tw"><circle cx="60" cy="170" r="3" fill="#fff" /></g>
+					<g data-motion="tw"><circle cx="286" cy="210" r="2.4" fill="#fff" /></g>
+					<g data-motion="tw"><circle cx="150" cy="26" r="3" fill="#fff" /></g>
+					<g data-motion="bob">
+						<path d="M206 48a92 92 0 1 0 62 128 74 74 0 1 1-62-128z" fill="#ffe9a8" />
+						<path d="M140 150q8 8 16 0" fill="none" stroke="#b98a2e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+						<path d="M128 176q14 12 28 2" fill="none" stroke="#b98a2e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+					</g>
+					<path d="M0 250q50-30 100 0t110 0 110 0v70H0z" fill="#f4f6ff" />
+					<path d="M0 280q50-24 100 0t110 0 110 0v40H0z" fill="#c8d3ff" />
+					<g data-motion="sway-s">
+						<path d="M96 236h128q-4 46-64 46t-64-46z" fill="#ff94b4" />
+						<path d="M96 236a40 40 0 0 1 40-34v34z" fill="#e76f96" />
+						<circle cx="168" cy="222" r="17" fill="#ffd9bd" />
+						<path d="M150 236h62v8h-62z" fill="#fff" />
+					</g>
+				</svg>
+			</div>
+			<div class="appgpt-example-text">
+				<strong>لالایی کودک</strong>
+				<p>لالایی آرام فارسی برای خواب کودک با صدای زن نرم و ملودی ساده</p>
+				<div>
+					<a
+						class="appgpt-button"
+						href="/chat?mode=music&amp;q=%D9%84%D8%A7%D9%84%D8%A7%DB%8C%DB%8C%20%D8%A2%D8%B1%D8%A7%D9%85%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%AE%D9%88%D8%A7%D8%A8%20%DA%A9%D9%88%D8%AF%DA%A9%20%D8%A8%D8%A7%20%D8%B5%D8%AF%D8%A7%DB%8C%20%D8%B2%D9%86%20%D9%86%D8%B1%D9%85%20%D9%88%20%D9%85%D9%84%D9%88%D8%AF%DB%8C%20%D8%B3%D8%A7%D8%AF%D9%87"
+						>همین را بساز</a
+					><button type="button" class="appgpt-button appgpt-outline" data-copy="لالایی آرام فارسی برای خواب کودک با صدای زن نرم و ملودی ساده">
+						<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-copy" /></svg><span aria-live="polite">کپی پرامپت</span>
+					</button>
+				</div>
+			</div>
+		</article>
+		<article class="appgpt-example appgpt-item-6">
+			<div class="appgpt-example-image">
+				<svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-drawing-6" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+					<rect x="0" y="0" width="320" height="320" rx="0" fill="#0b7d55" />
+					<circle cx="260" cy="60" r="90" fill="#0f9a69" />
+					<g data-motion="sway">
+						<rect x="96" y="34" width="128" height="252" rx="26" fill="#101218" />
+						<rect x="105" y="43" width="110" height="234" rx="18" fill="#ff94b4" />
+						<path d="M105 200q30-40 56-14t54-26v117H105z" fill="#2446e0" />
+						<circle cx="184" cy="84" r="20" fill="#ffb82e" />
+						<path d="M146 132l40 24-40 24z" fill="#fff" />
+					</g>
+					<g data-motion="eq"><rect x="24" y="225.0" width="10" height="50" rx="5" fill="#fff" /></g>
+					<g data-motion="eq"><rect x="42" y="205.0" width="10" height="90" rx="5" fill="#fff" /></g>
+					<g data-motion="eq"><rect x="60" y="218.0" width="10" height="64" rx="5" fill="#fff" /></g>
+					<g data-motion="eq"><rect x="250" y="210.0" width="10" height="80" rx="5" fill="#fff" /></g>
+					<g data-motion="eq"><rect x="268" y="227.0" width="10" height="46" rx="5" fill="#fff" /></g>
+					<g data-motion="eq"><rect x="286" y="200.0" width="10" height="100" rx="5" fill="#fff" /></g>
+				</svg>
+			</div>
+			<div class="appgpt-example-text">
+				<strong>موسیقی شاد برای ریلز</strong>
+				<p>آهنگ شاد و پرانرژی ۳۰ ثانیه‌ای برای ریلز اینستاگرام، مناسب ویدیوی سفر</p>
+				<div>
+					<a
+						class="appgpt-button"
+						href="/chat?mode=music&amp;q=%D8%A2%D9%87%D9%86%DA%AF%20%D8%B4%D8%A7%D8%AF%20%D9%88%20%D9%BE%D8%B1%D8%A7%D9%86%D8%B1%DA%98%DB%8C%20%DB%B3%DB%B0%20%D8%AB%D8%A7%D9%86%DB%8C%D9%87%20%D8%A7%DB%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%B1%DB%8C%D9%84%D8%B2%20%D8%A7%DB%8C%D9%86%D8%B3%D8%AA%D8%A7%DA%AF%D8%B1%D8%A7%D9%85%D8%8C%20%D9%85%D9%86%D8%A7%D8%B3%D8%A8%20%D9%88%DB%8C%D8%AF%DB%8C%D9%88%DB%8C%20%D8%B3%D9%81%D8%B1"
+						>همین را بساز</a
+					><button type="button" class="appgpt-button appgpt-outline" data-copy="آهنگ شاد و پرانرژی ۳۰ ثانیه‌ای برای ریلز اینستاگرام، مناسب ویدیوی سفر">
+						<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-copy" /></svg><span aria-live="polite">کپی پرامپت</span>
+					</button>
+				</div>
+			</div>
+		</article>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap">
+	<div class="appgpt-section-head">
+		<h2>ابزارهای ساخت آهنگ با هوش مصنوعی</h2>
+		<p class="appgpt-muted">آهنگ تولد با اسم، جینگل تبلیغاتی، ترانه سرایی و هر کار دیگری که با موسیقی دارید. درخواست هر کارت از قبل نوشته شده است.</p>
+		<div class="appgpt-tabs appgpt-muted-tile" role="group" aria-label="دسته‌ها">
+			<button type="button" aria-pressed="true" data-set="filter:0">همه</button><button type="button" aria-pressed="false" data-set="filter:1">آهنگ برای مناسبت‌ها</button
+			><button type="button" aria-pressed="false" data-set="filter:2">بر اساس سبک</button
+			><button type="button" aria-pressed="false" data-set="filter:3">برای ویدیو و کسب‌وکار</button
+			><button type="button" aria-pressed="false" data-set="filter:4">ترانه و شعر</button>
+		</div>
+	</div>
+	<div class="appgpt-groups" data-filters>
+		<section class="appgpt-group appgpt-tone-pink" data-filter="0">
+			<span class="appgpt-group-visual" aria-hidden="true"
+				><span class="appgpt-ahang-canvas"
+					><svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-drawing" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+						<rect x="0" y="0" width="320" height="320" rx="0" fill="#ff94b4" />
+						<g data-motion="pulse"><circle cx="160" cy="120" r="118" fill="#fff" opacity=".2" /></g>
+						<g data-motion="bob"><rect x="40" y="60" width="9" height="16" rx="3" fill="#2446e0" transform="rotate(20 40 60)" /></g>
+						<g data-motion="bob"><rect x="270" y="50" width="9" height="16" rx="3" fill="#ffb82e" transform="rotate(-30 270 50)" /></g>
+						<g data-motion="bob"><rect x="62" y="150" width="9" height="16" rx="3" fill="#fff" transform="rotate(60 62 150)" /></g>
+						<g data-motion="bob"><rect x="262" y="140" width="9" height="16" rx="3" fill="#0b7d55" transform="rotate(15 262 140)" /></g>
+						<g data-motion="bob"><rect x="96" y="30" width="9" height="16" rx="3" fill="#fff" transform="rotate(-15 96 30)" /></g>
+						<g data-motion="bob"><rect x="222" y="24" width="9" height="16" rx="3" fill="#2446e0" transform="rotate(40 222 24)" /></g>
+						<path d="M28 292h264v28H28z" fill="#14161c" opacity=".12" />
+						<rect x="52" y="204" width="216" height="92" rx="18" fill="#fff6ea" />
+						<path d="M52 224a18 18 0 0 1 18-20h180a18 18 0 0 1 18 20v14q-13 20-27 0-13 20-27 0-13 20-27 0-14 20-27 0-14 20-27 0-13 20-27 0-14 20-27 0-13 20-27 0z" fill="#b3122e" />
+						<rect x="92" y="150" width="136" height="58" rx="14" fill="#ffe3cf" />
+						<path d="M92 166a14 14 0 0 1 14-16h108a14 14 0 0 1 14 16v8q-11 16-23 0-11 16-22 0-12 16-23 0-11 16-23 0-11 16-22 0-12 16-23 0z" fill="#2446e0" />
+						<rect x="115" y="106" width="14" height="46" rx="4" fill="#ff94b4" />
+						<path d="M115 120l14-8M115 136l14-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+						<path d="M122 106v-8" fill="none" stroke="#3b2418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+						<g data-motion="flame">
+							<path d="M122 66q14 18 8 28t-16 0 8-28z" fill="#ffb82e" />
+							<path d="M122 82q6 9 3 14t-6 0 3-14z" fill="#fff6c9" />
+						</g>
+						<rect x="153" y="94" width="14" height="58" rx="4" fill="#ffb82e" />
+						<path d="M153 108l14-8M153 124l14-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+						<path d="M160 94v-8" fill="none" stroke="#3b2418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+						<g data-motion="flame">
+							<path d="M160 54q14 18 8 28t-16 0 8-28z" fill="#ffb82e" />
+							<path d="M160 70q6 9 3 14t-6 0 3-14z" fill="#fff6c9" />
+						</g>
+						<rect x="191" y="106" width="14" height="46" rx="4" fill="#0b7d55" />
+						<path d="M191 120l14-8M191 136l14-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+						<path d="M198 106v-8" fill="none" stroke="#3b2418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+						<g data-motion="flame">
+							<path d="M198 66q14 18 8 28t-16 0 8-28z" fill="#ffb82e" />
+							<path d="M198 82q6 9 3 14t-6 0 3-14z" fill="#fff6c9" />
+						</g></svg
+					><svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-drawing-2" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+						<rect x="0" y="0" width="320" height="320" rx="0" fill="#4c0519" />
+						<g data-motion="pulse"><circle cx="160" cy="170" r="130" fill="#be185d" /></g>
+						<g data-motion="sway-s">
+							<path d="M128 118a58 58 0 1 0 .1 0" fill="none" stroke="#ffc83d" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+							<path d="M196 118a58 58 0 1 0 .1 0" fill="none" stroke="#ffe08a" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+							<path d="M128 86l-18 18 18 20 18-20z" fill="#d9f3ff" />
+						</g>
+						<g data-motion="bob"><path transform="translate(236 72) scale(2.2)" d="M0 12C-22-4-14-22-3-16 0-14 0-10 0-10s0-4 3-6c11-6 19 12-3 28z" fill="#ff94b4" /></g>
+						<g data-motion="bob"><path transform="translate(70 64) scale(1.4)" d="M0 12C-22-4-14-22-3-16 0-14 0-10 0-10s0-4 3-6c11-6 19 12-3 28z" fill="#ff94b4" /></g></svg
+					><svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-drawing-7" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+						<rect x="0" y="0" width="320" height="320" rx="0" fill="#ffd3df" />
+						<g data-motion="pulse"><circle cx="160" cy="130" r="120" fill="#fff" opacity=".45" /></g>
+						<path
+							d="M160 296L104 130M160 296l0-190M160 296l58-160M160 296l-20-120M160 296l24-130"
+							fill="none"
+							stroke="#0b7d55"
+							stroke-width="7"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						/>
+						<g data-motion="bob">
+							<circle cx="124.0" cy="122.0" r="18.6" fill="#b3122e" />
+							<circle cx="107.41725380038832" cy="144.82508151268303" r="18.6" fill="#b3122e" />
+							<circle cx="80.58463782828125" cy="136.1082852161768" r="18.6" fill="#b3122e" />
+							<circle cx="80.58202379510364" cy="107.89531283203776" r="18.6" fill="#b3122e" />
+							<circle cx="107.41302402158396" cy="99.1735444088352" r="18.6" fill="#b3122e" />
+							<circle cx="100" cy="122" r="15.0" fill="#ffb82e" />
+						</g>
+						<g data-motion="bob">
+							<circle cx="190.8" cy="88.0" r="22.32" fill="#ffffff" />
+							<circle cx="170.90070456046598" cy="115.39009781521965" r="22.32" fill="#ffffff" />
+							<circle cx="138.7015653939375" cy="104.92994225941214" r="22.32" fill="#ffffff" />
+							<circle cx="138.69842855412438" cy="71.07437539844531" r="22.32" fill="#ffffff" />
+							<circle cx="170.89562882590076" cy="60.60825329060223" r="22.32" fill="#ffffff" />
+							<circle cx="162" cy="88" r="18.0" fill="#ffb82e" />
+						</g>
+						<g data-motion="bob">
+							<circle cx="246.0" cy="126.0" r="18.6" fill="#b3122e" />
+							<circle cx="229.41725380038832" cy="148.82508151268303" r="18.6" fill="#b3122e" />
+							<circle cx="202.58463782828125" cy="140.1082852161768" r="18.6" fill="#b3122e" />
+							<circle cx="202.58202379510362" cy="111.89531283203776" r="18.6" fill="#b3122e" />
+							<circle cx="229.41302402158396" cy="103.1735444088352" r="18.6" fill="#b3122e" />
+							<circle cx="222" cy="126" r="15.0" fill="#ffb82e" />
+						</g>
+						<g data-motion="bob">
+							<circle cx="154.8" cy="160.0" r="16.12" fill="#ffb82e" />
+							<circle cx="140.42828662700322" cy="179.78173731099196" r="16.12" fill="#ffb82e" />
+							<circle cx="117.17335278451041" cy="172.22718052068655" r="16.12" fill="#ffb82e" />
+							<circle cx="117.17108728908983" cy="147.77593778776605" r="16.12" fill="#ffb82e" />
+							<circle cx="140.4246208187061" cy="140.2170718209905" r="16.12" fill="#ffb82e" />
+							<circle cx="134" cy="160" r="13.0" fill="#b3122e" />
+						</g>
+						<g data-motion="bob">
+							<circle cx="210.8" cy="164.0" r="16.12" fill="#2446e0" />
+							<circle cx="196.42828662700322" cy="183.78173731099196" r="16.12" fill="#2446e0" />
+							<circle cx="173.17335278451043" cy="176.22718052068655" r="16.12" fill="#2446e0" />
+							<circle cx="173.17108728908983" cy="151.77593778776605" r="16.12" fill="#2446e0" />
+							<circle cx="196.4246208187061" cy="144.2170718209905" r="16.12" fill="#2446e0" />
+							<circle cx="190" cy="164" r="13.0" fill="#fff" />
+						</g>
+						<path d="M92 190l68 116 68-116q-34 20-68 6-34 14-68-6z" fill="#fff" />
+						<path d="M92 190l68 116-14-108q-30 10-54-8z" fill="#ffe9ef" />
+						<g data-motion="sway-s">
+							<path d="M160 252l-30-16v32zM160 252l30-16v32z" fill="#b3122e" />
+							<circle cx="160" cy="252" r="8" fill="#7c0a1e" />
+						</g></svg
+					><svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-drawing-5" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+						<rect x="0" y="0" width="320" height="320" rx="0" fill="#1e3a8a" />
+						<g data-motion="tw"><circle cx="40" cy="50" r="3" fill="#fff" /></g>
+						<g data-motion="tw"><circle cx="90" cy="96" r="2.4" fill="#fff" /></g>
+						<g data-motion="tw"><circle cx="270" cy="130" r="3" fill="#fff" /></g>
+						<g data-motion="tw"><circle cx="240" cy="40" r="2.4" fill="#fff" /></g>
+						<g data-motion="tw"><circle cx="60" cy="170" r="3" fill="#fff" /></g>
+						<g data-motion="tw"><circle cx="286" cy="210" r="2.4" fill="#fff" /></g>
+						<g data-motion="tw"><circle cx="150" cy="26" r="3" fill="#fff" /></g>
+						<g data-motion="bob">
+							<path d="M206 48a92 92 0 1 0 62 128 74 74 0 1 1-62-128z" fill="#ffe9a8" />
+							<path d="M140 150q8 8 16 0" fill="none" stroke="#b98a2e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+							<path d="M128 176q14 12 28 2" fill="none" stroke="#b98a2e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+						</g>
+						<path d="M0 250q50-30 100 0t110 0 110 0v70H0z" fill="#f4f6ff" />
+						<path d="M0 280q50-24 100 0t110 0 110 0v40H0z" fill="#c8d3ff" />
+						<g data-motion="sway-s">
+							<path d="M96 236h128q-4 46-64 46t-64-46z" fill="#ff94b4" />
+							<path d="M96 236a40 40 0 0 1 40-34v34z" fill="#e76f96" />
+							<circle cx="168" cy="222" r="17" fill="#ffd9bd" />
+							<path d="M150 236h62v8h-62z" fill="#fff" />
+						</g></svg></span
+			></span>
+			<h3>آهنگ برای مناسبت‌ها</h3>
+			<p>اسمش را بگویید و خاطره‌ای که فقط شما دو نفر می‌دانید.</p>
+			<div>
+				<a href="/birthday-song/"
+					><span><strong>ساخت آهنگ تولد با اسم</strong>آهنگ تولد شاد با اسم صاحب تولد در ترانه.</span><em>راهنما</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a
+					href="/chat?mode=music&amp;q=%DB%8C%DA%A9%20%D8%A2%D9%87%D9%86%DA%AF%20%D8%B4%D8%A7%D8%AF%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%B4%D8%A8%20%DB%8C%D9%84%D8%AF%D8%A7%D8%8C%20%D8%A8%D8%A7%20%D8%AD%D8%A7%D9%84%20%D9%88%D9%87%D9%88%D8%A7%DB%8C%20%D8%A7%D9%86%D8%A7%D8%B1%20%D9%88%20%D9%87%D9%86%D8%AF%D9%88%D8%A7%D9%86%D9%87%20%D9%88%20%D8%AF%D9%88%D8%B1%D9%87%D9%85%DB%8C%20%D8%AE%D8%A7%D9%86%D9%88%D8%A7%D8%AF%DA%AF%DB%8C"
+					><span><strong>آهنگ شب یلدا</strong>برای دورهمی و استوری شب یلدا.</span><em>بساز</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a
+					href="/chat?mode=music&amp;q=%D8%A2%D9%87%D9%86%DA%AF%20%D8%B9%D8%A7%D8%B4%D9%82%D8%A7%D9%86%D9%87%20%DB%8C%20%D8%A2%D8%B1%D8%A7%D9%85%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D8%A8%D8%A7%20%D9%BE%DB%8C%D8%A7%D9%86%D9%88%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%B3%D8%A7%D9%84%DA%AF%D8%B1%D8%AF%20%D8%A7%D8%B2%D8%AF%D9%88%D8%A7%D8%AC%D8%8C%20%D8%A7%D8%B3%D9%85%20%C2%AB%D9%85%D8%B1%DB%8C%D9%85%C2%BB%20%D8%AF%D8%B1%20%DA%A9%D9%88%D8%B1%D8%B3%D8%8C%20%D8%B5%D8%AF%D8%A7%DB%8C%20%D9%85%D8%B1%D8%AF"
+					><span><strong>آهنگ عاشقانه برای سالگرد</strong>آهنگ آرام با اسم همسر و خاطره‌ی مشترک.</span><em>بساز</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a
+					href="/chat?mode=music&amp;q=%D8%A2%D9%87%D9%86%DA%AF%20%D8%A7%D8%AD%D8%B3%D8%A7%D8%B3%DB%8C%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D9%85%D8%A7%D8%AF%D8%B1%D8%8C%20%D8%A8%D8%A7%20%D8%AA%D8%B4%DA%A9%D8%B1%20%D8%A7%D8%B2%20%D8%B2%D8%AD%D9%85%D8%AA%20%D9%87%D8%A7%DB%8C%D8%B4%D8%8C%20%D9%85%D9%84%D9%88%D8%AF%DB%8C%20%D8%A2%D8%B1%D8%A7%D9%85%20%D9%88%20%D8%B5%D8%AF%D8%A7%DB%8C%20%D8%B2%D9%86"
+					><span><strong>آهنگ برای مادر</strong>هدیه‌ی صوتی برای روز مادر یا تولد مامان.</span><em>بساز</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a
+					href="/chat?mode=music&amp;q=%D9%84%D8%A7%D9%84%D8%A7%DB%8C%DB%8C%20%D8%A2%D8%B1%D8%A7%D9%85%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D8%A8%D8%A7%20%D8%A7%D8%B3%D9%85%20%C2%AB%D8%A2%D9%88%D8%A7%C2%BB%D8%8C%20%D8%B5%D8%AF%D8%A7%DB%8C%20%D8%B2%D9%86%20%D9%86%D8%B1%D9%85%20%D9%88%20%D9%85%D9%84%D9%88%D8%AF%DB%8C%20%D8%B3%D8%A7%D8%AF%D9%87"
+					><span><strong>ساخت لالایی با اسم کودک</strong>لالایی نرم با اسم فرزندتان برای خواب.</span><em>بساز</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+				></a>
+			</div>
+		</section>
+		<section class="appgpt-group appgpt-tone-blue" data-filter="1">
+			<span class="appgpt-group-visual" aria-hidden="true"
+				><span class="appgpt-ahang-canvas"
+					><svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-drawing-4" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+						<rect x="0" y="0" width="320" height="320" rx="0" fill="#1c1147" />
+						<path d="M0 320L120 120 320 40V320z" fill="#6d28d9" />
+						<g data-motion="eq"><rect x="18" y="250" width="18" height="70" rx="6" fill="#ff94b4" /></g>
+						<g data-motion="eq"><rect x="48" y="200" width="18" height="120" rx="6" fill="#ffb82e" /></g>
+						<g data-motion="eq"><rect x="78" y="230" width="18" height="90" rx="6" fill="#ffb82e" /></g>
+						<g data-motion="eq"><rect x="108" y="170" width="18" height="150" rx="6" fill="#ff94b4" /></g>
+						<g data-motion="eq"><rect x="138" y="210" width="18" height="110" rx="6" fill="#ffb82e" /></g>
+						<g data-motion="eq"><rect x="168" y="150" width="18" height="170" rx="6" fill="#ffb82e" /></g>
+						<g data-motion="eq"><rect x="198" y="190" width="18" height="130" rx="6" fill="#ff94b4" /></g>
+						<g data-motion="eq"><rect x="228" y="130" width="18" height="190" rx="6" fill="#ffb82e" /></g>
+						<g data-motion="eq"><rect x="258" y="180" width="18" height="140" rx="6" fill="#ffb82e" /></g>
+						<g data-motion="eq"><rect x="288" y="220" width="18" height="100" rx="6" fill="#ff94b4" /></g>
+						<g data-motion="sway">
+							<g transform="rotate(28 160 150)">
+								<rect x="142" y="140" width="36" height="150" rx="14" fill="#0f1118" />
+								<rect x="136" y="128" width="48" height="26" rx="8" fill="#ffb82e" />
+								<circle cx="160" cy="88" r="50" fill="#d9dde8" />
+								<path
+									d="M122 66h76M114 88h92M122 110h76M140 42v92M160 38v100M180 42v92"
+									fill="none"
+									stroke="#8b93a7"
+									stroke-width="3"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/>
+							</g>
+						</g></svg
+					><svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-drawing-3" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+						<rect x="0" y="0" width="320" height="320" rx="0" fill="#3f2d12" />
+						<g data-motion="spin">
+							<circle cx="160" cy="160" r="148" fill="none" stroke="#e6c27a" stroke-width="2" opacity="0.5" />
+							<circle cx="160" cy="160" r="132" fill="none" stroke="#e6c27a" stroke-width="2" opacity="0.35" />
+							<circle cx="160" cy="160" r="112" fill="none" stroke="#e6c27a" stroke-width="2" opacity="0.5" />
+							<path transform="rotate(0 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+							<path transform="rotate(30 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+							<path transform="rotate(60 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+							<path transform="rotate(90 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+							<path transform="rotate(120 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+							<path transform="rotate(150 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+							<path transform="rotate(180 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+							<path transform="rotate(210 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+							<path transform="rotate(240 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+							<path transform="rotate(270 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+							<path transform="rotate(300 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+							<path transform="rotate(330 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+						</g>
+						<g data-motion="sway-s">
+							<path d="M160 300c-52 0-66-30-58-56 6-18 26-22 26-38s-18-16-18-36c0-22 24-34 50-34s50 12 50 34c0 20-18 20-18 36s20 20 26 38c8 26-6 56-58 56z" fill="#9c4a1c" />
+							<path d="M160 286c-36 0-46-20-40-38 6-16 26-20 40-20s34 4 40 20c6 18-4 38-40 38zM160 200c-20 0-32-12-32-28s14-24 32-24 32 8 32 24-12 28-32 28z" fill="#f6e3bd" />
+							<rect x="152" y="6" width="16" height="142" rx="4" fill="#5b2a0e" />
+							<rect x="142" y="4" width="36" height="20" rx="6" fill="#3b1a08" />
+							<g data-motion="string"><path d="M156 24v254M160 24v254M164 24v254" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></g>
+						</g></svg
+					><svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-drawing-8" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+						<rect x="0" y="0" width="320" height="320" rx="0" fill="#14161c" />
+						<g data-motion="beam"><path d="M160 60L-40 320h70z" fill="#ff94b4" opacity=".5" /></g>
+						<g data-motion="beam"><path d="M160 60L70 320h70z" fill="#2446e0" opacity=".5" /></g>
+						<g data-motion="beam"><path d="M160 60L180 320h70z" fill="#ffb82e" opacity=".5" /></g>
+						<g data-motion="beam"><path d="M160 60L280 320h70z" fill="#0b7d55" opacity=".5" /></g>
+						<path d="M160 0v40" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+						<g data-motion="shimmer">
+							<circle cx="160" cy="100" r="62" fill="#cfd5e4" />
+							<path
+								d="M104 74h112M98 100h124M104 126h112M160 38v124M128 46q-16 54 0 108M192 46q16 54 0 108"
+								fill="none"
+								stroke="#7f889d"
+								stroke-width="3"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							/>
+						</g>
+						<text x="160" y="284" text-anchor="middle" font-family="Vazirmatn,Tahoma" font-weight="800" font-size="118" fill="#fff">۱۸</text>
+					</svg></span
+				></span
+			>
+			<h3>بر اساس سبک</h3>
+			<p>پاپ، رپ، سنتی یا بی کلام. فقط سبک را بنویسید.</p>
+			<div>
+				<a
+					href="/chat?mode=music&amp;q=%D8%B1%D9%BE%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D8%A8%D8%A7%20%D8%A8%DB%8C%D8%AA%20%D8%AA%D9%86%D8%AF%20%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87%20%DB%8C%20%D8%AA%D9%84%D8%A7%D8%B4%20%D9%88%20%D9%85%D9%88%D9%81%D9%82%DB%8C%D8%AA%D8%8C%20%D9%82%D8%A7%D9%81%DB%8C%D9%87%20%D9%87%D8%A7%DB%8C%20%D9%85%D8%AD%DA%A9%D9%85%20%D9%88%20%DA%A9%D9%88%D8%B1%D8%B3%20%D8%A8%D9%87%20%DB%8C%D8%A7%D8%AF%D9%85%D8%A7%D9%86%D8%AF%D9%86%DB%8C"
+					><span><strong>ساخت رپ با هوش مصنوعی</strong>رپ فارسی با بیت و قافیه‌ی محکم.</span><em>بساز</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a
+					href="/chat?mode=music&amp;q=%D8%A2%D9%87%D9%86%DA%AF%20%D8%B3%D9%86%D8%AA%DB%8C%20%D8%A7%DB%8C%D8%B1%D8%A7%D9%86%DB%8C%20%D8%A8%D8%A7%20%D8%AA%D8%A7%D8%B1%20%D9%88%20%D8%AA%D9%86%D8%A8%DA%A9%20%D8%B1%D9%88%DB%8C%20%D8%BA%D8%B2%D9%84%20%C2%AB%D8%A7%D9%84%D8%A7%20%DB%8C%D8%A7%20%D8%A7%DB%8C%D9%87%D8%A7%20%D8%A7%D9%84%D8%B3%D8%A7%D9%82%DB%8C%C2%BB%20%D8%AD%D8%A7%D9%81%D8%B8"
+					><span><strong>آهنگ سنتی با شعر حافظ</strong>آواز سنتی روی غزلی که دوست دارید.</span><em>بساز</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a
+					href="/chat?mode=music&amp;q=%D9%85%D9%88%D8%B3%DB%8C%D9%82%DB%8C%20%D8%A8%DB%8C%20%DA%A9%D9%84%D8%A7%D9%85%20%D8%A2%D8%B1%D8%A7%D9%85%20%D8%A8%D8%A7%20%D9%BE%DB%8C%D8%A7%D9%86%D9%88%20%D9%88%20%D8%B3%D8%A7%D8%B2%D9%87%D8%A7%DB%8C%20%D8%B2%D9%87%DB%8C%D8%8C%20%D9%85%D9%86%D8%A7%D8%B3%D8%A8%20%D9%BE%D8%B3%20%D8%B2%D9%85%DB%8C%D9%86%D9%87%20%DB%8C%20%D9%88%DB%8C%D8%AF%DB%8C%D9%88"
+					><span><strong>ساخت آهنگ بی کلام</strong>برای تمرکز یا پس زمینه‌ی ویدیو.</span><em>بساز</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a
+					href="/chat?mode=music&amp;q=%D8%A2%D9%87%D9%86%DA%AF%20%D9%BE%D8%A7%D9%BE%20%D8%B4%D8%A7%D8%AF%20%D9%88%20%D9%BE%D8%B1%D8%A7%D9%86%D8%B1%DA%98%DB%8C%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%AC%D8%B4%D9%86%D8%8C%20%D8%B1%DB%8C%D8%AA%D9%85%20%D8%AA%D9%86%D8%AF%20%D9%88%20%DA%A9%D9%88%D8%B1%D8%B3%20%D8%AA%DA%A9%D8%B1%D8%A7%D8%B1%D8%B4%D9%88%D9%86%D8%AF%D9%87"
+					><span><strong>آهنگ پاپ شاد</strong>پاپ فارسی پرانرژی برای جشن و رقص.</span><em>بساز</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+				></a>
+			</div>
+		</section>
+		<section class="appgpt-group appgpt-tone-green" data-filter="2">
+			<span class="appgpt-group-visual" aria-hidden="true"
+				><span class="appgpt-ahang-canvas"
+					><svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-drawing-6" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+						<rect x="0" y="0" width="320" height="320" rx="0" fill="#0b7d55" />
+						<circle cx="260" cy="60" r="90" fill="#0f9a69" />
+						<g data-motion="sway">
+							<rect x="96" y="34" width="128" height="252" rx="26" fill="#101218" />
+							<rect x="105" y="43" width="110" height="234" rx="18" fill="#ff94b4" />
+							<path d="M105 200q30-40 56-14t54-26v117H105z" fill="#2446e0" />
+							<circle cx="184" cy="84" r="20" fill="#ffb82e" />
+							<path d="M146 132l40 24-40 24z" fill="#fff" />
+						</g>
+						<g data-motion="eq"><rect x="24" y="225.0" width="10" height="50" rx="5" fill="#fff" /></g>
+						<g data-motion="eq"><rect x="42" y="205.0" width="10" height="90" rx="5" fill="#fff" /></g>
+						<g data-motion="eq"><rect x="60" y="218.0" width="10" height="64" rx="5" fill="#fff" /></g>
+						<g data-motion="eq"><rect x="250" y="210.0" width="10" height="80" rx="5" fill="#fff" /></g>
+						<g data-motion="eq"><rect x="268" y="227.0" width="10" height="46" rx="5" fill="#fff" /></g>
+						<g data-motion="eq"><rect x="286" y="200.0" width="10" height="100" rx="5" fill="#fff" /></g></svg
+					><svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-mark-darchin appgpt-ahang-drawing-9" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+						<g transform="translate(0 -26)">
+							<rect x="0" y="0" width="320" height="320" rx="0" fill="#f2dcc2" />
+							<g data-motion="rise">
+								<path
+									d="M128 104c-14-20 14-30 0-52M160 100c-14-20 14-30 0-52M192 104c-14-20 14-30 0-52"
+									fill="none"
+									stroke="#a8683a"
+									stroke-width="9"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/>
+							</g>
+							<path d="M88 128h144v42a72 72 0 0 1-144 0z" fill="#7a3e1a" />
+							<path d="M232 140q40-4 36 28t-46 32" fill="none" stroke="#7a3e1a" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" />
+							<rect x="70" y="254" width="180" height="14" rx="7" fill="#7a3e1a" />
+							<g data-motion="sway-s">
+								<g transform="rotate(-24 206 100)">
+									<rect x="196" y="40" width="18" height="120" rx="9" fill="#b8622a" />
+									<rect x="212" y="46" width="14" height="112" rx="7" fill="#d98a4d" />
+								</g>
+							</g>
+						</g>
+						<rect x="0" y="252" width="320" height="68" rx="0" fill="#f2dcc2" />
+						<text x="160" y="296" text-anchor="middle" font-family="Vazirmatn" font-weight="800" font-size="46" fill="#7a3e1a">دارچین</text></svg
+					><svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-drawing-10" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+						<rect x="0" y="0" width="320" height="320" rx="0" fill="#7fb7c9" />
+						<path d="M0 180l70-90 60 70 50-60 140 120v100H0z" fill="#2f6d5a" />
+						<path d="M0 210l90-60 90 50 60-40 80 60v100H0z" fill="#0b7d55" />
+						<path d="M130 320L154 190h12L240 320z" fill="#33384a" />
+						<g data-motion="dash">
+							<rect x="158" y="206" width="4" height="14" rx="0" fill="#ffb82e" />
+							<rect x="163" y="240" width="6" height="20" rx="0" fill="#ffb82e" />
+							<rect x="172" y="282" width="9" height="30" rx="0" fill="#ffb82e" />
+						</g>
+						<g data-motion="rain">
+							<path d="M0 0l-6 22" fill="none" stroke="#e8f6ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+							<path d="M22 71l-6 22" fill="none" stroke="#e8f6ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+							<path d="M44 142l-6 22" fill="none" stroke="#e8f6ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+							<path d="M66 213l-6 22" fill="none" stroke="#e8f6ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+							<path d="M88 284l-6 22" fill="none" stroke="#e8f6ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+							<path d="M110 35l-6 22" fill="none" stroke="#e8f6ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+							<path d="M132 106l-6 22" fill="none" stroke="#e8f6ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+							<path d="M154 177l-6 22" fill="none" stroke="#e8f6ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+							<path d="M176 248l-6 22" fill="none" stroke="#e8f6ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+							<path d="M181 319l-6 22" fill="none" stroke="#e8f6ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+							<path d="M203 70l-6 22" fill="none" stroke="#e8f6ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+							<path d="M225 141l-6 22" fill="none" stroke="#e8f6ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+							<path d="M247 212l-6 22" fill="none" stroke="#e8f6ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+							<path d="M269 283l-6 22" fill="none" stroke="#e8f6ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+							<path d="M291 34l-6 22" fill="none" stroke="#e8f6ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+							<path d="M313 105l-6 22" fill="none" stroke="#e8f6ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+							<path d="M335 176l-6 22" fill="none" stroke="#e8f6ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+						</g>
+						<g data-motion="shake">
+							<rect x="116" y="232" width="92" height="44" rx="12" fill="#ffb82e" />
+							<path d="M130 234l10-26h44l10 26z" fill="#ffb82e" />
+							<path d="M138 232l7-18h34l7 18z" fill="#dff4ff" />
+							<circle cx="134" cy="276" r="9" fill="#101218" />
+							<circle cx="190" cy="276" r="9" fill="#101218" />
+							<circle cx="128" cy="250" r="6" fill="#fff" />
+							<circle cx="196" cy="250" r="6" fill="#fff" />
+						</g></svg></span
+			></span>
+			<h3>برای ویدیو و کسب‌وکار</h3>
+			<p>موسیقی برای ریلز، پادکست، تیزر و تبلیغ.</p>
+			<div>
+				<a
+					href="/chat?mode=music&amp;q=%D8%A2%D9%87%D9%86%DA%AF%20%D8%B4%D8%A7%D8%AF%20%DB%B3%DB%B0%20%D8%AB%D8%A7%D9%86%DB%8C%D9%87%20%D8%A7%DB%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%B1%DB%8C%D9%84%D8%B2%20%D8%A7%DB%8C%D9%86%D8%B3%D8%AA%D8%A7%DA%AF%D8%B1%D8%A7%D9%85%D8%8C%20%D9%85%D9%86%D8%A7%D8%B3%D8%A8%20%D9%88%DB%8C%D8%AF%DB%8C%D9%88%DB%8C%20%D8%B3%D9%81%D8%B1"
+					><span><strong>آهنگ برای ریلز و استوری</strong>موسیقی ۱۵ تا ۳۰ ثانیه‌ای برای ویدیوی کوتاه.</span><em>بساز</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a
+					href="/chat?mode=music&amp;q=%D8%AC%DB%8C%D9%86%DA%AF%D9%84%20%D8%AA%D8%A8%D9%84%DB%8C%D8%BA%D8%A7%D8%AA%DB%8C%20%DB%B1%DB%B5%20%D8%AB%D8%A7%D9%86%DB%8C%D9%87%20%D8%A7%DB%8C%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%DA%A9%D8%A7%D9%81%D9%87%20%D8%A7%DB%8C%20%D8%A8%D9%87%20%D8%A7%D8%B3%D9%85%20%C2%AB%D8%AF%D8%A7%D8%B1%DA%86%DB%8C%D9%86%C2%BB%D8%8C%20%D8%B4%D8%A7%D8%AF%20%D9%88%20%D8%A8%D9%87%20%DB%8C%D8%A7%D8%AF%D9%85%D8%A7%D9%86%D8%AF%D9%86%DB%8C"
+					><span><strong>ساخت جینگل تبلیغاتی</strong>جینگل کوتاه با اسم برندتان.</span><em>بساز</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a
+					href="/chat?mode=music&amp;q=%D9%85%D9%88%D8%B3%DB%8C%D9%82%DB%8C%20%D8%AA%DB%8C%D8%AA%D8%B1%D8%A7%DA%98%20%DB%B1%DB%B0%20%D8%AB%D8%A7%D9%86%DB%8C%D9%87%20%D8%A7%DB%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D9%BE%D8%A7%D8%AF%DA%A9%D8%B3%D8%AA%20%D9%81%D9%86%D8%A7%D9%88%D8%B1%DB%8C%D8%8C%20%D9%85%D8%AF%D8%B1%D9%86%20%D9%88%20%D9%BE%D8%B1%D8%A7%D9%86%D8%B1%DA%98%DB%8C%D8%8C%20%D8%A8%DB%8C%20%DA%A9%D9%84%D8%A7%D9%85"
+					><span><strong>موسیقی تیتراژ پادکست</strong>مقدمه و پایان کوتاه برای پادکست.</span><em>بساز</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+				></a>
+			</div>
+		</section>
+		<section class="appgpt-group appgpt-tone-sand" data-filter="3">
+			<span class="appgpt-group-visual" aria-hidden="true"
+				><span class="appgpt-ahang-lyric-grid"
+					><i class="appgpt-ahang-lyric-grid-mark"></i><i class="appgpt-ahang-lyric-grid-mark-2"></i><i class="appgpt-ahang-lyric-grid-mark-3"></i
+					><i class="appgpt-ahang-lyric-grid-mark-4"></i><i class="appgpt-ahang-lyric-grid-mark-5"></i><i class="appgpt-ahang-lyric-grid-mark-6"></i></span
+			></span>
+			<h3>ترانه و شعر</h3>
+			<p>ترانه ندارید؟ اول متنش را در گفتگو بنویسید.</p>
+			<div>
+				<a
+					href="/chat?mode=chat&amp;q=%DB%8C%DA%A9%20%D8%AA%D8%B1%D8%A7%D9%86%D9%87%20%DB%8C%20%D9%BE%D8%A7%D9%BE%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D8%A8%D8%A7%20%D8%AF%D9%88%20%D8%A8%D9%86%D8%AF%20%D9%88%20%DB%8C%DA%A9%20%DA%A9%D9%88%D8%B1%D8%B3%20%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87%20%DB%8C%20%D8%AF%D9%84%D8%AA%D9%86%DA%AF%DB%8C%20%D8%A8%D9%86%D9%88%DB%8C%D8%B3"
+					><span><strong>ترانه سرایی با هوش مصنوعی</strong>ترانه‌ی فارسی با بند و کورس برای آهنگتان.</span><em>بساز</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a
+					href="/chat?mode=chat&amp;q=%D8%A7%DB%8C%D9%86%20%D8%B4%D8%B9%D8%B1%20%D8%B1%D8%A7%20%D8%A8%D9%87%20%D8%A2%D9%87%D9%86%DA%AF%20%D9%BE%D8%A7%D9%BE%20%D8%A2%D8%B1%D8%A7%D9%85%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D8%AA%D8%A8%D8%AF%DB%8C%D9%84%20%DA%A9%D9%86%3A%20"
+					><span><strong>تبدیل شعر به آهنگ</strong>شعر یا دلنوشته‌ی خودتان را آهنگ کنید.</span><em>بساز</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+				></a>
+			</div>
+		</section>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-band appgpt-muted-band">
+	<div class="appgpt-wrap appgpt-steps">
+		<div>
+			<h2>چطور با هوش مصنوعی آهنگ بسازیم؟</h2>
+			<ol>
+				<li>
+					<button type="button" aria-pressed="true" data-set="step:0">
+						<b>۱</b>
+						<h3>موضوع یا شعر را بنویسید</h3>
+						<span class="appgpt-muted">بگویید آهنگ برای کیست و به چه مناسبتی، مثلاً «آهنگ تولد برای مامان با اسم مریم». اگر ترانه دارید، همان را بدهید.</span>
+					</button>
+				</li>
+				<li>
+					<button type="button" aria-pressed="false" data-set="step:1">
+						<b>۲</b>
+						<h3>سبک و حال‌وهوا را بگویید</h3>
+						<span class="appgpt-muted">پاپ باشد یا سنتی، شاد یا غمگین؟ اگر ساز خاصی در ذهنتان است یا صدای زن یا مرد برایتان فرق دارد، بنویسید.</span>
+					</button>
+				</li>
+				<li>
+					<button type="button" aria-pressed="false" data-set="step:2">
+						<b>۳</b>
+						<h3>آهنگ را بسازید و گوش دهید</h3>
+						<span class="appgpt-muted">آهنگ که آماده شد همان‌جا پخشش کنید. در «ساخته‌های من» هم می‌ماند.</span>
+					</button>
+				</li>
+				<li>
+					<button type="button" aria-pressed="false" data-set="step:3">
+						<b>۴</b>
+						<h3>دقیق‌ترش کنید</h3>
+						<span class="appgpt-muted">هر جایش را نپسندیدید در همان گفتگو بگویید؛ ریتم تندتر، کورس کوتاه تر یا سبک دیگر.</span>
+					</button>
+				</li>
+			</ol>
+		</div>
+		<div class="appgpt-preview" aria-hidden="true">
+			<div class="is-on" data-show="step:0">
+				<span class="appgpt-user-bubble">آهنگ تولد برای مامان با اسم مریم</span
+				><span class="appgpt-equalizer appgpt-main-photo"
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-2"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-3"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-4"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-5"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-6"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-7"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-8"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-9"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-10"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-11"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-12"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-13"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-14"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-15"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-16"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-17"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-18"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-19"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-20"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-21"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-22"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-23"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-24"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-25"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-26"></i
+				></span>
+			</div>
+			<div data-show="step:1">
+				<span class="appgpt-keywords"><b class="is-on">پاپ</b><b>سنتی</b><b>رپ</b><b>لالایی</b><b class="is-on">شاد</b><b>آرام</b><b>غمگین</b></span
+				><span class="appgpt-equalizer appgpt-main-photo"
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-2"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-3"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-4"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-5"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-6"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-7"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-8"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-9"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-10"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-11"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-12"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-13"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-14"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-15"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-16"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-17"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-18"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-19"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-20"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-21"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-22"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-23"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-24"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-25"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-26"></i
+				></span>
+			</div>
+			<div data-show="step:2">
+				<span class="appgpt-result"
+					><svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-drawing" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+						<rect x="0" y="0" width="320" height="320" rx="0" fill="#ff94b4" />
+						<g data-motion="pulse"><circle cx="160" cy="120" r="118" fill="#fff" opacity=".2" /></g>
+						<g data-motion="bob"><rect x="40" y="60" width="9" height="16" rx="3" fill="#2446e0" transform="rotate(20 40 60)" /></g>
+						<g data-motion="bob"><rect x="270" y="50" width="9" height="16" rx="3" fill="#ffb82e" transform="rotate(-30 270 50)" /></g>
+						<g data-motion="bob"><rect x="62" y="150" width="9" height="16" rx="3" fill="#fff" transform="rotate(60 62 150)" /></g>
+						<g data-motion="bob"><rect x="262" y="140" width="9" height="16" rx="3" fill="#0b7d55" transform="rotate(15 262 140)" /></g>
+						<g data-motion="bob"><rect x="96" y="30" width="9" height="16" rx="3" fill="#fff" transform="rotate(-15 96 30)" /></g>
+						<g data-motion="bob"><rect x="222" y="24" width="9" height="16" rx="3" fill="#2446e0" transform="rotate(40 222 24)" /></g>
+						<path d="M28 292h264v28H28z" fill="#14161c" opacity=".12" />
+						<rect x="52" y="204" width="216" height="92" rx="18" fill="#fff6ea" />
+						<path d="M52 224a18 18 0 0 1 18-20h180a18 18 0 0 1 18 20v14q-13 20-27 0-13 20-27 0-13 20-27 0-14 20-27 0-14 20-27 0-13 20-27 0-14 20-27 0-13 20-27 0z" fill="#b3122e" />
+						<rect x="92" y="150" width="136" height="58" rx="14" fill="#ffe3cf" />
+						<path d="M92 166a14 14 0 0 1 14-16h108a14 14 0 0 1 14 16v8q-11 16-23 0-11 16-22 0-12 16-23 0-11 16-23 0-11 16-22 0-12 16-23 0z" fill="#2446e0" />
+						<rect x="115" y="106" width="14" height="46" rx="4" fill="#ff94b4" />
+						<path d="M115 120l14-8M115 136l14-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+						<path d="M122 106v-8" fill="none" stroke="#3b2418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+						<g data-motion="flame">
+							<path d="M122 66q14 18 8 28t-16 0 8-28z" fill="#ffb82e" />
+							<path d="M122 82q6 9 3 14t-6 0 3-14z" fill="#fff6c9" />
+						</g>
+						<rect x="153" y="94" width="14" height="58" rx="4" fill="#ffb82e" />
+						<path d="M153 108l14-8M153 124l14-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+						<path d="M160 94v-8" fill="none" stroke="#3b2418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+						<g data-motion="flame">
+							<path d="M160 54q14 18 8 28t-16 0 8-28z" fill="#ffb82e" />
+							<path d="M160 70q6 9 3 14t-6 0 3-14z" fill="#fff6c9" />
+						</g>
+						<rect x="191" y="106" width="14" height="46" rx="4" fill="#0b7d55" />
+						<path d="M191 120l14-8M191 136l14-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+						<path d="M198 106v-8" fill="none" stroke="#3b2418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+						<g data-motion="flame">
+							<path d="M198 66q14 18 8 28t-16 0 8-28z" fill="#ffb82e" />
+							<path d="M198 82q6 9 3 14t-6 0 3-14z" fill="#fff6c9" />
+						</g></svg></span
+				><span class="appgpt-prompt-actions"
+					><b
+						><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-save" /></svg>دانلود</b
+					><b
+						><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-library" /></svg>ساخته‌های من</b
+					></span
+				>
+			</div>
+			<div data-show="step:3">
+				<span class="appgpt-user-bubble">ریتم تندتر</span><span class="appgpt-user-bubble">کورس کوتاه تر</span
+				><span class="appgpt-equalizer appgpt-main-photo"
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-2"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-3"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-4"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-5"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-6"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-7"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-8"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-9"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-10"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-11"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-12"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-13"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-14"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-15"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-16"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-17"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-18"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-19"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-20"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-21"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-22"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-23"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-24"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-25"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-26"></i
+				></span>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-band appgpt-hero-band">
+	<div class="appgpt-wrap appgpt-two-columns">
+		<div>
+			<h2>ساخت آهنگ با هوش مصنوعی فارسی</h2>
+			<p>
+				بیشتر سایت‌های خارجی برای انگلیسی ساخته شده‌اند و شعر فارسی را شکسته و با تلفظ عجیب می‌خوانند. اینجا هم درخواست فارسی است و هم ترانه. ایمیل خارجی و پرداخت ارزی هم نمی‌خواهد
+				و فیلترشکنتان می‌تواند خاموش باشد.
+			</p>
+			<ul class="appgpt-pills">
+				<li>ترانه‌ی فارسی</li>
+				<li>سبک‌های ایرانی و جهانی</li>
+				<li>بدون فیلترشکن</li>
+				<li>پرداخت ریالی</li>
+			</ul>
+			<ul class="appgpt-stats">
+				<li><strong>۱ جمله</strong>برای شروع کافی است</li>
+				<li><strong>۱۲ سبک</strong>از پاپ تا لالایی</li>
+				<li><strong>۰ فیلترشکن</strong>با اینترنت معمولی</li>
+			</ul>
+		</div>
+		<div class="appgpt-big-visual" aria-hidden="true">
+			<div class="appgpt-square">
+				<svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-mark-lang appgpt-ahang-drawing-11" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+					<rect x="0" y="0" width="320" height="320" rx="0" fill="#dfe5ff" />
+					<g data-motion="bob">
+						<path d="M58 74h132a22 22 0 0 1 22 22v70a22 22 0 0 1-22 22h-78l-34 32v-32H58a22 22 0 0 1-22-22V96a22 22 0 0 1 22-22z" fill="#2446e0" />
+						<text x="124" y="154" text-anchor="middle" font-family="Vazirmatn" font-weight="800" font-size="66" fill="#fff">آ</text>
+					</g>
+					<g data-motion="bob">
+						<path d="M160 150h100a22 22 0 0 1 22 22v52a22 22 0 0 1-22 22v28l-30-28h-70a22 22 0 0 1-22-22v-52a22 22 0 0 1 22-22z" fill="#ffb82e" />
+						<text x="210" y="220" text-anchor="middle" font-family="Vazirmatn" font-weight="800" font-size="54" fill="#14161c">A</text>
+					</g>
+				</svg>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap">
+	<div class="appgpt-lead-block">
+		<h2>هوش مصنوعی ساخت آهنگ چطور کار می‌کند؟</h2>
+		<div class="appgpt-split">
+			<p>
+				هوش مصنوعی ساخت آهنگ با تعداد زیادی قطعه‌ی موسیقی آموزش دیده و از روی آن‌ها یاد گرفته ملودی، ریتم و کلام چطور کنار هم می‌نشینند. موضوع یا شعرتان را که بدهید، اول آهنگ را به
+				مقدمه، بند، کورس و پایان تقسیم می‌کند. بعد ملودی و تنظیم را می‌سازد و ترانه را با صدای خواننده رویش می‌گذارد. لازم نیست چیزی از تئوری موسیقی بدانید.
+			</p>
+			<p>
+				ولی باید بداند چه می‌خواهید. اگر فقط بنویسید «یک آهنگ بساز»، هر چیزی ممکن است بسازد. بنویسید «آهنگ پاپ آرام برای سالگرد، با گیتار، صدای مرد و کورسی که اسم سارا را تکرار
+				کند» تا آهنگ واقعاً برای سارا باشد.
+			</p>
+		</div>
+	</div>
+	<div class="appgpt-ahang-formats">
+		<span class="appgpt-ahang-formats-label"
+			><b>مقدمه</b
+			><span class="appgpt-equalizer"
+				><i data-motion="eq" class="appgpt-ahang-equalizer-mark"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-2"></i
+				><i data-motion="eq" class="appgpt-ahang-equalizer-mark-3"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-4"></i
+				><i data-motion="eq" class="appgpt-ahang-equalizer-mark-5"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-6"></i
+				><i data-motion="eq" class="appgpt-ahang-equalizer-mark-7"></i></span></span
+		><span class="appgpt-ahang-formats-label-2"
+			><b>بند</b
+			><span class="appgpt-equalizer"
+				><i data-motion="eq" class="appgpt-ahang-equalizer-mark"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-2"></i
+				><i data-motion="eq" class="appgpt-ahang-equalizer-mark-3"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-4"></i
+				><i data-motion="eq" class="appgpt-ahang-equalizer-mark-5"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-6"></i
+				><i data-motion="eq" class="appgpt-ahang-equalizer-mark-7"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-8"></i
+				><i data-motion="eq" class="appgpt-ahang-equalizer-mark-9"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-10"></i
+				><i data-motion="eq" class="appgpt-ahang-equalizer-mark-11"></i></span></span
+		><span class="appgpt-ahang-formats-label-3"
+			><b>کورس</b
+			><span class="appgpt-equalizer"
+				><i data-motion="eq" class="appgpt-ahang-equalizer-mark"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-2"></i
+				><i data-motion="eq" class="appgpt-ahang-equalizer-mark-3"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-4"></i
+				><i data-motion="eq" class="appgpt-ahang-equalizer-mark-5"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-6"></i
+				><i data-motion="eq" class="appgpt-ahang-equalizer-mark-7"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-8"></i
+				><i data-motion="eq" class="appgpt-ahang-equalizer-mark-9"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-10"></i
+				><i data-motion="eq" class="appgpt-ahang-equalizer-mark-11"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-12"></i
+				><i data-motion="eq" class="appgpt-ahang-equalizer-mark-13"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-14"></i
+				><i data-motion="eq" class="appgpt-ahang-equalizer-mark-15"></i></span></span
+		><span class="appgpt-ahang-formats-label"
+			><b>پایان</b
+			><span class="appgpt-equalizer"
+				><i data-motion="eq" class="appgpt-ahang-equalizer-mark"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-2"></i
+				><i data-motion="eq" class="appgpt-ahang-equalizer-mark-3"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-4"></i
+				><i data-motion="eq" class="appgpt-ahang-equalizer-mark-5"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-6"></i
+				><i data-motion="eq" class="appgpt-ahang-equalizer-mark-7"></i></span
+		></span>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap appgpt-panels">
+	<div class="appgpt-panel appgpt-reverse appgpt-ahang-panel-center">
+		<div class="appgpt-panel-text">
+			<h2>تبدیل شعر و متن به آهنگ</h2>
+			<p>
+				شعر یا دلنوشته‌تان را همان‌طور که هست بدهید. هوش مصنوعی آهنگ ساز بند و کورس را از دلش درمی‌آورد و روی ملودی می‌نشاند. با غزل حافظ و مولانا یا دوبیتی‌های باباطاهر هم می‌شود
+				آهنگ سنتی یا تلفیقی ساخت.
+			</p>
+			<h3>چند نکته برای شعر بهتر</h3>
+			<ul class="appgpt-checklist">
+				<li>
+					<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-check" /></svg
+					><span>بندها را با یک خط خالی از هم جدا کنید و کورس را مشخص کنید.</span>
+				</li>
+				<li>
+					<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-check" /></svg
+					><span>سطرهای بلند را بشکنید، چون سطر کوتاه راحت‌تر روی ملودی می‌نشیند.</span>
+				</li>
+				<li>
+					<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-check" /></svg
+					><span>کلمه‌ای را که ممکن است اشتباه خوانده شود، با اعراب بنویسید.</span>
+				</li>
+				<li>
+					<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-check" /></svg><span>برای آهنگ کوتاه ریلز، دو بند و یک کورس کافی است.</span>
+				</li>
+			</ul>
+		</div>
+		<div class="appgpt-panel-visual" aria-hidden="true">
+			<div class="appgpt-ahang-poem">
+				<p class="is-on" data-show="lyric:0">الا یا ایها الساقی</p>
+				<p data-show="lyric:1">ادر کاسا و ناولها</p>
+				<p data-show="lyric:2">که عشق آسان نمود اول</p>
+				<p data-show="lyric:3">ولی افتاد مشکل‌ها</p>
+				<span class="appgpt-equalizer"
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-2"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-3"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-4"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-5"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-6"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-7"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-8"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-9"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-10"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-11"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-12"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-13"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-14"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-15"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-16"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-17"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-18"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-19"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-20"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-21"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-22"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-23"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-24"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-25"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-26"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-27"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-28"></i
+					><i data-motion="eq" class="appgpt-ahang-equalizer-mark-29"></i><i data-motion="eq" class="appgpt-ahang-equalizer-mark-30"></i
+				></span>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-band appgpt-muted-band">
+	<div class="appgpt-wrap">
+		<div class="appgpt-section-head"><h2>با هوش مصنوعی آهنگ ساز چه آهنگی بسازید؟</h2></div>
+		<div class="appgpt-use-grid appgpt-ahang-six-cards">
+			<article class="appgpt-use-card">
+				<div class="appgpt-use-visual" aria-hidden="true">
+					<svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-drawing" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+						<rect x="0" y="0" width="320" height="320" rx="0" fill="#ff94b4" />
+						<g data-motion="pulse"><circle cx="160" cy="120" r="118" fill="#fff" opacity=".2" /></g>
+						<g data-motion="bob"><rect x="40" y="60" width="9" height="16" rx="3" fill="#2446e0" transform="rotate(20 40 60)" /></g>
+						<g data-motion="bob"><rect x="270" y="50" width="9" height="16" rx="3" fill="#ffb82e" transform="rotate(-30 270 50)" /></g>
+						<g data-motion="bob"><rect x="62" y="150" width="9" height="16" rx="3" fill="#fff" transform="rotate(60 62 150)" /></g>
+						<g data-motion="bob"><rect x="262" y="140" width="9" height="16" rx="3" fill="#0b7d55" transform="rotate(15 262 140)" /></g>
+						<g data-motion="bob"><rect x="96" y="30" width="9" height="16" rx="3" fill="#fff" transform="rotate(-15 96 30)" /></g>
+						<g data-motion="bob"><rect x="222" y="24" width="9" height="16" rx="3" fill="#2446e0" transform="rotate(40 222 24)" /></g>
+						<path d="M28 292h264v28H28z" fill="#14161c" opacity=".12" />
+						<rect x="52" y="204" width="216" height="92" rx="18" fill="#fff6ea" />
+						<path d="M52 224a18 18 0 0 1 18-20h180a18 18 0 0 1 18 20v14q-13 20-27 0-13 20-27 0-13 20-27 0-14 20-27 0-14 20-27 0-13 20-27 0-14 20-27 0-13 20-27 0z" fill="#b3122e" />
+						<rect x="92" y="150" width="136" height="58" rx="14" fill="#ffe3cf" />
+						<path d="M92 166a14 14 0 0 1 14-16h108a14 14 0 0 1 14 16v8q-11 16-23 0-11 16-22 0-12 16-23 0-11 16-23 0-11 16-22 0-12 16-23 0z" fill="#2446e0" />
+						<rect x="115" y="106" width="14" height="46" rx="4" fill="#ff94b4" />
+						<path d="M115 120l14-8M115 136l14-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+						<path d="M122 106v-8" fill="none" stroke="#3b2418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+						<g data-motion="flame">
+							<path d="M122 66q14 18 8 28t-16 0 8-28z" fill="#ffb82e" />
+							<path d="M122 82q6 9 3 14t-6 0 3-14z" fill="#fff6c9" />
+						</g>
+						<rect x="153" y="94" width="14" height="58" rx="4" fill="#ffb82e" />
+						<path d="M153 108l14-8M153 124l14-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+						<path d="M160 94v-8" fill="none" stroke="#3b2418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+						<g data-motion="flame">
+							<path d="M160 54q14 18 8 28t-16 0 8-28z" fill="#ffb82e" />
+							<path d="M160 70q6 9 3 14t-6 0 3-14z" fill="#fff6c9" />
+						</g>
+						<rect x="191" y="106" width="14" height="46" rx="4" fill="#0b7d55" />
+						<path d="M191 120l14-8M191 136l14-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+						<path d="M198 106v-8" fill="none" stroke="#3b2418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+						<g data-motion="flame">
+							<path d="M198 66q14 18 8 28t-16 0 8-28z" fill="#ffb82e" />
+							<path d="M198 82q6 9 3 14t-6 0 3-14z" fill="#fff6c9" />
+						</g>
+					</svg>
+				</div>
+				<div class="appgpt-rich-text">
+					<h3>آهنگ تولد با اسم</h3>
+					<p>
+						اسم صاحب تولد و یکی دو خاطره از او را بنویسید تا در ترانه بیاید. آهنگ را در پیام بفرستید یا سر کیک پخش کنید. راهنما و نمونه‌ها در
+						<a href="/birthday-song/">ساخت آهنگ تولد با اسم</a> است.
+					</p>
+				</div>
+			</article>
+			<article class="appgpt-use-card">
+				<div class="appgpt-use-visual" aria-hidden="true">
+					<svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-mark-flower appgpt-ahang-drawing-12" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid meet">
+						<rect x="0" y="0" width="320" height="320" rx="0" fill="#fff1f4" />
+						<path
+							d="M160 174v106M160 246q-44 6-52-34 42 0 52 34zM160 262q44 6 52-34-42 0-52 34z"
+							fill="none"
+							stroke="#0b7d55"
+							stroke-width="9"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						/>
+						<g data-motion="spin">
+							<ellipse transform="rotate(0 160 118)" cx="160" cy="76" rx="22" ry="38" fill="#e0416f" />
+							<ellipse transform="rotate(60 160 118)" cx="160" cy="76" rx="22" ry="38" fill="#e0416f" />
+							<ellipse transform="rotate(120 160 118)" cx="160" cy="76" rx="22" ry="38" fill="#e0416f" />
+							<ellipse transform="rotate(180 160 118)" cx="160" cy="76" rx="22" ry="38" fill="#e0416f" />
+							<ellipse transform="rotate(240 160 118)" cx="160" cy="76" rx="22" ry="38" fill="#e0416f" />
+							<ellipse transform="rotate(300 160 118)" cx="160" cy="76" rx="22" ry="38" fill="#e0416f" />
+						</g>
+						<circle cx="160" cy="118" r="20" fill="#ffb82e" />
+					</svg>
+				</div>
+				<div class="appgpt-rich-text">
+					<h3>آهنگ شب یلدا و مناسبت‌ها</h3>
+					<p>
+						بنویسید چه شبی است و چه کسانی دور هم جمع اند، مثلاً «آهنگ شاد یلدایی برای دورهمی خانوادگی با انار و هندوانه». برای نوروز، روز مادر و جشن فارغ‌التحصیلی هم همین کار را
+						بکنید. ایده‌های یلدایی در <a href="/yalda/">عکس شب یلدا با هوش مصنوعی</a> هست.
+					</p>
+				</div>
+			</article>
+			<article class="appgpt-use-card">
+				<div class="appgpt-use-visual" aria-hidden="true">
+					<svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-drawing-2" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+						<rect x="0" y="0" width="320" height="320" rx="0" fill="#4c0519" />
+						<g data-motion="pulse"><circle cx="160" cy="170" r="130" fill="#be185d" /></g>
+						<g data-motion="sway-s">
+							<path d="M128 118a58 58 0 1 0 .1 0" fill="none" stroke="#ffc83d" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+							<path d="M196 118a58 58 0 1 0 .1 0" fill="none" stroke="#ffe08a" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+							<path d="M128 86l-18 18 18 20 18-20z" fill="#d9f3ff" />
+						</g>
+						<g data-motion="bob"><path transform="translate(236 72) scale(2.2)" d="M0 12C-22-4-14-22-3-16 0-14 0-10 0-10s0-4 3-6c11-6 19 12-3 28z" fill="#ff94b4" /></g>
+						<g data-motion="bob"><path transform="translate(70 64) scale(1.4)" d="M0 12C-22-4-14-22-3-16 0-14 0-10 0-10s0-4 3-6c11-6 19 12-3 28z" fill="#ff94b4" /></g>
+					</svg>
+				</div>
+				<div class="appgpt-rich-text">
+					<h3>آهنگ عاشقانه برای سالگرد و خواستگاری</h3>
+					<p>از اولین دیدارتان بگویید یا جمله‌ای که بین شما دو نفر معنا دارد. برای سالگرد پیانو یا گیتار آرام خوب است و برای عقد و عروسی چیزی شادتر.</p>
+				</div>
+			</article>
+			<article class="appgpt-use-card">
+				<div class="appgpt-use-visual" aria-hidden="true">
+					<svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-drawing-6" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+						<rect x="0" y="0" width="320" height="320" rx="0" fill="#0b7d55" />
+						<circle cx="260" cy="60" r="90" fill="#0f9a69" />
+						<g data-motion="sway">
+							<rect x="96" y="34" width="128" height="252" rx="26" fill="#101218" />
+							<rect x="105" y="43" width="110" height="234" rx="18" fill="#ff94b4" />
+							<path d="M105 200q30-40 56-14t54-26v117H105z" fill="#2446e0" />
+							<circle cx="184" cy="84" r="20" fill="#ffb82e" />
+							<path d="M146 132l40 24-40 24z" fill="#fff" />
+						</g>
+						<g data-motion="eq"><rect x="24" y="225.0" width="10" height="50" rx="5" fill="#fff" /></g>
+						<g data-motion="eq"><rect x="42" y="205.0" width="10" height="90" rx="5" fill="#fff" /></g>
+						<g data-motion="eq"><rect x="60" y="218.0" width="10" height="64" rx="5" fill="#fff" /></g>
+						<g data-motion="eq"><rect x="250" y="210.0" width="10" height="80" rx="5" fill="#fff" /></g>
+						<g data-motion="eq"><rect x="268" y="227.0" width="10" height="46" rx="5" fill="#fff" /></g>
+						<g data-motion="eq"><rect x="286" y="200.0" width="10" height="100" rx="5" fill="#fff" /></g>
+					</svg>
+				</div>
+				<div class="appgpt-rich-text">
+					<h3>موسیقی برای ویدیو، ریلز و پادکست</h3>
+					<p>مدت و سرعت موسیقی را بنویسید تا به ویدیو بخورد، مثلاً «موسیقی بی کلام ۳۰ ثانیه‌ای، پرانرژی، مناسب ویدیوی سفر به شمال». برای تیزر محصول و مقدمه‌ی پادکست هم همین طور.</p>
+				</div>
+			</article>
+			<article class="appgpt-use-card">
+				<div class="appgpt-use-visual" aria-hidden="true">
+					<svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-drawing-5" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+						<rect x="0" y="0" width="320" height="320" rx="0" fill="#1e3a8a" />
+						<g data-motion="tw"><circle cx="40" cy="50" r="3" fill="#fff" /></g>
+						<g data-motion="tw"><circle cx="90" cy="96" r="2.4" fill="#fff" /></g>
+						<g data-motion="tw"><circle cx="270" cy="130" r="3" fill="#fff" /></g>
+						<g data-motion="tw"><circle cx="240" cy="40" r="2.4" fill="#fff" /></g>
+						<g data-motion="tw"><circle cx="60" cy="170" r="3" fill="#fff" /></g>
+						<g data-motion="tw"><circle cx="286" cy="210" r="2.4" fill="#fff" /></g>
+						<g data-motion="tw"><circle cx="150" cy="26" r="3" fill="#fff" /></g>
+						<g data-motion="bob">
+							<path d="M206 48a92 92 0 1 0 62 128 74 74 0 1 1-62-128z" fill="#ffe9a8" />
+							<path d="M140 150q8 8 16 0" fill="none" stroke="#b98a2e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+							<path d="M128 176q14 12 28 2" fill="none" stroke="#b98a2e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+						</g>
+						<path d="M0 250q50-30 100 0t110 0 110 0v70H0z" fill="#f4f6ff" />
+						<path d="M0 280q50-24 100 0t110 0 110 0v40H0z" fill="#c8d3ff" />
+						<g data-motion="sway-s">
+							<path d="M96 236h128q-4 46-64 46t-64-46z" fill="#ff94b4" />
+							<path d="M96 236a40 40 0 0 1 40-34v34z" fill="#e76f96" />
+							<circle cx="168" cy="222" r="17" fill="#ffd9bd" />
+							<path d="M150 236h62v8h-62z" fill="#fff" />
+						</g>
+					</svg>
+				</div>
+				<div class="appgpt-rich-text">
+					<h3>لالایی و آهنگ کودک</h3>
+					<p>لالایی با اسم بچه، شعر الفبا یا آهنگ جشن مهدکودک. بنویسید ملودی ساده باشد و صدا نرم.</p>
+				</div>
+			</article>
+			<article class="appgpt-use-card">
+				<div class="appgpt-use-visual" aria-hidden="true">
+					<svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-mark-cafe appgpt-ahang-drawing-9" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid meet">
+						<rect x="0" y="0" width="320" height="320" rx="0" fill="#f2dcc2" />
+						<g data-motion="rise">
+							<path
+								d="M128 104c-14-20 14-30 0-52M160 100c-14-20 14-30 0-52M192 104c-14-20 14-30 0-52"
+								fill="none"
+								stroke="#a8683a"
+								stroke-width="9"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							/>
+						</g>
+						<path d="M88 128h144v42a72 72 0 0 1-144 0z" fill="#7a3e1a" />
+						<path d="M232 140q40-4 36 28t-46 32" fill="none" stroke="#7a3e1a" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" />
+						<rect x="70" y="254" width="180" height="14" rx="7" fill="#7a3e1a" />
+						<g data-motion="sway-s">
+							<g transform="rotate(-24 206 100)">
+								<rect x="196" y="40" width="18" height="120" rx="9" fill="#b8622a" />
+								<rect x="212" y="46" width="14" height="112" rx="7" fill="#d98a4d" />
+							</g>
+						</g>
+					</svg>
+				</div>
+				<div class="appgpt-rich-text">
+					<h3>جینگل و آهنگ تبلیغاتی</h3>
+					<p>اسم کسب‌وکار و جمله‌ای را بدهید که می‌خواهید مشتری یادش بماند. جینگل به درد استوری، تبلیغ شهری و پیام انتظار تلفن می‌خورد.</p>
+				</div>
+			</article>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap">
+	<div class="appgpt-lead-block">
+		<h2>آهنگ هوش مصنوعی ترند اینستاگرام را خودتان بسازید</h2>
+		<div class="appgpt-split">
+			<p>
+				ریمیکس‌های شاد و بازخوانی ترانه‌های قدیمی این روزها در اینستاگرام زیاد دست به دست می‌شوند. با ساخت موزیک با هوش مصنوعی همان حال‌وهوا را با ترانه‌ی خودتان بسازید. فقط صدای
+				خواننده‌های واقعی را تقلید نکنید و ترانه‌ی کسی را بدون اجازه برندارید.
+			</p>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section">
+	<div class="appgpt-band appgpt-dark-band appgpt-section">
+		<div class="appgpt-wrap">
+			<div class="appgpt-lead-block">
+				<h2>نوشتن درخواست برای ساخت موزیک با هوش مصنوعی</h2>
+				<div class="appgpt-split"><p>پنج چیز را بنویسید؛ موضوع، سبک، حال‌وهوا، صدا و سازها. در جدول ببینید همین چند کلمه درخواست را چقدر روشن می‌کند.</p></div>
+			</div>
+			<div class="appgpt-before-after">
+				<div class="appgpt-example-stage" aria-hidden="true">
+					<div class="appgpt-example-slide is-on" data-show="example:0">
+						<svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-drawing" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+							<rect x="0" y="0" width="320" height="320" rx="0" fill="#ff94b4" />
+							<g data-motion="pulse"><circle cx="160" cy="120" r="118" fill="#fff" opacity=".2" /></g>
+							<g data-motion="bob"><rect x="40" y="60" width="9" height="16" rx="3" fill="#2446e0" transform="rotate(20 40 60)" /></g>
+							<g data-motion="bob"><rect x="270" y="50" width="9" height="16" rx="3" fill="#ffb82e" transform="rotate(-30 270 50)" /></g>
+							<g data-motion="bob"><rect x="62" y="150" width="9" height="16" rx="3" fill="#fff" transform="rotate(60 62 150)" /></g>
+							<g data-motion="bob"><rect x="262" y="140" width="9" height="16" rx="3" fill="#0b7d55" transform="rotate(15 262 140)" /></g>
+							<g data-motion="bob"><rect x="96" y="30" width="9" height="16" rx="3" fill="#fff" transform="rotate(-15 96 30)" /></g>
+							<g data-motion="bob"><rect x="222" y="24" width="9" height="16" rx="3" fill="#2446e0" transform="rotate(40 222 24)" /></g>
+							<path d="M28 292h264v28H28z" fill="#14161c" opacity=".12" />
+							<rect x="52" y="204" width="216" height="92" rx="18" fill="#fff6ea" />
+							<path
+								d="M52 224a18 18 0 0 1 18-20h180a18 18 0 0 1 18 20v14q-13 20-27 0-13 20-27 0-13 20-27 0-14 20-27 0-14 20-27 0-13 20-27 0-14 20-27 0-13 20-27 0z"
+								fill="#b3122e"
+							/>
+							<rect x="92" y="150" width="136" height="58" rx="14" fill="#ffe3cf" />
+							<path d="M92 166a14 14 0 0 1 14-16h108a14 14 0 0 1 14 16v8q-11 16-23 0-11 16-22 0-12 16-23 0-11 16-23 0-11 16-22 0-12 16-23 0z" fill="#2446e0" />
+							<rect x="115" y="106" width="14" height="46" rx="4" fill="#ff94b4" />
+							<path d="M115 120l14-8M115 136l14-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+							<path d="M122 106v-8" fill="none" stroke="#3b2418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+							<g data-motion="flame">
+								<path d="M122 66q14 18 8 28t-16 0 8-28z" fill="#ffb82e" />
+								<path d="M122 82q6 9 3 14t-6 0 3-14z" fill="#fff6c9" />
+							</g>
+							<rect x="153" y="94" width="14" height="58" rx="4" fill="#ffb82e" />
+							<path d="M153 108l14-8M153 124l14-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+							<path d="M160 94v-8" fill="none" stroke="#3b2418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+							<g data-motion="flame">
+								<path d="M160 54q14 18 8 28t-16 0 8-28z" fill="#ffb82e" />
+								<path d="M160 70q6 9 3 14t-6 0 3-14z" fill="#fff6c9" />
+							</g>
+							<rect x="191" y="106" width="14" height="46" rx="4" fill="#0b7d55" />
+							<path d="M191 120l14-8M191 136l14-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+							<path d="M198 106v-8" fill="none" stroke="#3b2418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+							<g data-motion="flame">
+								<path d="M198 66q14 18 8 28t-16 0 8-28z" fill="#ffb82e" />
+								<path d="M198 82q6 9 3 14t-6 0 3-14z" fill="#fff6c9" />
+							</g>
+						</svg>
+					</div>
+					<div class="appgpt-example-slide" data-show="example:1">
+						<svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-drawing-2" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+							<rect x="0" y="0" width="320" height="320" rx="0" fill="#4c0519" />
+							<g data-motion="pulse"><circle cx="160" cy="170" r="130" fill="#be185d" /></g>
+							<g data-motion="sway-s">
+								<path d="M128 118a58 58 0 1 0 .1 0" fill="none" stroke="#ffc83d" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+								<path d="M196 118a58 58 0 1 0 .1 0" fill="none" stroke="#ffe08a" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+								<path d="M128 86l-18 18 18 20 18-20z" fill="#d9f3ff" />
+							</g>
+							<g data-motion="bob"><path transform="translate(236 72) scale(2.2)" d="M0 12C-22-4-14-22-3-16 0-14 0-10 0-10s0-4 3-6c11-6 19 12-3 28z" fill="#ff94b4" /></g>
+							<g data-motion="bob"><path transform="translate(70 64) scale(1.4)" d="M0 12C-22-4-14-22-3-16 0-14 0-10 0-10s0-4 3-6c11-6 19 12-3 28z" fill="#ff94b4" /></g>
+						</svg>
+					</div>
+					<div class="appgpt-example-slide" data-show="example:2">
+						<svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-drawing-6" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+							<rect x="0" y="0" width="320" height="320" rx="0" fill="#0b7d55" />
+							<circle cx="260" cy="60" r="90" fill="#0f9a69" />
+							<g data-motion="sway">
+								<rect x="96" y="34" width="128" height="252" rx="26" fill="#101218" />
+								<rect x="105" y="43" width="110" height="234" rx="18" fill="#ff94b4" />
+								<path d="M105 200q30-40 56-14t54-26v117H105z" fill="#2446e0" />
+								<circle cx="184" cy="84" r="20" fill="#ffb82e" />
+								<path d="M146 132l40 24-40 24z" fill="#fff" />
+							</g>
+							<g data-motion="eq"><rect x="24" y="225.0" width="10" height="50" rx="5" fill="#fff" /></g>
+							<g data-motion="eq"><rect x="42" y="205.0" width="10" height="90" rx="5" fill="#fff" /></g>
+							<g data-motion="eq"><rect x="60" y="218.0" width="10" height="64" rx="5" fill="#fff" /></g>
+							<g data-motion="eq"><rect x="250" y="210.0" width="10" height="80" rx="5" fill="#fff" /></g>
+							<g data-motion="eq"><rect x="268" y="227.0" width="10" height="46" rx="5" fill="#fff" /></g>
+							<g data-motion="eq"><rect x="286" y="200.0" width="10" height="100" rx="5" fill="#fff" /></g>
+						</svg>
+					</div>
+					<div class="appgpt-example-slide" data-show="example:3">
+						<svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-drawing-3" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+							<rect x="0" y="0" width="320" height="320" rx="0" fill="#3f2d12" />
+							<g data-motion="spin">
+								<circle cx="160" cy="160" r="148" fill="none" stroke="#e6c27a" stroke-width="2" opacity="0.5" />
+								<circle cx="160" cy="160" r="132" fill="none" stroke="#e6c27a" stroke-width="2" opacity="0.35" />
+								<circle cx="160" cy="160" r="112" fill="none" stroke="#e6c27a" stroke-width="2" opacity="0.5" />
+								<path transform="rotate(0 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+								<path transform="rotate(30 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+								<path transform="rotate(60 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+								<path transform="rotate(90 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+								<path transform="rotate(120 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+								<path transform="rotate(150 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+								<path transform="rotate(180 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+								<path transform="rotate(210 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+								<path transform="rotate(240 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+								<path transform="rotate(270 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+								<path transform="rotate(300 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+								<path transform="rotate(330 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+							</g>
+							<g data-motion="sway-s">
+								<path d="M160 300c-52 0-66-30-58-56 6-18 26-22 26-38s-18-16-18-36c0-22 24-34 50-34s50 12 50 34c0 20-18 20-18 36s20 20 26 38c8 26-6 56-58 56z" fill="#9c4a1c" />
+								<path d="M160 286c-36 0-46-20-40-38 6-16 26-20 40-20s34 4 40 20c6 18-4 38-40 38zM160 200c-20 0-32-12-32-28s14-24 32-24 32 8 32 24-12 28-32 28z" fill="#f6e3bd" />
+								<rect x="152" y="6" width="16" height="142" rx="4" fill="#5b2a0e" />
+								<rect x="142" y="4" width="36" height="20" rx="6" fill="#3b1a08" />
+								<g data-motion="string">
+									<path d="M156 24v254M160 24v254M164 24v254" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+								</g>
+							</g>
+						</svg>
+					</div>
+				</div>
+				<div>
+					<table class="appgpt-compare-table appgpt-example-3">
+						<caption class="appgpt-visually-hidden">
+							درخواست کلی در برابر درخواست دقیق
+						</caption>
+						<thead>
+							<tr>
+								<th scope="col">هدف</th>
+								<th scope="col">درخواست کلی</th>
+								<th scope="col">درخواست دقیق</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr class="is-on" data-show="example:0">
+								<th scope="row"><button type="button" aria-pressed="true" data-set="example:0">تولد</button></th>
+								<td data-l="درخواست کلی">آهنگ تولد بساز</td>
+								<td data-l="درخواست دقیق">آهنگ پاپ شاد برای تولد ۴۰ سالگی بابا، اسم «رضا» در کورس، صدای مرد، ریتم تند</td>
+							</tr>
+							<tr data-show="example:1">
+								<th scope="row"><button type="button" aria-pressed="false" data-set="example:1">عاشقانه</button></th>
+								<td data-l="درخواست کلی">آهنگ عاشقانه</td>
+								<td data-l="درخواست دقیق">آهنگ عاشقانه‌ی آرام با پیانو برای سالگرد پنجم، صدای زن، حس نوستالژی</td>
+							</tr>
+							<tr data-show="example:2">
+								<th scope="row"><button type="button" aria-pressed="false" data-set="example:2">ویدیو</button></th>
+								<td data-l="درخواست کلی">موسیقی برای ویدیو</td>
+								<td data-l="درخواست دقیق">موسیقی بی کلام ۳۰ ثانیه‌ای، الکترونیک ملایم، مناسب تیزر کافه</td>
+							</tr>
+							<tr data-show="example:3">
+								<th scope="row"><button type="button" aria-pressed="false" data-set="example:3">سنتی</button></th>
+								<td data-l="درخواست کلی">آهنگ سنتی</td>
+								<td data-l="درخواست دقیق">آواز سنتی با تار و تنبک روی غزل «دوش دیدم که ملائک در میخانه زدند»</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap">
+	<div class="appgpt-section-head">
+		<h2>سایت ساخت آهنگ با هوش مصنوعی یا اپ خارجی؟</h2>
+		<div class="appgpt-muted"></div>
+	</div>
+	<table class="appgpt-table">
+		<caption class="appgpt-visually-hidden">
+			اپ جی‌پی‌تی در برابر سایت‌های خارجی ساخت آهنگ
+		</caption>
+		<thead>
+			<tr>
+				<th scope="col">معیار</th>
+				<th scope="col" class="appgpt-ours">اپ جی‌پی‌تی</th>
+				<th scope="col">سایت‌های خارجی</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<th scope="row">زبان درخواست و ترانه</th>
+				<td data-l="اپ جی پی تی" class="appgpt-ours">فارسی</td>
+				<td data-l="سایت های خارجی">معمولاً انگلیسی؛ فارسی با تلفظ ضعیف</td>
+			</tr>
+			<tr>
+				<th scope="row">ثبت‌نام</th>
+				<td data-l="اپ جی پی تی" class="appgpt-ours">شماره‌ی موبایل ایرانی</td>
+				<td data-l="سایت های خارجی">ایمیل و گاهی شماره‌ی خارجی</td>
+			</tr>
+			<tr>
+				<th scope="row">پرداخت</th>
+				<td data-l="اپ جی پی تی" class="appgpt-ours">ریالی، به اندازه‌ی نیاز</td>
+				<td data-l="سایت های خارجی">ارزی و معمولاً اشتراک ماهانه</td>
+			</tr>
+			<tr>
+				<th scope="row">فیلترشکن</th>
+				<td data-l="اپ جی پی تی" class="appgpt-ours">لازم نیست</td>
+				<td data-l="سایت های خارجی">معمولاً لازم است</td>
+			</tr>
+			<tr>
+				<th scope="row">ساخت ناموفق</th>
+				<td data-l="اپ جی پی تی" class="appgpt-ours">اعتبار برمی‌گردد</td>
+				<td data-l="سایت های خارجی">وابسته به سرویس</td>
+			</tr>
+			<tr>
+				<th scope="row">کارهای دیگر</th>
+				<td data-l="اپ جی پی تی" class="appgpt-ours">گفتگو، عکس و ویدیو در همان اپ</td>
+				<td data-l="سایت های خارجی">فقط موسیقی</td>
+			</tr>
+		</tbody>
+	</table>
+	<div class="appgpt-story">
+		<p>کاور آهنگ را با <a href="/ai-image/">ساخت عکس با هوش مصنوعی</a> و ویدیویش را با <a href="/ai-video/">ساخت ویدیو با هوش مصنوعی</a> در همان اپ بسازید.</p>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-band appgpt-muted-band">
+	<div class="appgpt-wrap">
+		<div class="appgpt-lead-block">
+			<h2>حق استفاده از آهنگ و صدای خواننده‌ها</h2>
+			<div class="appgpt-split">
+				<p>
+					طبق <a href="/terms/">قوانین و مقررات</a>، آهنگی که می‌سازید مال خودتان است و استفاده‌ی تجاری هم مجاز است. مسئولیت انتشارش با شماست. صدای خواننده‌های معروف یا هر آدم
+					واقعی دیگری را بدون رضایت خودش نسازید و از ترانه‌ی دیگران بدون اجازه استفاده نکنید.
+				</p>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-download-band appgpt-band">
+	<div class="appgpt-wrap">
+		<div class="appgpt-download-text">
+			<h2>برنامه ساخت آهنگ با هوش مصنوعی روی گوشی</h2>
+			<p>
+				اپ جی‌پی‌تی را روی اندروید نصب کنید یا در آیفون به صفحه‌ی اصلی اضافه کنید؛ راهنمای هر دو در <a href="/download/">دانلود هوش مصنوعی فارسی</a> است. هر آهنگی که بسازید در
+				«ساخته‌های من» می‌ماند و با هر گوشی یا کامپیوتری که وارد شوید همان جاست.
+			</p>
+			<div class="appgpt-stores">
+				<a href="https://cafebazaar.ir/app/chat.appgpt"
+					><svg class="appgpt-icon" width="30" height="32" aria-hidden="true"><use href="#appgpt-icon-bazaar" /></svg><span><small>دریافت از</small><b>کافه‌بازار</b></span></a
+				><a href="/download/"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-android" /></svg><span><small>دانلود مستقیم</small><b>اندروید</b></span></a
+				><a href="/download/"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-apple" /></svg><span><small>نسخه‌ی وب‌اپ</small><b>آیفون</b></span></a
+				>
+			</div>
+		</div>
+		<div class="appgpt-phone-pair" aria-hidden="true">
+			<div><img src="%img%/app-templates.webp" alt width="360" height="800" decoding="async" loading="lazy" /></div>
+			<div><img src="%img%/app-home.webp" alt width="360" height="800" decoding="async" loading="lazy" /></div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-wrap">
+	<div class="appgpt-author">
+		<span aria-hidden="true"
+			><svg class="appgpt-icon" width="30" height="30" aria-hidden="true"><use href="#appgpt-icon-logo" /></svg
+		></span>
+		<p><strong>تیم محتوای اپ جی‌پی‌تی · راهنمای ساخت آهنگ</strong>این راهنما را تیم اپ جی‌پی‌تی نوشته است، از روی کاری که هر روز با همین ابزار می‌کند.</p>
+		<p class="appgpt-muted">به‌روزرسانی ۱۷ آذر ۱۴۰۵</p>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-finale appgpt-band">
+	<div class="appgpt-wrap">
+		<h2>اولین آهنگتان را بسازید</h2>
+		<p>بنویسید برای کیست یا شعرتان را بدهید. اگر ساخته نشد، اعتبارش برمی‌گردد.</p>
+		<a class="appgpt-button appgpt-light" href="/chat">شروع ساختن با هوش مصنوعی</a>
+	</div>
+	<div class="appgpt-photo-fan" aria-hidden="true">
+		<span class="appgpt-fan-card appgpt-ahang-fan-card" style="--a: -28"
+			><svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-drawing-2" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+				<rect x="0" y="0" width="320" height="320" rx="0" fill="#4c0519" />
+				<g data-motion="pulse"><circle cx="160" cy="170" r="130" fill="#be185d" /></g>
+				<g data-motion="sway-s">
+					<path d="M128 118a58 58 0 1 0 .1 0" fill="none" stroke="#ffc83d" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+					<path d="M196 118a58 58 0 1 0 .1 0" fill="none" stroke="#ffe08a" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+					<path d="M128 86l-18 18 18 20 18-20z" fill="#d9f3ff" />
+				</g>
+				<g data-motion="bob"><path transform="translate(236 72) scale(2.2)" d="M0 12C-22-4-14-22-3-16 0-14 0-10 0-10s0-4 3-6c11-6 19 12-3 28z" fill="#ff94b4" /></g>
+				<g data-motion="bob"><path transform="translate(70 64) scale(1.4)" d="M0 12C-22-4-14-22-3-16 0-14 0-10 0-10s0-4 3-6c11-6 19 12-3 28z" fill="#ff94b4" /></g></svg></span
+		><span class="appgpt-fan-card appgpt-ahang-fan-card-2" style="--a: 28"
+			><svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-drawing-3" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+				<rect x="0" y="0" width="320" height="320" rx="0" fill="#3f2d12" />
+				<g data-motion="spin">
+					<circle cx="160" cy="160" r="148" fill="none" stroke="#e6c27a" stroke-width="2" opacity="0.5" />
+					<circle cx="160" cy="160" r="132" fill="none" stroke="#e6c27a" stroke-width="2" opacity="0.35" />
+					<circle cx="160" cy="160" r="112" fill="none" stroke="#e6c27a" stroke-width="2" opacity="0.5" />
+					<path transform="rotate(0 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+					<path transform="rotate(30 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+					<path transform="rotate(60 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+					<path transform="rotate(90 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+					<path transform="rotate(120 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+					<path transform="rotate(150 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+					<path transform="rotate(180 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+					<path transform="rotate(210 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+					<path transform="rotate(240 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+					<path transform="rotate(270 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+					<path transform="rotate(300 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+					<path transform="rotate(330 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+				</g>
+				<g data-motion="sway-s">
+					<path d="M160 300c-52 0-66-30-58-56 6-18 26-22 26-38s-18-16-18-36c0-22 24-34 50-34s50 12 50 34c0 20-18 20-18 36s20 20 26 38c8 26-6 56-58 56z" fill="#9c4a1c" />
+					<path d="M160 286c-36 0-46-20-40-38 6-16 26-20 40-20s34 4 40 20c6 18-4 38-40 38zM160 200c-20 0-32-12-32-28s14-24 32-24 32 8 32 24-12 28-32 28z" fill="#f6e3bd" />
+					<rect x="152" y="6" width="16" height="142" rx="4" fill="#5b2a0e" />
+					<rect x="142" y="4" width="36" height="20" rx="6" fill="#3b1a08" />
+					<g data-motion="string"><path d="M156 24v254M160 24v254M164 24v254" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></g>
+				</g></svg></span
+		><span class="appgpt-fan-card appgpt-ahang-fan-card-3" style="--a: -14"
+			><svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-drawing-4" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+				<rect x="0" y="0" width="320" height="320" rx="0" fill="#1c1147" />
+				<path d="M0 320L120 120 320 40V320z" fill="#6d28d9" />
+				<g data-motion="eq"><rect x="18" y="250" width="18" height="70" rx="6" fill="#ff94b4" /></g>
+				<g data-motion="eq"><rect x="48" y="200" width="18" height="120" rx="6" fill="#ffb82e" /></g>
+				<g data-motion="eq"><rect x="78" y="230" width="18" height="90" rx="6" fill="#ffb82e" /></g>
+				<g data-motion="eq"><rect x="108" y="170" width="18" height="150" rx="6" fill="#ff94b4" /></g>
+				<g data-motion="eq"><rect x="138" y="210" width="18" height="110" rx="6" fill="#ffb82e" /></g>
+				<g data-motion="eq"><rect x="168" y="150" width="18" height="170" rx="6" fill="#ffb82e" /></g>
+				<g data-motion="eq"><rect x="198" y="190" width="18" height="130" rx="6" fill="#ff94b4" /></g>
+				<g data-motion="eq"><rect x="228" y="130" width="18" height="190" rx="6" fill="#ffb82e" /></g>
+				<g data-motion="eq"><rect x="258" y="180" width="18" height="140" rx="6" fill="#ffb82e" /></g>
+				<g data-motion="eq"><rect x="288" y="220" width="18" height="100" rx="6" fill="#ff94b4" /></g>
+				<g data-motion="sway">
+					<g transform="rotate(28 160 150)">
+						<rect x="142" y="140" width="36" height="150" rx="14" fill="#0f1118" />
+						<rect x="136" y="128" width="48" height="26" rx="8" fill="#ffb82e" />
+						<circle cx="160" cy="88" r="50" fill="#d9dde8" />
+						<path d="M122 66h76M114 88h92M122 110h76M140 42v92M160 38v100M180 42v92" fill="none" stroke="#8b93a7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+					</g>
+				</g></svg></span
+		><span class="appgpt-fan-card appgpt-ahang-fan-card-4" style="--a: 14"
+			><svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-drawing-5" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+				<rect x="0" y="0" width="320" height="320" rx="0" fill="#1e3a8a" />
+				<g data-motion="tw"><circle cx="40" cy="50" r="3" fill="#fff" /></g>
+				<g data-motion="tw"><circle cx="90" cy="96" r="2.4" fill="#fff" /></g>
+				<g data-motion="tw"><circle cx="270" cy="130" r="3" fill="#fff" /></g>
+				<g data-motion="tw"><circle cx="240" cy="40" r="2.4" fill="#fff" /></g>
+				<g data-motion="tw"><circle cx="60" cy="170" r="3" fill="#fff" /></g>
+				<g data-motion="tw"><circle cx="286" cy="210" r="2.4" fill="#fff" /></g>
+				<g data-motion="tw"><circle cx="150" cy="26" r="3" fill="#fff" /></g>
+				<g data-motion="bob">
+					<path d="M206 48a92 92 0 1 0 62 128 74 74 0 1 1-62-128z" fill="#ffe9a8" />
+					<path d="M140 150q8 8 16 0" fill="none" stroke="#b98a2e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+					<path d="M128 176q14 12 28 2" fill="none" stroke="#b98a2e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+				</g>
+				<path d="M0 250q50-30 100 0t110 0 110 0v70H0z" fill="#f4f6ff" />
+				<path d="M0 280q50-24 100 0t110 0 110 0v40H0z" fill="#c8d3ff" />
+				<g data-motion="sway-s">
+					<path d="M96 236h128q-4 46-64 46t-64-46z" fill="#ff94b4" />
+					<path d="M96 236a40 40 0 0 1 40-34v34z" fill="#e76f96" />
+					<circle cx="168" cy="222" r="17" fill="#ffd9bd" />
+					<path d="M150 236h62v8h-62z" fill="#fff" />
+				</g></svg></span
+		><span class="appgpt-fan-card appgpt-ahang-fan-card-5" style="--a: 0"
+			><svg aria-hidden="true" class="appgpt-drawing appgpt-ahang-drawing-6" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+				<rect x="0" y="0" width="320" height="320" rx="0" fill="#0b7d55" />
+				<circle cx="260" cy="60" r="90" fill="#0f9a69" />
+				<g data-motion="sway">
+					<rect x="96" y="34" width="128" height="252" rx="26" fill="#101218" />
+					<rect x="105" y="43" width="110" height="234" rx="18" fill="#ff94b4" />
+					<path d="M105 200q30-40 56-14t54-26v117H105z" fill="#2446e0" />
+					<circle cx="184" cy="84" r="20" fill="#ffb82e" />
+					<path d="M146 132l40 24-40 24z" fill="#fff" />
+				</g>
+				<g data-motion="eq"><rect x="24" y="225.0" width="10" height="50" rx="5" fill="#fff" /></g>
+				<g data-motion="eq"><rect x="42" y="205.0" width="10" height="90" rx="5" fill="#fff" /></g>
+				<g data-motion="eq"><rect x="60" y="218.0" width="10" height="64" rx="5" fill="#fff" /></g>
+				<g data-motion="eq"><rect x="250" y="210.0" width="10" height="80" rx="5" fill="#fff" /></g>
+				<g data-motion="eq"><rect x="268" y="227.0" width="10" height="46" rx="5" fill="#fff" /></g>
+				<g data-motion="eq"><rect x="286" y="200.0" width="10" height="100" rx="5" fill="#fff" /></g></svg
+		></span>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap appgpt-faq">
+	<h2>سؤال‌های رایج درباره‌ی ساخت آهنگ با هوش مصنوعی</h2>
+	<div>
+		<details open>
+			<summary>
+				<span>ساخت آهنگ با هوش مصنوعی رایگان است؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>
+				گفتگو رایگان است و ترانه را بدون هزینه می‌نویسید، ولی خود آهنگ با اعتبار ساخته می‌شود. قیمت هر آهنگ را پیش از ساخت زیر کادر درخواست می‌بینید. اشتراک ماهانه‌ی اجباری هم
+				ندارد و بسته را به اندازه‌ی تعداد آهنگ‌هایتان می‌خرید.
+			</p>
+		</details>
+		<details>
+			<summary>
+				<span>آیا هوش مصنوعی آهنگ فارسی با خواننده می‌سازد؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>بله. فارسی می‌نویسید و آهنگ فارسی با ملودی، تنظیم و خواننده می‌گیرید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>می‌توانم شعر خودم را به آهنگ تبدیل کنم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>بله. شعر را در درخواست بگذارید و سبکش را بگویید. اگر بندها را با خط خالی جدا کنید و کورس را مشخص کنید، نتیجه بهتر می‌شود.</p>
+		</details>
+		<details>
+			<summary>
+				<span>آهنگ با شعر حافظ یا مولانا هم ساخته می‌شود؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>بله. بیت‌ها را بدهید و بگویید سنتی می‌خواهید، تلفیقی یا پاپ.</p>
+		</details>
+		<details>
+			<summary>
+				<span>چه سبک‌هایی را می‌توانم بسازم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>پاپ، سنتی، رپ، راک، الکترونیک، محلی، لالایی و بی کلام. اسم سبک را در درخواست بنویسید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>می‌توانم صدای خواننده‌ی زن یا مرد را انتخاب کنم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>بله. در درخواست بنویسید صدای زن می‌خواهید یا مرد، و آرام باشد یا پرانرژی.</p>
+		</details>
+		<details>
+			<summary>
+				<span>آهنگ را با صدای یک خواننده‌ی معروف می‌سازد؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>نه. آهنگ با صدای تازه ساخته می‌شود، چون ساخت صدای جعلی از آدم‌های واقعی بدون رضایت خودشان مجاز نیست.</p>
+		</details>
+		<details>
+			<summary>
+				<span>اگر آهنگ خوب نشد چه کنم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>
+				در همان گفتگو بگویید چه چیزی عوض شود؛ ریتم، سبک، صدا یا یک بند از ترانه. یادتان باشد هر نسخه‌ی تازه اعتبار جدا می‌خواهد و اعتبار فقط وقتی برمی‌گردد که ساخت به‌خاطر خطای
+				سیستم ناموفق باشد.
+			</p>
+		</details>
+		<details>
+			<summary>
+				<span>آهنگ ساخته‌شده مال من است؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>بله، استفاده‌ی تجاری هم مجاز است. مسئولیت انتشارش با شماست و نباید آهنگ را به آدم واقعی نسبت دهید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>برای ساخت آهنگ باید موسیقی بلد باشم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>نه. به زبان ساده بگویید چه آهنگی می‌خواهید؛ ملودی و تنظیم کار هوش مصنوعی است.</p>
+		</details>
+		<details>
+			<summary>
+				<span>روی گوشی هم می‌شود آهنگ ساخت؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>بله. در اندروید اپ را نصب کنید و در آیفون وب‌اپ را به صفحه‌ی اصلی اضافه کنید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>برای ساخت آهنگ فیلترشکن لازم است؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>نه. با اینترنت معمولی باز می‌شود و پرداختش ریالی است.</p>
+		</details>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="appgpt-sticky" data-sticky>
+	<div class="appgpt-sticky-row">
+		<a class="appgpt-button appgpt-make-button" href="/chat?mode=music">آهنگ بساز</a>
+		<div class="appgpt-download appgpt-download-small" role="group" aria-label="دانلود اپ" data-download>
+			<button type="button" class="appgpt-download-toggle" aria-expanded="false" aria-label="دانلود اپ از بازار، مایکت یا مستقیم" data-toggle="download">
+				<span class="appgpt-download-icon"
+					><i class="appgpt-arrow-icon" data-motion="nudge"
+						><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-download" /></svg></i
+					><i class="appgpt-close-icon"
+						><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-close" /></svg></i></span
+				><span class="appgpt-download-label"><b>دانلود اپ</b><small>از بازار، مایکت یا مستقیم</small></span>
+			</button>
+			<div class="appgpt-download-stores">
+				<a href="https://cafebazaar.ir/app/chat.appgpt"
+					><svg class="appgpt-icon" width="30" height="32" aria-hidden="true"><use href="#appgpt-icon-bazaar" /></svg><b>بازار</b></a
+				><a href="https://myket.ir/app/chat.appgpt"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-myket" /></svg><b>مایکت</b></a
+				><a href="/download/"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-android" /></svg><b>مستقیم</b></a
+				>
+			</div>
+		</div>
+	</div>
 </div>
-<!-- /wp:group -->
-<!-- wp:list {"className":"agi-checks"} -->
-<ul class="wp-block-list agi-checks">
-<!-- wp:list-item -->
-<li>گفتگو رایگان</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>ضمانت بازگشت وجه</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>بسته‌ی دلخواه</li>
-<!-- /wp:list-item -->
-</ul>
-<!-- /wp:list -->
-<!-- /wp:appgpt/page-hero -->
-<!-- wp:appgpt/music-demo {"title":"تولدت مبارک مامان","meta":"پاپ شاد · صدای زن","lines":["امشب همه جمعیم کنار تو","شمع‌ها روشن، خنده‌ها با تو","تولدت مبارک، ماه خونه","دنیا بی تو یه شب بی‌ستاره‌ست"],"chips":["شعر فارسی","سبک دلخواه","بدون فیلترشکن"]} /-->
-</div>
-<!-- /wp:group -->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section {"width":"full"} -->
-<!-- wp:appgpt/category-strip {"items":[{"label":"پاپ","href":"/chat?mode=music&q=%DB%8C%DA%A9%20%D8%A2%D9%87%D9%86%DA%AF%20%D9%BE%D8%A7%D9%BE%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C"},{"label":"سنتی","href":"/chat?mode=music&q=%DB%8C%DA%A9%20%D8%A2%D9%87%D9%86%DA%AF%20%D8%B3%D9%86%D8%AA%DB%8C%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C"},{"label":"رپ","href":"/chat?mode=music&q=%DB%8C%DA%A9%20%D8%A2%D9%87%D9%86%DA%AF%20%D8%B1%D9%BE%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C"},{"label":"راک","href":"/chat?mode=music&q=%DB%8C%DA%A9%20%D8%A2%D9%87%D9%86%DA%AF%20%D8%B1%D8%A7%DA%A9%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C"},{"label":"لالایی","href":"/chat?mode=music&q=%DB%8C%DA%A9%20%D8%A2%D9%87%D9%86%DA%AF%20%D9%84%D8%A7%D9%84%D8%A7%DB%8C%DB%8C%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C"},{"label":"تولد","href":"/chat?mode=music&q=%DB%8C%DA%A9%20%D8%A2%D9%87%D9%86%DA%AF%20%D8%AA%D9%88%D9%84%D8%AF%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C"},{"label":"عاشقانه","href":"/chat?mode=music&q=%DB%8C%DA%A9%20%D8%A2%D9%87%D9%86%DA%AF%20%D8%B9%D8%A7%D8%B4%D9%82%D8%A7%D9%86%D9%87%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C"},{"label":"شاد","href":"/chat?mode=music&q=%DB%8C%DA%A9%20%D8%A2%D9%87%D9%86%DA%AF%20%D8%B4%D8%A7%D8%AF%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C"},{"label":"غمگین","href":"/chat?mode=music&q=%DB%8C%DA%A9%20%D8%A2%D9%87%D9%86%DA%AF%20%D8%BA%D9%85%DA%AF%DB%8C%D9%86%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C"},{"label":"محلی","href":"/chat?mode=music&q=%DB%8C%DA%A9%20%D8%A2%D9%87%D9%86%DA%AF%20%D9%85%D8%AD%D9%84%DB%8C%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C"},{"label":"بی‌کلام","href":"/chat?mode=music&q=%DB%8C%DA%A9%20%D8%A2%D9%87%D9%86%DA%AF%20%D8%A8%DB%8C%E2%80%8C%DA%A9%D9%84%D8%A7%D9%85%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C"},{"label":"تیتراژ","href":"/chat?mode=music&q=%DB%8C%DA%A9%20%D8%A2%D9%87%D9%86%DA%AF%20%D8%AA%DB%8C%D8%AA%D8%B1%D8%A7%DA%98%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C"}]} /-->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section -->
-<!-- wp:group {"className":"agi-trio","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-trio">
-<!-- wp:appgpt/tool-card {"title":"گفتگو رایگان","description":"چت با هوش مصنوعی رایگان است؛ فقط برای ساخت آهنگ اعتبار می‌خرید.","icon":"message-square","href":"/chat"} /-->
-<!-- wp:appgpt/tool-card {"title":"ضمانت بازگشت وجه","description":"اگر ساخت آهنگ ناموفق باشد، اعتبارش برمی‌گردد.","icon":"check","href":"/money-back"} /-->
-<!-- wp:appgpt/tool-card {"title":"بسته‌ی دلخواه","description":"به اندازه‌ی نیازتان آهنگ بخرید، نه بیشتر.","icon":"plus","href":"/chat/pricing"} /-->
-</div>
-<!-- /wp:group -->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section {"anchor":"examples"} -->
-<!-- wp:group {"className":"agi-head","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-head">
-<!-- wp:heading -->
-<h2 class="wp-block-heading">نمونه آهنگ‌هایی که می‌توانید بسازید</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>روی هر کارت بزنید تا همان درخواست در اپ باز شود.</p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-<!-- wp:appgpt/music-demo {"variant":"styles","items":[{"label":"آهنگ تولد","prompt":"یک آهنگ پاپ شاد فارسی برای تولد مامان، با اسم «مریم» در ترانه و ریتم گرم","icon":"gift","from":"#f59e0b","to":"#b3122e"},{"label":"عاشقانه برای سالگرد","prompt":"آهنگ عاشقانه‌ی آرام با گیتار و پیانو برای سالگرد ازدواج، صدای مرد گرم","icon":"heart","from":"#be185d","to":"#4c0519"},{"label":"سنتی با شعر حافظ","prompt":"آهنگ سنتی ایرانی با تار و تنبک روی غزل «الا یا ایها الساقی» حافظ، آواز گرم","icon":"music","from":"#9a7b45","to":"#3f2d12"},{"label":"رپ فارسی","prompt":"رپ فارسی با بیت تند درباره‌ی تلاش و موفقیت، قافیه‌های محکم و کورس به‌یادماندنی","icon":"mic","from":"#0f172a","to":"#6d28d9"},{"label":"لالایی کودک","prompt":"لالایی آرام فارسی برای خواب کودک با صدای زن نرم و ملودی ساده","icon":"moon","from":"#1e3a8a","to":"#0f766e"},{"label":"موسیقی شاد برای ریلز","prompt":"آهنگ شاد و پرانرژی ۳۰ ثانیه‌ای برای ریلز اینستاگرام، مناسب ویدیوی سفر","icon":"video","from":"#c2410c","to":"#be185d"}]} /-->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section {"anchor":"music-tools"} -->
-<!-- wp:group {"className":"agi-head","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-head">
-<!-- wp:heading -->
-<h2 class="wp-block-heading">ابزارهای ساخت آهنگ با هوش مصنوعی</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>هر کاری که با موسیقی دارید، از آهنگ تولد با اسم تا جینگل تبلیغاتی و ترانه‌سرایی، یک‌جا. روی هر کارت بزنید تا همان درخواست آماده در اپ باز شود یا راهنمای کاملش را بخوانید.</p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-<!-- wp:shortcode -->
-[appgpt_catalog set="music"]
-<!-- /wp:shortcode -->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">چطور با هوش مصنوعی آهنگ بسازیم؟</h2>
-<!-- /wp:heading -->
-<!-- wp:appgpt/step-list {"steps":[{"title":"موضوع یا شعر را بنویسید","text":"بگویید آهنگ برای چه کسی و چه موقعیتی است، یا متن ترانه‌ی خودتان را بدهید؛ مثلاً «آهنگ تولد برای مامان با اسم مریم»."},{"title":"سبک و حال‌وهوا را بگویید","text":"پاپ، سنتی، رپ یا لالایی؛ شاد، آرام یا غمگین. اگر مهم است بگویید صدای زن یا مرد و چه سازهایی می‌خواهید."},{"title":"آهنگ را بسازید و گوش دهید","text":"چند لحظه صبر کنید تا آهنگ کامل ساخته شود. نتیجه در «ساخته‌های من» می‌ماند."},{"title":"دقیق‌ترش کنید","text":"اگر چیزی باب میلتان نبود، در همان گفتگو بگویید چه چیزی عوض شود؛ ریتم تندتر، کورس کوتاه‌تر یا سبک دیگر."}]} /-->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section -->
-<!-- wp:group {"className":"agi-dark","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-dark">
-<!-- wp:group {"className":"agi-dark-copy","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-dark-copy">
-<!-- wp:heading -->
-<h2 class="wp-block-heading">ساخت آهنگ با هوش مصنوعی فارسی</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>بیشتر سایت‌های خارجی ساخت آهنگ برای انگلیسی ساخته شده‌اند و شعر فارسی را شکسته و با تلفظ عجیب می‌خوانند. در اپ جی‌پی‌تی درخواست و ترانه را به فارسی می‌نویسید و آهنگ فارسی تحویل می‌گیرید؛ بدون ثبت‌نام با ایمیل خارجی، بدون پرداخت ارزی و بدون فیلترشکن.</p>
-<!-- /wp:paragraph -->
-<!-- wp:list {"className":"agi-pills"} -->
-<ul class="wp-block-list agi-pills">
-<!-- wp:list-item -->
-<li>ترانه‌ی فارسی</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>سبک‌های ایرانی و جهانی</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>بدون فیلترشکن</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>پرداخت ریالی</li>
-<!-- /wp:list-item -->
-</ul>
-<!-- /wp:list -->
-</div>
-<!-- /wp:group -->
-<!-- wp:list {"className":"agd-stats"} -->
-<ul class="wp-block-list agd-stats">
-<!-- wp:list-item -->
-<li><strong>۱ جمله</strong>برای شروع کافی است</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li><strong>۱۲ سبک</strong>از پاپ تا لالایی</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li><strong>۰ فیلترشکن</strong>با اینترنت معمولی</li>
-<!-- /wp:list-item -->
-</ul>
-<!-- /wp:list -->
-</div>
-<!-- /wp:group -->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section {"width":"prose"} -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">هوش مصنوعی ساخت آهنگ چطور کار می‌کند؟</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>هوش مصنوعی ساخت آهنگ با میلیون‌ها قطعه‌ی موسیقی آموزش دیده و رابطه‌ی ملودی، ریتم، هارمونی و کلام را یاد گرفته است. وقتی موضوع یا شعرتان را می‌نویسید، اول ساختار آهنگ را می‌چیند (مقدمه، بند، کورس و پایان)، بعد ملودی و تنظیم را می‌سازد و در آخر ترانه را با صدای خواننده روی آن اجرا می‌کند. همه‌ی این مراحل در چند لحظه انجام می‌شود و لازم نیست چیزی از تئوری موسیقی بدانید.</p>
-<!-- /wp:paragraph -->
-<!-- wp:paragraph -->
-<p>برای همین است که هرچه درخواست روشن‌تر باشد، نتیجه به ذهن شما نزدیک‌تر است. «یک آهنگ بساز» جواب کلی می‌گیرد؛ «آهنگ پاپ آرام برای سالگرد، با گیتار، صدای مرد و کورسی که اسم سارا را تکرار کند» آهنگی می‌سازد که مال خودتان است.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">تبدیل شعر و متن به آهنگ</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>اگر شعر یا دلنوشته‌ای دارید، همان را بدهید. هوش مصنوعی آهنگ ساز متن را روی ملودی می‌نشاند و بندها و کورس را از دل آن درمی‌آورد. شعر کلاسیک فارسی، مثل غزل حافظ و مولانا یا دوبیتی‌های باباطاهر، هم به آهنگ سنتی یا تلفیقی تبدیل می‌شود.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">چند نکته برای شعر بهتر</h3>
-<!-- /wp:heading -->
-<!-- wp:list {"className":"agr-checklist"} -->
-<ul class="wp-block-list agr-checklist">
-<!-- wp:list-item -->
-<li>بندها را با یک خط خالی از هم جدا کنید و کورس را مشخص کنید.</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>سطرهای خیلی بلند را کوتاه کنید؛ سطر کوتاه راحت‌تر روی ملودی می‌نشیند.</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>اگر کلمه‌ای تلفظ خاصی دارد، آن را با اعراب یا املای ساده بنویسید.</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>برای آهنگ کوتاه ریلز، دو بند و یک کورس کافی است.</li>
-<!-- /wp:list-item -->
-</ul>
-<!-- /wp:list -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">با هوش مصنوعی آهنگ ساز چه آهنگی بسازید؟</h2>
-<!-- /wp:heading -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">آهنگ تولد با اسم</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>اسم صاحب تولد، چند خاطره یا ویژگی او و حال‌وهوای جشن را بنویسید تا آهنگ تولدی ساخته شود که هیچ‌جای دیگر نیست؛ هدیه‌ای که در پیام یا استوری هم می‌شود فرستاد. راهنمای کامل و نمونه‌ها در [appgpt_anchor path="/birthday-song" text="ساخت آهنگ تولد با اسم"] است.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">آهنگ شب یلدا و مناسبت‌ها</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>برای یلدا، نوروز، روز مادر یا جشن فارغ‌التحصیلی، حال‌وهوای همان شب را بنویسید؛ مثلاً «آهنگ شاد یلدایی برای دورهمی خانوادگی با انار و هندوانه». ایده‌های یلدایی بیشتر را در [appgpt_anchor path="/yalda" text="عکس شب یلدا با هوش مصنوعی"] ببینید.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">آهنگ عاشقانه برای سالگرد و خواستگاری</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>از اولین دیدار، جمله‌ای که بینتان معنا دارد یا اسم همسرتان بگویید. آهنگ آرام با پیانو یا گیتار برای سالگرد و آهنگ شادتر برای جشن عقد و عروسی بسازید.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">موسیقی برای ویدیو، ریلز و پادکست</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>برای ویدیوی سفر، تیزر محصول یا مقدمه‌ی پادکست، موسیقی هم‌اندازه‌ی ویدیو بسازید. مدت، حس و سرعت را بگویید؛ مثلاً «موسیقی بی‌کلام ۳۰ ثانیه‌ای، پرانرژی، مناسب ویدیوی سفر به شمال».</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">لالایی و آهنگ کودک</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>لالایی با اسم کودک، شعر الفبا یا آهنگ شاد برای جشن مهدکودک؛ ملودی ساده و صدای نرم را در درخواست بخواهید.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">جینگل و آهنگ تبلیغاتی</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>اسم کسب‌وکار و یک جمله‌ی کلیدی را بدهید تا جینگل کوتاه و به‌یادماندنی ساخته شود؛ برای استوری، تبلیغ شهری یا پیام انتظار تلفن.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">آهنگ هوش مصنوعی ترند اینستاگرام را خودتان بسازید</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>آهنگ‌های هوش مصنوعی این روزها در اینستاگرام و تیک‌تاک ترند می‌شوند؛ از ریمیکس شاد تا بازخوانی ترانه‌های قدیمی. با ساخت موزیک با هوش مصنوعی می‌توانید همان حال‌وهوا را با ترانه و ملودی خودتان بسازید. فقط صدای خواننده‌های واقعی را تقلید نکنید و از ترانه‌ی دیگران بدون اجازه استفاده نکنید؛ آهنگ تازه با کلام خودتان، هم امن‌تر است و هم بیشتر دیده می‌شود.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">نوشتن درخواست برای ساخت موزیک با هوش مصنوعی</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>درخواست خوب پنج چیز را می‌گوید: موضوع، سبک، حال‌وهوا، صدا و سازها. جدول زیر فرق درخواست کلی و دقیق را نشان می‌دهد.</p>
-<!-- /wp:paragraph -->
-<!-- wp:appgpt/comparison-table {"caption":"درخواست کلی در برابر درخواست دقیق","corner":"هدف","columns":["درخواست کلی","درخواست دقیق"],"rows":[{"label":"تولد","values":["آهنگ تولد بساز","آهنگ پاپ شاد برای تولد ۴۰ سالگی بابا، اسم «رضا» در کورس، صدای مرد، ریتم تند"]},{"label":"عاشقانه","values":["آهنگ عاشقانه","آهنگ عاشقانه‌ی آرام با پیانو برای سالگرد پنجم، صدای زن، حس نوستالژی"]},{"label":"ویدیو","values":["موسیقی برای ویدیو","موسیقی بی‌کلام ۳۰ ثانیه‌ای، الکترونیک ملایم، مناسب تیزر کافه"]},{"label":"سنتی","values":["آهنگ سنتی","آواز سنتی با تار و تنبک روی غزل «دوش دیدم که ملائک در میخانه زدند»"]}]} /-->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">سایت ساخت آهنگ با هوش مصنوعی یا اپ خارجی؟</h2>
-<!-- /wp:heading -->
-<!-- wp:appgpt/comparison-table {"caption":"اپ جی‌پی‌تی در برابر سایت‌های خارجی ساخت آهنگ","corner":"معیار","columns":["اپ جی‌پی‌تی","سایت‌های خارجی"],"rows":[{"label":"زبان درخواست و ترانه","values":["فارسی","معمولاً انگلیسی؛ فارسی با تلفظ ضعیف"]},{"label":"ثبت‌نام","values":["شماره‌ی موبایل ایرانی","ایمیل و گاهی شماره‌ی خارجی"]},{"label":"پرداخت","values":["ریالی، به اندازه‌ی نیاز","ارزی و معمولاً اشتراک ماهانه"]},{"label":"فیلترشکن","values":["لازم نیست","معمولاً لازم است"]},{"label":"ساخت ناموفق","values":["اعتبار برمی‌گردد","وابسته به سرویس"]},{"label":"کارهای دیگر","values":["گفتگو، عکس و ویدیو در همان اپ","فقط موسیقی"]}]} /-->
-<!-- wp:paragraph -->
-<p>اگر برای آهنگتان کاور یا ویدیو هم می‌خواهید، در همان اپ با [appgpt_anchor path="/ai-image" text="ساخت عکس با هوش مصنوعی"] تصویر بسازید و برای ویدیو از [appgpt_anchor path="/ai-video" text="ساخت ویدیو با هوش مصنوعی"] کمک بگیرید.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">حق استفاده از آهنگ و صدای خواننده‌ها</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>طبق [appgpt_anchor path="/terms" text="قوانین و مقررات"]، آهنگی که می‌سازید مال خودتان است و می‌توانید از آن استفاده‌ی تجاری هم بکنید؛ برای هدیه، استوری، ویدیو یا تبلیغ. مسئولیت انتشار با خودتان است. ساخت صدای جعلی از آدم‌های واقعی بدون رضایت خودشان، از جمله تقلید صدای خواننده‌های معروف، مجاز نیست و از ترانه‌ی دیگران هم بدون اجازه استفاده نکنید.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">برنامه ساخت آهنگ با هوش مصنوعی روی گوشی</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>برای ساخت آهنگ روی موبایل برنامه‌ی جدا لازم نیست. اپ جی‌پی‌تی روی اندروید نصب می‌شود و در آیفون به صفحه‌ی اصلی اضافه می‌شود؛ راه‌ها را در صفحه‌ی [appgpt_anchor path="/download" text="دانلود هوش مصنوعی فارسی"] ببینید. آهنگ‌هایی که می‌سازید روی همه‌ی دستگاه‌ها در «ساخته‌های من» هست.</p>
-<!-- /wp:paragraph -->
-<!-- wp:appgpt/author-box {"name":"تیم محتوای اپ جی‌پی‌تی","role":"راهنمای ساخت آهنگ","bio":"این راهنما را تیم اپ جی‌پی‌تی بر اساس کار روزانه با همین ابزار نوشته است.","updated":"2026-12-08"} /-->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/cta-banner {"title":"اولین آهنگتان را بسازید","text":"موضوع یا شعرتان را بنویسید؛ آهنگ فارسی چند لحظه بعد آماده است.","href":"/chat?mode=music"} /-->
-<!-- wp:appgpt/section {"width":"prose","anchor":"faq"} -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">سؤال‌های رایج درباره‌ی ساخت آهنگ با هوش مصنوعی</h2>
-<!-- /wp:heading -->
-<!-- wp:appgpt/faq {"items":[{"q":"ساخت آهنگ با هوش مصنوعی رایگان است؟","a":"گفتگو با هوش مصنوعی در اپ جی‌پی‌تی رایگان است، اما ساخت آهنگ با اعتبار انجام می‌شود. لازم نیست اشتراک ماهانه بخرید؛ بسته را به اندازه‌ی تعداد آهنگی که می‌خواهید می‌سازید."},{"q":"آیا هوش مصنوعی آهنگ فارسی با خواننده می‌سازد؟","a":"بله. درخواست و ترانه را به فارسی می‌نویسید و آهنگ فارسی با ملودی، تنظیم و خواننده تحویل می‌گیرید."},{"q":"می‌توانم شعر خودم را به آهنگ تبدیل کنم؟","a":"بله. متن شعر را در درخواست بنویسید و سبک و حال‌وهوا را بگویید. بندها را با خط خالی جدا کنید و کورس را مشخص کنید تا نتیجه بهتر شود."},{"q":"آهنگ با شعر حافظ یا مولانا هم ساخته می‌شود؟","a":"بله. غزل یا بیت‌ها را بدهید و بگویید آهنگ سنتی، تلفیقی یا پاپ می‌خواهید."},{"q":"چه سبک‌هایی را می‌توانم بسازم؟","a":"پاپ، سنتی، رپ، راک، الکترونیک، محلی، لالایی و موسیقی بی‌کلام؛ کافی است سبک را در درخواست بنویسید."},{"q":"می‌توانم صدای خواننده‌ی زن یا مرد را انتخاب کنم؟","a":"در درخواست بنویسید صدای زن یا مرد، آرام یا پرانرژی می‌خواهید تا آهنگ با همان صدا ساخته شود."},{"q":"آهنگ را با صدای یک خواننده‌ی معروف می‌سازد؟","a":"نه. ساخت صدای جعلی از آدم‌های واقعی بدون رضایت خودشان مجاز نیست؛ آهنگ با صدای تازه ساخته می‌شود."},{"q":"اگر آهنگ خوب نشد چه کنم؟","a":"در همان گفتگو بگویید چه چیزی عوض شود؛ ریتم، سبک، صدا یا یک بند از ترانه. اگر ساخت به‌خاطر خطای سیستم ناموفق باشد، اعتبارش برمی‌گردد."},{"q":"آهنگ ساخته‌شده مال من است؟","a":"بله. خروجی‌ها، از جمله موسیقی، مال شماست و استفاده‌ی تجاری هم مجاز است. مسئولیت انتشار با خودتان است و نباید آهنگ را به آدم واقعی نسبت دهید."},{"q":"برای ساخت آهنگ باید موسیقی بلد باشم؟","a":"نه. کافی است به زبان ساده بگویید چه آهنگی می‌خواهید؛ ساختار، ملودی و تنظیم را هوش مصنوعی انجام می‌دهد."},{"q":"روی گوشی هم می‌شود آهنگ ساخت؟","a":"بله. اپ اندروید را نصب کنید یا در آیفون وب‌اپ را به صفحه‌ی اصلی اضافه کنید؛ همه‌ی امکانات ساخت آهنگ روی موبایل هست."},{"q":"برای ساخت آهنگ فیلترشکن لازم است؟","a":"نه. اپ جی‌پی‌تی با اینترنت معمولی کار می‌کند و پرداخت آن ریالی است."}]} /-->
-<!-- /wp:appgpt/section -->
+<!-- /wp:html -->

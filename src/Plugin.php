@@ -13,6 +13,7 @@ use AppGPT\Core\Blocks\View;
 use AppGPT\Core\Blog\Summary;
 use AppGPT\Core\Pages\Announcement;
 use AppGPT\Core\Pages\Manager;
+use AppGPT\Core\Pages\Landing;
 use AppGPT\Core\Pages\Layout;
 use AppGPT\Core\Pages\Catalog;
 use AppGPT\Core\Pages\Archive;
@@ -42,7 +43,9 @@ final class Plugin {
 		( new Mcp\Module( $pages, $seo, $settings, plugin_dir_path( $this->file ) ) )->register();
 		$view = new View( $this->file, $settings, $seo );
 		( new Library( $this->file, $pages, $view, $templates ) )->register();
-		( new Layout( $pages, $view ) )->register();
+		$landing = new Landing( $this->file, $pages, $view );
+		$landing->register();
+		( new Layout( $pages, $view, $landing ) )->register();
 		( new Announcement( $pages, $view ) )->register();
 		( new Catalog( $view, $pages ) )->register();
 		( new Archive( $pages, $view ) )->register();

@@ -13,7 +13,7 @@ use AppGPT\Core\Plugin;
 use WP_Post;
 
 final class Layout {
-	public function __construct( private Manager $pages, private View $view ) {}
+	public function __construct( private Manager $pages, private View $view, private Landing $landing ) {}
 
 	public function register(): void {
 		add_filter( 'template_include', array( $this, 'template' ), 99 );
@@ -90,8 +90,8 @@ final class Layout {
 	 * @return list<string>
 	 */
 	public function validate( array $errors, WP_Post $post, array $definition ): array {
-		$headings = $this->hero_titles( parse_blocks( $post->post_content ) );
-		if ( array( $definition['heading'] ?? '' ) !== $headings || preg_match( '/<h1\b/i', $post->post_content ) ) {
+		$headings = array_merge( $this->hero_titles( parse_blocks( $post->post_content ) ), Landing::titles( $post->post_content ) );
+		if ( array( $definition['heading'] ?? '' ) !== $headings ) {
 			$errors[] = 'برگه باید دقیقاً یک عنوان اصلی مطابق مشخصات داشته باشد.';
 		}
 		return $errors;
@@ -145,7 +145,7 @@ final class Layout {
 		if ( 'home' === $key ) {
 			return $this->home_schema( $graph, $native_identity );
 		}
-		if ( in_array( $key, array( 'ai-image', 'ai-music', 'birthday-song', 'yalda', 'ai-logo', 'ai-video', 'ai-animation', 'animate-photo', 'photo-enhancer', 'photo-to-anime' ), true ) ) {
+		if ( in_array( $key, array( 'ai-image', 'ai-music', 'birthday-song', 'yalda', 'ai-logo', 'ai-video', 'ai-animation', 'animate-photo', 'photo-enhancer', 'photo-to-anime', 'ai-photo-editor', 'remove-background', 'ask-ai' ), true ) ) {
 			return $this->tool_schema( $graph, $post, (string) ( $this->pages->active_definition( $post )['heading'] ?? '' ) );
 		}
 		if ( 'pricing' !== $key ) {
@@ -230,7 +230,7 @@ final class Layout {
 		);
 
 		$items = array();
-		foreach ( $this->tool_links( parse_blocks( $post->post_content ) ) as $name => $link ) {
+		foreach ( $this->tool_links( parse_blocks( $post->post_content ) ) + $this->landing->tools( $post->post_content ) as $name => $link ) {
 			$items[] = array(
 				'@type'    => 'ListItem',
 				'position' => count( $items ) + 1,
@@ -372,8 +372,11 @@ final class Layout {
 	}
 
 	public function enqueue(): void {
-		wp_enqueue_style( 'appgpt-pages', $this->view->asset( 'assets/css/pages.css' ), array( 'appgpt-block-base' ), Plugin::VERSION );
 		$post = $this->current();
+		if ( $post && '' !== $this->landing->look( $post ) ) {
+			return;
+		}
+		wp_enqueue_style( 'appgpt-pages', $this->view->asset( 'assets/css/pages.css' ), array( 'appgpt-block-base' ), Plugin::VERSION );
 		if ( $post && 'home' === get_post_meta( $post->ID, Manager::KEY, true ) ) {
 			wp_enqueue_script( 'appgpt-home', $this->view->asset( 'assets/js/home.js' ), array(), Plugin::VERSION, true );
 		}

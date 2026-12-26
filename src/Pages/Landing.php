@@ -1,0 +1,163 @@
+<?php
+
+namespace AppGPT\Core\Pages;
+
+use AppGPT\Core\Blocks\View;
+use AppGPT\Core\Plugin;
+use WP_HTML_Tag_Processor;
+use WP_Post;
+
+final class Landing {
+	private const ASSETS = 'assets/landings/';
+
+	private const DOORS = array(
+		'/ai-photo-editor/'   => '/chat?mode=image',
+		'/remove-background/' => '/chat?mode=image',
+		'/ask-ai/'            => '/chat?mode=chat',
+		'/assistants/'        => '/chat',
+		'/pricing/'           => '/chat/pricing',
+		'/models/'            => '/chat',
+	);
+
+	public function __construct( private string $file, private Manager $pages, private View $view ) {}
+
+	public function register(): void {
+		add_filter( 'appgpt_core_render_content', array( $this, 'render' ), 10, 2 );
+		add_filter( 'body_class', array( $this, 'body' ) );
+		add_action( 'wp_head', array( $this, 'preload' ), 1 );
+		add_action( 'wp_enqueue_scripts', array( $this, 'assets' ), 99 );
+	}
+
+	public function look( WP_Post $post ): string {
+		$look = (string) ( $this->pages->active_definition( $post )['look'] ?? '' );
+		return '' !== $look && str_contains( $post->post_content, 'appgpt-wrap' ) ? $look : '';
+	}
+
+	public function body( array $classes ): array {
+		if ( '' !== $this->current() ) {
+			$classes[] = 'appgpt-has-landing';
+		}
+		return $classes;
+	}
+
+	public function preload(): void {
+		if ( '' !== $this->current() ) {
+			printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>', esc_url( $this->view->asset( 'assets/fonts/Estedad.woff2' ) ) );
+		}
+	}
+
+	public function assets(): void {
+		$look = $this->current();
+		if ( '' === $look ) {
+			return;
+		}
+		wp_enqueue_style( 'appgpt-landing', $this->view->asset( self::ASSETS . 'landing.css' ), array(), Plugin::VERSION );
+		if ( is_readable( $this->path( $look . '.css' ) ) ) {
+			wp_enqueue_style( 'appgpt-' . $look, $this->view->asset( self::ASSETS . $look . '.css' ), array( 'appgpt-landing' ), Plugin::VERSION );
+		}
+		$strategy = array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		);
+		wp_enqueue_script( 'appgpt-landing', $this->view->asset( 'assets/js/landing.js' ), array(), Plugin::VERSION, $strategy );
+		if ( is_readable( $this->path( '../js/' . $look . '.js' ) ) ) {
+			wp_enqueue_script( 'appgpt-' . $look, $this->view->asset( 'assets/js/' . $look . '.js' ), array( 'appgpt-landing' ), Plugin::VERSION, $strategy );
+		}
+	}
+
+	public function render( string $content, WP_Post $post ): string {
+		$look = $this->look( $post );
+		if ( '' === $look || post_password_required( $post ) ) {
+			return $content;
+		}
+		$content = $this->links( $this->fill( $content ) );
+		return $this->sprite( $content ) . sprintf( '<div class="appgpt-landing appgpt-%s" data-look="%s" data-sample="0">%s</div>', esc_attr( $look ), esc_attr( $look ), $content );
+	}
+
+	public static function questions( string $html ): array {
+		$items = array();
+		preg_match_all( '#<section[^>]*\bappgpt-faq\b.*?</section>#s', $html, $sections );
+		foreach ( $sections[0] as $section ) {
+			preg_match_all( '#<details[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>#s', $section, $rows, PREG_SET_ORDER );
+			foreach ( $rows as list( , $summary, $body ) ) {
+				$question = self::plain( $summary );
+				$answer   = trim( (string) preg_replace( '/\s+/u', ' ', wp_kses( $body, array( 'a' => array( 'href' => array() ) ) ) ) );
+				if ( '' !== $question && '' !== $answer ) {
+					$items[] = compact( 'question', 'answer' );
+				}
+			}
+		}
+		return $items;
+	}
+
+	public static function titles( string $html ): array {
+		preg_match_all( '#<h1\b[^>]*>(.*?)</h1>#s', $html, $titles );
+		return array_map( array( self::class, 'plain' ), $titles[1] );
+	}
+
+	public function tools( string $html ): array {
+		$tools = array();
+		if ( ! preg_match( '#<section[^>]*\bid="tools".*?</section>#s', $html, $section ) ) {
+			return $tools;
+		}
+		preg_match_all( '#<a\b[^>]*href="(/[a-z-]+/)"[^>]*>(.*?)</a>#s', $section[0], $links, PREG_SET_ORDER );
+		foreach ( $links as list( , $href, $body ) ) {
+			$name = preg_match( '#<(b|h3|strong)\b[^>]*>(.*?)</\1>#s', $body, $title ) ? self::plain( $title[2] ) : self::plain( $body );
+			if ( '' !== $name && '' !== $this->view->link( $href ) ) {
+				$tools[ $name ] = $href;
+			}
+		}
+		return $tools;
+	}
+
+	private static function plain( string $html ): string {
+		return trim( (string) preg_replace( '/\s+/u', ' ', html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES, 'UTF-8' ) ) );
+	}
+
+	private function current(): string {
+		$post = get_queried_object();
+		return $post instanceof WP_Post ? $this->look( $post ) : '';
+	}
+
+	private function path( string $name ): string {
+		return plugin_dir_path( $this->file ) . self::ASSETS . $name;
+	}
+
+	private function fill( string $content ): string {
+		$content = str_replace( '%img%', $this->view->asset( self::ASSETS . 'img' ), $content );
+		return (string) preg_replace_callback(
+			'/\{\{(?:prices|brand|policy)\.[a-z_]+\}\}/',
+			fn ( array $token ): string => esc_html( $this->view->value( array( 'text' => $token[0] ), 'text' ) ),
+			$content
+		);
+	}
+
+	private function links( string $content ): string {
+		$brand = $this->view->settings->get( 'brand' );
+		$shops = array(
+			'https://cafebazaar.ir/app/chat.appgpt' => (string) $brand['bazaar_url'],
+			'https://myket.ir/app/chat.appgpt'      => (string) $brand['myket_url'],
+		);
+		$html  = new WP_HTML_Tag_Processor( $content );
+		while ( $html->next_tag( 'A' ) ) {
+			$href = $html->get_attribute( 'href' );
+			if ( ! is_string( $href ) ) {
+				continue;
+			}
+			if ( ! empty( $shops[ $href ] ) ) {
+				$html->set_attribute( 'href', $shops[ $href ] );
+			} elseif ( str_starts_with( $href, '/' ) && '' === $this->view->link( $href ) ) {
+				isset( self::DOORS[ $href ] ) ? $html->set_attribute( 'href', self::DOORS[ $href ] ) : $html->remove_attribute( 'href' );
+			}
+		}
+		return $html->get_updated_html();
+	}
+
+	private function sprite( string $content ): string {
+		preg_match_all( '/#(appgpt-icon-[a-z-]+)/', $content, $used );
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		preg_match_all( '#<symbol id="([^"]+)".*?</symbol>#s', (string) file_get_contents( $this->path( 'icons.svg' ) ), $symbols );
+		$icons = array_intersect_key( array_combine( $symbols[1], $symbols[0] ), array_flip( $used[1] ) );
+		return $icons ? '<svg class="appgpt-icons" width="0" height="0" aria-hidden="true" focusable="false">' . implode( '', $icons ) . '</svg>' : '';
+	}
+}

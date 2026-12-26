@@ -1,0 +1,2097 @@
+.appgpt-table .appgpt-ours {
+	background: var(--blue);
+	color: #fff;
+	font-weight: 700;
+	border-color: #4b67ea;
+}
+.appgpt-composer-foot {
+	gap: 8px;
+}
+.appgpt-composer-foot {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.appgpt-download-band p a {
+	text-underline-offset: 5px;
+	font-weight: 600;
+}
+@media (max-width: 1000px) {
+	.appgpt-steps {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+.appgpt-video-spaced {
+	margin-bottom: 32px;
+}
+.appgpt-hero {
+	background: var(--blue);
+	color: #fff;
+	--ink2: #dfe5ff;
+}
+.appgpt-hero-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+	gap: clamp(28px, 4.5vw, 64px);
+	align-items: center;
+	padding-block: clamp(28px, 3.4vw, 48px) 30px;
+}
+.appgpt-pills li {
+	padding: 3px 14px;
+	border: 1.5px solid currentColor;
+	border-radius: 99px;
+}
+.appgpt-hero .appgpt-pills li:first-child {
+	background: #fff;
+	color: #1a35b8;
+	border-color: #fff;
+}
+.appgpt-rotating {
+	font-size: clamp(20px, 2vw, 26px);
+	font-weight: 700;
+	color: var(--ink2);
+	margin-top: 4px;
+	line-height: 1.7;
+}
+.appgpt-rotating b {
+	color: #fff;
+}
+.appgpt-lead {
+	margin: 10px 0 22px;
+	color: var(--ink2);
+	font-size: 17px;
+	max-width: 58ch;
+}
+.appgpt-ticks {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 22px;
+	margin: 16px 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: 14.5px;
+	font-weight: 600;
+}
+.appgpt-video-studio {
+	position: relative;
+	height: 590px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.appgpt-viewfinder {
+	position: relative;
+	border-radius: 26px;
+	overflow: hidden;
+	background: #101218;
+	box-shadow: 0 40px 70px -40px rgba(4, 8, 40, 0.8);
+	transition:
+		width 0.8s cubic-bezier(0.6, 0, 0.15, 1),
+		height 0.8s cubic-bezier(0.6, 0, 0.15, 1);
+}
+.appgpt-viewfinder[data-frame="0"] {
+	width: 100%;
+	height: 410px;
+}
+.appgpt-viewfinder[data-frame="1"] {
+	width: 330px;
+	height: 586px;
+}
+.appgpt-viewfinder[data-frame="2"] {
+	width: 470px;
+	max-width: 100%;
+	height: 470px;
+}
+.appgpt-viewfinder[data-frame="3"] {
+	width: 100%;
+	height: 430px;
+}
+.appgpt-video-film {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	transition: opacity 0.5s;
+	overflow: hidden;
+}
+.appgpt-video-film.is-on {
+	opacity: 1;
+}
+.appgpt-video-film > img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	filter: blur(calc(var(--b, 0) * 1px)) saturate(calc(1 - var(--b, 0) * 0.02));
+	scale: calc(1 + var(--b, 0) * 0.006);
+}
+.appgpt-video-film-1 img {
+	animation: cp0 9s ease-in-out infinite alternate;
+}
+.appgpt-video-film-2 > img {
+	object-position: 50% 20%;
+	animation: cp1 9s ease-in-out infinite alternate;
+}
+.appgpt-video-film-3 img {
+	animation: cp2 9s ease-in-out infinite alternate;
+}
+.appgpt-video-film-4 img {
+	animation: cp3 9s ease-in-out infinite alternate;
+}
+@keyframes cp0 {
+	from {
+		transform: scale(1.02);
+	}
+	to {
+		transform: scale(1.32) translate(2%, 3%);
+	}
+}
+@keyframes cp1 {
+	from {
+		transform: scale(1.35) translateY(4%);
+	}
+	to {
+		transform: scale(1.03);
+	}
+}
+@keyframes cp2 {
+	from {
+		transform: scale(1.05) translateX(2%);
+	}
+	to {
+		transform: scale(1.22) translate(-3%, -3%);
+	}
+}
+@keyframes cp3 {
+	from {
+		transform: scale(1.22) translateX(8%);
+	}
+	to {
+		transform: scale(1.22) translateX(-8%);
+	}
+}
+.appgpt-video-rainfall {
+	position: absolute;
+	inset: -30% 0 0;
+	background: repeating-linear-gradient(
+		97deg,
+		transparent 0 21px,
+		rgba(255, 255, 255, 0.34) 21px 22px,
+		transparent 22px 47px
+	);
+	-webkit-mask: repeating-linear-gradient(#000 0 22px, transparent 22px 74px);
+	mask: repeating-linear-gradient(#000 0 22px, transparent 22px 74px);
+	animation: rnf 0.55s linear infinite;
+}
+@keyframes rnf {
+	to {
+		transform: translate(-9px, 74px);
+	}
+}
+.appgpt-video-blur-grid {
+	position: absolute;
+	inset: 0;
+	opacity: calc(var(--b, 0) / 14);
+	background: linear-gradient(
+		105deg,
+		transparent 40%,
+		rgba(255, 255, 255, 0.4) 50%,
+		transparent 60%
+	);
+	background-size: 260% 100%;
+	animation: shn 1.3s linear infinite;
+}
+@keyframes shn {
+	from {
+		background-position: 130% 0;
+	}
+	to {
+		background-position: -60% 0;
+	}
+}
+.appgpt-prompt-bar {
+	position: absolute;
+	inset: auto 14px 14px;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	height: 52px;
+	padding: 0 6px 0 16px;
+	border-radius: 17px;
+	background: #101218;
+	color: #fff;
+	font-size: 14px;
+}
+.appgpt-prompt-bar button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+	min-width: 40px;
+	height: 40px;
+	padding: 0 10px;
+	border: 0;
+	border-radius: 12px;
+	background: #fff;
+	color: #14161c;
+	font-weight: 700;
+	font-size: 13.5px;
+	white-space: nowrap;
+	cursor: pointer;
+}
+.appgpt-video-timeline {
+	flex: 1;
+	height: 4px;
+	border-radius: 2px;
+	background: #4a4f5c;
+	overflow: hidden;
+}
+.appgpt-video-timeline i {
+	display: block;
+	height: 100%;
+	background: #fff;
+	transform-origin: right;
+	transform: scaleX(0);
+}
+.appgpt-prompt-bar time {
+	min-width: 32px;
+}
+.appgpt-sample-strip {
+	background: #1a35b8;
+	padding: 14px 0 16px;
+}
+.appgpt-sample-strip .appgpt-wrap {
+	display: grid;
+	grid-template-columns: 3fr 2fr 2fr 3fr;
+	gap: 8px;
+}
+.appgpt-sample {
+	position: relative;
+	height: 76px;
+	padding: 0;
+	border: 0;
+	border-radius: 15px;
+	overflow: hidden;
+	background: #101218;
+	color: #fff;
+	cursor: pointer;
+	opacity: 0.62;
+	transition:
+		opacity 0.3s,
+		box-shadow 0.3s;
+}
+.appgpt-sample:hover {
+	opacity: 0.85;
+}
+.appgpt-sample.is-on {
+	opacity: 1;
+	box-shadow: 0 0 0 3px #fff;
+}
+.appgpt-video-confetti {
+	position: absolute;
+	inset: 0;
+	display: flex;
+}
+.appgpt-video-confetti img {
+	flex: 1 0 66px;
+	width: 66px;
+	height: 100%;
+	object-fit: cover;
+	border-left: 2px solid #101218;
+}
+.appgpt-sample-name {
+	z-index: 1;
+	position: absolute;
+	right: 8px;
+	bottom: 8px;
+	padding: 1px 10px;
+	border-radius: 9px;
+	background: #101218;
+	font-size: 12.5px;
+	font-weight: 700;
+}
+.appgpt-sample::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	right: calc(var(--p, 0) * 100%);
+	width: 3px;
+	background: #ffb82e;
+	opacity: 0;
+}
+.appgpt-sample.is-on::after {
+	opacity: 1;
+}
+.appgpt-benefits .appgpt-icon-tile {
+	background: #e4e9ff;
+	color: #2446e0;
+}
+[data-theme="dark"] .appgpt-benefits .appgpt-icon-tile {
+	background: #1c2658;
+	color: #aebbff;
+}
+.appgpt-drawing {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+.appgpt-drawing * {
+	transform-box: view-box;
+}
+.appgpt-example-grid {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: 20px;
+}
+.appgpt-example {
+	display: flex;
+	flex-direction: column;
+	border-radius: 28px;
+	overflow: hidden;
+	background: var(--card);
+}
+.appgpt-video-wide-example {
+	grid-column: span 8;
+}
+.appgpt-four-columns {
+	grid-column: span 4;
+}
+.appgpt-video-tall {
+	grid-row: span 2;
+}
+.appgpt-example-image {
+	position: relative;
+	overflow: hidden;
+	height: 290px;
+}
+.appgpt-video-wide-example .appgpt-example-image {
+	height: 380px;
+}
+.appgpt-video-tall .appgpt-example-image {
+	flex: 1;
+	height: auto;
+	min-height: 560px;
+}
+.appgpt-example-text {
+	padding: 20px 24px 24px;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 14px;
+	flex: 1;
+	font-size: 16px;
+	line-height: 1.9;
+}
+.appgpt-video-tall .appgpt-example-text {
+	flex: none;
+}
+.appgpt-example-text .appgpt-button {
+	margin-top: auto;
+	min-height: 46px;
+	padding: 0 20px;
+	font-size: 15px;
+}
+.appgpt-example-text small {
+	padding: 1px 12px;
+	border-radius: 9px;
+	background: var(--bg);
+	font-size: 13.5px;
+	font-weight: 600;
+}
+.appgpt-video-wide-example .appgpt-example-text {
+	flex-direction: row;
+	align-items: center;
+	gap: 28px;
+}
+.appgpt-video-wide-example .appgpt-example-text p {
+	flex: 1;
+}
+.appgpt-video-wide-example .appgpt-example-text .appgpt-button {
+	margin: 0;
+}
+.appgpt-video-toggle {
+	position: absolute;
+	top: 14px;
+	right: 14px;
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	padding: 4px 14px;
+	border-radius: 99px;
+	background: #fff;
+	color: #14161c;
+	font-weight: 700;
+	font-size: 14px;
+}
+.appgpt-video-pan-shot {
+	transform-origin: 400px 236px;
+	animation: psh 11s ease-in-out infinite alternate;
+}
+@keyframes psh {
+	to {
+		transform: scale(1.26);
+	}
+}
+.appgpt-video-rain {
+	animation: rn 0.8s linear infinite;
+}
+@keyframes rn {
+	to {
+		transform: translate(-92px, 420px);
+	}
+}
+.appgpt-video-neon {
+	animation: neo 2.6s steps(1) infinite;
+}
+@keyframes neo {
+	0%,
+	88% {
+		opacity: 1;
+	}
+	90% {
+		opacity: 0.35;
+	}
+	93% {
+		opacity: 1;
+	}
+	96% {
+		opacity: 0.5;
+	}
+}
+.appgpt-video-blink {
+	animation: neo 1.8s infinite;
+}
+.appgpt-video-hop {
+	transform-origin: 206px 286px;
+	animation: hop 1.5s cubic-bezier(0.4, 0, 0.5, 1) infinite;
+}
+@keyframes hop {
+	0%,
+	20% {
+		transform: scale(1.05, 0.94);
+	}
+	50% {
+		transform: translateY(-30px) scale(0.97, 1.04);
+	}
+	78%,
+	100% {
+		transform: scale(1.05, 0.94);
+	}
+}
+.appgpt-video-shadow {
+	transform-origin: 206px 284px;
+	animation: shd 1.5s cubic-bezier(0.4, 0, 0.5, 1) infinite;
+}
+@keyframes shd {
+	50% {
+		transform: scale(0.7);
+		opacity: 0.3;
+	}
+}
+.appgpt-video-ear-left,
+.appgpt-video-ear-right {
+	transform-origin: 206px 130px;
+	animation: er 1.5s ease-in-out infinite;
+}
+.appgpt-video-ear-right {
+	animation-delay: 0.08s;
+}
+@keyframes er {
+	0%,
+	100% {
+		transform: rotate(-3deg);
+	}
+	50% {
+		transform: rotate(5deg);
+	}
+}
+.appgpt-video-eye {
+	transform-origin: 209px 152px;
+	animation: eye 4s infinite;
+}
+@keyframes eye {
+	0%,
+	94%,
+	100% {
+		transform: none;
+	}
+	97% {
+		transform: scaleY(0.1);
+	}
+}
+.appgpt-video-cart {
+	transform-origin: 339px 284px;
+	animation: crt 3s ease-in-out infinite alternate;
+}
+@keyframes crt {
+	from {
+		transform: rotate(-5deg);
+	}
+	to {
+		transform: rotate(6deg);
+	}
+}
+.appgpt-video-glare {
+	animation: glr 4.5s ease-in-out infinite;
+}
+@keyframes glr {
+	from {
+		transform: translateX(-60px);
+	}
+	to {
+		transform: translateX(230px);
+	}
+}
+.appgpt-video-tone-blue {
+	animation-delay: 0.18s;
+}
+.appgpt-video-pan-shadow {
+	transform-origin: 240px 264px;
+	animation: psd 9s ease-in-out infinite alternate;
+}
+@keyframes psd {
+	from {
+		transform: translateX(-34px) skewX(24deg);
+	}
+	to {
+		transform: translateX(34px) skewX(-24deg);
+	}
+}
+.appgpt-video-marble {
+	animation: mrb 9s linear infinite alternate;
+}
+@keyframes mrb {
+	from {
+		transform: translateX(-40px);
+	}
+	to {
+		transform: translateX(40px);
+	}
+}
+.appgpt-video-planet {
+	animation: orb1 9s ease-in-out infinite alternate;
+}
+@keyframes orb1 {
+	from {
+		transform: translateX(-90px);
+	}
+	to {
+		transform: translateX(90px);
+	}
+}
+.appgpt-video-steam {
+	filter: blur(5px);
+}
+.appgpt-video-steam path {
+	animation: stm 4s ease-in-out infinite;
+}
+.appgpt-video-steam path:nth-child(2) {
+	animation-delay: -1.3s;
+}
+.appgpt-video-steam path:nth-child(3) {
+	animation-delay: -2.6s;
+}
+@keyframes stm {
+	0% {
+		transform: translateY(26px);
+		opacity: 0;
+	}
+	40% {
+		opacity: 0.9;
+	}
+	100% {
+		transform: translateY(-54px);
+		opacity: 0;
+	}
+}
+.appgpt-video-ray-1 {
+	animation: ray1 7s ease-in-out infinite alternate;
+}
+@keyframes ray1 {
+	from {
+		opacity: 0.1;
+	}
+	to {
+		opacity: 0.32;
+	}
+}
+.appgpt-video-layer-1 {
+	animation: l1 14s linear infinite alternate;
+}
+.appgpt-video-layer-2 {
+	animation: l2 14s linear infinite alternate;
+}
+.appgpt-video-layer-3 {
+	animation: l3 14s linear infinite alternate;
+}
+.appgpt-video-layer-4 {
+	animation: l4 14s linear infinite alternate;
+}
+@keyframes l1 {
+	to {
+		transform: translate(6px, 8px);
+	}
+}
+@keyframes l2 {
+	to {
+		transform: translate(14px, 26px);
+	}
+}
+@keyframes l3 {
+	to {
+		transform: translate(26px, 62px);
+	}
+}
+@keyframes l4 {
+	to {
+		transform: translate(44px, 140px);
+	}
+}
+.appgpt-video-fog-front {
+	animation: fg 16s ease-in-out infinite alternate;
+}
+.appgpt-video-fog-back {
+	animation: fg 13s ease-in-out infinite alternate-reverse;
+}
+@keyframes fg {
+	from {
+		transform: translateX(-90px);
+	}
+	to {
+		transform: translateX(90px);
+	}
+}
+.appgpt-video-live img,
+.appgpt-video-still-photo img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 50% 34%;
+}
+.appgpt-video-live {
+	position: absolute;
+	inset: 0;
+}
+.appgpt-video-live img {
+	animation: liv 6s ease-in-out infinite;
+}
+@keyframes liv {
+	0%,
+	100% {
+		transform: scale(1.06) rotate(0);
+	}
+	50% {
+		transform: scale(1.13) rotate(-1.2deg) translateY(1.5%);
+	}
+}
+.appgpt-video-still-photo {
+	position: absolute;
+	left: 16px;
+	bottom: 16px;
+	width: 84px;
+	height: 104px;
+	border-radius: 12px;
+	overflow: hidden;
+	border: 4px solid #fff;
+	rotate: -5deg;
+	filter: grayscale(1);
+}
+.appgpt-tabs {
+	display: flex;
+	gap: 4px;
+	padding: 5px;
+	border-radius: 18px;
+	background: var(--bg);
+	max-width: 100%;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+.appgpt-tabs button {
+	min-height: 46px;
+	padding: 0 18px;
+	border: 0;
+	border-radius: 14px;
+	background: none;
+	font-weight: 600;
+	font-size: 15px;
+	color: var(--mut);
+	white-space: nowrap;
+	cursor: pointer;
+}
+.appgpt-tabs button[aria-pressed="true"] {
+	background: var(--ink);
+	color: var(--bg);
+}
+.appgpt-groups {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 20px;
+}
+.appgpt-group {
+	border-radius: 28px;
+	padding: 26px 26px 14px;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+.appgpt-group h3 {
+	font-size: 23px;
+}
+.appgpt-group > p {
+	font-size: 15.5px;
+	margin: 4px 0 14px;
+}
+.appgpt-group > div {
+	margin-top: auto;
+}
+.appgpt-group > div a {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 84px;
+	padding: 12px 0;
+	border-top: 1.5px solid color-mix(in srgb, currentColor 26%, transparent);
+	text-decoration: none;
+	font-size: 14.5px;
+	line-height: 1.8;
+}
+.appgpt-group > div a span {
+	flex: 1;
+}
+.appgpt-group strong {
+	display: block;
+	font-size: 16.5px;
+}
+.appgpt-group em {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	font-style: normal;
+	font-weight: 700;
+	font-size: 14px;
+	padding: 3px 12px;
+	border-radius: 99px;
+	background: #fff;
+	color: #14161c;
+}
+.appgpt-group em svg {
+	transition: transform 0.2s;
+}
+.appgpt-group a:hover em svg {
+	transform: translateX(-4px);
+}
+.appgpt-video-tone-pink {
+	background: #2446e0;
+	color: #fff;
+}
+.appgpt-group.appgpt-video-tone-blue {
+	background: #ff94b4;
+	color: #14161c;
+}
+.appgpt-group.appgpt-video-tone-yellow {
+	background: #ffb82e;
+	color: #14161c;
+}
+.appgpt-group.is-dimmed {
+	display: none;
+}
+.appgpt-groups.is-single {
+	grid-template-columns: minmax(0, 1fr);
+}
+.appgpt-groups.is-single .appgpt-group > div {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0 28px;
+}
+.appgpt-group-visual {
+	position: relative;
+	display: block;
+	height: 170px;
+	width: 100%;
+	max-width: 400px;
+	margin-bottom: 18px;
+}
+.appgpt-video-typing {
+	position: absolute;
+	top: 18px;
+	right: 0;
+	width: 62%;
+	display: grid;
+	gap: 10px;
+	padding: 18px;
+	border-radius: 18px;
+	background: #fff;
+}
+.appgpt-video-typing i {
+	height: 9px;
+	border-radius: 5px;
+	background: #b9c4f7;
+	transform-origin: right;
+	animation: ty 4s ease-in-out infinite;
+}
+.appgpt-video-typing i:nth-child(2) {
+	width: 86%;
+	animation-delay: 0.25s;
+}
+.appgpt-video-typing i:nth-child(3) {
+	width: 52%;
+	animation-delay: 0.5s;
+}
+@keyframes ty {
+	0% {
+		transform: scaleX(0);
+	}
+	30%,
+	100% {
+		transform: scaleX(1);
+	}
+}
+.appgpt-video-scene {
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	width: 58%;
+	height: 104px;
+	border-radius: 18px;
+	background: #101a5c;
+	overflow: hidden;
+}
+.appgpt-video-scene b {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	margin: -20px;
+	border: 20px solid transparent;
+	border-left: 32px solid #ffb82e;
+	border-right: 0;
+	animation: plb 2s ease-in-out infinite alternate;
+}
+@keyframes plb {
+	from {
+		transform: scale(0.86);
+	}
+	to {
+		transform: scale(1.14);
+	}
+}
+.appgpt-video-polaroid {
+	position: absolute;
+	right: 4%;
+	top: 6px;
+	width: 128px;
+	height: 156px;
+	padding: 7px 7px 22px;
+	background: #fff;
+	border-radius: 8px;
+	rotate: 5deg;
+	box-shadow: 0 16px 26px -16px rgba(60, 10, 30, 0.7);
+}
+.appgpt-video-polaroid img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border-radius: 4px;
+	animation: liv 7s ease-in-out infinite;
+}
+.appgpt-video-polaroid {
+	overflow: hidden;
+}
+.appgpt-video-polaroid.appgpt-video-polaroid-2 {
+	right: auto;
+	left: 8%;
+	top: 12px;
+	rotate: -7deg;
+}
+.appgpt-video-polaroid.appgpt-video-polaroid-2 img {
+	filter: sepia(0.7);
+}
+.appgpt-video-phone-photo {
+	position: absolute;
+	top: 0;
+	right: calc(50% - 52px);
+	width: 104px;
+	height: 170px;
+	border-radius: 18px;
+	border: 5px solid #14161c;
+	overflow: hidden;
+	background: #14161c;
+	z-index: 2;
+	animation: bob 6s ease-in-out infinite alternate;
+}
+.appgpt-video-phone-photo img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border-radius: 12px;
+}
+.appgpt-video-phone-photo.appgpt-video-polaroid-2 {
+	right: 4%;
+	rotate: 8deg;
+	z-index: 1;
+	animation-delay: -2s;
+}
+.appgpt-video-phone-photo.appgpt-video-polaroid-3 {
+	right: auto;
+	left: 4%;
+	rotate: -8deg;
+	z-index: 1;
+	animation-delay: -4s;
+}
+.appgpt-group-visual .appgpt-video-phone-photo {
+	scale: 0.94;
+}
+@keyframes bob {
+	from {
+		transform: translateY(6px);
+	}
+	to {
+		transform: translateY(-8px);
+	}
+}
+.appgpt-steps {
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.appgpt-steps li button[aria-pressed="false"] .appgpt-muted {
+	opacity: 0.85;
+}
+.appgpt-preview {
+	position: relative;
+	height: 540px;
+	border-radius: 36px;
+	background: #2446e0;
+	overflow: hidden;
+	color: #fff;
+}
+.appgpt-video-attached,
+.appgpt-video-outcome {
+	position: relative;
+	align-self: flex-end;
+	width: 74%;
+	height: 230px;
+	border-radius: 22px;
+	overflow: hidden;
+}
+.appgpt-video-attached img,
+.appgpt-video-outcome img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.appgpt-video-attached small,
+.appgpt-video-outcome small {
+	position: absolute;
+	right: 12px;
+	bottom: 12px;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 3px 12px;
+	border-radius: 10px;
+	background: #101218;
+	font-size: 13.5px;
+	font-weight: 600;
+}
+.appgpt-video-outcome {
+	width: 100%;
+	height: 290px;
+}
+.appgpt-video-outcome img {
+	animation: cp0 8s ease-in-out infinite alternate;
+}
+.appgpt-video-outcome + .appgpt-user-bubble {
+	font-size: 17px;
+}
+.appgpt-video-move {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	min-height: 104px;
+	padding: 0 28px;
+	border-radius: 26px;
+	background: #1a35b8;
+	font-size: 21px;
+	font-weight: 700;
+}
+.appgpt-video-move.appgpt-video-move-0 {
+	background: #fff;
+	color: #14161c;
+}
+.appgpt-video-move-0 svg {
+	animation: mv0 1.4s ease-in-out infinite;
+}
+@keyframes mv0 {
+	0%,
+	100% {
+		transform: translateY(5px);
+	}
+	50% {
+		transform: translateY(-6px);
+	}
+}
+.appgpt-video-move-1 svg {
+	animation: mv1 3s linear infinite;
+}
+@keyframes mv1 {
+	to {
+		transform: rotateY(360deg);
+	}
+}
+.appgpt-video-ratio {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.appgpt-video-ratio i {
+	display: block;
+	width: 210px;
+	height: 350px;
+	border-radius: 22px;
+	overflow: hidden;
+	border: 4px solid #fff;
+	animation: rz 5s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+}
+@keyframes rz {
+	0%,
+	38% {
+		width: 210px;
+		height: 350px;
+	}
+	50%,
+	88% {
+		width: 100%;
+		height: 240px;
+	}
+	100% {
+		width: 210px;
+		height: 350px;
+	}
+}
+.appgpt-video-ratio img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 50% 22%;
+}
+.appgpt-video-attached img,
+.appgpt-video-outcome img {
+	object-position: 50% 24%;
+}
+.appgpt-video-chorus {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	justify-content: center;
+}
+.appgpt-video-chorus b {
+	padding: 5px 18px;
+	border-radius: 99px;
+	background: #1a35b8;
+	font-size: 15px;
+}
+.appgpt-video-chorus b:first-child {
+	background: #fff;
+	color: #14161c;
+}
+.appgpt-video-pack-pink {
+	background: #ff94b4;
+	color: #14161c;
+}
+.appgpt-video-facts {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: clamp(32px, 6vw, 90px);
+	align-items: center;
+}
+.appgpt-video-facts p {
+	margin: 16px 0 22px;
+}
+.appgpt-video-pack-pink .appgpt-pills {
+	margin: 0;
+	font-size: 15px;
+}
+.appgpt-video-step-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.appgpt-video-step-list li {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	padding: 12px 0;
+	border-top: 2px solid #14161c;
+	font-size: 16px;
+}
+.appgpt-video-step-list li:first-child {
+	border: 0;
+}
+.appgpt-video-step-list b {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	font-size: clamp(20px, 2.2vw, 28px);
+	line-height: 1.3;
+}
+.appgpt-video-step-list b span {
+	font-size: clamp(72px, 8.5vw, 122px);
+	line-height: 1.15;
+	min-width: 0.75em;
+	text-align: center;
+}
+.appgpt-video-step-list li > span {
+	max-width: 12em;
+}
+.appgpt-video-frames {
+	position: relative;
+	display: flex;
+	gap: 4px;
+	margin: 36px 0 26px;
+	padding: 16px 4px;
+	background: #101218;
+	border-radius: 20px;
+	overflow: hidden;
+}
+.appgpt-video-frames::before,
+.appgpt-video-frames::after {
+	content: "";
+	position: absolute;
+	inset: 5px 0 auto;
+	height: 6px;
+	background: repeating-linear-gradient(90deg, #454b5c 0 10px, transparent 10px 24px);
+}
+.appgpt-video-frames::after {
+	inset: auto 0 5px;
+}
+.appgpt-video-frames span {
+	position: relative;
+	flex: 1;
+	height: 170px;
+	border-radius: 6px;
+	overflow: hidden;
+}
+.appgpt-video-frames img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 44% 50%;
+}
+.appgpt-video-frames small {
+	position: absolute;
+	right: 6px;
+	top: 6px;
+	width: 26px;
+	height: 26px;
+	border-radius: 8px;
+	background: #101218;
+	color: #fff;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 13px;
+	font-weight: 700;
+}
+.appgpt-video-playhead {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	right: 0;
+	width: 100%;
+	border-right: 4px solid #ffb82e;
+	transform: translateX(-46%);
+	animation: phd 7s linear infinite;
+}
+@keyframes phd {
+	from {
+		transform: none;
+	}
+	to {
+		transform: translateX(-100%);
+	}
+}
+.appgpt-video-long-text {
+	max-width: 78ch;
+}
+.appgpt-video-pair {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 20px;
+}
+.appgpt-video-pair h2 {
+	font-size: clamp(23px, 2.4vw, 31px);
+}
+.appgpt-video-way {
+	border-radius: 32px;
+	padding: 26px 30px 32px;
+	background: var(--card);
+}
+.appgpt-video-way p {
+	margin-top: 8px;
+}
+.appgpt-video-way a {
+	text-underline-offset: 5px;
+	font-weight: 600;
+}
+.appgpt-video-screen {
+	position: relative;
+	height: 270px;
+	border-radius: 22px;
+	overflow: hidden;
+	margin-bottom: 22px;
+	background: #0b7d55;
+}
+.appgpt-video-way.appgpt-video-text-card .appgpt-video-screen {
+	background: #000;
+}
+.appgpt-video-way.appgpt-video-text-card .appgpt-video-screen > img {
+	position: absolute;
+	left: 0;
+	top: 0;
+	height: 100%;
+	width: 66%;
+	object-fit: cover;
+	-webkit-mask: linear-gradient(90deg, #000 72%, transparent);
+	mask: linear-gradient(90deg, #000 72%, transparent);
+	animation: cp2 9s ease-in-out infinite alternate;
+}
+.appgpt-video-words {
+	position: absolute;
+	z-index: 1;
+	right: 18px;
+	top: 0;
+	bottom: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: flex-start;
+	gap: 9px;
+}
+.appgpt-video-words b {
+	padding: 4px 18px;
+	border-radius: 99px;
+	background: #fff;
+	color: #14161c;
+	font-size: 15.5px;
+	animation: wrd 6s infinite;
+	animation-delay: calc(var(--i) * 0.35s);
+}
+@keyframes wrd {
+	0% {
+		opacity: 0;
+		transform: translateX(24px);
+	}
+	9%,
+	92% {
+		opacity: 1;
+		transform: none;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+.appgpt-video-way.appgpt-video-portrait .appgpt-video-screen {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 22px;
+	background: #ffb82e;
+	color: #14161c;
+}
+.appgpt-video-before-photo,
+.appgpt-video-after {
+	position: relative;
+	width: 150px;
+	height: 200px;
+	border-radius: 14px;
+	overflow: hidden;
+	border: 6px solid #fff;
+}
+.appgpt-video-before-photo {
+	rotate: 4deg;
+}
+.appgpt-video-before-photo img {
+	filter: sepia(0.75) contrast(0.85);
+}
+.appgpt-video-after {
+	width: 172px;
+	height: 228px;
+}
+.appgpt-video-before-photo img,
+.appgpt-video-after img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.appgpt-video-after img {
+	animation: cp0 7s ease-in-out infinite alternate;
+}
+.appgpt-video-after em {
+	position: absolute;
+	right: 8px;
+	bottom: 8px;
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	padding: 1px 10px;
+	border-radius: 9px;
+	background: #101218;
+	color: #fff;
+	font-style: normal;
+	font-weight: 700;
+	font-size: 13px;
+}
+.appgpt-video-wave {
+	animation: aw 1.6s ease-in-out infinite;
+}
+@keyframes aw {
+	50% {
+		transform: translateX(-8px);
+	}
+}
+.appgpt-video-six-reasons {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 36px 48px;
+}
+.appgpt-video-six-reasons article {
+	display: grid;
+	grid-template-columns: 172px minmax(0, 1fr);
+	gap: 24px;
+	align-items: center;
+}
+.appgpt-video-six-reasons h3 {
+	font-size: 20px;
+	margin-bottom: 4px;
+}
+.appgpt-video-six-reasons p {
+	font-size: 16px;
+}
+.appgpt-video-six-reasons a {
+	text-underline-offset: 5px;
+	font-weight: 600;
+}
+.appgpt-video-shot {
+	position: relative;
+	display: block;
+	height: 214px;
+	border-radius: 22px;
+	overflow: hidden;
+	background: var(--card);
+}
+.appgpt-video-shot img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	animation: cp0 10s ease-in-out infinite alternate;
+}
+.appgpt-video-shot.appgpt-video-view-2 img {
+	animation-name: cp1;
+}
+.appgpt-video-shot.appgpt-video-view-3 img {
+	animation-name: liv;
+}
+.appgpt-video-shot.appgpt-video-view-4 img {
+	animation-name: cp2;
+}
+.appgpt-video-shot.appgpt-video-view-6 img {
+	animation-name: cp3;
+}
+.appgpt-video-play {
+	position: absolute;
+	right: 12px;
+	bottom: 12px;
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	background: #fff;
+}
+.appgpt-video-play::after {
+	content: "";
+	position: absolute;
+	left: 15px;
+	top: 12px;
+	border: 7px solid transparent;
+	border-left: 11px solid #14161c;
+	border-right: 0;
+}
+.appgpt-muted-band .appgpt-table {
+	background: var(--bg);
+}
+.appgpt-table td:nth-child(2):not(.appgpt-ours) {
+	color: var(--mut);
+}
+.appgpt-band + .appgpt-download-band {
+	margin-top: 14px;
+}
+.appgpt-before-after {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+	gap: clamp(28px, 5vw, 64px);
+	align-items: center;
+}
+.appgpt-before-after h3 {
+	font-size: clamp(23px, 2.5vw, 32px);
+	margin-bottom: 16px;
+}
+.appgpt-example-stage {
+	position: relative;
+	height: 460px;
+	border-radius: 26px;
+	overflow: hidden;
+	background: #000;
+	perspective: 900px;
+}
+.appgpt-video-camera-shot {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	transition: opacity 0.5s;
+}
+.appgpt-video-camera-shot.is-on {
+	opacity: 1;
+}
+.appgpt-video-camera-shot > span {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+.appgpt-video-camera-shot img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.appgpt-video-camera-shot.appgpt-video-example-0 > span {
+	animation: k0 5s ease-in-out infinite;
+}
+@keyframes k0 {
+	0%,
+	8% {
+		transform: scale(1);
+	}
+	92%,
+	100% {
+		transform: scale(1.75) translate(-1%, -2%);
+	}
+}
+.appgpt-video-camera-shot.appgpt-video-example-1 {
+	background: #b97a2a;
+}
+.appgpt-video-camera-shot.appgpt-video-example-1 > span {
+	animation: k1 7s ease-in-out infinite alternate;
+}
+@keyframes k1 {
+	from {
+		transform: scale(1.16) rotateY(-24deg);
+	}
+	to {
+		transform: scale(1.16) rotateY(24deg);
+	}
+}
+.appgpt-video-camera-shot.appgpt-video-example-2 > span {
+	animation: k2 9s ease-in-out infinite alternate;
+}
+@keyframes k2 {
+	from {
+		transform: scale(1.15) rotateX(0) translateY(4%);
+	}
+	to {
+		transform: scale(1.55) rotateX(-16deg) translateY(-6%);
+	}
+}
+.appgpt-video-camera-shot.appgpt-example-3 img {
+	object-position: 50% 26%;
+	transform-origin: 62% 34%;
+	transform: scale(1.5);
+	animation: k3 6s ease-in-out infinite alternate;
+}
+@keyframes k3 {
+	from {
+		transform: scale(1.5);
+	}
+	to {
+		transform: scale(1.9);
+	}
+}
+.appgpt-video-camera-shot.appgpt-video-example-4 img {
+	object-position: 46% 50%;
+}
+.appgpt-video-camera-shot.appgpt-video-example-4 span::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(circle at 22% 45%, rgba(255, 190, 90, 0.55), transparent 42%);
+	animation: flk 1.9s ease-in-out infinite alternate;
+}
+@keyframes flk {
+	0% {
+		opacity: 0.2;
+	}
+	40% {
+		opacity: 0.8;
+	}
+	60% {
+		opacity: 0.45;
+	}
+	100% {
+		opacity: 1;
+	}
+}
+.appgpt-video-corners {
+	position: absolute;
+	inset: 18px;
+	background:
+		linear-gradient(#fff, #fff) 0 0/34px 3px,
+		linear-gradient(#fff, #fff) 0 0/3px 34px,
+		linear-gradient(#fff, #fff) 100% 0/34px 3px,
+		linear-gradient(#fff, #fff) 100% 0/3px 34px,
+		linear-gradient(#fff, #fff) 0 100%/34px 3px,
+		linear-gradient(#fff, #fff) 0 100%/3px 34px,
+		linear-gradient(#fff, #fff) 100% 100%/34px 3px,
+		linear-gradient(#fff, #fff) 100% 100%/3px 34px;
+	background-repeat: no-repeat;
+}
+.appgpt-video-recording {
+	position: absolute;
+	left: 34px;
+	top: 32px;
+	direction: ltr;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 0 10px;
+	border-radius: 8px;
+	background: rgba(16, 18, 24, 0.8);
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+}
+.appgpt-video-recording i {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: #ff94b4;
+	animation: neo 1.4s infinite;
+}
+.appgpt-video-label {
+	position: absolute;
+	right: 32px;
+	bottom: 32px;
+	padding: 4px 16px;
+	border-radius: 12px;
+	background: #ffb82e;
+	color: #14161c;
+	font-weight: 800;
+}
+.appgpt-compare-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 15.5px;
+}
+.appgpt-compare-table button {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	min-height: 58px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: #fff;
+	font-weight: 700;
+	font-size: 17px;
+	text-align: right;
+	cursor: pointer;
+}
+.appgpt-video-pair.appgpt-video-quiet {
+	gap: clamp(28px, 6vw, 84px);
+	padding-bottom: clamp(48px, 6vw, 80px);
+}
+.appgpt-video-pair.appgpt-video-quiet p {
+	margin-top: 12px;
+}
+.appgpt-video-pair.appgpt-video-quiet a {
+	text-underline-offset: 5px;
+	font-weight: 600;
+}
+.appgpt-finale {
+	margin-top: clamp(48px, 6vw, 80px);
+}
+@media (max-width: 1000px) {
+	.appgpt-hero-grid,
+	.appgpt-video-facts,
+	.appgpt-video-pair,
+	.appgpt-before-after,
+	.appgpt-groups,
+	.appgpt-video-six-reasons {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.appgpt-video-wide-example,
+	.appgpt-four-columns {
+		grid-column: 1/-1;
+	}
+	.appgpt-groups.is-single .appgpt-group > div {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.appgpt-video-studio {
+		height: auto;
+		min-height: 520px;
+	}
+	.appgpt-steps {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+@media (max-width: 760px) {
+	.appgpt-hero-grid {
+		padding-block: 24px 18px;
+		gap: 22px;
+	}
+	.appgpt-lead {
+		font-size: 16px;
+		margin-bottom: 18px;
+	}
+	.appgpt-pills {
+		font-size: 12.5px;
+		gap: 6px;
+	}
+	.appgpt-pills li {
+		padding: 2px 10px;
+	}
+	.appgpt-ticks {
+		gap: 2px 14px;
+		font-size: 13.5px;
+	}
+	.appgpt-video-studio {
+		min-height: 0;
+		height: 372px;
+	}
+	.appgpt-viewfinder[data-frame="0"] {
+		height: 270px;
+	}
+	.appgpt-viewfinder[data-frame="1"] {
+		width: 210px;
+		height: 372px;
+	}
+	.appgpt-viewfinder[data-frame="2"] {
+		width: 326px;
+		height: 326px;
+	}
+	.appgpt-viewfinder[data-frame="3"] {
+		height: 270px;
+	}
+	.appgpt-steps {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.appgpt-prompt-bar {
+		inset: auto 10px 10px;
+		height: 46px;
+	}
+	.appgpt-prompt-bar button {
+		height: 36px;
+		min-width: 36px;
+	}
+	.appgpt-sample-strip {
+		padding: 12px 0;
+	}
+	.appgpt-sample-strip .appgpt-wrap {
+		display: flex;
+		gap: 8px;
+		overflow-x: auto;
+		scrollbar-width: none;
+		padding-block: 3px;
+	}
+	.appgpt-sample {
+		flex: 0 0 168px;
+		height: 66px;
+	}
+	.appgpt-example-image,
+	.appgpt-video-wide-example .appgpt-example-image {
+		height: 236px;
+	}
+	.appgpt-video-tall .appgpt-example-image {
+		min-height: 0;
+		flex: none;
+		height: 300px;
+	}
+	.appgpt-example-image.appgpt-example-image,
+	.appgpt-video-wide-example .appgpt-example-image {
+		height: 300px;
+	}
+	.appgpt-example-grid {
+		display: flex;
+		gap: 12px;
+		overflow-x: auto;
+		scroll-snap-type: x proximity;
+		scrollbar-width: none;
+		margin-inline: -18px;
+		padding-inline: 18px;
+	}
+	.appgpt-example {
+		flex: 0 0 286px;
+		scroll-snap-align: center;
+	}
+	.appgpt-video-wide-example .appgpt-example-text {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 14px;
+	}
+	.appgpt-example-text {
+		padding: 16px 20px 20px;
+	}
+	.appgpt-tabs {
+		margin-inline: -18px;
+		border-radius: 0;
+		max-width: none;
+		padding-inline: 18px;
+		background: none;
+	}
+	.appgpt-tabs button {
+		background: var(--bg);
+	}
+	.appgpt-section-head .appgpt-tabs {
+		width: calc(100% + 36px);
+	}
+	.appgpt-group {
+		padding: 22px 20px 10px;
+	}
+	.appgpt-preview {
+		height: 430px;
+		border-radius: 28px;
+		order: -1;
+	}
+	.appgpt-user-bubble {
+		font-size: 16.5px;
+		padding: 12px 18px;
+	}
+	.appgpt-video-attached {
+		height: 180px;
+	}
+	.appgpt-video-outcome {
+		height: 220px;
+	}
+	.appgpt-video-move {
+		min-height: 84px;
+		font-size: 18px;
+	}
+	.appgpt-video-ratio i {
+		width: 160px;
+		height: 270px;
+	}
+	@keyframes rz {
+		0%,
+		38% {
+			width: 160px;
+			height: 270px;
+		}
+		50%,
+		88% {
+			width: 100%;
+			height: 190px;
+		}
+		100% {
+			width: 160px;
+			height: 270px;
+		}
+	}
+	.appgpt-video-frames {
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+	.appgpt-video-frames span {
+		flex: 0 0 112px;
+		height: 140px;
+	}
+	.appgpt-video-playhead {
+		display: none;
+	}
+	.appgpt-video-way {
+		padding: 18px 18px 24px;
+		border-radius: 26px;
+	}
+	.appgpt-video-screen {
+		height: 220px;
+	}
+	.appgpt-video-before-photo {
+		width: 112px;
+		height: 150px;
+	}
+	.appgpt-video-after {
+		width: 132px;
+		height: 178px;
+	}
+	.appgpt-video-words b {
+		font-size: 13.5px;
+		padding: 2px 13px;
+	}
+	.appgpt-video-six-reasons {
+		gap: 26px;
+	}
+	.appgpt-video-six-reasons article {
+		grid-template-columns: 112px minmax(0, 1fr);
+		gap: 16px;
+		align-items: start;
+	}
+	.appgpt-video-shot {
+		height: 150px;
+		border-radius: 18px;
+	}
+	.appgpt-video-six-reasons h3 {
+		font-size: 18px;
+		line-height: 1.5;
+	}
+	.appgpt-video-six-reasons p {
+		font-size: 15.5px;
+		line-height: 1.85;
+	}
+	.appgpt-video-play {
+		scale: 0.8;
+		right: 6px;
+		bottom: 6px;
+	}
+	.appgpt-example-stage {
+		height: 300px;
+	}
+	.appgpt-video-step-list li > span {
+		max-width: 8.5em;
+		font-size: 14.5px;
+	}
+	.appgpt-video-step-list b {
+		gap: 10px;
+	}
+	.appgpt-compare-table,
+	.appgpt-compare-table tbody {
+		display: block;
+	}
+	.appgpt-compare-table thead {
+		display: none;
+	}
+	.appgpt-compare-table tr {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0 14px;
+		padding-bottom: 12px;
+		border-bottom: 1px solid #363b4a;
+	}
+	.appgpt-compare-table th,
+	.appgpt-compare-table td {
+		border: 0;
+		padding: 0;
+		font-size: 14.5px;
+	}
+	.appgpt-compare-table tbody th {
+		grid-column: 1/-1;
+	}
+	.appgpt-compare-table button {
+		min-height: 48px;
+	}
+	.appgpt-compare-table td::before {
+		content: attr(data-l);
+		display: block;
+		font-size: 12.5px;
+		color: #b9bfcc;
+	}
+	.appgpt-table td:nth-child(2):not(.appgpt-ours) {
+		padding-bottom: 4px;
+	}
+	.appgpt-video-comparison .appgpt-table tr {
+		grid-template-columns: 1fr 1fr;
+	}
+	.appgpt-video-comparison .appgpt-table tbody th {
+		grid-column: 1/-1;
+	}
+}
+.appgpt-landing {
+	--tn: #ffb340;
+	--tn2: #f5a127;
+	--hx: var(--tn);
+	--hx2: var(--tn2);
+	--hi: #14161c;
+	--pv: #14161c;
+	--pi: #fff;
+}
+.appgpt-landing[data-sample="0"] {
+	--tn: #ffb340;
+	--tn2: #f5a127;
+}
+.appgpt-landing[data-sample="1"] {
+	--tn: #7cc4f2;
+	--tn2: #5fb2e8;
+}
+.appgpt-landing[data-sample="2"] {
+	--tn: #9db8ff;
+	--tn2: #86a5f7;
+}
+.appgpt-landing[data-sample="3"] {
+	--tn: #ff9a62;
+	--tn2: #f5884b;
+}
+.appgpt-landing .appgpt-rotating,
+.appgpt-landing section h3 {
+	font-weight: 800;
+}
+.appgpt-landing .appgpt-button,
+.appgpt-landing .appgpt-group strong {
+	font-weight: 700;
+}
+.appgpt-landing h1 {
+	font-size: clamp(45px, 5.6vw, 76px);
+	line-height: 1.24;
+}
+.appgpt-landing section h2 {
+	font-size: clamp(30px, 3.6vw, 48px);
+	line-height: 1.34;
+}
+.appgpt-landing .appgpt-video-pair h2 {
+	font-size: clamp(25px, 2.6vw, 34px);
+}
+.appgpt-landing .appgpt-finale h2 {
+	font-size: clamp(42px, 7vw, 92px);
+}
+.appgpt-landing .appgpt-benefits .appgpt-icon-tile,
+[data-theme="dark"] .appgpt-benefits .appgpt-icon-tile {
+	background: var(--tn);
+	color: #14161c;
+}
+[data-theme="dark"] .appgpt-preview {
+	background: #1b1e26;
+}
+.appgpt-landing .appgpt-group.appgpt-group {
+	background: var(--card);
+	color: var(--ink);
+}
+.appgpt-landing .appgpt-group > div a {
+	border-color: var(--line);
+	color: var(--mut);
+}
+.appgpt-landing .appgpt-group strong {
+	color: var(--ink);
+}
+.appgpt-landing .appgpt-group em {
+	background: none;
+	border: 1.5px solid var(--line);
+	color: var(--ink);
+}
+.appgpt-landing .appgpt-group a:hover em {
+	background: var(--tn);
+	border-color: var(--tn);
+	color: #14161c;
+}
+.appgpt-muted-band .appgpt-group.appgpt-group {
+	background: var(--bg);
+}
+.appgpt-landing .appgpt-compare-table tr.is-on button {
+	color: var(--tn);
+}
+.appgpt-landing .appgpt-compare-table tr.is-on button::before {
+	background: var(--tn);
+	box-shadow: none;
+}
+.appgpt-landing .appgpt-video-label {
+	background: var(--tn);
+	color: #14161c;
+}
+@media (max-width: 760px) {
+	.appgpt-landing h1 {
+		font-size: 45px;
+	}
+	.appgpt-landing .appgpt-finale h2 {
+		font-size: 46px;
+	}
+}
+
+.appgpt-landing .appgpt-video-scene {
+	background: #14161c;
+}
+.appgpt-landing .appgpt-video-scene b {
+	border-left-color: var(--tn);
+}
+.appgpt-landing .appgpt-video-typing {
+	background: var(--card);
+}
+.appgpt-landing .appgpt-video-typing i {
+	background: color-mix(in srgb, var(--ink) 24%, transparent);
+}
+[data-theme="dark"] .appgpt-video-scene {
+	background: #000;
+}
+.appgpt-landing .appgpt-video-move,
+.appgpt-landing .appgpt-video-chorus b {
+	background: #2b2f3b;
+}
+.appgpt-landing .appgpt-video-move.appgpt-video-move-0,
+.appgpt-landing .appgpt-video-chorus b:first-child {
+	background: var(--tn);
+	color: #14161c;
+}
+.appgpt-landing .appgpt-video-pack-pink {
+	background: var(--card);
+	color: var(--ink);
+}
+.appgpt-landing .appgpt-video-step-list li {
+	border-color: var(--line);
+}
+.appgpt-landing .appgpt-video-step-list b > span {
+	font-weight: 900;
+}
+.appgpt-landing .appgpt-video-screen {
+	background: #14161c;
+}
+.appgpt-landing .appgpt-video-way.appgpt-video-portrait .appgpt-video-screen {
+	background: var(--tn);
+}
+.appgpt-landing .appgpt-video-playhead {
+	border-color: var(--tn);
+}
+.appgpt-landing .appgpt-video-recording i {
+	background: var(--tn);
+}
+@media (max-width: 760px) {
+	.appgpt-muted-band .appgpt-group.appgpt-group {
+		background: var(--bg);
+	}
+}
+
+.appgpt-video-prompt-bar-icon {
+	flex: none;
+}
+.appgpt-video-frames-photo {
+	transform: scale(1);
+}
+.appgpt-video-frames-photo-2 {
+	transform: scale(1.11);
+}
+.appgpt-video-frames-photo-3 {
+	transform: scale(1.22);
+}
+.appgpt-video-frames-photo-4 {
+	transform: scale(1.33);
+}
+.appgpt-video-frames-photo-5 {
+	transform: scale(1.44);
+}
+.appgpt-video-frames-photo-6 {
+	transform: scale(1.55);
+}
+.appgpt-video-frames-photo-7 {
+	transform: scale(1.66);
+}
+.appgpt-video-frames-photo-8 {
+	transform: scale(1.77);
+}
+.appgpt-video-lead-block {
+	margin-bottom: 32px;
+}
+.appgpt-video-photo-fan-photo {
+	animation-delay: -1s;
+}
+.appgpt-video-photo-fan-photo-2 {
+	animation-delay: -2s;
+}
+.appgpt-video-photo-fan-photo-3 {
+	animation-delay: -3s;
+}
+.appgpt-video-photo-fan-photo-4 {
+	animation-delay: -4s;
+}
+.appgpt-video-photo-fan-photo-5 {
+	animation-delay: -5s;
+}

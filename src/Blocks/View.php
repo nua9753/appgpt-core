@@ -52,7 +52,7 @@ final class View {
 		$value = (string) $value;
 		if ( str_contains( $value, '{{' ) ) {
 			$value = (string) preg_replace_callback(
-				'/\{\{(brand|pricing|policy|trend)\.([a-z_]+)\}\}/',
+				'/\{\{(brand|prices|pricing|policy|trend)\.([a-z_]+)\}\}/',
 				function ( array $parts ): string {
 					if ( 'trend' === $parts[1] && ! $this->trend_active() ) {
 						return '';

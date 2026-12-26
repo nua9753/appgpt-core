@@ -11,7 +11,7 @@ use AppGPT\Core\Pages\Wheel;
 use WP_Error;
 
 final class Settings {
-	public const GROUPS = array( 'pricing', 'brand', 'policy', 'trend', 'announce', 'wheel' );
+	public const GROUPS = array( 'pricing', 'prices', 'brand', 'policy', 'trend', 'announce', 'wheel' );
 
 	/**
 	 * Return the editable field definitions.
@@ -176,6 +176,15 @@ final class Settings {
 			$fields['checkout_bundle'] = array( 'الگوی نشانی پرداخت بسته‌ی آماده', 'path', '' );
 			$fields['payment_abroad']  = array( 'پاسخ پرداخت از خارج ایران', 'textarea', '' );
 			return $fields;
+		}
+		if ( 'prices' === $group ) {
+			return array(
+				'message' => array( 'هر پیام (تومان)', 'positive', 608 ),
+				'image'   => array( 'هر عکس (تومان)', 'positive', 10307 ),
+				'video'   => array( 'هر ویدیوی ۸ ثانیه‌ای (تومان)', 'positive', 462000 ),
+				'song'    => array( 'هر آهنگ (تومان)', 'positive', 46200 ),
+				'podcast' => array( 'هر دقیقه پادکست (تومان)', 'positive', 2426 ),
+			);
 		}
 		if ( 'brand' === $group ) {
 			return array(

@@ -7,6 +7,7 @@
 
 namespace AppGPT\Core\Blocks;
 
+use AppGPT\Core\Pages\Landing;
 use AppGPT\Core\Pages\Manager;
 use WP_Post;
 
@@ -80,6 +81,9 @@ final class FaqSchema {
 			}
 			if ( 'appgpt/faq' === $name ) {
 				$items = array_merge( $items, self::entries( $this->view, $attrs ) );
+			}
+			if ( 'core/html' === $name ) {
+				$items = array_merge( $items, Landing::questions( (string) ( $block['innerHTML'] ?? '' ) ) );
 			}
 			if ( 'core/block' === $name ) {
 				$id        = (int) ( $attrs['ref'] ?? 0 );
