@@ -1004,6 +1004,9 @@
 
 .appgpt-admin .appgpt-tile {
 	display: block;
+
+	/* A stretched button would centre its cover beside a longer title. */
+	align-self: start;
 	min-inline-size: 0;
 	padding: 0;
 	border: 0;
@@ -1147,6 +1150,38 @@
 	min-inline-size: 32px;
 	min-block-size: 28px;
 	block-size: 28px;
+}
+
+/* Post summaries. */
+.appgpt-admin .appgpt-layout.is-summary {
+	grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+}
+
+.appgpt-admin .is-summary .appgpt-fields {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.appgpt-admin .appgpt-summary {
+	display: grid;
+	gap: 10px;
+	padding: 18px 0;
+	border-top: 1px solid var(--appgpt-line);
+}
+
+.appgpt-admin .appgpt-summary header {
+	display: grid;
+	gap: 4px;
+}
+
+.appgpt-admin .appgpt-summary header a {
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.appgpt-admin .appgpt-summary p {
+	margin: 0;
+	line-height: 1.9;
+	white-space: pre-line;
 }
 
 /* Announcement. */
@@ -1598,7 +1633,7 @@
 
 @media (max-width: 1100px) {
 
-	.appgpt-admin .appgpt-layout:is(.is-brand, .is-policy, .is-trend, .is-templates, .is-announce),
+	.appgpt-admin .appgpt-layout:is(.is-brand, .is-policy, .is-trend, .is-templates, .is-announce, .is-summary),
 	.appgpt-admin .appgpt-pair {
 		grid-template-columns: minmax(0, 1fr);
 	}

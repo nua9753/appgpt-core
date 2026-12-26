@@ -10,6 +10,7 @@ namespace AppGPT\Core;
 use AppGPT\Core\Admin\Screen;
 use AppGPT\Core\Blocks\Library;
 use AppGPT\Core\Blocks\View;
+use AppGPT\Core\Blog\Summary;
 use AppGPT\Core\Pages\Announcement;
 use AppGPT\Core\Pages\Manager;
 use AppGPT\Core\Pages\Layout;
@@ -33,9 +34,10 @@ final class Plugin {
 
 		$templates = new Templates( $pages );
 		$wheel     = new Wheel( $settings );
+		$summary   = new Summary();
 
 		$seo->register( $pages );
-		( new Screen( $this->file, $pages, $settings, $seo, $templates, $wheel ) )->register();
+		( new Screen( $this->file, $pages, $settings, $seo, $templates, $wheel, $summary ) )->register();
 		$wheel->register();
 		( new Mcp\Module( $pages, $seo, $settings, plugin_dir_path( $this->file ) ) )->register();
 		$view = new View( $this->file, $settings, $seo );
@@ -44,6 +46,7 @@ final class Plugin {
 		( new Announcement( $pages, $view ) )->register();
 		( new Catalog( $view, $pages ) )->register();
 		( new Archive( $pages, $view ) )->register();
+		$summary->register();
 
 		if ( ( is_admin() || wp_doing_cron() ) && class_exists( PucFactory::class ) ) {
 			// The same build ships as appgpt-core and as appgpt-site-pages; each install follows its own release asset.

@@ -8,6 +8,10 @@
 - A slice can be blank («پوچ»): it needs no code, and that visitor may spin again after its own, shorter wait.
 - The page also introduces the app below the wheel (new block «معرفی اپ جی‌پی‌تی»): its four main jobs with example requests, more tools, what is free, and three steps to start.
 - Off by default: it opens only after a prize has a code. Other pages are unchanged. No rebuild needed.
+- «خلاصه در ۳۰ ثانیه»: a short chat-style summary above every blog post and news item. It is written once in the background after publishing or a text change, stored with the post, and never requested on a page view.
+- New section «خلاصه‌ی مطالب»: on/off switch, address, model and key of any OpenAI-compatible service, one button for all older posts, and rebuild or manual text per post. The key is stored encrypted, bound to its address, and never shown again.
+- Without a key, or during an outage, the summary is made of the article's own key sentences. Text written by hand, here or in the post editor, is never replaced automatically. Off by default.
+- Gallery covers on the landings line up in one row.
 
 ## [1.14.0]
 
