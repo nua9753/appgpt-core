@@ -1,9 +1,4 @@
 <?php
-/**
- * Post summaries against a disposable WordPress installation.
- *
- * @package AppGPT\Core
- */
 
 use AppGPT\Core\Blog\Digest;
 use AppGPT\Core\Blog\Summary;
@@ -12,11 +7,9 @@ use PHPUnit\Framework\TestCase;
 final class SummaryTest extends TestCase {
 	private const KEY = 'test-key-1234567890';
 
-	/** @var list<int> */
 	private array $posts = array();
 	private mixed $before;
 
-	/** @var list<array{url: string, args: array<string, mixed>}> */
 	private array $requests = array();
 	private int $status     = 200;
 	private string $reply   = "- جمله‌ی یک درباره‌ی ساخت عکس.\n- جمله‌ی دو درباره‌ی پرامپت.\n- جمله‌ی سه درباره‌ی کیفیت.";
@@ -57,7 +50,6 @@ final class SummaryTest extends TestCase {
 		}
 	}
 
-	/** Stands in for the AI service. */
 	public function answer( mixed $response, array $args, string $url ): array {
 		$this->requests[] = compact( 'url', 'args' );
 		return array(
@@ -212,7 +204,6 @@ final class SummaryTest extends TestCase {
 		self::assertSame( 403, rest_do_request( new WP_REST_Request( 'POST', '/appgpt/v1/summaries/' . $id ) )->get_status() );
 	}
 
-	/** @param array<string, mixed> $values Changed settings. */
 	private function connect( Summary $summary, array $values = array() ): array {
 		$saved = $summary->save_settings(
 			$values + array(

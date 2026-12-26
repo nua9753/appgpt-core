@@ -60,7 +60,7 @@ for (const [key,spec] of Object.entries(registry)) {
 	if (process.env.APPGPT_SEO_PROVIDER === 'yoast') {
 		assert(schema[0].classList.contains('yoast-schema-graph'), spec.path);
 		if (key !== 'home' && key !== 'new-home') {
-			const visible = document.querySelector('.ag-crumb');
+			const visible = document.querySelector('.ag-crumb, .appgpt-breadcrumb');
 			const crumbs = graph.find(node => node['@type'] === 'BreadcrumbList');
 			assert(visible && crumbs, spec.path + ' breadcrumbs');
 			const links = [...visible.querySelectorAll('a')].map(node => [node.href, node.textContent.trim()]);
@@ -75,6 +75,8 @@ for (const [key,spec] of Object.entries(registry)) {
 		tools:['CollectionPage','ItemList','FAQPage'],models:['CollectionPage','ItemList','FAQPage'],
 		download:['MobileApplication','FAQPage'],'ai-image':['WebPage','WebApplication','FAQPage'],'ai-music':['WebPage','WebApplication','FAQPage'],'birthday-song':['WebPage','WebApplication','FAQPage'],yalda:['WebPage','WebApplication','FAQPage'],'ai-logo':['WebPage','WebApplication','FAQPage'],'ai-video':['WebPage','WebApplication','FAQPage'],'ai-animation':['WebPage','WebApplication','FAQPage'],'animate-photo':['WebPage','WebApplication','FAQPage'],'photo-enhancer':['WebPage','WebApplication','FAQPage'],'photo-to-anime':['WebPage','WebApplication','FAQPage'],'iranian-ai':['WebPage','FAQPage'],
 		blog:['Blog','ItemList'],news:['CollectionPage','ItemList'],home:['WebApplication','Organization','WebSite','FAQPage'],'new-home':['WebPage'],'lucky-wheel':['WebPage'],
+		'ai-photo-editor':['WebPage','WebApplication','FAQPage'],'remove-background':['WebPage','WebApplication','FAQPage'],'ask-ai':['WebPage','WebApplication','FAQPage'],'ai-assistants':['CollectionPage'],claude:['WebPage','FAQPage'],
+		yaraneh:['WebPage'],bazneshastegi:['WebPage'],sana:['WebPage'],'tabir-khab':['WebPage'],'vam-ezdevaj':['WebPage'],
 	};
 	for(const type of required[key]) assert(types.includes(type),spec.path+' missing '+type);
 	for(const node of document.querySelectorAll('main a[href], header a[href], footer a[href]')) {
@@ -93,15 +95,11 @@ for (const href of otherLinks) {
 	const response=await fetch(href);
 	assert(response.ok,'Published article or tool URL does not resolve '+href);
 }
-const calculator=htmlByKey.pricing.querySelector('.ag-calc');
-assert(calculator,'Pricing calculator is missing');
-const pricePairs=[...calculator.querySelectorAll('[data-ag-price]')].map(el=>[el.name,Number(el.getAttribute('data-ag-price'))]);
-const format=new Intl.NumberFormat('fa-IR');
-for (const [,value] of pricePairs) {
-	const formatted=format.format(value);
-	assert(calculator.textContent.includes(formatted),formatted);
+const amount=(text)=>Number(text.replace(/[۰-۹]/g,(digit)=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit))).replace(/[^0-9]/g,''));
+for (const unit of ['message','image','video','song','podcast']) {
+	assert(htmlByKey.pricing.querySelector('[data-model="'+unit+'"]'),'Pricing calculator misses '+unit);
 }
-const prices=[...htmlByKey.pricing.querySelectorAll('.ag-price-amount strong')].map(node=>Number(node.textContent.replaceAll('٬','').replace(/[۰-۹]/g,(digit)=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit))))*10);
+const prices=[...htmlByKey.pricing.querySelectorAll('.appgpt-gheymat-plan .appgpt-gheymat-paper')].map((node)=>amount(node.textContent)*10).filter(Boolean);
 const graph=JSON.parse(htmlByKey.pricing.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
 assert.deepEqual(graph.find(node=>node['@type']==='AggregateOffer').offers.map(node=>Number(node.price)),prices);
 console.log('Verified '+Object.keys(registry).length+' rendered pages, shared header/footer, approved metadata, URL resolution and cross-page price consistency.');

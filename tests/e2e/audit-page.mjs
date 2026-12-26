@@ -30,7 +30,6 @@ const server = http.createServer(async (req,res)=>{
 		const cacheKey = url.pathname;
 		let resource = saved.get(cacheKey);
 		if (!resource) {
-			// The HTML is frozen. Assets are cached in memory after their first request.
 			const remote = await fetch(new URL(req.url,base));
 			resource = { body: Buffer.from(await remote.arrayBuffer()), mime: remote.headers.get('content-type'), status: remote.status };
 			saved.set(cacheKey,resource);

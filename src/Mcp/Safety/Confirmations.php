@@ -1,20 +1,10 @@
 <?php
-/** Expiring, single-use write confirmations.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Mcp\Safety;
 
 use WP_Error;
 
 final class Confirmations {
-	/**
-	 * @param array<string, mixed> $identity Authenticated identity.
-	 * @param array<string, mixed> $args Tool arguments.
-	 * @param array<string, mixed> $preview Preview shown before approval.
-	 * @return array<string, mixed>|true|WP_Error
-	 */
 	public function check( array $identity, string $tool, array $args, array $preview, string $state ): array|bool|WP_Error {
 		if ( ! empty( $args['dry_run'] ) ) {
 			return $preview + array( 'applied' => false );

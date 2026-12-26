@@ -1,9 +1,4 @@
 <?php
-/**
- * Renders the AppGPT related-tools block.
- *
- * @package AppGPT\Core
- */
 
 use AppGPT\Core\Blocks\View;
 

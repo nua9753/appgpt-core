@@ -1,9 +1,4 @@
 <?php
-/**
- * AppGPT block registration, rendering, settings safety, and calculations.
- *
- * @package AppGPT\Core
- */
 
 use AppGPT\Core\Blocks\Pricing;
 use AppGPT\Core\Pages\Manager;

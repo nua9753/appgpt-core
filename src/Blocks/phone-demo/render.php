@@ -1,9 +1,4 @@
 <?php
-/**
- * Renders the AppGPT phone-demo block: a CSS-only animated phone.
- *
- * @package AppGPT\Core
- */
 
 use AppGPT\Core\Blocks\View;
 

@@ -1,8 +1,4 @@
 <?php
-/** Removes common credential forms before displaying files and logs.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Mcp\Safety;
 
@@ -10,10 +6,6 @@ final class Redaction {
 	private const KEY_BLOCK = '~-----BEGIN [^-]+PRIVATE KEY-----.*?-----END [^-]+PRIVATE KEY-----~s';
 	private const TOKENS    = '~(?i)\b(?:agp_(?:live|at|rt)_[a-f0-9]{64}|gh[pousr]_[a-z0-9]+|sk-[a-z0-9_-]{16,}|AKIA[A-Z0-9]{16})\b~';
 
-	/** Narrow masking for source files: only values that are certainly secret, so ordinary template code stays editable.
-	 *
-	 * @return array<string, string>
-	 */
 	private static function code_patterns(): array {
 		return array(
 			self::KEY_BLOCK => '[redacted private key]',
@@ -30,11 +22,6 @@ final class Redaction {
 		return $value;
 	}
 
-	/**
-	 * Line numbers (1-based) that code() would mask.
-	 *
-	 * @return list<int>
-	 */
 	public static function code_lines( string $value ): array {
 		$lines = array();
 		foreach ( array_keys( self::code_patterns() ) as $pattern ) {
@@ -54,7 +41,6 @@ final class Redaction {
 		return $lines;
 	}
 
-	/** Broad masking for logs, where any line may carry credentials. */
 	public static function text( string $value, bool $log = false ): string {
 		$patterns = array(
 			self::KEY_BLOCK => '[redacted private key]',

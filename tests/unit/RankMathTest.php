@@ -1,9 +1,4 @@
 <?php
-/**
- * Literal Rank Math metadata and optional values.
- *
- * @package AppGPT\Core
- */
 
 use AppGPT\Core\Seo\RankMathAdapter;
 use PHPUnit\Framework\TestCase;

@@ -1,9 +1,4 @@
 <?php
-/**
- * Renders the AppGPT example-gallery block.
- *
- * @package AppGPT\Core
- */
 
 use AppGPT\Core\Blocks\View;
 

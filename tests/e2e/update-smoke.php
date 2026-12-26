@@ -1,9 +1,4 @@
 <?php
-/**
- * Seeds and verifies owner content in the disposable update test.
- *
- * @package AppGPT\Core
- */
 
 use AppGPT\Core\Pages\Manager;
 use AppGPT\Core\Plugin;
@@ -17,7 +12,6 @@ $appgpt_content = '<!-- wp:paragraph --><p>Owner content retained across the plu
 $appgpt_mode    = $args[0] ?? '';
 
 if ( 'seed' === $appgpt_mode ) {
-	// This fixture runs against the code installed from the previous release.
 	$appgpt_seo     = class_exists( \AppGPT\Core\Seo\Provider::class ) ? \AppGPT\Core\Seo\Provider::active() : new \AppGPT\Core\RankMath\Integration();
 	$appgpt_manager = new Manager( WP_PLUGIN_DIR . '/appgpt-core/templates/pages', $appgpt_seo, new Settings() );
 	if ( true !== $appgpt_manager->request( 'pricing', 'activate', '' ) ) {

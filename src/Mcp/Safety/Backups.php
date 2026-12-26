@@ -1,8 +1,4 @@
 <?php
-/** Encrypted recovery copies for MCP file edits.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Mcp\Safety;
 
@@ -15,7 +11,6 @@ final class Backups {
 		return trailingslashit( WP_CONTENT_DIR ) . 'uploads/appgpt-mcp-backups/';
 	}
 
-	/** Prepares today's private folder; false when it cannot be made safely. */
 	private function prepare( string $day_directory ): bool {
 		$directory = $this->directory();
 		if ( is_link( dirname( untrailingslashit( $directory ) ) ) || is_link( untrailingslashit( $directory ) ) ||
@@ -29,7 +24,6 @@ final class Backups {
 		// phpcs:enable WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
 	}
 
-	/** Moves a new file whose health check failed into the backup folder, as an inert copy, instead of deleting it. */
 	public function quarantine( string $relative, string $file, string $contents, string $reason ): string|WP_Error {
 		$id            = Store::token();
 		$day           = gmdate( 'Y-m-d' );
@@ -76,7 +70,6 @@ final class Backups {
 		return $id;
 	}
 
-	/** @return array<string, mixed>|WP_Error */
 	public function load( string $id ): array|WP_Error {
 		$row  = Store::read( self::OPTION )[ $id ] ?? null;
 		$path = $row && 'rolledback' !== ( $row['kind'] ?? '' ) ? $this->path( $id, $row['date'] ) : '';
@@ -100,7 +93,6 @@ final class Backups {
 		return is_link( untrailingslashit( $directory ) ) || is_link( $directory . $day ) ? '' : $directory . $day . '/' . $id . '.' . $extension;
 	}
 
-	/** @return array<string, mixed> */
 	public function listing( int $cursor ): array {
 		$rows  = Store::read( self::OPTION );
 		$items = array();
@@ -129,7 +121,7 @@ final class Backups {
 					if ( $row['created'] >= $age && 0 === $excess ) {
 						break;
 					}
-					$path = $this->path( (string) $id, $row['date'], (string) ( $row['kind'] ?? 'backup' ) ); // The kind doubles as the file extension.
+					$path = $this->path( (string) $id, $row['date'], (string) ( $row['kind'] ?? 'backup' ) );
 					if ( '' !== $path && ! is_link( $path ) && is_file( $path ) ) {
 						wp_delete_file( $path );
 					}

@@ -1,9 +1,4 @@
 <?php
-/**
- * Renders the lucky wheel from the settings in اپ جی‌پی‌تی › گردونه شانس.
- *
- * @package AppGPT\Core
- */
 
 use AppGPT\Core\Blocks\View;
 use AppGPT\Core\Pages\Wheel;
@@ -12,9 +7,7 @@ return static function ( View $view, array $attributes ): string {
 	$wheel  = new Wheel( $view->settings );
 	$values = $view->settings->get( 'wheel' );
 	$open   = $wheel->open();
-	// Lines break only between the clauses of the title.
-	$title = '<h1><span>' . str_replace( '، ', '،</span> <span>', $view->text( $attributes, 'title' ) ) . '</span></h1>';
-	// A closed wheel is still drawn, so the page never looks broken; only the button changes.
+	$title  = '<h1><span>' . str_replace( '، ', '،</span> <span>', $view->text( $attributes, 'title' ) ) . '</span></h1>';
 	$prizes = $open ? $wheel->available() : $wheel->prizes();
 
 	$star  = 'M0 -92C10 -34 34 -10 92 0C34 10 10 34 0 92C-10 34 -34 10 -92 0C-34 -10 -10 -34 0 -92Z';
@@ -36,7 +29,6 @@ return static function ( View $view, array $attributes ): string {
 	$disc = '';
 	$odds = '';
 	if ( count( $keys ) > 1 ) {
-		// Always 6 or 8 slices: the likelier prizes appear twice, on opposite sides.
 		$ranked = $keys;
 		usort( $ranked, static fn ( string $a, string $b ): int => $prizes[ $b ]['chance'] <=> $prizes[ $a ]['chance'] );
 		$total  = 3 === count( $ranked ) ? 6 : 8;

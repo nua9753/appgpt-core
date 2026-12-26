@@ -1,8 +1,4 @@
 <?php
-/** SEO tools backed by the active adapter.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Mcp\Tools;
 
@@ -38,7 +34,6 @@ final class SeoTools {
 
 	public function __construct( private Adapter $adapter, private Manager $pages, private Confirmations $confirmations ) {}
 
-	/** @return array<string, mixed> */
 	public static function schema(): array {
 		$fields = array();
 		foreach ( array_keys( self::FIELDS ) as $key ) {
@@ -107,10 +102,6 @@ final class SeoTools {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $args Post selector.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function get( array $args ): array|WP_Error {
 		$post = Content::post( $args );
 		if ( ! $post || ! Content::readable( $post ) ) {
@@ -147,7 +138,6 @@ final class SeoTools {
 		);
 	}
 
-	/** @param array<string, mixed> $patch Allowed SEO values. */
 	public function write( int $id, array $patch ): bool|WP_Error {
 		$valid = rest_validate_value_from_schema( $patch, self::schema(), 'seo' );
 		if ( is_wp_error( $valid ) || ! $this->adapter->available() ) {
@@ -198,11 +188,6 @@ final class SeoTools {
 		return true;
 	}
 
-	/**
-	 * @param array<string, mixed> $args Update payload.
-	 * @param array<string, mixed> $identity Active credential.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function update( array $args, array $identity ): array|WP_Error {
 		$post = Content::post( $args );
 		if ( ! $post || ! current_user_can( 'edit_post', $post->ID ) ) {
@@ -263,10 +248,6 @@ final class SeoTools {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $args Post selector or listing filters.
-	 * @return array<string, mixed>
-	 */
 	public function audit( array $args ): array {
 		$post   = Content::post( $args );
 		$page   = max( 1, (int) ( $args['cursor'] ?? 1 ) );
@@ -311,7 +292,6 @@ final class SeoTools {
 		);
 	}
 
-	/** @return array<string, mixed> */
 	public function sitemap(): array {
 		$public   = array_values( get_post_types( array( 'public' => true ) ) );
 		$included = array_values( array_filter( $public, static fn( string $name ): bool => ! apply_filters( 'wpseo_sitemap_exclude_post_type', false, $name ) ) );
@@ -324,7 +304,6 @@ final class SeoTools {
 		);
 	}
 
-	/** @return array<string, mixed> */
 	public function settings(): array {
 		$result = array();
 		foreach ( self::SETTINGS as $group => $allow ) {
@@ -333,11 +312,6 @@ final class SeoTools {
 		return $result;
 	}
 
-	/**
-	 * @param array<string, mixed> $args Settings patch.
-	 * @param array<string, mixed> $identity Active credential.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function update_settings( array $args, array $identity ): array|WP_Error {
 		$group = $args['group'];
 		$allow = self::SETTINGS[ $group ] ?? array();
@@ -384,10 +358,6 @@ final class SeoTools {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $args Posts to reindex.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function reindex( array $args ): array|WP_Error {
 		foreach ( $args['ids'] as $id ) {
 			if ( ! Content::post( array( 'id' => $id ) ) || ! current_user_can( 'edit_post', $id ) ) {
@@ -405,10 +375,6 @@ final class SeoTools {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $args URLs to classify.
-	 * @return array<string, mixed>
-	 */
 	public function canonical( array $args ): array {
 		$issues = array();
 		$home   = wp_parse_url( home_url() );

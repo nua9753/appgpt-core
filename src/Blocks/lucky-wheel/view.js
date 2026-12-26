@@ -1,7 +1,7 @@
 ( function () {
 	'use strict';
 
-	const SPEED = 780; // Degrees per second while the wheel waits for the answer.
+	const SPEED = 780;
 	const STORE = 'appgpt-wheel';
 
 	document.querySelectorAll( '.appgpt-gardoone' ).forEach( ( root ) => {
@@ -14,7 +14,9 @@
 		const status = find( '.appgpt-gardoone-status' );
 		const sound = find( '.appgpt-gardoone-sound' );
 		const win = find( '.appgpt-gardoone-win' );
-		const slices = [ ...root.querySelectorAll( '.appgpt-gardoone-turn [data-key]' ) ];
+		const slices = [
+			...root.querySelectorAll( '.appgpt-gardoone-turn [data-key]' ),
+		];
 		const step = 360 / ( slices.length || 1 );
 
 		let angle = 0;
@@ -25,7 +27,6 @@
 		let audio = null;
 
 		function track( name ) {
-			// The site's tag manager forwards this event to Analytics.
 			window.dataLayer = window.dataLayer || [];
 			window.dataLayer.push( {
 				event: 'ag_button',
@@ -50,7 +51,6 @@
 			wave.stop( start + length );
 		}
 
-		// Turns the disc; every peg that passes the pin bends it and ticks.
 		function rotate( next ) {
 			const direction = next < angle ? -1 : 1;
 			angle = next;
@@ -91,9 +91,7 @@
 		function save() {
 			try {
 				window.localStorage.setItem( STORE, JSON.stringify( prize ) );
-			} catch {
-				// A private window without storage: the server still knows the prize.
-			}
+			} catch {}
 		}
 
 		function restAngle( key ) {
@@ -136,7 +134,8 @@
 				? 'این بار پوچ بود'
 				: persian( prize.name );
 			find( '.appgpt-gardoone-code bdi' ).textContent = prize.code;
-			find( '.appgpt-gardoone-lost p' ).textContent = wait() + ' دوباره شانس دارید.';
+			find( '.appgpt-gardoone-lost p' ).textContent =
+				wait() + ' دوباره شانس دارید.';
 			win.showModal();
 		}
 
@@ -285,12 +284,10 @@
 				);
 				last = now;
 				if ( ! stop ) {
-					// Speeds up, then holds until the server has answered.
 					const pace = Math.min( 1, ( now - begin ) / 350 );
 					rotate( angle + way * SPEED * pace * delta );
 					if ( pace === 1 && ( prize || problem ) ) {
 						const rest = prize ? restAngle( prize.key ) : null;
-						// Off the middle of the slice, but never near its edge.
 						const target =
 							rest === null
 								? angle
@@ -299,7 +296,6 @@
 							( ( ( way * ( target - angle ) ) % 360 ) + 360 ) %
 							360;
 						const way0 = gap + ( problem ? 360 : 1080 );
-						// Cubic ease out whose first speed equals SPEED, so nothing jumps.
 						stop = {
 							from: angle,
 							distance: way0,
@@ -325,7 +321,6 @@
 			} );
 		}
 
-		// Eyes follow the pointer, and the star blinks now and then.
 		window.addEventListener( 'pointermove', ( event ) => {
 			const hub = find( '.appgpt-gardoone-hub' ).getBoundingClientRect();
 			const x = event.clientX - hub.left - hub.width / 2;
@@ -365,7 +360,9 @@
 				} catch {
 					copy.ownerDocument.defaultView
 						.getSelection()
-						.selectAllChildren( find( '.appgpt-gardoone-code bdi' ) );
+						.selectAllChildren(
+							find( '.appgpt-gardoone-code bdi' )
+						);
 					copy.textContent = 'انتخاب شد';
 				}
 				window.setTimeout( () => {
@@ -374,7 +371,6 @@
 				track( 'wheel_copy' );
 			}
 		);
-		// Keep the ad's own tags on the way into the app.
 		root.querySelectorAll( '.appgpt-gardoone-use' ).forEach( ( link ) => {
 			const target = new URL( link.href, window.location.href );
 			new URLSearchParams( window.location.search ).forEach(
@@ -392,9 +388,10 @@
 			return;
 		}
 		button.addEventListener( 'click', () => spin() );
-		find( '.appgpt-gardoone-hub' ).addEventListener( 'click', () => spin() );
+		find( '.appgpt-gardoone-hub' ).addEventListener( 'click', () =>
+			spin()
+		);
 
-		// Grab the wheel and throw it.
 		let grab = null;
 		const heading = ( event ) => {
 			const area = box.getBoundingClientRect();
@@ -407,31 +404,37 @@
 				Math.PI
 			);
 		};
-		find( '.appgpt-gardoone-disc' ).addEventListener( 'pointerdown', ( event ) => {
-			if ( ! spinning && ! prize ) {
+		find( '.appgpt-gardoone-disc' ).addEventListener(
+			'pointerdown',
+			( event ) => {
+				if ( ! spinning && ! prize ) {
+					grab = {
+						at: heading( event ),
+						time: event.timeStamp,
+						speed: 0,
+					};
+					event.currentTarget.setPointerCapture( event.pointerId );
+				}
+			}
+		);
+		find( '.appgpt-gardoone-disc' ).addEventListener(
+			'pointermove',
+			( event ) => {
+				if ( ! grab || spinning ) {
+					return;
+				}
+				const at = heading( event );
+				const moved =
+					( ( ( ( at - grab.at + 180 ) % 360 ) + 360 ) % 360 ) - 180;
+				const time = Math.max( 1, event.timeStamp - grab.time );
 				grab = {
-					at: heading( event ),
+					at,
 					time: event.timeStamp,
-					speed: 0,
+					speed: 0.6 * grab.speed + ( 0.4 * moved * 1000 ) / time,
 				};
-				event.currentTarget.setPointerCapture( event.pointerId );
+				rotate( angle + moved );
 			}
-		} );
-		find( '.appgpt-gardoone-disc' ).addEventListener( 'pointermove', ( event ) => {
-			if ( ! grab || spinning ) {
-				return;
-			}
-			const at = heading( event );
-			const moved =
-				( ( ( ( at - grab.at + 180 ) % 360 ) + 360 ) % 360 ) - 180;
-			const time = Math.max( 1, event.timeStamp - grab.time );
-			grab = {
-				at,
-				time: event.timeStamp,
-				speed: 0.6 * grab.speed + ( 0.4 * moved * 1000 ) / time,
-			};
-			rotate( angle + moved );
-		} );
+		);
 		const release = () => {
 			const speed = grab ? grab.speed : 0;
 			grab = null;
@@ -441,8 +444,14 @@
 				settle();
 			}
 		};
-		find( '.appgpt-gardoone-disc' ).addEventListener( 'pointerup', release );
-		find( '.appgpt-gardoone-disc' ).addEventListener( 'pointercancel', release );
+		find( '.appgpt-gardoone-disc' ).addEventListener(
+			'pointerup',
+			release
+		);
+		find( '.appgpt-gardoone-disc' ).addEventListener(
+			'pointercancel',
+			release
+		);
 
 		const calm = window.matchMedia( '(prefers-reduced-motion: reduce)' );
 		prize = read();
@@ -451,7 +460,6 @@
 			settle();
 			remember();
 		} else if ( ! calm.matches ) {
-			// A slow drift until the first touch says "this turns".
 			let last = window.performance.now();
 			window.requestAnimationFrame( function drift( now ) {
 				if ( spinning || grab ) {

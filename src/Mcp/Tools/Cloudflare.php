@@ -1,8 +1,4 @@
 <?php
-/** Optional Cloudflare cache purge for a single configured zone.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Mcp\Tools;
 

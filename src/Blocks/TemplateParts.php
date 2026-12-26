@@ -1,9 +1,4 @@
 <?php
-/**
- * Supplies editable template parts without inserting WordPress content.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Blocks;
 
@@ -46,10 +41,6 @@ final class TemplateParts {
 		return $template;
 	}
 
-	/** @param list<WP_Block_Template> $templates Discovered template parts.
-	 * @param array<string, mixed> $query WordPress template query.
-	 * @return list<WP_Block_Template>
-	 */
 	public function list( array $templates, array $query, string $type ): array {
 		if ( 'wp_template_part' !== $type || isset( $query['wp_id'] ) ) {
 			return $templates;

@@ -1,9 +1,4 @@
 <?php
-/**
- * Brand, pricing, and policy settings.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Settings;
 
@@ -13,11 +8,6 @@ use WP_Error;
 final class Settings {
 	public const GROUPS = array( 'pricing', 'prices', 'brand', 'policy', 'trend', 'announce', 'wheel', 'magazine' );
 
-	/**
-	 * Return the editable field definitions.
-	 *
-	 * @return array<string, array{label: string, type: string, default: bool|int|string}>
-	 */
 	public function fields( string $group ): array {
 		$fields = array();
 		foreach ( $this->definitions( $group ) as $key => list( $label, $type, $default ) ) {
@@ -26,17 +16,12 @@ final class Settings {
 		return $fields;
 	}
 
-	/** @return array<string, bool|int|string> */
 	public function get( string $group ): array {
 		$defaults = array_map( static fn ( array $field ): bool|int|string => $field['default'], $this->fields( $group ) );
 		$stored   = get_option( 'appgpt_core_' . $group, array() );
 		return is_array( $stored ) ? array_replace( $defaults, array_intersect_key( $stored, $defaults ) ) : $defaults;
 	}
 
-	/**
-	 * @param array<string, mixed> $input Submitted field values.
-	 * @return array<string, bool|int|string>|WP_Error
-	 */
 	public function save( string $group, array $input ): array|WP_Error {
 		$fields = $this->fields( $group );
 		if ( ! $fields || array_diff_key( $input, $fields ) ) {
@@ -100,7 +85,6 @@ final class Settings {
 			}
 			$digits = preg_split( '//u', '۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩', -1, PREG_SPLIT_NO_EMPTY );
 			$text   = is_array( $digits ) ? strtr( $text, array_combine( $digits, str_split( '01234567890123456789' ) ) ) : $text;
-			// Keep numeric options in a range that is safe for storage and calculation.
 			if ( ! preg_match( '/^\d{1,9}$/D', $text ) ) {
 				return null;
 			}
@@ -144,7 +128,6 @@ final class Settings {
 		}
 	}
 
-	/** @return array<string, array{string, string, bool|int|string}> */
 	private function definitions( string $group ): array {
 		if ( 'pricing' === $group ) {
 			$fields = array();
@@ -247,7 +230,6 @@ final class Settings {
 			);
 		}
 		if ( 'trend' === $group ) {
-			// The seasonal box on /ai-image. Defaults reproduce the approved Yalda design.
 			return array(
 				'enabled'    => array( 'نمایش باکس ترند', 'switch', true ),
 				'chip'       => array( 'برچسب ترند در بالای صفحه', 'text', 'عکس یلدایی' ),
@@ -296,7 +278,6 @@ final class Settings {
 				'howto'   => array( 'راهنمای استفاده از کد', 'textarea', 'کد را در صفحه شارژ کیف پول، بخش «کد تخفیف دارید؟» بزنید.' ),
 				'rules'   => array( 'قانون‌ها', 'textarea', '' ),
 			);
-			// Codes start empty: a prize shows on the wheel only after its code is set.
 			foreach ( array(
 				array( '1 عکس', 'photo', 40 ),
 				array( 'شارژ کیف پول', 'wallet', 8 ),

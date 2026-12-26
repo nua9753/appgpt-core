@@ -1,4 +1,3 @@
-/* The composer, matched to the AppGPT app: light card, mode tray, send. */
 .ag-comp {
 	--ag-comp-line: #e2e2e2;
 	--ag-comp-line3: #e7e7e7;
@@ -30,7 +29,6 @@
 	transition: box-shadow 0.15s, border-color 0.15s;
 }
 
-/* The page is dark, not just the hero: the box turns dark with it. */
 :root[data-theme="dark"] .ag-comp {
 	--ag-comp-line: #2a2d35;
 	--ag-comp-line3: #3a3e48;

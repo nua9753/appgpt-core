@@ -18,7 +18,6 @@ let page;
 try {
 	page = await browser.newPage();
 
-	// A real dynamic client registration, then an authorization request with PKCE S256.
 	const registration = await page.request.post(`${APPGPT_TEST_URL}/wp-json/appgpt/v1/oauth/register`, {
 		data: { client_name: 'Claude', redirect_uris: [redirect], token_endpoint_auth_method: 'none' },
 	});
@@ -54,7 +53,6 @@ try {
 	assert.equal((await page.locator('main strong bdi').innerText()).trim(), 'claude.ai');
 	assert.equal(await page.locator('input[name="approved[]"]').count(), 6);
 
-	// Every tab of the admin screen loads without console errors.
 	page.on('response', (response) => response.url().includes('/wp-json/') && responses.push(`${response.status()} ${response.url()}`));
 	page.on('console', (message) => message.type() === 'error' && problems.push(message.text()));
 	page.on('pageerror', (error) => problems.push(String(error)));
@@ -76,7 +74,6 @@ try {
 	assert.deepEqual(problems, []);
 } catch (error) {
 	console.log(`::error title=MCP UI test::${String(error.message ?? error).replace(/\s+/g, ' ').slice(0, 900)}`);
-	// A timeout alone does not say why a tab stayed empty: show what the browser saw.
 	const screen = page ? await page.locator('.appgpt-admin').innerText({ timeout: 1000 }).catch(() => '') : '';
 	const seen = JSON.stringify({ url: page?.url(), problems, responses, screen: screen.slice(0, 600) });
 	console.log(`::error title=MCP UI page state::${seen}`);

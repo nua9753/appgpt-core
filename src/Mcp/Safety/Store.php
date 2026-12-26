@@ -1,8 +1,4 @@
 <?php
-/** Serialized updates to bounded, non-autoloaded MCP options.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Mcp\Safety;
 
@@ -24,7 +20,6 @@ final class Store {
 		// phpcs:enable WordPress.DB.DirectDatabaseQuery
 	}
 
-	/** @return array<string, mixed> */
 	public static function read( string $name ): array {
 		return (array) get_option( 'appgpt_mcp_' . $name, array() );
 	}

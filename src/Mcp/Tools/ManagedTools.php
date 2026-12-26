@@ -1,8 +1,4 @@
 <?php
-/** Managed pages and plugin settings via the existing services.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Mcp\Tools;
 
@@ -49,7 +45,6 @@ final class ManagedTools {
 		$registry->add( 'plugin_settings_save', 'ذخیرهٔ تنظیمات افزونه', 'publish', array( $this, 'save_settings' ), $group + array( 'settings' => Registry::field( 'object' ) ), array( 'group', 'settings' ), true, true );
 	}
 
-	/** @return array<string, mixed> */
 	public function listing(): array {
 		$rows = array();
 		foreach ( $this->pages->rows() as $row ) {
@@ -62,10 +57,6 @@ final class ManagedTools {
 		return array( 'pages' => $rows );
 	}
 
-	/**
-	 * @param array<string, mixed> $args Managed page key.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function get( array $args ): array|WP_Error {
 		$key = $args['key'];
 		foreach ( $this->listing()['pages'] as $row ) {
@@ -85,11 +76,6 @@ final class ManagedTools {
 		return new WP_Error( 'not_found', 'برگه پیدا نشد.' );
 	}
 
-	/**
-	 * @param array<string, mixed> $args Managed page operation.
-	 * @param array<string, mixed> $identity Active credential.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function action( array $args, array $identity ): array|WP_Error {
 		$key    = $args['key'];
 		$action = $args['action'];
@@ -145,10 +131,6 @@ final class ManagedTools {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $args Settings group.
-	 * @return array<string, mixed>
-	 */
 	public function get_settings( array $args ): array {
 		return array(
 			'group'    => $args['group'],
@@ -157,11 +139,6 @@ final class ManagedTools {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $args Settings mutation.
-	 * @param array<string, mixed> $identity Active credential.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function save_settings( array $args, array $identity ): array|WP_Error {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return new WP_Error( 'forbidden', 'مجوز ذخیرهٔ تنظیمات وجود ندارد.' );

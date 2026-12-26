@@ -1,9 +1,4 @@
 <?php
-/**
- * Picks the key sentences of a Persian article without any outside service.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Blog;
 
@@ -13,14 +8,8 @@ final class Digest {
 	private const MIN = 45;
 	private const MAX = 230;
 
-	/** Common words that say nothing about the subject. */
 	private const STOP = 'از به با در را و یا که این آن برای تا هم هر می نمی شود شده شد است هست نیست بود باشد باشید کند کنند کنید کنیم کرد کردن شما ما من او خود خودتان خودش یک دو سه چند چه اگر اما ولی پس نیز دیگر بر بی های ها ای تان شان مان دارد دارند دارید داشته دهد دهند دهید همه همین همان آنها اینکه چون روی بین بعد قبل حتی فقط خیلی بیشتر بهتر توانید تواند توان باید شاید مثل مانند طور';
 
-	/**
-	 * Article text in reading order, one entry per heading section.
-	 *
-	 * @return list<string>
-	 */
 	public static function sections( string $html ): array {
 		$html     = (string) preg_replace( '#<(script|style|table|figure|pre|form|nav|aside|blockquote)\b.*?</\1>#is', ' ', $html );
 		$html     = (string) preg_replace( '#<!--.*?-->#s', ' ', $html );
@@ -40,11 +29,6 @@ final class Digest {
 		return trim( (string) preg_replace( '/[\s\x{00A0}]+/u', ' ', $text ) );
 	}
 
-	/**
-	 * The most telling sentences, at most one per section, in reading order.
-	 *
-	 * @return list<string>
-	 */
 	public static function lines( string $title, string $html ): array {
 		$sentences = array();
 		$words     = array();
@@ -57,7 +41,6 @@ final class Digest {
 					$words[ $term ] = ( $words[ $term ] ?? 0 ) + 1;
 				}
 				$length = mb_strlen( $sentence );
-				// Questions and lead-ins to a list mean nothing on their own.
 				if ( $length >= self::MIN && $length <= self::MAX && $terms && ! preg_match( '/[؟?:：]$/u', $sentence ) ) {
 					$sentences[] = compact( 'sentence', 'terms', 'section', 'place' );
 				}
@@ -72,7 +55,6 @@ final class Digest {
 				$score += log( 1 + $words[ $term ] ) + ( isset( $subject[ $term ] ) ? 2 : 0 );
 			}
 			$score /= sqrt( count( $item['terms'] ) );
-			// Writers put the answer in the first sentence of a section.
 			$score *= 0 === $item['place'] ? 1.3 : 1;
 			$other  = $best[ $item['section'] ] ?? null;
 			if ( ! $other || $score > $other['score'] ) {
@@ -89,7 +71,6 @@ final class Digest {
 		return count( $best ) > 1 ? array_column( $best, 'text' ) : array();
 	}
 
-	/** @return list<string> */
 	private static function terms( string $text ): array {
 		static $stop = null;
 		$stop      ??= array_flip( explode( ' ', self::STOP ) );

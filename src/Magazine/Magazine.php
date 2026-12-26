@@ -72,11 +72,9 @@ final class Magazine {
 	}
 
 	public function part( string $name, array $data = array() ): string {
-		$file = plugin_dir_path( $this->file ) . 'templates/magazine/' . $name . '.php';
+		$magazine = $this;
 		ob_start();
-		( static function ( string $file, self $magazine, array $data ): void {
-			include $file;
-		} )( $file, $this, $data );
+		include plugin_dir_path( $this->file ) . 'templates/magazine/' . $name . '.php';
 		return (string) ob_get_clean();
 	}
 
@@ -111,7 +109,7 @@ final class Magazine {
 
 	public function excerpt( WP_Post $post, int $words = 26 ): string {
 		$about = 'page' === $post->post_type ? (string) get_post_meta( $post->ID, '_yoast_wpseo_metadesc', true ) : '';
-		return wp_trim_words( wp_strip_all_tags( $about ?: get_the_excerpt( $post ) ), $words, '…' );
+		return wp_trim_words( wp_strip_all_tags( '' !== $about ? $about : get_the_excerpt( $post ) ), $words, '…' );
 	}
 
 	public function author( WP_Post $post ): WP_User {
@@ -123,11 +121,11 @@ final class Magazine {
 	}
 
 	public function blog(): string {
-		return get_post_type_archive_link( 'post' ) ?: home_url( '/blog/' );
+		return $this->archive( 'post', '/blog/' );
 	}
 
 	public function news(): string {
-		return get_post_type_archive_link( self::NEWS ) ?: home_url( '/news/' );
+		return $this->archive( self::NEWS, '/news/' );
 	}
 
 	public function category( WP_Post $post ): ?WP_Term {
@@ -218,7 +216,7 @@ final class Magazine {
 				'next_text' => 'قدیمی‌تر',
 			)
 		);
-		if ( ! is_array( $links ) || ! $links ) {
+		if ( ! $links ) {
 			return '';
 		}
 		return '<nav class="appgpt-wrap appgpt-majale-pages" aria-label="صفحه‌بندی">' . (string) preg_replace_callback( '/>(\d+)</', fn ( array $page ): string => '>' . $this->view->digits( $page[1] ) . '<', implode( '', $links ) ) . '</nav>';
@@ -231,6 +229,11 @@ final class Magazine {
 			$items[ $line ] = $this->chat( $line . ' موضوع: ' . $title );
 		}
 		return $items;
+	}
+
+	private function archive( string $type, string $path ): string {
+		$link = get_post_type_archive_link( $type );
+		return is_string( $link ) && '' !== $link ? $link : home_url( $path );
 	}
 
 	private function tone(): string {

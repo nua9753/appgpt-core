@@ -1,8 +1,4 @@
 <?php
-/** Registers the optional MCP module.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Mcp;
 

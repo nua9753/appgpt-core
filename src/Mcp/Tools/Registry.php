@@ -1,8 +1,4 @@
 <?php
-/** Tool catalog and request policies.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Mcp\Tools;
 
@@ -12,15 +8,10 @@ use AppGPT\Core\Mcp\Safety\RateLimiter;
 use WP_Error;
 
 final class Registry {
-	/** @var array<string, array<string, mixed>> */
 	private array $tools = array();
 
 	public function __construct( private AuditLog $audit ) {}
 
-	/**
-	 * @param array<string, array<string, mixed>> $fields Input properties.
-	 * @param list<string>                        $required Required properties.
-	 */
 	public function add( string $name, string $title, string $scope, callable $handler, array $fields = array(), array $required = array(), bool $write = false, bool $confirm = false ): void {
 		if ( $write ) {
 			$fields    += array(
@@ -63,15 +54,10 @@ final class Registry {
 		);
 	}
 
-	/** @return array<string, mixed> */
 	public static function field( string $type ): array {
 		return array( 'type' => $type );
 	}
 
-	/**
-	 * @param array<string, mixed> $identity Active credential.
-	 * @return list<array<string, mixed>>
-	 */
 	public function definitions( array $identity ): array {
 		$tools = $this->tools;
 		ksort( $tools );
@@ -88,11 +74,6 @@ final class Registry {
 		return $list;
 	}
 
-	/**
-	 * @param array<string, mixed> $args Tool input.
-	 * @param array<string, mixed> $identity Active credential.
-	 * @return array<string, mixed>
-	 */
 	public function call( string $name, array $args, array $identity ): array {
 		$start = microtime( true );
 		$tool  = $this->tools[ $name ] ?? null;

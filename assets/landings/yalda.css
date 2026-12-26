@@ -2,63 +2,80 @@
 	font: inherit;
 	color: inherit;
 }
+
 .appgpt-composer-foot {
 	display: flex;
 	align-items: center;
 	gap: 10px;
 }
+
 @media (max-width: 1000px) {
+
 	.appgpt-steps {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
+
 .appgpt-sample.is-on {
 	opacity: 1;
 	box-shadow: 0 0 0 3px #fff;
 }
+
 .appgpt-sample > img {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
 }
+
 .appgpt-steps {
 	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
+
 .appgpt-band + .appgpt-download-band {
 	margin-top: 14px;
 }
+
 @media (max-width: 1000px) {
+
 	.appgpt-hero-grid,
 	.appgpt-before-after,
 	.appgpt-steps {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
+
 @media (max-width: 760px) {
+
 	.appgpt-hero-grid {
 		padding-block: 24px 18px;
 		gap: 22px;
 	}
+
 	.appgpt-lead {
 		font-size: 16px;
 		margin-bottom: 18px;
 	}
+
 	.appgpt-pills li {
 		padding: 2px 10px;
 	}
+
 	.appgpt-sample-strip {
 		padding: 12px 0;
 	}
+
 	.appgpt-prompt-bar button {
 		height: 36px;
 		min-width: 36px;
 	}
 }
+
 .appgpt-stage {
 	position: relative;
 	min-width: 0;
 	min-height: 640px;
 }
+
 .appgpt-wall {
 	position: absolute;
 	inset: 0;
@@ -69,10 +86,12 @@
 	-webkit-mask-image: linear-gradient(transparent, #000 9%, #000 88%, transparent);
 	mask-image: linear-gradient(transparent, #000 9%, #000 88%, transparent);
 }
+
 .appgpt-track {
 	align-self: start;
 	min-width: 0;
 }
+
 .appgpt-wide-tile {
 	position: relative;
 	display: block;
@@ -81,6 +100,7 @@
 	overflow: hidden;
 	background: #101218;
 }
+
 .appgpt-wide-tile img {
 	width: 100%;
 	height: 100%;
@@ -88,6 +108,7 @@
 	object-position: 50% 20%;
 	display: block;
 }
+
 .appgpt-wide-tile b {
 	position: absolute;
 	inset: auto 8px 8px;
@@ -100,9 +121,11 @@
 	font-weight: 600;
 	text-align: center;
 }
+
 .appgpt-track {
 	will-change: transform;
 }
+
 .appgpt-stage .appgpt-prompt-bar {
 	position: absolute;
 	z-index: 2;
@@ -111,19 +134,24 @@
 	transform: translateX(-50%);
 	white-space: nowrap;
 }
+
 .appgpt-stage .appgpt-prompt-bar {
 	padding: 0 6px;
 	height: 50px;
 }
+
 .appgpt-sample > img {
 	object-position: 50% 24%;
 }
+
 .appgpt-sample.appgpt-sample-2 > img {
 	object-position: 50% 40%;
 }
+
 .appgpt-sample.appgpt-sample-5 > img {
 	object-position: 50% 52%;
 }
+
 .appgpt-example-image img {
 	width: 100%;
 	height: 100%;
@@ -131,26 +159,31 @@
 	object-position: 50% 20%;
 	transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
+
 .appgpt-example:hover .appgpt-example-image img {
 	transform: scale(1.06);
 }
+
 .appgpt-marquee {
 	direction: ltr;
 	overflow-x: auto;
 	scrollbar-width: none;
 }
+
 .appgpt-marquee-group {
 	display: flex;
 	flex: none;
 	gap: 18px;
 	padding-right: 18px;
 }
+
 .appgpt-template {
 	direction: rtl;
 	width: 264px;
 	text-decoration: none;
 	font-size: 16px;
 }
+
 .appgpt-template-image {
 	position: relative;
 	display: block;
@@ -159,6 +192,7 @@
 	overflow: hidden;
 	margin-bottom: 10px;
 }
+
 .appgpt-template-image img {
 	width: 100%;
 	height: 100%;
@@ -166,12 +200,15 @@
 	object-position: 50% 20%;
 	transition: transform 0.8s;
 }
+
 .appgpt-template:hover img {
 	transform: scale(1.06);
 }
+
 .appgpt-yalda-unedited {
 	filter: grayscale(0.75) contrast(0.82) brightness(0.92) blur(0.7px);
 }
+
 .appgpt-compare {
 	--compare: 50;
 	position: relative;
@@ -183,6 +220,7 @@
 	overflow: hidden;
 	direction: ltr;
 }
+
 .appgpt-compare img {
 	position: absolute;
 	inset: 0;
@@ -190,11 +228,13 @@
 	height: 100%;
 	object-fit: cover;
 }
+
 .appgpt-before {
 	position: absolute;
 	inset: 0;
 	clip-path: inset(0 0 0 calc(var(--compare) * 1%));
 }
+
 .appgpt-compare-handle {
 	position: absolute;
 	top: 0;
@@ -204,6 +244,7 @@
 	margin-left: -2px;
 	background: #fff;
 }
+
 .appgpt-compare-handle i {
 	position: absolute;
 	top: 50%;
@@ -218,9 +259,11 @@
 	align-items: center;
 	justify-content: center;
 }
+
 .appgpt-compare-handle svg:last-child {
 	transform: scaleX(-1);
 }
+
 .appgpt-compare small {
 	position: absolute;
 	bottom: 16px;
@@ -232,12 +275,15 @@
 	font-weight: 700;
 	direction: rtl;
 }
+
 .appgpt-tag-before {
 	right: 16px;
 }
+
 .appgpt-tag-after {
 	left: 16px;
 }
+
 .appgpt-compare input {
 	position: absolute;
 	inset: 0;
@@ -247,42 +293,54 @@
 	opacity: 0;
 	cursor: ew-resize;
 }
+
 .appgpt-compare:focus-within {
 	outline: 3px solid #14161c;
 	outline-offset: 4px;
 }
+
 .appgpt-composer-foot {
 	gap: 7px;
 }
+
 @media (min-width: 1001px) and (max-width: 1180px) {
+
 	.appgpt-wide-tile b {
 		font-size: 12px;
 		padding: 3px 6px;
 	}
 }
+
 @media (max-width: 1000px) {
+
 	.appgpt-panel-visual {
 		order: -1;
 		min-height: 340px;
 	}
 }
+
 @media (max-width: 760px) {
+
 	.appgpt-stage {
 		min-height: 440px;
 	}
+
 	.appgpt-wall {
 		gap: 9px;
 	}
+
 	.appgpt-wide-tile {
 		border-radius: 16px;
 		margin-bottom: 9px;
 	}
+
 	.appgpt-wide-tile b {
 		inset: auto 5px 5px;
 		padding: 2px 5px;
 		border-radius: 9px;
 		line-height: 1.6;
 	}
+
 	.appgpt-example-grid {
 		display: flex;
 		gap: 12px;
@@ -292,53 +350,65 @@
 		margin-inline: -18px;
 		padding-inline: 18px;
 	}
+
 	.appgpt-template {
 		width: 216px;
 		font-size: 15px;
 	}
+
 	.appgpt-template-image {
 		height: 288px;
 		border-radius: 20px;
 	}
+
 	.appgpt-compare {
 		height: 420px;
 		border-radius: 26px;
 	}
+
 	.appgpt-dark-band .appgpt-before-after {
 		margin: 28px 0 24px;
 	}
 }
+
 .appgpt-drawing {
 	display: block;
 	width: 100%;
 	height: 100%;
 }
+
 .appgpt-panel-text a {
 	text-underline-offset: 5px;
 	font-weight: 600;
 }
+
 .appgpt-panel.appgpt-reverse .appgpt-panel-visual {
 	order: -1;
 }
+
 .appgpt-panel-visual {
 	min-height: 460px;
 	background: var(--button);
 	color: var(--tone-ink);
 }
+
 .appgpt-panel-visual > .appgpt-drawing {
 	position: absolute;
 	inset: 0;
 }
+
 .appgpt-panel-visual > img {
 	animation: none;
 	object-position: 50% 24%;
 }
+
 .appgpt-use-visual > img {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
 	object-position: 50% 22%;
 }
+
 .appgpt-example-slide > img {
 	width: 100%;
 	height: 100%;
@@ -346,49 +416,61 @@
 	object-position: 50% 22%;
 	border-radius: 0;
 }
+
 .appgpt-dark-band .appgpt-before-after {
 	margin: 40px 0 0;
 }
+
 .appgpt-four-columns .appgpt-item-6,
 .appgpt-four-columns .appgpt-item-8 {
 	margin-top: 44px;
 	margin-bottom: -44px;
 }
+
 .appgpt-four-columns .appgpt-item-2,
 .appgpt-four-columns .appgpt-item-4 {
 	margin-bottom: -44px;
 }
+
 .appgpt-four-columns {
 	padding-bottom: 44px;
 }
+
 .appgpt-example-image > .appgpt-drawing {
 	height: 100%;
 	width: 100%;
 	border-radius: 0;
 }
+
 .appgpt-example:hover .appgpt-example-image > .appgpt-drawing {
 	transform: scale(1.04);
 }
+
 .appgpt-example-image > .appgpt-drawing {
 	transition: transform 0.8s;
 }
+
 .appgpt-marquee-row {
 	display: flex;
 	width: max-content;
 }
+
 .appgpt-yalda-trend {
 	display: grid;
 	grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
 	gap: 24px;
 	align-items: center;
 }
+
 .appgpt-yalda-trend .appgpt-template {
 	width: auto;
 }
+
 .appgpt-yalda-trend p {
 	margin: 14px 0 24px;
 	max-width: 44ch;
 }
+
 .appgpt-yalda-mode-list {
 	list-style: none;
 	display: flex;
@@ -397,6 +479,7 @@
 	margin: 36px 0 28px;
 	padding: 0;
 }
+
 .appgpt-yalda-mode-list li {
 	padding: 18px 24px;
 	border-radius: 26px 6px 26px 26px;
@@ -405,11 +488,13 @@
 	max-width: 560px;
 	flex: 1 1 320px;
 }
+
 .appgpt-yalda-mode-list li:nth-child(even) {
 	background: var(--button);
 	color: var(--tone-ink);
 	border-radius: 6px 26px 26px 26px;
 }
+
 .appgpt-yalda-themes {
 	list-style: none;
 	margin: 36px 0 0;
@@ -418,6 +503,7 @@
 	grid-template-columns: repeat(5, minmax(0, 1fr));
 	gap: 18px;
 }
+
 .appgpt-yalda-themes span {
 	display: block;
 	aspect-ratio: 1;
@@ -425,11 +511,13 @@
 	overflow: hidden;
 	margin-bottom: 14px;
 }
+
 .appgpt-yalda-themes p {
 	font-size: 15.5px;
 	line-height: 1.9;
 	text-align: center;
 }
+
 .appgpt-photo-fan .appgpt-fan-card img {
 	position: static;
 	width: 100%;
@@ -439,62 +527,80 @@
 	animation: none;
 	border-radius: 0;
 }
+
 @media (max-width: 1000px) {
+
 	.appgpt-panel.appgpt-reverse .appgpt-panel-visual {
 		order: -1;
 	}
+
 	.appgpt-four-columns .appgpt-example {
 		margin-block: 0 !important;
 	}
+
 	.appgpt-yalda-themes {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
+
 	.appgpt-yalda-trend {
 		grid-template-columns: 1fr 1fr;
 	}
+
 	.appgpt-yalda-trend > div {
 		grid-column: 1/-1;
 	}
 }
+
 @media (max-width: 760px) {
+
 	.appgpt-four-columns {
 		display: flex;
 		padding-bottom: 0;
 	}
+
 	.appgpt-panel-visual {
 		min-height: 300px;
 	}
+
 	.appgpt-yalda-trend {
 		gap: 12px;
 	}
+
 	.appgpt-yalda-themes {
 		grid-template-columns: 1fr;
 		gap: 12px;
 	}
+
 	.appgpt-yalda-themes li {
 		display: flex;
 		align-items: center;
 		gap: 16px;
 	}
+
 	.appgpt-yalda-themes span {
 		width: 84px;
 		flex: none;
 		margin: 0;
 	}
+
 	.appgpt-yalda-themes p {
 		text-align: right;
 	}
+
 	.appgpt-yalda-trend .appgpt-template-image {
 		height: 226px;
 	}
+
 	.appgpt-yalda-mode-list li {
 		flex-basis: 100%;
 		padding: 14px 18px;
 	}
+
 	.appgpt-wide-tile b {
 		font-size: 12.5px;
 	}
 }
+
 .appgpt-landing {
 	--tone: #ffb868;
 	--tone-deep: #edab61;
@@ -504,59 +610,75 @@
 	--primary: #14161c;
 	--primary-ink: #fff;
 }
+
 .appgpt-landing[data-sample="0"] {
 	--tone: #ffb868;
 	--tone-deep: #edab61;
 }
+
 .appgpt-landing[data-sample="1"] {
 	--tone: #ff9fb0;
 	--tone-deep: #ed94a4;
 }
+
 .appgpt-landing[data-sample="2"] {
 	--tone: #ffc46b;
 	--tone-deep: #edb664;
 }
+
 .appgpt-landing[data-sample="3"] {
 	--tone: #9bd36c;
 	--tone-deep: #90c464;
 }
+
 .appgpt-landing[data-sample="4"] {
 	--tone: #ffae4a;
 	--tone-deep: #eda245;
 }
+
 .appgpt-landing .appgpt-rotating,
 .appgpt-landing section h3 {
 	font-weight: 800;
 }
+
 .appgpt-landing .appgpt-button {
 	font-weight: 700;
 }
+
 .appgpt-landing h1 {
 	font-size: clamp(45px, 5.6vw, 76px);
 	line-height: 1.24;
 }
+
 .appgpt-landing section h2 {
 	font-size: clamp(30px, 3.6vw, 48px);
 	line-height: 1.34;
 }
+
 .appgpt-landing .appgpt-finale h2 {
 	font-size: clamp(42px, 7vw, 92px);
 }
+
 .appgpt-landing .appgpt-compare-table tr.is-on button {
 	color: var(--tone);
 }
+
 .appgpt-landing .appgpt-compare-table tr.is-on button::before {
 	background: var(--tone);
 	box-shadow: none;
 }
+
 @media (max-width: 760px) {
+
 	.appgpt-landing h1 {
 		font-size: 45px;
 	}
+
 	.appgpt-landing .appgpt-finale h2 {
 		font-size: 46px;
 	}
 }
+
 .appgpt-landing .appgpt-yalda-mode-list li:nth-child(even) {
 	background: var(--tone);
 	color: #14161c;
@@ -565,45 +687,59 @@
 .appgpt-yalda-wide-tile {
 	aspect-ratio: 4 / 5;
 }
+
 .appgpt-yalda-wide-tile-2 {
 	aspect-ratio: 1 / 1;
 }
+
 .appgpt-yalda-wide-tile-3 {
 	aspect-ratio: 3 / 4;
 }
+
 .appgpt-yalda-prompt-bar-icon {
 	flex: none;
 }
+
 .appgpt-yalda-drawing {
 	background: #7c0a1e;
 }
+
 .appgpt-yalda-drawing-2 {
 	background: #3f2d12;
 }
+
 .appgpt-yalda-drawing-3 {
 	background: #2a1409;
 }
+
 .appgpt-yalda-drawing-4 {
 	background: #0b5d3f;
 }
+
 .appgpt-yalda-drawing-5 {
 	background: #1e3a5f;
 }
+
 .appgpt-yalda-drawing-6 {
 	background: #fff6ea;
 }
+
 .appgpt-yalda-fan-card {
 	animation-delay: -1s;
 }
+
 .appgpt-yalda-fan-card-2 {
 	animation-delay: -2s;
 }
+
 .appgpt-yalda-fan-card-3 {
 	animation-delay: -3s;
 }
+
 .appgpt-yalda-fan-card-4 {
 	animation-delay: -4s;
 }
+
 .appgpt-yalda-fan-card-5 {
 	animation-delay: -5s;
 }

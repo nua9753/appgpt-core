@@ -1,8 +1,4 @@
 <?php
-/** Guardrails that do not require a WordPress fixture.
- *
- * @package AppGPT\Core
- */
 
 use PHPUnit\Framework\TestCase;
 

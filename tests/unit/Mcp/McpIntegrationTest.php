@@ -1,8 +1,4 @@
 <?php
-/** MCP protocol and authorization integration.
- *
- * @package AppGPT\Core
- */
 
 use AppGPT\Core\Mcp\Auth\ApiKeys;
 use AppGPT\Core\Mcp\Auth\Guard;
@@ -45,7 +41,6 @@ final class McpIntegrationTest extends TestCase {
 		wp_set_current_user( 0 );
 	}
 
-	/** @param array<string, mixed>|string $body RPC message. */
 	private function call( array|string $body, string $key = '', string $version = '' ): WP_REST_Response {
 		$request = new WP_REST_Request( 'POST', '/appgpt/v1/mcp' );
 		$request->set_header( 'Content-Type', 'application/json' );

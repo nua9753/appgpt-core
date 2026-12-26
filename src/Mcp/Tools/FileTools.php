@@ -1,8 +1,4 @@
 <?php
-/** Scoped file inspection and protected edits.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Mcp\Tools;
 
@@ -118,10 +114,6 @@ final class FileTools {
 		return substr( wp_normalize_path( $absolute ), strlen( trailingslashit( wp_normalize_path( (string) realpath( ABSPATH ) ) ) ) );
 	}
 
-	/**
-	 * @param array<string, mixed> $args Listing controls.
-	 * @return list<array<string, mixed>>|WP_Error
-	 */
 	private function scan( array $args ): array|WP_Error {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return $this->denied();
@@ -164,10 +156,6 @@ final class FileTools {
 		return $rows;
 	}
 
-	/**
-	 * @param array<string, mixed> $args Listing controls.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function listing( array $args ): array|WP_Error {
 		$rows = $this->scan( $args );
 		if ( is_wp_error( $rows ) ) {
@@ -192,10 +180,6 @@ final class FileTools {
 		return $text;
 	}
 
-	/**
-	 * @param array<string, mixed> $args File and byte window.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function read( array $args ): array|WP_Error {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return $this->denied();
@@ -224,10 +208,6 @@ final class FileTools {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $args Scope and literal match.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function search( array $args ): array|WP_Error {
 		$rows = $this->scan( $args );
 		if ( is_wp_error( $rows ) ) {
@@ -266,15 +246,10 @@ final class FileTools {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $args Pagination.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function list_backups( array $args ): array|WP_Error {
 		return current_user_can( 'manage_options' ) ? $this->backups->listing( max( 0, (int) ( $args['cursor'] ?? 0 ) ) ) : $this->denied();
 	}
 
-	/** @return array<string, mixed> */
 	public function theme_info(): array {
 		$theme = wp_get_theme();
 		return array(
@@ -288,10 +263,6 @@ final class FileTools {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $args Log controls.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function logs( array $args ): array|WP_Error {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return $this->denied();
@@ -354,11 +325,6 @@ final class FileTools {
 		return $log;
 	}
 
-	/**
-	 * @param array<string, mixed> $args File input or backup.
-	 * @param array<string, mixed> $identity Active credential.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	private function write( array $args, array $identity, bool $restore ): array|WP_Error {
 		if ( ! PathPolicy::enabled() || ! current_user_can( 'manage_options' ) ) {
 			return $this->denied();
@@ -419,7 +385,6 @@ final class FileTools {
 		);
 	}
 
-	/** Existing files resolve for writing; a missing allowed file resolves for creation. */
 	private function target( string $relative, bool $restore ): string|WP_Error {
 		$file = $this->paths->resolve( $relative, 'write' );
 		return is_wp_error( $file ) && ! $restore ? $this->paths->resolve( $relative, 'create' ) : $file;
@@ -429,7 +394,6 @@ final class FileTools {
 		return new WP_Error( 'file_edit_disabled', 'ویرایش فایل در وردپرس غیرفعال است.', 'DISALLOW_FILE_EDIT یا DISALLOW_FILE_MODS را در wp-config.php بردارید یا فایل را دستی تغییر دهید.' );
 	}
 
-	/** @param array<string, mixed> $args Proposed contents. */
 	private function replacement( array $args, string $before ): string|WP_Error {
 		$masked = static fn ( mixed $text ): bool => is_string( $text ) && ( str_contains( $text, '***' ) || str_contains( $text, '[redacted' ) );
 		if ( isset( $args['content'] ) && ! isset( $args['old_string'] ) && ! isset( $args['new_string'] ) ) {
@@ -450,10 +414,6 @@ final class FileTools {
 		return str_replace( $args['old_string'], $args['new_string'], $before );
 	}
 
-	/**
-	 * @param string|null $before Current contents, or null when the file is being created.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	private function replace( string $relative, string $file, ?string $before, string $after, string $reason ): array|WP_Error {
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 		$created   = null === $before;
@@ -490,7 +450,6 @@ final class FileTools {
 					return new WP_Error( 'lint_failed', 'فایل در بررسی نحوی PHP رد شد.' );
 				}
 			}
-			// Only a file that passed the syntax check earns a recovery copy, so failed attempts leave no backups behind.
 			$backup = null === $before ? null : $this->backups->create( $relative, $before, $reason );
 			if ( is_wp_error( $backup ) ) {
 				return $backup;
@@ -509,7 +468,6 @@ final class FileTools {
 				$healthy = false;
 			}
 			if ( ! $healthy ) {
-				// A new file is moved into the backup folder rather than deleted; an edited file gets its previous contents back.
 				$restored = $created ? $this->backups->quarantine( $relative, $file, $after, $reason ) : ( rename( $recovery, $file ) ? $backup : false );
 				if ( false === $restored || is_wp_error( $restored ) ) {
 					return new WP_Error( 'rollback_failed', 'بازگردانی خودکار انجام نشد.', (string) $backup );

@@ -1,9 +1,4 @@
 <?php
-/**
- * WordPress bootstrap constants for PHPStan.
- *
- * @package AppGPT\Core
- */
 
 const ABSPATH           = '/';
 const WP_CONTENT_DIR    = '/wp-content';

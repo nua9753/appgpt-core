@@ -36,7 +36,8 @@
 		cards.forEach( ( card, index ) => {
 			const place = ( ( index - line + around + 7 ) % around ) - 7;
 			const before = Number( card.style.getPropertyValue( '--slot' ) );
-			card.style.transition = Math.abs( place - before ) > 6 ? 'none' : '';
+			card.style.transition =
+				Math.abs( place - before ) > 6 ? 'none' : '';
 			card.style.setProperty( '--slot', place );
 			card.classList.toggle( 'is-on', place === 0 );
 			card.classList.toggle( 'is-far', Math.abs( place ) === 2 );
@@ -109,9 +110,9 @@
 		}
 	};
 
-	const demo = ( on ) => {
-		auto = on;
-		typed.hidden = ! on;
+	const demo = ( running ) => {
+		auto = running;
+		typed.hidden = ! running;
 	};
 
 	on( 'show', ( { name, index } ) => {

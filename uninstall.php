@@ -1,9 +1,4 @@
 <?php
-/**
- * Removes AppGPT settings on uninstall.
- *
- * @package AppGPT\Core
- */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 

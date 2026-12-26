@@ -1,8 +1,4 @@
 <?php
-/** Scoped API keys.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Mcp\Auth;
 
@@ -11,7 +7,6 @@ use AppGPT\Core\Mcp\Safety\Store;
 final class ApiKeys {
 	public const OPTION = 'keys';
 
-	/** @param list<string> $scopes Granted scopes. */
 	public function create( string $label, int $user, array $scopes, int $days = 90 ): string {
 		if ( ! get_userdata( $user ) || ! $scopes || array_diff( $scopes, Scopes::ALL ) || $days < 1 || $days > 365 ) {
 			throw new \InvalidArgumentException( 'Invalid API key settings' );

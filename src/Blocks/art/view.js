@@ -1,11 +1,9 @@
 ( function () {
 	'use strict';
 
-	// A template removed from the app has no cover any more; its card goes away with it.
 	for ( const card of document.querySelectorAll( '[data-agi-picked]' ) ) {
 		const image = card.querySelector( 'img' );
 		const hide = () => {
-			// Every cover failing means the app is unreachable, not that all templates are gone.
 			if (
 				card.parentElement.querySelectorAll(
 					'[data-agi-picked]:not([hidden])'

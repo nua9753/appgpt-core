@@ -1,9 +1,4 @@
 <?php
-/**
- * Selects one SEO provider from the plugins loaded by WordPress.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Seo;
 

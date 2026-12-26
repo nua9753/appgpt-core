@@ -1,9 +1,4 @@
 <?php
-/**
- * Stores managed metadata and extends the native Yoast SEO presentation.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Seo;
 
@@ -44,7 +39,6 @@ final class YoastAdapter extends PostMetaAdapter {
 			}
 		);
 		add_filter( 'wpseo_canonical', static fn ( $url ) => apply_filters( 'appgpt_core_canonical', $url ) );
-		// On managed pages the first crumb names the brand instead of a bare «خانه», in the visible path and in BreadcrumbList.
 		add_filter(
 			'wpseo_breadcrumb_links',
 			static function ( $links ) use ( $current ) {
@@ -55,7 +49,6 @@ final class YoastAdapter extends PostMetaAdapter {
 			}
 		);
 
-		// Existing managed pages can keep their content and editorial Yoast values when switching providers.
 		foreach ( array(
 			'wpseo_title'           => 'title',
 			'wpseo_metadesc'        => 'description',
@@ -99,9 +92,6 @@ final class YoastAdapter extends PostMetaAdapter {
 		}
 	}
 
-	/** @param list<array<string, mixed>> $pieces Native Yoast graph pieces.
-	 * @return list<array<string, mixed>>
-	 */
 	public function graph( array $pieces ): array {
 		$graph = array();
 		foreach ( $pieces as $node ) {
@@ -114,10 +104,6 @@ final class YoastAdapter extends PostMetaAdapter {
 		return array_values( apply_filters( 'appgpt_core_schema', $graph, true ) );
 	}
 
-	/**
-	 * @param array{title: string, description: string, keywords: list<string>, canonical?: string, robots?: list<string>} $page Approved page metadata.
-	 * @return array<string, string|list<string>>
-	 */
 	public function metadata( array $page, string $permalink, string $image ): array {
 		$title       = str_replace( '%', '&#37;', $page['title'] );
 		$description = str_replace( '%', '&#37;', $page['description'] );
@@ -140,7 +126,6 @@ final class YoastAdapter extends PostMetaAdapter {
 		return $meta;
 	}
 
-	/** @return array{title: string, description: string} */
 	public function read( int $id ): array {
 		return array(
 			'title'       => str_replace( '&#37;', '%', (string) get_post_meta( $id, self::PREFIX . 'title', true ) ),
@@ -150,7 +135,6 @@ final class YoastAdapter extends PostMetaAdapter {
 
 	public function refresh( int $id ): void {
 		if ( $this->available() && class_exists( Indexable_Post_Watcher::class ) ) {
-			// Yoast's metadata watcher otherwise batches builds until shutdown.
 			YoastSEO()->classes->get( Indexable_Post_Watcher::class )->build_indexable( $id );
 		}
 	}
@@ -159,7 +143,6 @@ final class YoastAdapter extends PostMetaAdapter {
 		return function_exists( 'yoast_breadcrumb' ) ? (string) yoast_breadcrumb( '', '', false ) : '';
 	}
 
-	/** @param array<string, bool|int|string> $brand Saved Brand settings. */
 	public function sync_brand( array $brand ): bool|WP_Error {
 		if ( ! $this->available() ) {
 			return new WP_Error( 'appgpt_seo_dependency', 'ابتدا Yoast SEO را فعال کنید.', array( 'status' => 409 ) );

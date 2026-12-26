@@ -1,9 +1,4 @@
 <?php
-/**
- * Registry and lifecycle of managed WordPress pages.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Pages;
 
@@ -12,25 +7,19 @@ use AppGPT\Core\Settings\Settings;
 use WP_Error;
 use WP_Post;
 
-/**
- * @phpstan-type Definition array{path: string, label: string, title: string, heading: string, description: string, keywords: list<string>, base: string, canonical?: string, robots?: list<string>}
- */
 final class Manager {
 	public const KEY       = '_appgpt_core_page';
 	public const ACTIVE    = '_appgpt_core_active';
 	private const REVISION = '_appgpt_core_saved_revision';
 
-	/** @var array<string, Definition> */
 	private array $registry;
 
 	public function __construct( private string $templates, private Adapter $seo, private Settings $settings ) {
-		/** @var array<string, Definition> $registry */
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Bundled local registry.
 		$registry       = json_decode( (string) file_get_contents( __DIR__ . '/registry.json' ), true, 512, JSON_THROW_ON_ERROR );
 		$this->registry = $registry;
 	}
 
-	/** @return Definition|null */
 	public function active_definition( WP_Post $post ): ?array {
 		if ( 'page' !== $post->post_type || '1' !== get_post_meta( $post->ID, self::ACTIVE, true ) ) {
 			return null;
@@ -39,12 +28,10 @@ final class Manager {
 		return $this->registry[ $key ] ?? null;
 	}
 
-	/** @return Definition|null */
 	public function definition( string $key ): ?array {
 		return $this->registry[ $key ] ?? null;
 	}
 
-	/** @return list<array<string, mixed>> */
 	public function rows(): array {
 		$rows = array();
 		foreach ( $this->registry as $key => $page ) {
@@ -75,17 +62,12 @@ final class Manager {
 		return $rows;
 	}
 
-	/**
-	 * @param (callable(?WP_Post): (true|WP_Error|array<string, mixed>))|null $approval Optional transport approval under the lifecycle lock.
-	 * @return true|WP_Error|array<string, mixed>
-	 */
 	public function request( string $key, string $action, string $confirmation, ?callable $approval = null ): bool|WP_Error|array {
 		if ( ! isset( $this->registry[ $key ] ) ) {
 			return $this->error( 'appgpt_page', 'برگه پیدا نشد.', 404 );
 		}
 		global $wpdb;
 		$lock = 'appgpt:' . substr( hash( 'sha256', DB_NAME . ':' . $wpdb->prefix . ':' . $key ), 0, 48 );
-		// Serialize lifecycle requests across PHP workers, including on sites with object caching.
 		if ( '1' !== (string) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 3)', $lock ) ) ) {
 			return $this->error( 'appgpt_busy', 'این برگه در حال تغییر است. دوباره امتحان کنید.' );
 		}
@@ -106,7 +88,6 @@ final class Manager {
 		}
 	}
 
-	/** @return true|WP_Error|array{confirmation: string, message: string} */
 	private function change( string $key, string $action, string $confirmation ): bool|WP_Error|array {
 		$post    = $this->find( $key );
 		$managed = $post && get_post_meta( $post->ID, self::KEY, true ) === $key;
@@ -171,7 +152,6 @@ final class Manager {
 			return $confirmed;
 		}
 
-		// Force a fresh, identifiable revision even when ordinary revisions are disabled or identical.
 		$revision = _wp_put_post_revision( $post );
 		if ( is_wp_error( $revision ) || ! $revision ) {
 			return $this->error( 'appgpt_revision', 'رونوشت محتوای فعلی ذخیره نشد. برگه تغییر نکرد.', 500 );
@@ -186,17 +166,12 @@ final class Manager {
 		return (bool) add_metadata( 'post', $revision, self::REVISION, '1', true );
 	}
 
-	/**
-	 * @param array<int, WP_Post> $revisions Revisions eligible for automatic deletion.
-	 * @return list<WP_Post>
-	 */
 	public function retain_snapshots( array $revisions ): array {
 		return array_values(
 			array_filter( $revisions, static fn ( WP_Post $revision ): bool => '1' !== get_post_meta( $revision->ID, self::REVISION, true ) )
 		);
 	}
 
-	/** @param Definition $page Page definition. */
 	private function create( string $key, array $page, string $template ): bool|WP_Error {
 		$id = wp_insert_post(
 			wp_slash(
@@ -221,7 +196,6 @@ final class Manager {
 		return $this->apply( $post, $key, $page, null );
 	}
 
-	/** @param Definition $page Page definition. */
 	private function apply( WP_Post $post, string $key, array $page, ?string $template ): bool|WP_Error {
 		$brand     = $this->settings->get( 'brand' );
 		$image     = get_the_post_thumbnail_url( $post, 'full' );
@@ -257,7 +231,6 @@ final class Manager {
 		return true === $marked ? $this->mark( $post->ID, self::ACTIVE, '1' ) : $marked;
 	}
 
-	/** @param array<string, array<mixed>> $previous Previous values, including multi-value metadata. */
 	private function restore_meta( int $id, array $previous ): void {
 		foreach ( $previous as $key => $values ) {
 			delete_post_meta( $id, $key );
@@ -293,7 +266,6 @@ final class Manager {
 		return true;
 	}
 
-	/** @return true|WP_Error|array{confirmation: string, message: string} */
 	private function confirm( WP_Post $post, string $action, string $confirmation, string $message ): bool|WP_Error|array {
 		$state = hash( 'sha256', (string) wp_json_encode( array( $post->post_content, $post->post_title, $post->post_excerpt, $post->post_status, $post->post_modified_gmt ) ) );
 		$nonce = 'appgpt:' . $action . ':' . $post->ID . ':' . $state;
@@ -306,10 +278,6 @@ final class Manager {
 		return wp_verify_nonce( $confirmation, $nonce ) ? true : $this->error( 'appgpt_changed', 'برگه تغییر کرده یا تأیید منقضی شده است. عملیات را دوباره آغاز کنید.' );
 	}
 
-	/**
-	 * @param Definition $page Page definition.
-	 * @return list<string>
-	 */
 	private function publish_errors( WP_Post $post, array $page ): array {
 		$errors = array();
 		$stored = $this->seo->read( $post->ID );

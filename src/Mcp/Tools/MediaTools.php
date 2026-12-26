@@ -1,8 +1,4 @@
 <?php
-/** Scoped attachment tools with bounded, validated uploads.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Mcp\Tools;
 
@@ -65,7 +61,6 @@ final class MediaTools {
 		return 'inherit' === $post->post_status && ( ! $parent || ( 'publish' === $parent->post_status && '' === $parent->post_password ) );
 	}
 
-	/** @return array<string, mixed> */
 	private function row( WP_Post $post ): array {
 		$meta  = wp_get_attachment_metadata( $post->ID );
 		$meta  = is_array( $meta ) ? $meta : array();
@@ -87,10 +82,6 @@ final class MediaTools {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $args Attachment filters.
-	 * @return array<string, mixed>
-	 */
 	public function listing( array $args, bool $audit = false ): array {
 		$page    = max( 1, (int) ( $args['cursor'] ?? 1 ) );
 		$filters = array(
@@ -134,10 +125,6 @@ final class MediaTools {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $args Attachment selector.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function get( array $args ): array|WP_Error {
 		$post = get_post( $args['id'] );
 		if ( ! $post || 'attachment' !== $post->post_type || ! $this->readable( $post ) ) {
@@ -163,7 +150,6 @@ final class MediaTools {
 		return max( 1, min( 10, (int) get_option( 'appgpt_mcp_upload_mb', 10 ) ) ) * MB_IN_BYTES;
 	}
 
-	/** @param array<string, mixed> $args Upload request. */
 	private function validate( array $args ): ?WP_Error {
 		if ( ! current_user_can( 'upload_files' ) || ( ! empty( $args['attach_to'] ) && ! current_user_can( 'edit_post', $args['attach_to'] ) ) ) {
 			return new WP_Error( 'forbidden', 'اجازهٔ بارگذاری رسانه وجود ندارد.' );
@@ -174,10 +160,6 @@ final class MediaTools {
 		return null;
 	}
 
-	/**
-	 * @param array<string, mixed> $args Base64 upload.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function upload( array $args ): array|WP_Error {
 		if ( strlen( $args['data_base64'] ) > (int) ceil( $this->limit() / 3 ) * 4 ) {
 			return new WP_Error( 'upload_limit', 'فایل بیش از حد بزرگ است.' );
@@ -187,10 +169,6 @@ final class MediaTools {
 		return false === $data ? new WP_Error( 'invalid_base64', 'دادهٔ فایل معتبر نیست.' ) : $this->save( $args, $data );
 	}
 
-	/**
-	 * @param array<string, mixed> $args Remote upload.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function from_url( array $args ): array|WP_Error {
 		$error = $this->validate( $args );
 		if ( $error ) {
@@ -225,10 +203,6 @@ final class MediaTools {
 		return $this->save( $args, wp_remote_retrieve_body( $response ) );
 	}
 
-	/**
-	 * @param array<string, mixed> $args Attachment metadata.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	private function save( array $args, string $data ): array|WP_Error {
 		$error = $this->validate( $args );
 		if ( $error ) {
@@ -324,11 +298,6 @@ final class MediaTools {
 		}
 	}
 
-	/**
-	 * @param array<string, mixed> $args Attachment update.
-	 * @param array<string, mixed> $identity Active credential.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	private function update( string $name, array $args, array $identity ): array|WP_Error {
 		$id = $args['id'];
 		if ( $id < 1 ) {

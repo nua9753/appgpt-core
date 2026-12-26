@@ -1,8 +1,4 @@
 <?php
-/** File policy, staged lint, and automatic recovery.
- *
- * @package AppGPT\Core
- */
 
 use AppGPT\Core\Mcp\Safety\AuditLog;
 use AppGPT\Core\Mcp\Safety\Backups;
@@ -101,7 +97,6 @@ final class McpFilesTest extends TestCase {
 		}
 	}
 
-	/** @return array{0: Registry, 1: array<string, mixed>, 2: Backups} */
 	private function boot(): array {
 		$load = getenv( 'APPGPT_TEST_WP_LOAD' );
 		if ( ! $load ) {
@@ -132,7 +127,6 @@ final class McpFilesTest extends TestCase {
 		return array( $registry, $identity, $backups );
 	}
 
-	/** Answers the loopback health check: the site responds with $home, the MCP endpoint with the 405 it gives a GET. */
 	private function loopback( int $home ): Closure {
 		return static fn ( mixed $pre, array $args, string $url ): array => array(
 			'response' => array(
@@ -145,20 +139,10 @@ final class McpFilesTest extends TestCase {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $args Tool input.
-	 * @param array<string, mixed> $identity Credential.
-	 * @return object
-	 */
 	private function call( Registry $registry, string $tool, array $args, array $identity ): object {
 		return $registry->call( $tool, $args, $identity )['result']['structuredContent'];
 	}
 
-	/**
-	 * @param array<string, mixed> $args Tool input.
-	 * @param array<string, mixed> $identity Credential.
-	 * @return object
-	 */
 	private function confirmed( Registry $registry, string $tool, array $args, array $identity ): object {
 		$preview = $this->call( $registry, $tool, $args, $identity );
 		self::assertTrue( $preview->needs_confirmation ?? false, (string) wp_json_encode( $preview ) );

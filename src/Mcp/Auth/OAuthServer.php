@@ -1,8 +1,4 @@
 <?php
-/** OAuth authorization-code server for the AppGPT MCP resource.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Mcp\Auth;
 
@@ -13,7 +9,6 @@ use WP_REST_Request;
 use WP_REST_Response;
 
 final class OAuthServer {
-	/** @return array<string, mixed> */
 	public static function resource_metadata(): array {
 		return array(
 			'resource'                 => Module::url(),
@@ -23,7 +18,6 @@ final class OAuthServer {
 		);
 	}
 
-	/** @return array<string, mixed> */
 	public static function metadata(): array {
 		$data = array(
 			'issuer'                                => self::issuer(),
@@ -95,7 +89,6 @@ final class OAuthServer {
 		);
 	}
 
-	/** @param list<string> $registered Client redirect URIs. */
 	private function redirect_matches( string $uri, array $registered ): bool {
 		if ( ! self::valid_redirect( $uri ) ) {
 			return false;
@@ -118,7 +111,6 @@ final class OAuthServer {
 		return $result;
 	}
 
-	/** @return array<string, mixed>|null */
 	private function client( string $id ): ?array {
 		$registered = Store::read( 'clients' )[ $id ] ?? null;
 		if ( is_array( $registered ) ) {
@@ -154,10 +146,6 @@ final class OAuthServer {
 		return $client;
 	}
 
-	/**
-	 * @param array<string, mixed> $data Dynamic registration or metadata document.
-	 * @return array<string, mixed>|null
-	 */
 	private function client_metadata( array $data ): ?array {
 		$uris = $data['redirect_uris'] ?? null;
 		$name = $data['client_name'] ?? 'OAuth client';
@@ -298,15 +286,10 @@ final class OAuthServer {
 		}
 	}
 
-	/** @param array<string, string> $params Callback parameters. */
 	private function callback_url( string $uri, array $params ): string {
 		return add_query_arg( array_map( 'rawurlencode', $params ), $uri );
 	}
 
-	/**
-	 * @param array<string, string> $data Consent parameters.
-	 * @param list<string> $scopes Requested scopes.
-	 */
 	private function consent( array $data, string $label, array $scopes, string $nonce ): WP_REST_Response {
 		$host = (string) wp_parse_url( $data['redirect_uri'], PHP_URL_HOST );
 		ob_start();
@@ -344,7 +327,6 @@ final class OAuthServer {
 		return $response;
 	}
 
-	/** @return array<string, mixed>|null */
 	private function authenticated_client( WP_REST_Request $request, string $id ): ?array {
 		$client = $this->client( $id );
 		$secret = $this->value( $request, 'client_secret' );
@@ -423,10 +405,6 @@ final class OAuthServer {
 		return $result ? $this->response( $result ) : $this->error( 'temporarily_unavailable', 503 );
 	}
 
-	/**
-	 * @param array<string, mixed> $row Authorized grant.
-	 * @return array<string, mixed>
-	 */
 	private function issue( array &$row ): array {
 		$access                 = 'agp_at_' . Store::token();
 		$row['access']          = hash( 'sha256', $access );
@@ -446,7 +424,6 @@ final class OAuthServer {
 		return $result;
 	}
 
-	/** @return array<string, mixed>|null */
 	private function refresh( WP_REST_Request $request, string $id ): ?array {
 		$hash  = hash( 'sha256', $this->value( $request, 'refresh_token' ) );
 		$scope = Scopes::parse( $this->value( $request, 'scope' ) );

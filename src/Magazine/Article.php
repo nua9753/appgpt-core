@@ -66,13 +66,17 @@ final class Article {
 			if ( $node instanceof DOMElement && $level === $node->tagName ) {
 				$this->close( $now, $html );
 				$html = '';
+				$id   = $node->getAttribute( 'id' );
 				$now  = array(
-					'id'    => $node->getAttribute( 'id' ) ?: 'bakhsh-' . ( count( $this->sections ) + 1 ),
+					'id'    => '' !== $id ? $id : 'bakhsh-' . ( count( $this->sections ) + 1 ),
 					'tag'   => $level,
 					'title' => $this->inner( $node ),
 					'name'  => trim( $node->textContent ),
 				);
 				continue;
+			}
+			if ( $node instanceof DOMElement && str_contains( $node->getAttribute( 'class' ), 'wp-block-table' ) ) {
+				$node->setAttribute( 'tabindex', '0' );
 			}
 			$html .= $this->page->saveHTML( $node );
 		}
@@ -89,7 +93,10 @@ final class Article {
 			$this->intro = $html;
 			return;
 		}
-		$this->sections[] = array( ...$section, 'html' => $html );
+		$this->sections[] = array(
+			...$section,
+			'html' => $html,
+		);
 	}
 
 	private function inner( DOMElement $element ): string {

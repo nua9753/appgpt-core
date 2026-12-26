@@ -1,9 +1,4 @@
 <?php
-/**
- * Renders the AppGPT music-demo block: a CSS-only animated song player or style cards.
- *
- * @package AppGPT\Core
- */
 
 use AppGPT\Core\Blocks\View;
 

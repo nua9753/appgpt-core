@@ -1,9 +1,4 @@
 <?php
-/**
- * Verifies a published plugin archive on disposable WordPress.
- *
- * @package AppGPT\Core
- */
 
 use AppGPT\Core\Plugin;
 
@@ -40,7 +35,6 @@ if ( 'current' !== $appgpt_mode || Plugin::VERSION !== $expected || ! defined( '
 	WP_CLI::error( 'Expected the released AppGPT Core version with Yoast SEO active.' );
 }
 
-// Use the checker the installed plugin registered in the WordPress admin context.
 global $wp_filter;
 $callbacks = $wp_filter['site_transient_update_plugins']->callbacks ?? array();
 foreach ( $callbacks as $priority ) {

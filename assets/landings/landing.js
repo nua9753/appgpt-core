@@ -42,9 +42,7 @@
 		Number(
 			String( text )
 				.replace( /[۰-۹]/g, ( digit ) => digits.indexOf( digit ) )
-				.replace( /[٠-٩]/g, ( digit ) =>
-					'٠١٢٣٤٥٦٧٨٩'.indexOf( digit )
-				)
+				.replace( /[٠-٩]/g, ( digit ) => '٠١٢٣٤٥٦٧٨٩'.indexOf( digit ) )
 				.replace( /[^0-9]/g, '' )
 		);
 	const calm = window.matchMedia(
@@ -283,9 +281,7 @@
 		snip: ( t ) => [ `scaleX(${ 1 - 0.22 * max( 0, sin( t * 4 ) ) })` ],
 		hop: ( t ) => [ up( -14 * abs( sin( t * 2.6 ) ) ) ],
 		jump: ( t ) => [ up( -34 * abs( sin( t * 1.3 ) ) ) ],
-		page: ( t ) => [
-			`scaleX(${ cos( max( 0, sin( t * 1.2 ) ) * 1.4 ) })`,
-		],
+		page: ( t ) => [ `scaleX(${ cos( max( 0, sin( t * 1.2 ) ) * 1.4 ) })` ],
 		rise: ( t, p ) => [
 			up( -5 * sin( p * 1.6 ) ),
 			0.7 + 0.3 * sin( p * 1.6 ),
@@ -306,7 +302,9 @@
 		nod: ( t ) => [ turn( 3 * sin( t * 1.4 ) ) ],
 		umb: ( t ) => {
 			const open =
-				t % 7 > 6.7 ? 0.2 : min( 1, max( 0, ( ( t % 7 ) - 0.5 ) / 0.6 ) );
+				t % 7 > 6.7
+					? 0.2
+					: min( 1, max( 0, ( ( t % 7 ) - 0.5 ) / 0.6 ) );
 			return [ `scale(${ 0.12 + 0.88 * open },${ 0.8 + 0.2 * open })` ];
 		},
 		hair: ( t ) => [ `skewX(${ -5 * sin( t * 1.7 ) }deg)` ],
@@ -322,10 +320,7 @@
 		shine: ( t, p, i ) => [
 			`translateX(${ 130 - ( ( t * 0.22 + i * 0.13 ) % 1 ) * 260 }%)`,
 		],
-		frame: ( t, p, i ) => [
-			'',
-			i % 8 === floor( t * 4 ) % 8 ? 1 : 0.5,
-		],
+		frame: ( t, p, i ) => [ '', i % 8 === floor( t * 4 ) % 8 ? 1 : 0.5 ],
 		wipe: ( t, p, i, node ) => {
 			node.style.clipPath = `inset(0 0 0 ${ 50 + 42 * sin( p * 0.9 ) }%)`;
 			return [];
@@ -337,7 +332,7 @@
 		mq: ( t, p, i, node, item, step ) => {
 			if (
 				node.matches( ':hover' ) ||
-				node.contains( document.activeElement )
+				node.contains( node.ownerDocument.activeElement )
 			) {
 				item.rest = ( item.rest || 0 ) + step;
 			}
@@ -363,7 +358,7 @@
 
 	const actors = new Map();
 	const visible = new Set();
-	const watcher = new IntersectionObserver(
+	const watcher = new window.IntersectionObserver(
 		( entries ) => {
 			for ( const { target, isIntersecting } of entries ) {
 				visible[ isIntersecting ? 'add' : 'delete' ]( target );
@@ -391,7 +386,7 @@
 	let last = 0;
 	let time = 0;
 	const flow = ( now ) => {
-		requestAnimationFrame( flow );
+		window.requestAnimationFrame( flow );
 		if ( now - last < 30 ) {
 			return;
 		}
@@ -421,7 +416,7 @@
 			}
 		}
 	};
-	requestAnimationFrame( flow );
+	window.requestAnimationFrame( flow );
 
 	const settle = () => {
 		root.classList.toggle( 'is-paused', still );
@@ -522,9 +517,9 @@
 		stage?.style.setProperty( '--compare', range.value );
 	} );
 
-	const name = find( '[data-song-name]' );
-	name?.addEventListener( 'input', () => {
-		const text = name.value.trim() || name.defaultValue;
+	const singer = find( '[data-song-name]' );
+	singer?.addEventListener( 'input', () => {
+		const text = singer.value.trim() || singer.defaultValue;
 		all( '[data-song]' ).forEach( ( node ) => {
 			node.textContent = text;
 		} );
@@ -533,14 +528,14 @@
 	const bar = find( '[data-sticky]' );
 	const sentinel = find( '[data-sentinel]' );
 	if ( bar && sentinel ) {
-		new IntersectionObserver(
+		new window.IntersectionObserver(
 			( entries ) => {
 				const seen = entries[ entries.length - 1 ].isIntersecting;
 				bar.classList.toggle( 'is-visible', ! seen );
 				bar.toggleAttribute( 'inert', seen );
 				if ( seen ) {
-					all( '[data-toggle="download"]', bar ).forEach( ( button ) =>
-						stores( button, false )
+					all( '[data-toggle="download"]', bar ).forEach(
+						( button ) => stores( button, false )
 					);
 				}
 			},

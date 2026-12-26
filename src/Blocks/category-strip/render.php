@@ -1,9 +1,4 @@
 <?php
-/**
- * Renders the AppGPT category-strip block.
- *
- * @package AppGPT\Core
- */
 
 use AppGPT\Core\Blocks\View;
 

@@ -1,11 +1,4 @@
 <?php
-/**
- * One thin announcement bar above the site header.
- *
- * The browser decides when to show it, so a cached page still follows the schedule.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Pages;
 
@@ -13,7 +6,6 @@ use AppGPT\Core\Blocks\View;
 use WP_Post;
 
 final class Announcement {
-	/** Managed pages that are not landings. */
 	private const OTHER = array( 'home', 'new-home', 'blog', 'news', 'about', 'contact', 'terms', 'privacy', 'money-back', 'lucky-wheel' );
 
 	private const STYLE = '.appgpt-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;padding:6px 14px;font-size:14px;line-height:1.7;background:#15171c;color:#fff}'
@@ -25,7 +17,6 @@ final class Announcement {
 		. '.appgpt-bar :is(a,button):focus-visible{outline:2px solid currentColor;outline-offset:2px}'
 		. '@media(max-width:767px){.appgpt-bar{justify-content:flex-start}.appgpt-bar p{flex:1 1 calc(100% - 56px)}.appgpt-bar button{order:1}.appgpt-bar :is(span,a){order:2}.appgpt-bar a{margin-inline-start:auto}}';
 
-	// Runs right after the bar, before the first paint, so nothing below it jumps.
 	private const SCRIPT = "(function(){var b=document.getElementById('appgpt-bar'),d=b.dataset,k='appgpt-bar',n=Date.now()/1000,s='';try{s=localStorage.getItem(k)}catch(e){}"
 		. 'if(s===d.id||n<+d.start||(+d.end&&n>=+d.end))return;'
 		. "var c=b.querySelector('span');if(c){var l=Math.ceil((+d.end-n)/86400)-1;c.textContent=l>0?l.toLocaleString('fa-IR')+' روز مانده':'آخرین روز'}"
@@ -84,7 +75,6 @@ final class Announcement {
 		};
 	}
 
-	/** @param array<string, bool|int|string> $bar Announcement settings. */
 	private function end( array $bar ): int {
 		return $this->time( (string) $bar['end'], '+1 day' );
 	}

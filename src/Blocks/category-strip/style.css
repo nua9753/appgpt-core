@@ -53,10 +53,6 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-	/*
-	 * The site theme stops every animation under reduced motion.
-	 * The owner wants this motion kept, so it is restated here.
-	 */
 	.ag-category-track {
 		animation: ag-category-slide 40s linear infinite !important;
 	}

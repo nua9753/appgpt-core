@@ -34,7 +34,6 @@ if ( is_readable( $appgpt_autoloader ) ) {
 	);
 }
 
-// WordPress plugin activation has no content, settings, or rewrite side effects.
 add_action(
 	'plugins_loaded',
 	static function (): void {

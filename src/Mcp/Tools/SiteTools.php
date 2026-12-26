@@ -1,8 +1,4 @@
 <?php
-/** Site tools, resources and prompts.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Mcp\Tools;
 
@@ -79,7 +75,6 @@ final class SiteTools {
 		$registry->add( 'ping', 'آزمون اتصال', 'read', static fn(): array => array( 'ok' => true ) );
 	}
 
-	/** @return array<string, mixed> */
 	public function info(): array {
 		global $wpdb;
 		require_once ABSPATH . 'wp-admin/includes/plugin.php';
@@ -117,7 +112,6 @@ final class SiteTools {
 		);
 	}
 
-	/** @return array<string, mixed>|WP_Error */
 	public function health(): array|WP_Error {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return new WP_Error( 'forbidden', 'دیدن سلامت سایت به مجوز مدیریت نیاز دارد.' );
@@ -133,10 +127,6 @@ final class SiteTools {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $args URL selector.
-	 * @return array<string, mixed>
-	 */
 	public function resolve( array $args ): array {
 		$path = trim( (string) wp_parse_url( $args['url'], PHP_URL_PATH ), '/' );
 		if ( 'chat' === $path || str_starts_with( $path, 'chat/' ) || in_array( $path, array( 'pricing', 'models', 'contact', 'terms', 'help', 'video' ), true ) ) {
@@ -163,7 +153,6 @@ final class SiteTools {
 		);
 	}
 
-	/** @return array<string, mixed> */
 	public function types(): array {
 		$types = array();
 		foreach ( get_post_types( array( 'public' => true ), 'objects' ) as $type ) {
@@ -177,7 +166,6 @@ final class SiteTools {
 		return array( 'types' => $types );
 	}
 
-	/** @return list<array<string, string>> */
 	public function resources(): array {
 		return array(
 			array(
@@ -193,7 +181,6 @@ final class SiteTools {
 		);
 	}
 
-	/** @return list<array<string, string>> */
 	public function templates(): array {
 		return array(
 			array(
@@ -209,7 +196,6 @@ final class SiteTools {
 		);
 	}
 
-	/** @return array<string, string>|null */
 	public function resource( string $uri ): ?array {
 		$type = 'text/html';
 		if ( 'appgpt://guidelines' === $uri ) {
@@ -237,7 +223,6 @@ final class SiteTools {
 		);
 	}
 
-	/** @return list<array<string, mixed>> */
 	public function prompts(): array {
 		return array(
 			array(
@@ -266,10 +251,6 @@ final class SiteTools {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $args Prompt arguments.
-	 * @return array<string, mixed>|null
-	 */
 	public function prompt( string $name, array $args ): ?array {
 		$text = match ( $name ) {
 			'audit_page' => is_string( $args['url'] ?? null ) ? 'صفحه را بررسی و پیشنهادها را گزارش کن. ' . $args['url'] : '',

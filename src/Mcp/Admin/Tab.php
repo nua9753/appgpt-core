@@ -1,8 +1,4 @@
 <?php
-/** Admin controls for the optional Claude integration.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Mcp\Admin;
 
@@ -33,18 +29,15 @@ final class Tab {
 		return isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] ) ? sanitize_textarea_field( wp_unslash( $_POST[ $key ] ) ) : '';
 	}
 
-	/** @return list<string> */
 	private function lines( string $key ): array {
 		$lines = preg_split( '/\R/u', $this->area( $key ), -1, PREG_SPLIT_NO_EMPTY );
 		return is_array( $lines ) ? array_values( array_unique( array_map( 'trim', $lines ) ) ) : array();
 	}
 
-	/** True when WordPress itself forbids editing theme and plugin files. */
 	private static function file_edit_blocked(): bool {
 		return ( defined( 'DISALLOW_FILE_EDIT' ) && DISALLOW_FILE_EDIT ) || ( defined( 'DISALLOW_FILE_MODS' ) && DISALLOW_FILE_MODS );
 	}
 
-	/** @return array<string, string> */
 	private function health(): array {
 		$probe = 'appgpt_probe_' . Store::token();
 		$reply = wp_safe_remote_post(
@@ -90,7 +83,6 @@ final class Tab {
 		);
 	}
 
-	/** @return list<string> */
 	private function scopes(): array {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Mutations verify the nonce in process().
 		$scopes = isset( $_POST['scopes'] ) && is_array( $_POST['scopes'] ) ? array_map( 'sanitize_text_field', array_filter( wp_unslash( $_POST['scopes'] ), 'is_string' ) ) : array();
@@ -110,7 +102,6 @@ final class Tab {
 		<?php
 	}
 
-	/** @param list<string> $lines Saved lines. */
 	private function textarea( string $name, string $label, array $lines, string $help = '' ): void {
 		?>
 		<label class="appgpt-field is-wide">
@@ -123,7 +114,6 @@ final class Tab {
 		<?php
 	}
 
-	/** @return array<string, mixed> */
 	private function process(): array {
 		$action = $this->input( 'mcp_action' );
 		if ( '' === $action || ! current_user_can( 'manage_options' ) ) {
@@ -310,7 +300,6 @@ final class Tab {
 						status.textContent = 'نشانی انتخاب شد. برای کپی Ctrl+C بزنید.';
 					}
 				} );
-				// A closed section would hide the field that stops the form from saving.
 				const advanced = document.getElementById( 'appgpt-mcp-advanced' );
 				advanced.addEventListener( 'invalid', () => { advanced.open = true; }, true );
 				document.querySelectorAll( '.appgpt-mcp form[data-confirm]' ).forEach( ( form ) => form.addEventListener( 'submit', ( event ) => {

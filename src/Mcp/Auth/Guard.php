@@ -1,8 +1,4 @@
 <?php
-/** Authenticates MCP transport credentials.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Mcp\Auth;
 
@@ -21,7 +17,6 @@ final class Guard {
 		}
 	}
 
-	/** @return array<string, mixed>|null */
 	public function authenticate( WP_REST_Request $request ): ?array {
 		$header = (string) $request->get_header( 'authorization' );
 		if ( '' === $header ) {

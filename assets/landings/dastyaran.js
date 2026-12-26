@@ -85,7 +85,9 @@
 		field.placeholder = questions[ groups.door.now ];
 	} );
 	field.addEventListener( 'input', () => {
-		const topic = TOPICS.findIndex( ( words ) => words.test( field.value ) );
+		const topic = TOPICS.findIndex( ( words ) =>
+			words.test( field.value )
+		);
 		if ( topic >= 0 ) {
 			open( topic );
 		}

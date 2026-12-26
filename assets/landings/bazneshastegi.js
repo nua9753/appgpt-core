@@ -34,7 +34,9 @@
 					.replace( /\D/g, '' )
 			);
 		return (
-			part( { year: 'numeric' } ) * YEAR + part( { month: 'numeric' } ) - 1
+			part( { year: 'numeric' } ) * YEAR +
+			part( { month: 'numeric' } ) -
+			1
 		);
 	};
 
@@ -114,7 +116,7 @@
 				? 'همین حالا'
 				: `${ MONTHS[ end % YEAR ] } ${ persian.format(
 						Math.floor( end / YEAR )
-				  ) }`
+					) }`
 		);
 		say(
 			'ageAt',
@@ -133,7 +135,8 @@
 		const most = Math.max( 0, counts.age - 17 );
 		if ( counts.years > most ) {
 			counts.years = most;
-			find( '[data-amount="years"]' ).textContent = persian.format( most );
+			find( '[data-amount="years"]' ).textContent =
+				persian.format( most );
 		}
 		paint();
 	} );

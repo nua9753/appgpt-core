@@ -43,7 +43,6 @@
 			'با روشن شدن، بلاگ، مقاله، خبر، دسته، برچسب، نویسنده، جستجو و صفحه‌ی ۴۰۴ با طرح تازه نشان داده می‌شوند. متن و نشانی‌ها عوض نمی‌شوند.',
 		policy: 'هر تغییر را همان لحظه در پیش‌نمایش می‌بینید.',
 	};
-	// Pages missing from these groups are listed under «سایر».
 	const pageGroups = [
 		[
 			'برگه‌های اصلی',
@@ -79,7 +78,6 @@
 		[ 'بلاگ و اخبار', [ 'blog', 'news' ] ],
 		[ 'کمپین', [ 'lucky-wheel' ] ],
 	];
-	// Brand fields shown as labelled cards instead of one long form.
 	const brandSections = [
 		[
 			'هویت برند',
@@ -147,7 +145,6 @@
 			],
 		],
 	];
-	// What visitors see while a setting is still empty.
 	const storeHint = 'تا پر نشود، دکمه‌اش در سایت «به‌زودی» می‌ماند.';
 	const privacyHint =
 		'تا پر نشود، بخش مربوط به آن در صفحه‌ی حریم خصوصی پنهان است.';
@@ -299,7 +296,6 @@
 					{ className: 'appgpt-state is-' + state },
 					states[ state ]
 				),
-				// WordPress can still show a page the plugin does not manage.
 				state !== 'live' &&
 					row.existing &&
 					h( 'small', null, 'وردپرس: ' + row.status )
@@ -835,7 +831,6 @@
 				: [
 						[
 							groupTitles[ group ],
-							// Short answers first, long texts after them.
 							[
 								...fields.filter(
 									( [ , field ] ) => field.type === 'text'
@@ -1178,7 +1173,6 @@
 
 	function Trend( { notify, busy, setBusy, dirty, setDirty } ) {
 		const [ values, setValues ] = useState( null );
-		// Kept apart from the stored text, so a half-typed card is not trimmed or dropped.
 		const [ cards, updateCards ] = useState( [] );
 		const [ picking, setPicking ] = useState( null );
 
@@ -1653,7 +1647,6 @@
 		);
 	}
 
-	// The gallery is public and on the same site; only the browser reads it, never the server.
 	const GALLERY = '/api/public/template-gallery';
 	const GALLERY_CACHE = 'appgpt-gallery';
 	const GALLERY_HOURS = 12;
@@ -1710,7 +1703,6 @@
 						slug: item.slug,
 						title: item.title,
 						uses: item.useCount || 0,
-						// A cover version starts with its creation time.
 						added: String( item.coverVersion || '' ).slice( 1, 9 ),
 					} );
 				}
@@ -1756,9 +1748,7 @@
 							GALLERY_CACHE,
 							JSON.stringify( { at: Date.now(), items } )
 						);
-					} catch {
-						// Without storage the list is read again next time.
-					}
+					} catch {}
 				} )
 				.catch( () => show( { loading: false, failed: true } ) );
 			return () => {
@@ -1787,7 +1777,6 @@
 			);
 	}
 
-	// Searchable covers; `chosen` holds the picked slugs in page order.
 	function Gallery( { gallery, view, setView, chosen, full, onPick } ) {
 		const [ shown, setShown ] = useState( GALLERY_STEP );
 		const change = ( patch ) => {
@@ -1820,7 +1809,6 @@
 						'aria-label': 'جستجوی قالب',
 						placeholder: 'جستجو در قالب‌های اپ',
 						value: view.search,
-						// Enter must not save the surrounding form.
 						onKeyDown: ( event ) =>
 							event.key === 'Enter' && event.preventDefault(),
 						onChange: ( event ) =>
@@ -2209,7 +2197,6 @@
 		);
 	}
 
-	// Names match the classes of the bar on the site.
 	const TONES = {
 		ink: 'مشکی',
 		red: 'اناری',
@@ -2224,7 +2211,6 @@
 
 	function persianDate( date, full ) {
 		const parts = {};
-		// Built from parts: the browser's own order puts the year first.
 		new Intl.DateTimeFormat( 'fa-IR-u-ca-persian', {
 			weekday: 'long',
 			day: 'numeric',
@@ -2702,7 +2688,6 @@
 			}
 		}
 
-		// Posts are sent one by one, so a slow service never hits a server time limit.
 		async function run( list, data = {} ) {
 			setBusy( true );
 			const problems = [];

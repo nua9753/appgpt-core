@@ -1,9 +1,4 @@
 <?php
-/**
- * Catalog views and schema, based on published WordPress pages.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Pages;
 
@@ -12,11 +7,6 @@ use AppGPT\Core\Plugin;
 use WP_Post;
 
 final class Catalog {
-	/**
-	 * Tool groups: title, icon, app mode, intro, and slug => [keyword, description, prompt].
-	 * A published page under the slug becomes the card link; otherwise the card opens
-	 * the same task in the app, so the catalog never links to an unpublished page.
-	 */
 	private const TOOLS  = array(
 		'image'     => array(
 			'ساخت عکس با هوش مصنوعی',
@@ -124,14 +114,8 @@ final class Catalog {
 		),
 	);
 
-	/** @var array<string, array<string, list<array<string, mixed>>>> */
 	private array $cache = array();
 
-	/**
-	 * The music hub on /ai-music: slug => [keyword, description, prompt]; a published page wins, the app otherwise.
-	 *
-	 * @var array<string, array{string, string, string, string, array<string, array{string, string, string}>}>
-	 */
 	private const MUSIC = array(
 		'occasion' => array(
 			'آهنگ برای مناسبت‌ها',
@@ -181,11 +165,6 @@ final class Catalog {
 		),
 	);
 
-	/**
-	 * The video hub on /ai-video, in the same shape as the music hub.
-	 *
-	 * @var array<string, array{string, string, string, string, array<string, array{string, string, string}>}>
-	 */
 	private const VIDEO = array(
 		'text'   => array(
 			'ساخت ویدیو از متن',
@@ -246,7 +225,6 @@ final class Catalog {
 		}
 	}
 
-	/** @return array<string, list<array<string, mixed>>> */
 	private function groups( string $type ): array {
 		if ( isset( $this->cache[ $type ] ) ) {
 			return $this->cache[ $type ];
@@ -280,11 +258,6 @@ final class Catalog {
 		return $lists;
 	}
 
-	/**
-	 * Icon and slug => keyword pairs per group, for both catalogs.
-	 *
-	 * @return array<string, array{string, array<string, string>}>
-	 */
 	private function definitions( string $type ): array {
 		$out = array();
 		if ( 'tools' === $type ) {
@@ -299,7 +272,6 @@ final class Catalog {
 		return $out;
 	}
 
-	/** @return array<string, mixed> */
 	private function card( WP_Post $post, string $keyword, string $icon ): array {
 		return array(
 			'title'       => $keyword,
@@ -315,7 +287,6 @@ final class Catalog {
 		return $post instanceof WP_Post && $this->pages->active_definition( $post ) ? (string) get_post_meta( $post->ID, Manager::KEY, true ) : '';
 	}
 
-	/** @param array<string, mixed>|string $attrs Catalog control attributes. */
 	public function render( array|string $attrs ): string {
 		$set = is_array( $attrs ) ? (string) ( $attrs['set'] ?? '' ) : '';
 		if ( in_array( $set, array( 'music', 'video' ), true ) ) {
@@ -344,11 +315,6 @@ final class Catalog {
 		return '<div id="appgpt-catalog" class="ag-catalog">' . $sections . '</div>';
 	}
 
-	/**
-	 * The tools hub: every planned tool, linked to its page once published and to the app before that.
-	 *
-	 * @param array<string, list<array<string, mixed>>> $lists Published cards per group.
-	 */
 	private function tools( array $lists, string $part ): string {
 		$total = array_sum( array_map( static fn( array $group ): int => count( $group[4] ), self::TOOLS ) );
 		if ( 'count' === $part ) {
@@ -399,7 +365,6 @@ final class Catalog {
 			. $nav . '</nav>' . $sections . '</div>';
 	}
 
-	/** A music or video hub: every use, linked to its guide once published and to the app with a ready prompt before that. */
 	private function hub( string $set ): string {
 		$nav      = '';
 		$sections = '';
@@ -430,9 +395,6 @@ final class Catalog {
 			. $nav . '</nav>' . $sections . '</div>';
 	}
 
-	/** @param array<string, mixed> $graph Rank Math graph.
-	 * @return array<string, mixed>
-	 */
 	public function schema( array $graph ): array {
 		$type = $this->key();
 		if ( ! in_array( $type, array( 'tools', 'models' ), true ) ) {

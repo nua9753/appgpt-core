@@ -1,8 +1,4 @@
 <?php
-/** WordPress REST transport for MCP.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Mcp\Http;
 
@@ -65,7 +61,6 @@ final class Endpoint {
 
 	public function dispatch( mixed $result, \WP_REST_Server $server, WP_REST_Request $request ): mixed {
 		if ( null === $result && '/appgpt/v1/mcp' === $request->get_route() && 'POST' === $request->get_method() ) {
-			// WordPress normally parses JSON before invoking the route callback.
 			return $this->handle( $request );
 		}
 		return $result;

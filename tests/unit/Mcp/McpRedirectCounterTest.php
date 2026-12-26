@@ -1,8 +1,4 @@
 <?php
-/** Redirect hit counting without a persistent object cache.
- *
- * @package AppGPT\Core
- */
 
 use AppGPT\Core\Mcp\Safety\Confirmations;
 use AppGPT\Core\Mcp\Safety\Store;

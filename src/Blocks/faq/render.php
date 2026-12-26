@@ -1,9 +1,4 @@
 <?php
-/**
- * Renders the AppGPT faq block.
- *
- * @package AppGPT\Core
- */
 
 use AppGPT\Core\Blocks\View;
 use AppGPT\Core\Blocks\FaqSchema;

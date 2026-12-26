@@ -1,9 +1,4 @@
 <?php
-/**
- * Workbench for AppGPT pages and settings.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Admin;
 
@@ -89,7 +84,6 @@ final class Screen {
 		return isset( self::TABS[ $tab ] ) ? $tab : 'pages';
 	}
 
-	/** One header and one menu for every section; WordPress moves admin notices below its last line. */
 	private function header( string $current ): void {
 		$url = admin_url( 'admin.php?page=appgpt-core' );
 		?>
@@ -117,10 +111,6 @@ final class Screen {
 		}
 	}
 
-	/**
-	 * @param array<string, string> $columns Columns for the Pages list.
-	 * @return array<string, string>
-	 */
 	public function columns( array $columns ): array {
 		$columns['appgpt_core'] = 'اپ جی‌پی‌تی';
 		return $columns;
@@ -239,7 +229,6 @@ final class Screen {
 		);
 	}
 
-	/** @return list<array<string, mixed>> */
 	public function page_rows(): array {
 		return array_map(
 			function ( array $row ): array {
@@ -250,7 +239,6 @@ final class Screen {
 		);
 	}
 
-	/** @param WP_REST_Request<array<string, mixed>> $request Current REST request. */
 	public function authorize( WP_REST_Request $request ): bool|WP_Error {
 		if ( ! current_user_can( self::CAPABILITY ) || ! wp_verify_nonce( $request->get_header( 'X-WP-Nonce' ) ?? '', 'wp_rest' ) ) {
 			return new WP_Error( 'appgpt_forbidden', 'اجازه‌ی دسترسی ندارید یا نشست منقضی شده است.', array( 'status' => 403 ) );
@@ -258,20 +246,12 @@ final class Screen {
 		return true;
 	}
 
-	/**
-	 * @param WP_REST_Request<array<string, mixed>> $request Current REST request.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function change_page( WP_REST_Request $request ): array|WP_Error {
 		$route  = $request->get_url_params();
 		$result = $this->pages->request( (string) $route['key'], (string) $request['action'], (string) $request['confirm'] );
 		return true === $result ? array( 'pages' => $this->page_rows() ) : $result;
 	}
 
-	/**
-	 * @param WP_REST_Request<array<string, mixed>> $request Current REST request.
-	 * @return array<string, mixed>
-	 */
 	public function get_settings( WP_REST_Request $request ): array {
 		$group = (string) $request->get_url_params()['group'];
 		return array(
@@ -281,10 +261,6 @@ final class Screen {
 		);
 	}
 
-	/**
-	 * @param WP_REST_Request<array<string, mixed>> $request Current REST request.
-	 * @return array<string, bool|int|string>|WP_Error
-	 */
 	public function save_settings( WP_REST_Request $request ): array|WP_Error {
 		return $this->settings->save( (string) $request->get_url_params()['group'], (array) $request['values'] );
 	}

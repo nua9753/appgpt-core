@@ -1,21 +1,15 @@
 <?php
-/**
- * Introduces the app on campaign pages: what it makes, what it costs to start, and how to begin.
- *
- * @package AppGPT\Core
- */
 
 use AppGPT\Core\Blocks\View;
 
 return static function ( View $view, array $attributes ): string {
-	$image = static fn ( string $name, int $width, int $height, string $alt = '' ): string => sprintf(
+	$image  = static fn ( string $name, int $width, int $height, string $alt = '' ): string => sprintf(
 		'<img src="%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async">',
 		esc_url( $view->asset( 'src/Blocks/app-intro/img/' . $name . '.webp' ) ),
 		esc_attr( $alt ),
 		$width,
 		$height
 	);
-	// A page that is not published yet keeps its name and loses only the link.
 	$anchor = static function ( string $path, string $text ) use ( $view ): string {
 		$link = $view->link( $path );
 		return '' !== $link ? '<a href="' . esc_url( $link ) . '">' . esc_html( $text ) . '</a>' : esc_html( $text );

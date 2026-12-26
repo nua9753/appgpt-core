@@ -3,7 +3,6 @@ parameters:
 	ignoreErrors:
 		-
 			identifier: missingType.iterableValue
-			path: src/Pages/Landing.php
 	paths:
 		- appgpt-core.php
 		- uninstall.php

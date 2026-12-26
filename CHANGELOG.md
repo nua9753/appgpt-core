@@ -2,6 +2,12 @@
 
 ## [1.15.0]
 
+- New look for every landing: one bright colour per page that follows the chosen sample, bolder headings, and a download capsule that opens to Bazaar, Myket and the direct file. The capsule and the start button stay in a bar at the bottom once the hero has scrolled away. Titles, descriptions, headings and keywords are unchanged.
+- New page templates, created as drafts only: `/ai-photo-editor`, `/remove-background`, `/ask-ai`, `/ai-assistants` with five assistants, `/models` and `/claude`.
+- New section «بلاگ و اخبار»: one switch gives the blog, news, category, tag, author, search, article and 404 pages the new look. The article keeps its chat opening, with a small table of contents that follows the reader. Off by default; content and URLs are not touched.
+- New section «قیمت‌ها»: the unit prices of message, image, video, song and podcast are set once and used on every page.
+- Existing pages need «بازسازی از قالب» once to receive the new look.
+
 - New page `/lucky-wheel` for ad campaigns: an animated wheel with a lit golden rim that visitors spin with the button, the star, or by throwing it. The result shows the prize, its discount code with a copy button, and a link into the app that keeps the ad's `utm_` tags. The page is noindex.
 - New section «گردونه شانس»: up to six prizes, each with name, drawing, discount code, chance and an optional limit; campaign end date, days until the same visitor may spin again, how-to text and rules. The real chance of each prize is shown on the page.
 - The server picks the prize. Codes are never in the page source, a visitor gets the same prize until the waiting days pass, and a prize never goes past its limit.

@@ -15,7 +15,10 @@
 
 	const split = ( text ) => {
 		const words = [];
-		const walker = document.createTreeWalker( text, NodeFilter.SHOW_TEXT );
+		const walker = document.createTreeWalker(
+			text,
+			window.NodeFilter.SHOW_TEXT
+		);
 		const nodes = [];
 		while ( walker.nextNode() ) {
 			nodes.push( walker.currentNode );

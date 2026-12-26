@@ -1,9 +1,4 @@
 <?php
-/**
- * Registers the plugin services.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core;
 
@@ -54,11 +49,9 @@ final class Plugin {
 		$summary->register();
 
 		if ( ( is_admin() || wp_doing_cron() ) && class_exists( PucFactory::class ) ) {
-			// The same build ships as appgpt-core and as appgpt-site-pages; each install follows its own release asset.
 			$slug    = 'appgpt-site-pages' === basename( dirname( $this->file ) ) ? 'appgpt-site-pages' : 'appgpt-core';
 			$checker = PucFactory::buildUpdateChecker( 'https://github.com/nua9753/appgpt-core/', $this->file, $slug );
 			$checker->setBranch( 'main' );
-			// Without a readable release, the checker would install the repository source, which has another main file and no updater.
 			$checker->addFilter(
 				'vcs_update_detection_strategies',
 				static fn ( array $strategies ): array => array_intersect_key( $strategies, array( 'latest_release' => true ) )

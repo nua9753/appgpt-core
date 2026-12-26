@@ -2,6 +2,7 @@
 	font: inherit;
 	color: inherit;
 }
+
 .appgpt-landing {
 	--bg: #fff;
 	--ink: #14161c;
@@ -21,19 +22,23 @@
 		background 0.4s,
 		color 0.4s;
 }
+
 .appgpt-majale-composer {
 	position: relative;
 	z-index: 3;
 	background: var(--bg);
 	color: var(--ink);
 }
+
 [data-theme="dark"] .appgpt-majale-composer {
 	background: #16181d;
 	border-color: #3a3e48;
 }
+
 .appgpt-majale-composer:focus-within {
 	border-color: var(--ink);
 }
+
 .appgpt-majale-composer {
 	max-width: none;
 	margin: 0;
@@ -42,18 +47,23 @@
 	border-radius: 26px;
 	box-shadow: 0 34px 60px -34px rgba(10, 12, 20, 0.6);
 }
+
 .appgpt-download-band p a {
 	text-underline-offset: 5px;
 	font-weight: 600;
 }
+
 [data-theme="dark"] .appgpt-majale-composer {
 	box-shadow: none;
 }
+
 @media (max-width: 760px) {
+
 	.appgpt-landing {
 		font-size: 16px;
 	}
 }
+
 .appgpt-tabs {
 	display: flex;
 	gap: 4px;
@@ -64,6 +74,7 @@
 	overflow-x: auto;
 	scrollbar-width: none;
 }
+
 .appgpt-tabs a {
 	min-height: 46px;
 	padding: 0 18px;
@@ -76,11 +87,14 @@
 	white-space: nowrap;
 	cursor: pointer;
 }
+
 .appgpt-tabs a[aria-current] {
 	background: var(--ink);
 	color: var(--bg);
 }
+
 @media (max-width: 760px) {
+
 	.appgpt-tabs {
 		margin-inline: -18px;
 		border-radius: 0;
@@ -88,10 +102,12 @@
 		padding-inline: 18px;
 		background: none;
 	}
+
 	.appgpt-tabs a {
 		background: var(--bg);
 	}
 }
+
 .appgpt-avatar {
 	display: flex;
 	align-items: center;
@@ -103,12 +119,14 @@
 	color: var(--bg);
 	flex: none;
 }
+
 .appgpt-avatar.appgpt-majale-large {
 	width: 50px;
 	height: 50px;
 	background: #101218;
 	color: #fff;
 }
+
 .appgpt-majale-bubble {
 	position: relative;
 	flex: 1;
@@ -118,15 +136,18 @@
 	background: #101218;
 	color: #fff;
 }
+
 .appgpt-majale-bubble > p {
 	font-size: 19px;
 	line-height: 2.05;
 }
+
 .appgpt-majale-reply {
 	display: flex;
 	gap: 14px;
 	align-items: flex-start;
 }
+
 .appgpt-majale-dots {
 	position: absolute;
 	top: 32px;
@@ -134,12 +155,14 @@
 	display: none;
 	gap: 7px;
 }
+
 .appgpt-majale-dots i {
 	width: 10px;
 	height: 10px;
 	border-radius: 50%;
 	background: #fff;
 }
+
 .appgpt-send.is-ready {
 	display: flex;
 	align-items: center;
@@ -154,26 +177,32 @@
 	flex: none;
 	transition: transform 0.2s;
 }
+
 .appgpt-button.appgpt-majale-small {
 	min-height: 44px;
 	padding: 0 18px;
 	font-size: 15px;
 }
+
 .appgpt-landing .appgpt-majale-composer {
 	background: #fff;
 	color: #14161c;
 }
+
 .appgpt-majale-hero {
 	padding-block: clamp(34px, 4.4vw, 60px);
 }
+
 .appgpt-majale-chat {
 	max-width: 980px;
 	display: grid;
 	gap: 22px;
 }
+
 [data-theme="dark"] .appgpt-landing {
 	--read: var(--tone);
 }
+
 .appgpt-majale-user-bubble {
 	justify-self: start;
 	width: fit-content;
@@ -185,12 +214,14 @@
 	font-weight: 700;
 	font-size: 17px;
 }
+
 .appgpt-majale-app-answer {
 	display: flex;
 	gap: 12px;
 	align-items: flex-start;
 	margin-top: 12px;
 }
+
 .appgpt-majale-app-answer > div {
 	flex: 1;
 	min-width: 0;
@@ -198,31 +229,37 @@
 	border-radius: 24px 6px 24px 24px;
 	background: var(--card);
 }
+
 .appgpt-majale-card-grid {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 40px 28px;
 }
+
 .appgpt-majale-card {
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
 }
+
 .appgpt-majale-card-cover {
 	display: block;
 	width: 100%;
 	border-radius: 26px;
 	overflow: hidden;
 }
+
 .appgpt-majale-card-cover img {
 	width: 100%;
 	aspect-ratio: 3/2;
 	object-fit: cover;
 	transition: transform 0.5s;
 }
+
 .appgpt-majale-card:hover .appgpt-majale-card-cover img {
 	transform: scale(1.04);
 }
+
 .appgpt-majale-card-title {
 	padding: 12px 20px;
 	border-radius: 24px 24px 6px 24px;
@@ -230,9 +267,11 @@
 	color: var(--title-ink);
 	font-weight: 800;
 }
+
 .appgpt-majale-card-title a {
 	text-decoration: none;
 }
+
 .appgpt-majale-card .appgpt-majale-card-title {
 	position: relative;
 	margin: -14px 12px 0 24px;
@@ -240,6 +279,7 @@
 	line-height: 1.75;
 	box-shadow: 0 0 0 5px var(--bg);
 }
+
 .appgpt-majale-card-answer {
 	display: flex;
 	gap: 10px;
@@ -247,6 +287,7 @@
 	margin-top: 14px;
 	width: 100%;
 }
+
 .appgpt-majale-card-text {
 	flex: 1;
 	min-width: 0;
@@ -256,6 +297,7 @@
 	font-size: 15.5px;
 	line-height: 1.95;
 }
+
 .appgpt-majale-meta {
 	display: flex;
 	flex-wrap: wrap;
@@ -263,9 +305,11 @@
 	font-size: 13.5px;
 	color: var(--muted);
 }
+
 .appgpt-majale-card-text .appgpt-majale-meta {
 	margin-top: 8px;
 }
+
 .appgpt-landing .appgpt-majale-search-box {
 	display: flex;
 	align-items: center;
@@ -273,6 +317,7 @@
 	padding: 9px 12px 9px 9px;
 	border-radius: 99px;
 }
+
 .appgpt-majale-search-box input {
 	flex: 1;
 	min-width: 0;
@@ -283,57 +328,72 @@
 	font-size: 17px;
 	outline: 0;
 }
+
 .appgpt-majale-search-box:focus-within {
 	outline: 3px solid var(--yellow);
 }
+
 @media (max-width: 1000px) {
+
 	.appgpt-majale-card-grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
+
 @media (max-width: 760px) {
+
 	.appgpt-majale-chat {
 		padding-inline: 14px;
 		gap: 16px;
 	}
+
 	.appgpt-majale-reply {
 		gap: 0;
 		flex-direction: column;
 	}
+
 	.appgpt-majale-reply .appgpt-avatar.appgpt-majale-large {
 		width: 42px;
 		height: 42px;
 		margin-bottom: 8px;
 	}
+
 	.appgpt-majale-bubble {
 		width: 100%;
 		padding: 18px 18px;
 		border-radius: 24px 8px 24px 24px;
 		flex: none;
 	}
+
 	.appgpt-majale-bubble > p {
 		font-size: 16.5px;
 		line-height: 2;
 	}
+
 	.appgpt-majale-dots {
 		top: 28px;
 		right: 20px;
 	}
+
 	.appgpt-majale-app-answer {
 		gap: 8px;
 	}
+
 	.appgpt-majale-app-answer > div {
 		padding: 16px 18px;
 	}
+
 	.appgpt-majale-card-grid {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 36px;
 	}
+
 	.appgpt-majale-ask-go {
 		width: 46px;
 		padding: 0;
 		justify-content: center;
 	}
+
 	.appgpt-majale-ask-go span {
 		position: absolute;
 		width: 1px;
@@ -342,9 +402,11 @@
 		clip-path: inset(50%);
 	}
 }
+
 .appgpt-landing .appgpt-majale-composer {
 	container-type: inline-size;
 }
+
 .appgpt-landing {
 	--tone: #68d6a4;
 	--tone-deep: #61c799;
@@ -354,41 +416,52 @@
 	--primary: #14161c;
 	--primary-ink: #fff;
 }
+
 .appgpt-landing[data-sample="0"] {
 	--tone: #68d6a4;
 	--tone-deep: #61c799;
 }
+
 .appgpt-landing h1 {
 	font-family: Estedad, Vazirmatn, sans-serif;
 	font-weight: 900;
 	letter-spacing: -0.012em;
 }
+
 .appgpt-landing {
 	font-family: Estedad, Vazirmatn, sans-serif;
 }
+
 .appgpt-landing .appgpt-majale-composer,
 .appgpt-landing .appgpt-majale-composer * {
 	font-family: Vazirmatn, sans-serif;
 }
+
 .appgpt-landing .appgpt-button {
 	font-weight: 700;
 }
+
 .appgpt-landing h1 {
 	font-size: clamp(45px, 5.6vw, 76px);
 	line-height: 1.24;
 }
+
 .appgpt-landing section h2 {
 	font-size: clamp(30px, 3.6vw, 48px);
 	line-height: 1.34;
 }
+
 .appgpt-landing .appgpt-majale-composer {
 	box-shadow: none;
 }
+
 @media (max-width: 760px) {
+
 	.appgpt-landing h1 {
 		font-size: 45px;
 	}
 }
+
 .appgpt-landing {
 	--red: var(--tone);
 	--gray-darker: #2b2f3b;
@@ -399,35 +472,43 @@
 	--black: #14161c;
 	--thumb-quiet: #c4c9d3;
 }
+
 .appgpt-landing {
 	--green: #14161c;
 	--blue: #2b2f3b;
 	--yellow: var(--pale);
 	--read: var(--tone);
 }
+
 [data-theme="dark"] .appgpt-landing {
 	--green: #2b2f3b;
 	--blue: #3a3f4d;
 }
+
 .appgpt-landing .appgpt-majale-search-box:focus-within {
 	outline-color: var(--tone);
 }
+
 .appgpt-landing section article h2:not(.appgpt-majale-user-bubble) {
 	font-size: 16px;
 	font-weight: 700;
 }
+
 .appgpt-landing .appgpt-majale-ask-go:hover {
 	background: var(--tone);
 }
+
 .appgpt-landing section h3 {
 	font-weight: 800;
 }
+
 .appgpt-landing
-	.appgpt-majale-hero:not(.appgpt-muted-band)
-	button:not([aria-pressed="true"]):not(.appgpt-button):not(.appgpt-majale-round-button) {
+.appgpt-majale-hero:not(.appgpt-muted-band)
+button:not([aria-pressed="true"]):not(.appgpt-button):not(.appgpt-majale-round-button) {
 	color: #14161c;
 	border-color: rgba(20, 22, 28, 0.45);
 }
+
 .appgpt-tabs a {
 	display: inline-flex;
 	align-items: center;
@@ -435,21 +516,26 @@
 	gap: 7px;
 	text-decoration: none;
 }
+
 .appgpt-majale-card-dark {
 	--title-tone: var(--green);
 	--title-ink: #fff;
 }
+
 .appgpt-majale-card-light {
 	--title-tone: var(--blue);
 	--title-ink: #fff;
 }
+
 .appgpt-majale-card-tinted {
 	--title-tone: var(--red);
 	--title-ink: #14161c;
 }
+
 .appgpt-majale-card-cover img {
 	height: auto;
 }
+
 .appgpt-majale-pages {
 	display: flex;
 	flex-wrap: wrap;
@@ -457,6 +543,7 @@
 	gap: 8px;
 	margin-block: 0 clamp(48px, 5vw, 72px);
 }
+
 .appgpt-majale-pages .page-numbers {
 	display: inline-flex;
 	align-items: center;
@@ -469,25 +556,31 @@
 	font-weight: 700;
 	text-decoration: none;
 }
+
 .appgpt-majale-pages .current,
 .appgpt-majale-pages a:hover {
 	background: var(--ink);
 	color: var(--bg);
 }
+
 .appgpt-majale-pages .dots {
 	background: none;
 }
+
 .appgpt-majale-search-box > button.appgpt-send {
 	flex: none;
 	cursor: pointer;
 }
+
 .appgpt-majale-bubble.is-waiting .appgpt-majale-dots,
 .is-waiting > .appgpt-majale-dots {
 	display: flex;
 }
+
 .is-waiting [data-stream] span {
 	opacity: 0;
 }
+
 .appgpt-majale-ask-go {
 	border: 0;
 	cursor: pointer;

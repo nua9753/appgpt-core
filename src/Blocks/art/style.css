@@ -36,7 +36,6 @@
 	line-height: 20px;
 }
 
-/* Hero wall: three vertical lanes. */
 .agi-wall {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -61,7 +60,6 @@
 	animation-duration: 50s;
 }
 
-/* Mobile strip: two horizontal rows. */
 .agi-strip {
 	display: none;
 	overflow: hidden;
@@ -92,7 +90,6 @@
 	animation-play-state: paused;
 }
 
-/* Cards. */
 .agi-examples {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -171,7 +168,6 @@
 	animation: agi-nudge 1.6s ease-in-out infinite;
 }
 
-/* Countdown. */
 .agi-countdown {
 	display: flex;
 	align-items: center;
@@ -194,7 +190,6 @@
 	line-height: 22px;
 }
 
-/* Typing demo. */
 .agi-demo {
 	display: flex;
 	flex-direction: column;
@@ -281,7 +276,6 @@
 	block-size: 100%;
 }
 
-/* Before / after. */
 .agi-compare {
 	display: flex;
 	justify-content: center;
@@ -383,7 +377,6 @@
 	}
 }
 
-/* Effects: a blurred or aged "before" picture and a slow camera move. */
 .agi-tile.is-fx-blur :is(svg, img) {
 	filter: blur(3px) saturate(0.55) contrast(0.85);
 	transform: scale(1.04);
@@ -424,10 +417,6 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-	/*
-	 * The site theme stops every animation under reduced motion.
-	 * The owner wants this motion kept, so it is restated here.
-	 */
 	.agi-track {
 		animation: agi-up 38s linear infinite !important;
 	}

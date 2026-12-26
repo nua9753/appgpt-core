@@ -4,6 +4,7 @@ namespace AppGPT\Core\Pages;
 
 use AppGPT\Core\Blocks\View;
 use AppGPT\Core\Plugin;
+use AppGPT\Core\Seo\Crumbs;
 use WP_HTML_Tag_Processor;
 use WP_Post;
 
@@ -77,7 +78,7 @@ final class Landing {
 		if ( '' === $look || post_password_required( $post ) ) {
 			return $content;
 		}
-		return $this->dress( $content, $look );
+		return $this->dress( $this->crumbs( $content ), $look );
 	}
 
 	public function dress( string $content, string $look, string $tone = '' ): string {
@@ -179,6 +180,20 @@ final class Landing {
 		return $this->view->number( $sum );
 	}
 
+	private function crumbs( string $content ): string {
+		$crumbs = new Crumbs( $this->view->seo->breadcrumbs() );
+		if ( ! $crumbs->links || '' === $crumbs->current ) {
+			return $content;
+		}
+		$trail = '';
+		foreach ( $crumbs->links as $link ) {
+			$icon   = $link['home'] ? '<svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-home" /></svg>' : '';
+			$trail .= sprintf( '<a href="%s">%s%s</a><span aria-hidden="true">‹</span>', esc_url( $link['href'] ), $icon, esc_html( $link['label'] ) );
+		}
+		$trail .= '<b class="breadcrumb_last" aria-current="page">' . esc_html( $crumbs->current ) . '</b>';
+		return (string) preg_replace_callback( '#(<nav class="appgpt-breadcrumb[^>]*>).*?</nav>#s', static fn ( array $nav ): string => $nav[1] . $trail . '</nav>', $content, 1 );
+	}
+
 	private function links( string $content ): string {
 		$brand = $this->view->settings->get( 'brand' );
 		$shops = array(
@@ -186,7 +201,7 @@ final class Landing {
 			'https://myket.ir/app/chat.appgpt'      => (string) $brand['myket_url'],
 		);
 		$html  = new WP_HTML_Tag_Processor( $content );
-		while ( $html->next_tag( 'A' ) ) {
+		while ( $html->next_tag( array( 'tag_name' => 'A' ) ) ) {
 			$href = $html->get_attribute( 'href' );
 			if ( ! is_string( $href ) ) {
 				continue;
