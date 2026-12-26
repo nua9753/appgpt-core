@@ -60,7 +60,7 @@ for (const [key,spec] of Object.entries(registry)) {
 	if (process.env.APPGPT_SEO_PROVIDER === 'yoast') {
 		assert(schema[0].classList.contains('yoast-schema-graph'), spec.path);
 		if (key !== 'home' && key !== 'new-home') {
-			const visible = document.querySelector('.ag-crumb, .appgpt-breadcrumb');
+			const visible = document.querySelector('.ag-crumb, nav[aria-label="مسیر صفحه"]');
 			const crumbs = graph.find(node => node['@type'] === 'BreadcrumbList');
 			assert(visible && crumbs, spec.path + ' breadcrumbs');
 			const links = [...visible.querySelectorAll('a')].map(node => [node.href, node.textContent.trim()]);

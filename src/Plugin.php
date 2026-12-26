@@ -17,6 +17,7 @@ use AppGPT\Core\Pages\Templates;
 use AppGPT\Core\Pages\Wheel;
 use AppGPT\Core\Seo\Provider;
 use AppGPT\Core\Settings\Settings;
+use AppGPT\Core\Site\Menu;
 use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
 
 final class Plugin {
@@ -43,6 +44,7 @@ final class Plugin {
 		$landing->register();
 		( new Magazine( $this->file, $view, $landing ) )->register();
 		( new Layout( $pages, $view, $landing ) )->register();
+		( new Menu( $this->file, $view ) )->register();
 		( new Announcement( $pages, $view ) )->register();
 		( new Catalog( $view, $pages ) )->register();
 		( new Archive( $pages, $view ) )->register();

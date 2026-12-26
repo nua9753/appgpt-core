@@ -6,6 +6,7 @@
 - New page templates, created as drafts only: `/ai-photo-editor`, `/remove-background`, `/ask-ai`, `/ai-assistants` with five assistants, `/models` and `/claude`.
 - New section «بلاگ و اخبار»: one switch gives the blog, news, category, tag, author, search, article and 404 pages the new look. The article keeps its chat opening, with a small table of contents that follows the reader. Off by default; content and URLs are not touched.
 - New section «قیمت‌ها»: the unit prices of message, image, video, song and podcast are set once and used on every page.
+- Header menu: submenus open as a card with an icon, a colour and a one-line note for each page, taken from the description field of the WordPress menu item. The mobile menu shows the same signs.
 - Existing pages need «بازسازی از قالب» once to receive the new look.
 
 - New page `/lucky-wheel` for ad campaigns: an animated wheel with a lit golden rim that visitors spin with the button, the star, or by throwing it. The result shows the prize, its discount code with a copy button, and a link into the app that keeps the ad's `utm_` tags. The page is noindex.

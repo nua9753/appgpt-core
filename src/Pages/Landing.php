@@ -89,7 +89,7 @@ final class Landing {
 
 	public static function questions( string $html ): array {
 		$items = array();
-		preg_match_all( '#<section[^>]*\bappgpt-faq\b.*?</section>#s', $html, $sections );
+		preg_match_all( '#<section[^>]*\b(?:appgpt|data)-faq\b.*?</section>#s', $html, $sections );
 		foreach ( $sections[0] as $section ) {
 			preg_match_all( '#<details[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>#s', $section, $rows, PREG_SET_ORDER );
 			foreach ( $rows as list( , $summary, $body ) ) {
@@ -191,7 +191,7 @@ final class Landing {
 			$trail .= sprintf( '<a href="%s">%s%s</a><span aria-hidden="true">‹</span>', esc_url( $link['href'] ), $icon, esc_html( $link['label'] ) );
 		}
 		$trail .= '<b class="breadcrumb_last" aria-current="page">' . esc_html( $crumbs->current ) . '</b>';
-		return (string) preg_replace_callback( '#(<nav class="appgpt-breadcrumb[^>]*>).*?</nav>#s', static fn ( array $nav ): string => $nav[1] . $trail . '</nav>', $content, 1 );
+		return (string) preg_replace_callback( '#(<nav\b[^>]*aria-label="مسیر صفحه"[^>]*>).*?</nav>#s', static fn ( array $nav ): string => $nav[1] . $trail . '</nav>', $content, 1 );
 	}
 
 	private function links( string $content ): string {
