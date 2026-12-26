@@ -85,7 +85,7 @@
 	object-fit: cover;
 }
 .appgpt-compare {
-	--x: 50;
+	--compare: 50;
 	position: relative;
 	height: 540px;
 	width: 100%;
@@ -105,13 +105,13 @@
 .appgpt-before {
 	position: absolute;
 	inset: 0;
-	clip-path: inset(0 0 0 calc(var(--x) * 1%));
+	clip-path: inset(0 0 0 calc(var(--compare) * 1%));
 }
 .appgpt-compare-handle {
 	position: absolute;
 	top: 0;
 	bottom: 0;
-	left: calc(var(--x) * 1%);
+	left: calc(var(--compare) * 1%);
 	width: 4px;
 	margin-left: -2px;
 	background: #fff;
@@ -243,8 +243,8 @@
 }
 .appgpt-panel-visual {
 	min-height: 460px;
-	background: var(--hx);
-	color: var(--hi);
+	background: var(--button);
+	color: var(--tone-ink);
 }
 .appgpt-muted-band .appgpt-use-card {
 	background: var(--bg);
@@ -268,8 +268,8 @@
 	padding-block: clamp(44px, 5vw, 72px);
 }
 .appgpt-hero-band {
-	background: var(--hx);
-	color: var(--hi);
+	background: var(--button);
+	color: var(--tone-ink);
 }
 .appgpt-hero-band .appgpt-two-columns {
 	grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
@@ -510,33 +510,33 @@
 	height: 100%;
 }
 .appgpt-landing {
-	--tn: #ffc07a;
-	--tn2: #edb371;
-	--hx: var(--tn);
-	--hx2: var(--tn2);
-	--hi: #14161c;
-	--pv: #14161c;
-	--pi: #fff;
+	--tone: #ffc07a;
+	--tone-deep: #edb371;
+	--button: var(--tone);
+	--button-edge: var(--tone-deep);
+	--tone-ink: #14161c;
+	--primary: #14161c;
+	--primary-ink: #fff;
 }
 .appgpt-landing[data-sample="0"] {
-	--tn: #ffc07a;
-	--tn2: #edb371;
+	--tone: #ffc07a;
+	--tone-deep: #edb371;
 }
 .appgpt-landing[data-sample="1"] {
-	--tn: #ff9fbd;
-	--tn2: #ed94b0;
+	--tone: #ff9fbd;
+	--tone-deep: #ed94b0;
 }
 .appgpt-landing[data-sample="2"] {
-	--tn: #a8d95b;
-	--tn2: #9cca55;
+	--tone: #a8d95b;
+	--tone-deep: #9cca55;
 }
 .appgpt-landing[data-sample="3"] {
-	--tn: #6fd0dc;
-	--tn2: #67c1cd;
+	--tone: #6fd0dc;
+	--tone-deep: #67c1cd;
 }
 .appgpt-landing[data-sample="4"] {
-	--tn: #8fb8ff;
-	--tn2: #85abed;
+	--tone: #8fb8ff;
+	--tone-deep: #85abed;
 }
 .appgpt-landing .appgpt-rotating,
 .appgpt-landing section h3 {
@@ -558,17 +558,17 @@
 }
 .appgpt-landing .appgpt-benefits .appgpt-icon-tile,
 [data-theme="dark"] .appgpt-benefits .appgpt-icon-tile {
-	background: var(--tn);
+	background: var(--tone);
 	color: #14161c;
 }
 [data-theme="dark"] .appgpt-preview {
 	background: #1b1e26;
 }
 .appgpt-landing .appgpt-compare-table tr.is-on button {
-	color: var(--tn);
+	color: var(--tone);
 }
 .appgpt-landing .appgpt-compare-table tr.is-on button::before {
-	background: var(--tn);
+	background: var(--tone);
 	box-shadow: none;
 }
 @media (max-width: 760px) {

@@ -17,6 +17,12 @@ final class Landing {
 		'/assistants/'        => '/chat',
 		'/pricing/'           => '/chat/pricing',
 		'/models/'            => '/chat',
+		'/ai-assistants/'     => '/chat/assistants',
+		'/yaraneh/'           => '/chat/assistants',
+		'/bazneshastegi/'     => '/chat/assistants',
+		'/sana/'              => '/chat/assistants',
+		'/tabir-khab/'        => '/chat/assistants',
+		'/vam-ezdevaj/'       => '/chat/assistants',
 	);
 
 	public function __construct( private string $file, private Manager $pages, private View $view ) {}
@@ -51,17 +57,11 @@ final class Landing {
 		if ( '' === $look ) {
 			return;
 		}
-		wp_enqueue_style( 'appgpt-landing', $this->view->asset( self::ASSETS . 'landing.css' ), array(), Plugin::VERSION );
-		if ( is_readable( $this->path( $look . '.css' ) ) ) {
-			wp_enqueue_style( 'appgpt-' . $look, $this->view->asset( self::ASSETS . $look . '.css' ), array( 'appgpt-landing' ), Plugin::VERSION );
-		}
-		$strategy = array(
-			'in_footer' => true,
-			'strategy'  => 'defer',
-		);
-		wp_enqueue_script( 'appgpt-landing', $this->view->asset( 'assets/js/landing.js' ), array(), Plugin::VERSION, $strategy );
-		if ( is_readable( $this->path( '../js/' . $look . '.js' ) ) ) {
-			wp_enqueue_script( 'appgpt-' . $look, $this->view->asset( 'assets/js/' . $look . '.js' ), array( 'appgpt-landing' ), Plugin::VERSION, $strategy );
+		$this->enqueue( 'landing', array() );
+		$needs = array( 'appgpt-landing' );
+		foreach ( array( ...$this->parts(), $look ) as $name ) {
+			$this->enqueue( $name, $needs );
+			$needs = array( 'appgpt-' . $name, ...$needs );
 		}
 	}
 
@@ -110,6 +110,25 @@ final class Landing {
 		return $tools;
 	}
 
+	private function enqueue( string $name, array $needs ): void {
+		$handle = 'appgpt-' . $name;
+		if ( is_readable( $this->path( $name . '.css' ) ) ) {
+			wp_enqueue_style( $handle, $this->view->asset( self::ASSETS . $name . '.css' ), array_filter( $needs, 'wp_style_is' ), Plugin::VERSION );
+		}
+		if ( is_readable( $this->path( $name . '.js' ) ) ) {
+			wp_enqueue_script(
+				$handle,
+				$this->view->asset( self::ASSETS . $name . '.js' ),
+				array_filter( $needs, 'wp_script_is' ),
+				Plugin::VERSION,
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
+			);
+		}
+	}
+
 	private static function plain( string $html ): string {
 		return trim( (string) preg_replace( '/\s+/u', ' ', html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES, 'UTF-8' ) ) );
 	}
@@ -119,17 +138,33 @@ final class Landing {
 		return $post instanceof WP_Post ? $this->look( $post ) : '';
 	}
 
+	private function parts(): array {
+		$post = get_queried_object();
+		return $post instanceof WP_Post ? $this->pages->active_definition( $post )['parts'] ?? array() : array();
+	}
+
 	private function path( string $name ): string {
 		return plugin_dir_path( $this->file ) . self::ASSETS . $name;
 	}
 
 	private function fill( string $content ): string {
 		$content = str_replace( '%img%', $this->view->asset( self::ASSETS . 'img' ), $content );
+		$content = (string) preg_replace_callback( '/\{\{total ([a-z0-9* ]+)\}\}/', fn ( array $token ): string => esc_html( $this->total( $token[1] ) ), $content );
 		return (string) preg_replace_callback(
 			'/\{\{(?:prices|brand|policy)\.[a-z_]+\}\}/',
 			fn ( array $token ): string => esc_html( $this->view->value( array( 'text' => $token[0] ), 'text' ) ),
 			$content
 		);
+	}
+
+	private function total( string $parts ): string {
+		$prices = $this->view->settings->get( 'prices' );
+		$sum    = 0;
+		foreach ( explode( ' ', $parts ) as $part ) {
+			list( $name, $count ) = explode( '*', $part );
+			$sum                 += (int) ( $prices[ $name ] ?? 0 ) * (int) $count;
+		}
+		return $this->view->number( $sum );
 	}
 
 	private function links( string $content ): string {

@@ -30,7 +30,7 @@
 	background: none;
 	font-weight: 600;
 	font-size: 15px;
-	color: var(--mut);
+	color: var(--muted);
 	white-space: nowrap;
 	cursor: pointer;
 }
@@ -215,8 +215,8 @@
 }
 .appgpt-panel-visual {
 	min-height: 460px;
-	background: var(--hx);
-	color: var(--hi);
+	background: var(--button);
+	color: var(--tone-ink);
 }
 .appgpt-ahang-panel-center .appgpt-panel-visual {
 	display: flex;
@@ -237,8 +237,8 @@
 	color: var(--ink);
 }
 .appgpt-hero-band {
-	background: var(--hx);
-	color: var(--hi);
+	background: var(--button);
+	color: var(--tone-ink);
 }
 .appgpt-hero-band .appgpt-two-columns {
 	grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
@@ -336,7 +336,7 @@
 	top: 6%;
 	left: -14%;
 	background:
-		radial-gradient(circle, var(--hx) 0 17%, transparent 17.5%),
+		radial-gradient(circle, var(--button) 0 17%, transparent 17.5%),
 		repeating-radial-gradient(circle, #2b2f3b 0 2px, #101218 2px 6px);
 	transition: transform 0.6s;
 }
@@ -391,7 +391,7 @@
 	top: 8px;
 	right: 150px;
 	background:
-		radial-gradient(circle, #fff 0 3%, var(--hx) 3.4% 17%, transparent 17.5%),
+		radial-gradient(circle, #fff 0 3%, var(--button) 3.4% 17%, transparent 17.5%),
 		conic-gradient(
 			from 20deg,
 			rgba(255, 255, 255, 0.16),
@@ -447,7 +447,7 @@
 	transform-origin: 50% 100%;
 }
 .appgpt-ahang-player .appgpt-equalizer {
-	color: var(--hx);
+	color: var(--button);
 }
 .appgpt-equalizer.appgpt-main-photo {
 	height: 120px;
@@ -520,7 +520,7 @@
 	width: 19px;
 	height: 19px;
 	gap: 2px;
-	color: var(--c);
+	color: var(--color);
 }
 .appgpt-ahang-formats {
 	display: flex;
@@ -531,8 +531,8 @@
 	min-width: 0;
 	padding: 18px;
 	border-radius: 22px;
-	background: var(--hx);
-	color: var(--hi);
+	background: var(--button);
+	color: var(--tone-ink);
 }
 .appgpt-ahang-formats span:nth-child(3) {
 	background: #2446e0 !important;
@@ -751,33 +751,33 @@
 	}
 }
 .appgpt-landing {
-	--tn: #ff9fbd;
-	--tn2: #f78aac;
-	--hx: var(--tn);
-	--hx2: var(--tn2);
-	--hi: #14161c;
-	--pv: #14161c;
-	--pi: #fff;
+	--tone: #ff9fbd;
+	--tone-deep: #f78aac;
+	--button: var(--tone);
+	--button-edge: var(--tone-deep);
+	--tone-ink: #14161c;
+	--primary: #14161c;
+	--primary-ink: #fff;
 }
 .appgpt-landing[data-sample="0"] {
-	--tn: #ff9fbd;
-	--tn2: #f78aac;
+	--tone: #ff9fbd;
+	--tone-deep: #f78aac;
 }
 .appgpt-landing[data-sample="1"] {
-	--tn: #ffbe3d;
-	--tn2: #f3ad25;
+	--tone: #ffbe3d;
+	--tone-deep: #f3ad25;
 }
 .appgpt-landing[data-sample="2"] {
-	--tn: #5fd6a0;
-	--tn2: #48c48c;
+	--tone: #5fd6a0;
+	--tone-deep: #48c48c;
 }
 .appgpt-landing[data-sample="3"] {
-	--tn: #f0b95a;
-	--tn2: #e2a742;
+	--tone: #f0b95a;
+	--tone-deep: #e2a742;
 }
 .appgpt-landing[data-sample="4"] {
-	--tn: #9db8ff;
-	--tn2: #86a5f7;
+	--tone: #9db8ff;
+	--tone-deep: #86a5f7;
 }
 .appgpt-landing .appgpt-rotating,
 .appgpt-landing section h3 {
@@ -800,7 +800,7 @@
 }
 .appgpt-landing .appgpt-benefits .appgpt-icon-tile,
 [data-theme="dark"] .appgpt-benefits .appgpt-icon-tile {
-	background: var(--tn);
+	background: var(--tone);
 	color: #14161c;
 }
 .appgpt-landing .appgpt-preview .appgpt-user-bubble + .appgpt-equalizer,
@@ -816,7 +816,7 @@
 }
 .appgpt-landing .appgpt-group > div a {
 	border-color: var(--line);
-	color: var(--mut);
+	color: var(--muted);
 }
 .appgpt-landing .appgpt-group strong {
 	color: var(--ink);
@@ -827,15 +827,15 @@
 	color: var(--ink);
 }
 .appgpt-landing .appgpt-group a:hover em {
-	background: var(--tn);
-	border-color: var(--tn);
+	background: var(--tone);
+	border-color: var(--tone);
 	color: #14161c;
 }
 .appgpt-landing .appgpt-compare-table tr.is-on button {
-	color: var(--tn);
+	color: var(--tone);
 }
 .appgpt-landing .appgpt-compare-table tr.is-on button::before {
-	background: var(--tn);
+	background: var(--tone);
 	box-shadow: none;
 }
 @media (max-width: 760px) {
@@ -848,10 +848,10 @@
 }
 
 .appgpt-landing .appgpt-sample-strip.appgpt-ahang-style-strip {
-	background: var(--tn2);
+	background: var(--tone-deep);
 }
 .appgpt-landing .appgpt-ahang-style {
-	--c: var(--tn) !important;
+	--color: var(--tone) !important;
 }
 .appgpt-landing .appgpt-hero-band {
 	background: var(--card);
@@ -867,7 +867,7 @@
 	fill: #2b2f3b;
 }
 .appgpt-landing .appgpt-hero-band .appgpt-square [fill="#ffb82e"] {
-	fill: var(--tn);
+	fill: var(--tone);
 }
 .appgpt-landing .appgpt-hero-band .appgpt-pills li:first-child {
 	background: none;
@@ -879,7 +879,7 @@
 	color: var(--ink) !important;
 }
 .appgpt-landing .appgpt-ahang-formats > span:nth-child(3) {
-	background: var(--tn) !important;
+	background: var(--tone) !important;
 	color: #14161c !important;
 }
 .appgpt-landing .appgpt-ahang-formats .appgpt-equalizer {
@@ -895,10 +895,10 @@
 .appgpt-landing .appgpt-ahang-panel-center .appgpt-panel-visual .appgpt-equalizer,
 .appgpt-landing .appgpt-ahang-poem p.is-on,
 .appgpt-landing .appgpt-preview .appgpt-equalizer {
-	color: var(--tn);
+	color: var(--tone);
 }
 .appgpt-landing .appgpt-keywords b.is-on {
-	background: var(--tn);
+	background: var(--tone);
 }
 .appgpt-landing .appgpt-ahang-lyric-grid {
 	background: var(--card);
@@ -907,15 +907,15 @@
 	background: color-mix(in srgb, var(--ink) 24%, transparent);
 }
 .appgpt-landing .appgpt-ahang-lyric-grid i:nth-child(3n) {
-	background: var(--tn);
+	background: var(--tone);
 }
 .appgpt-landing .appgpt-ahang-player .appgpt-pills li:first-child {
-	background: var(--tn);
+	background: var(--tone);
 	color: #14161c;
-	border-color: var(--tn);
+	border-color: var(--tone);
 }
 .appgpt-landing .appgpt-ahang-progress i {
-	background: var(--tn);
+	background: var(--tone);
 }
 
 .appgpt-ahang-drawing {

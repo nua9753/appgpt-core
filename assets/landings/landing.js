@@ -16,7 +16,12 @@
 	const PACES = {
 		aks: { example: 56 },
 		video: { step: 110, example: 110 },
+		khane: { clip: 135, step: 135 },
+		irani: { step: 110 },
+		danlod: { screen: 68, ability: 68, install: 102 },
+		gheymat: { step: 88 },
 	};
+	const QUIET = [ 'khane', 'irani', 'danlod' ];
 	const HOLD = { video: 8 };
 	const look = root.dataset.look;
 	const pace = { ...PACE, ...PACES[ look ] };
@@ -28,10 +33,27 @@
 	const find = ( selector ) => root.querySelector( selector );
 	const { sin, abs, max, min, floor, cos } = Math;
 	const persian = new Intl.NumberFormat( 'fa-IR', { useGrouping: false } );
+	const digits = '۰۱۲۳۴۵۶۷۸۹';
+	const amount = ( value ) =>
+		persian
+			.format( Math.round( value ) )
+			.replace( /(?<=[۰-۹])(?=([۰-۹]{3})+$)/g, '٬' );
+	const number = ( text ) =>
+		Number(
+			String( text )
+				.replace( /[۰-۹]/g, ( digit ) => digits.indexOf( digit ) )
+				.replace( /[٠-٩]/g, ( digit ) =>
+					'٠١٢٣٤٥٦٧٨٩'.indexOf( digit )
+				)
+				.replace( /[^0-9]/g, '' )
+		);
+	const calm = window.matchMedia(
+		'(prefers-reduced-motion: reduce)'
+	).matches;
 
 	const groups = {};
-	for ( const node of all( '[data-set], [data-show]' ) ) {
-		for ( const kind of [ 'set', 'show' ] ) {
+	for ( const node of all( '[data-set], [data-show], [data-only]' ) ) {
+		for ( const kind of [ 'set', 'show', 'only' ] ) {
 			if ( ! node.dataset[ kind ] ) {
 				continue;
 			}
@@ -42,15 +64,30 @@
 				held: false,
 				set: [],
 				show: [],
+				only: [],
 			} );
 			group[ kind ].push( [ node, +index ] );
 			group.count = max( group.count, +index + 1 );
+			if (
+				node.classList.contains( 'is-on' ) ||
+				node.getAttribute( 'aria-pressed' ) === 'true'
+			) {
+				group.now = +index;
+			}
 		}
 	}
 
+	const counts = {};
+	for ( const node of all( '[data-amount][data-value]' ) ) {
+		counts[ node.dataset.amount ] = +node.dataset.value;
+	}
+
+	const tell = ( name, detail ) =>
+		root.dispatchEvent( new CustomEvent( `appgpt:${ name }`, { detail } ) );
+
 	const typed = find( '[data-typed]' );
-	const prompt = find( '[data-prompt]' );
-	const send = find( '[data-send]' );
+	const prompt = typed && find( '[data-prompt]' );
+	const send = typed && find( '[data-send]' );
 	const improve = find( '[data-toggle="improve"]' );
 	const progress = find( '[data-progress]' );
 	const clock = find( '[data-clock]' );
@@ -60,7 +97,8 @@
 	const captions = find( '[data-captions]' );
 	const lines = typed ? JSON.parse( typed.dataset.typed ) : [];
 
-	let still = false;
+	let still = calm && QUIET.includes( look );
+	let paused = false;
 	let letters = lines[ 0 ]?.length || 0;
 	let rested = 0;
 	let auto = true;
@@ -82,6 +120,9 @@
 		for ( const [ node, at ] of group.set ) {
 			node.setAttribute( 'aria-pressed', String( at === index ) );
 		}
+		for ( const [ node, at ] of group.only ) {
+			node.hidden = at !== index;
+		}
 		for ( const node of all( `[data-follow="${ name }"]` ) ) {
 			node.dataset.frame = index;
 		}
@@ -95,6 +136,16 @@
 		if ( name === 'filter' ) {
 			filter( index );
 		}
+		tell( 'show', { name, index } );
+	};
+
+	const count = ( rule ) => {
+		const [ name, by, least, most ] = rule.split( ':' );
+		counts[ name ] = max( +least, min( +most, counts[ name ] + +by ) );
+		for ( const node of all( `[data-amount="${ name }"]` ) ) {
+			node.textContent = persian.format( counts[ name ] );
+		}
+		tell( 'count', { name } );
 	};
 
 	const filter = ( index ) => {
@@ -139,7 +190,7 @@
 		}
 		const done = rested / hold;
 		viewfinder.style.setProperty(
-			'--b',
+			'--distance',
 			( max( 0, 1 - letters / line.length ) * 14 ).toFixed( 1 )
 		);
 		if ( progress ) {
@@ -149,7 +200,7 @@
 			clock.textContent = '۰:۰' + persian.format( floor( rested ) );
 		}
 		const current = groups.sample?.set[ sample() ]?.[ 0 ];
-		current?.style.setProperty( '--p', done.toFixed( 3 ) );
+		current?.style.setProperty( '--position', done.toFixed( 3 ) );
 	};
 
 	const pick = ( index ) => {
@@ -185,7 +236,7 @@
 		}
 		if ( stage && ! compared ) {
 			stage.style.setProperty(
-				'--x',
+				'--compare',
 				( 50 + 36 * sin( ticks / 45 ) ).toFixed( 1 )
 			);
 		}
@@ -372,9 +423,17 @@
 	};
 	requestAnimationFrame( flow );
 
+	const settle = () => {
+		root.classList.toggle( 'is-paused', still );
+		root.classList.toggle( 'is-ready', ! still );
+		for ( const node of all( '[data-toggle="motion"][aria-pressed]' ) ) {
+			node.setAttribute( 'aria-pressed', String( still ) );
+		}
+	};
 	const pause = () => {
 		still = ! still;
-		root.classList.toggle( 'is-paused', still );
+		paused = still;
+		settle();
 	};
 
 	const stores = ( button, open ) => {
@@ -401,7 +460,7 @@
 
 	root.addEventListener( 'click', ( { target } ) => {
 		const button = target.closest(
-			'[data-set], [data-toggle], [data-copy]'
+			'[data-set], [data-toggle], [data-copy], [data-count]'
 		);
 		if ( ! button ) {
 			return;
@@ -415,6 +474,8 @@
 			}
 			groups[ name ].held = true;
 			show( name, +index );
+		} else if ( button.dataset.count ) {
+			count( button.dataset.count );
 		} else if ( toggle === 'download' ) {
 			stores( button );
 		} else if ( toggle === 'motion' ) {
@@ -458,7 +519,7 @@
 
 	range?.addEventListener( 'input', () => {
 		compared = true;
-		stage?.style.setProperty( '--x', range.value );
+		stage?.style.setProperty( '--compare', range.value );
 	} );
 
 	const name = find( '[data-song-name]' );
@@ -491,4 +552,28 @@
 		letters = 0;
 		paint();
 	}
+	settle();
+
+	window.appgptLanding = {
+		root,
+		all,
+		find,
+		show,
+		groups,
+		counts,
+		amount,
+		number,
+		persian,
+		calm,
+		paused: () => paused || document.hidden,
+		on: ( name, run ) =>
+			root.addEventListener( `appgpt:${ name }`, ( { detail } ) =>
+				run( detail )
+			),
+		say: ( name, text ) => {
+			for ( const node of all( `[data-out="${ name }"]` ) ) {
+				node.textContent = text;
+			}
+		},
+	};
 } )();

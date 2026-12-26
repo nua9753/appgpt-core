@@ -81,8 +81,8 @@
 }
 .appgpt-panel-visual {
 	min-height: 460px;
-	background: var(--hx);
-	color: var(--hi);
+	background: var(--button);
+	color: var(--tone-ink);
 }
 .appgpt-tavalod-panel-center .appgpt-panel-visual {
 	display: flex;
@@ -172,7 +172,7 @@
 	top: 6%;
 	left: -14%;
 	background:
-		radial-gradient(circle, var(--hx) 0 17%, transparent 17.5%),
+		radial-gradient(circle, var(--button) 0 17%, transparent 17.5%),
 		repeating-radial-gradient(circle, #2b2f3b 0 2px, #101218 2px 6px);
 	transition: transform 0.6s;
 }
@@ -224,7 +224,7 @@
 	top: 8px;
 	right: 150px;
 	background:
-		radial-gradient(circle, #fff 0 3%, var(--hx) 3.4% 17%, transparent 17.5%),
+		radial-gradient(circle, #fff 0 3%, var(--button) 3.4% 17%, transparent 17.5%),
 		conic-gradient(
 			from 20deg,
 			rgba(255, 255, 255, 0.16),
@@ -280,7 +280,7 @@
 	transform-origin: 50% 100%;
 }
 .appgpt-tavalod-player .appgpt-equalizer {
-	color: var(--hx);
+	color: var(--button);
 }
 .appgpt-equalizer.appgpt-main-photo {
 	height: 120px;
@@ -375,7 +375,7 @@
 	width: 19px;
 	height: 19px;
 	gap: 2px;
-	color: var(--c);
+	color: var(--color);
 }
 .appgpt-tavalod-name-song {
 	width: 100%;
@@ -501,33 +501,33 @@
 	}
 }
 .appgpt-landing {
-	--tn: #8fb8ff;
-	--tn2: #85abed;
-	--hx: var(--tn);
-	--hx2: var(--tn2);
-	--hi: #14161c;
-	--pv: #14161c;
-	--pi: #fff;
+	--tone: #8fb8ff;
+	--tone-deep: #85abed;
+	--button: var(--tone);
+	--button-edge: var(--tone-deep);
+	--tone-ink: #14161c;
+	--primary: #14161c;
+	--primary-ink: #fff;
 }
 .appgpt-landing[data-sample="0"] {
-	--tn: #8fb8ff;
-	--tn2: #85abed;
+	--tone: #8fb8ff;
+	--tone-deep: #85abed;
 }
 .appgpt-landing[data-sample="1"] {
-	--tn: #ff9fbd;
-	--tn2: #ed94b0;
+	--tone: #ff9fbd;
+	--tone-deep: #ed94b0;
 }
 .appgpt-landing[data-sample="2"] {
-	--tn: #62d0b2;
-	--tn2: #5bc1a6;
+	--tone: #62d0b2;
+	--tone-deep: #5bc1a6;
 }
 .appgpt-landing[data-sample="3"] {
-	--tn: #7ccaf5;
-	--tn2: #73bce4;
+	--tone: #7ccaf5;
+	--tone-deep: #73bce4;
 }
 .appgpt-landing[data-sample="4"] {
-	--tn: #f3bb5c;
-	--tn2: #e2ae56;
+	--tone: #f3bb5c;
+	--tone-deep: #e2ae56;
 }
 .appgpt-landing .appgpt-rotating,
 .appgpt-landing section h3 {
@@ -555,10 +555,10 @@
 	background: #1b1e26;
 }
 .appgpt-landing .appgpt-compare-table tr.is-on button {
-	color: var(--tn);
+	color: var(--tone);
 }
 .appgpt-landing .appgpt-compare-table tr.is-on button::before {
-	background: var(--tn);
+	background: var(--tone);
 	box-shadow: none;
 }
 @media (max-width: 760px) {
@@ -571,10 +571,10 @@
 }
 
 .appgpt-landing .appgpt-sample-strip.appgpt-tavalod-style-strip {
-	background: var(--tn2);
+	background: var(--tone-deep);
 }
 .appgpt-landing .appgpt-tavalod-style {
-	--c: var(--tn) !important;
+	--color: var(--tone) !important;
 }
 .appgpt-landing .appgpt-tavalod-panel-center .appgpt-panel-visual {
 	background: #14161c;
@@ -585,18 +585,18 @@
 }
 .appgpt-landing .appgpt-tavalod-panel-center .appgpt-panel-visual .appgpt-equalizer,
 .appgpt-landing .appgpt-preview .appgpt-equalizer {
-	color: var(--tn);
+	color: var(--tone);
 }
 .appgpt-landing .appgpt-keywords b.is-on {
-	background: var(--tn);
+	background: var(--tone);
 }
 .appgpt-landing .appgpt-tavalod-player .appgpt-pills li:first-child {
-	background: var(--tn);
+	background: var(--tone);
 	color: #14161c;
-	border-color: var(--tn);
+	border-color: var(--tone);
 }
 .appgpt-landing .appgpt-tavalod-progress i {
-	background: var(--tn);
+	background: var(--tone);
 }
 
 .appgpt-tavalod-drawing {

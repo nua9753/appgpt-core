@@ -258,8 +258,8 @@
 }
 .appgpt-panel-visual {
 	min-height: 460px;
-	background: var(--hx);
-	color: var(--hi);
+	background: var(--button);
+	color: var(--tone-ink);
 }
 .appgpt-panel-visual > .appgpt-drawing {
 	position: absolute;
@@ -281,8 +281,8 @@
 	padding-block: clamp(44px, 5vw, 72px);
 }
 .appgpt-hero-band {
-	background: var(--hx);
-	color: var(--hi);
+	background: var(--button);
+	color: var(--tone-ink);
 }
 .appgpt-hero-band .appgpt-two-columns {
 	grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
@@ -330,7 +330,7 @@
 	color: var(--ink);
 }
 .appgpt-logo-light-table .appgpt-compare-table thead th {
-	color: var(--mut);
+	color: var(--muted);
 }
 .appgpt-logo-light-table .appgpt-compare-table button {
 	color: var(--ink);
@@ -515,33 +515,33 @@
 	}
 }
 .appgpt-landing {
-	--tn: #f5b67c;
-	--tn2: #e4a973;
-	--hx: var(--tn);
-	--hx2: var(--tn2);
-	--hi: #14161c;
-	--pv: #14161c;
-	--pi: #fff;
+	--tone: #f5b67c;
+	--tone-deep: #e4a973;
+	--button: var(--tone);
+	--button-edge: var(--tone-deep);
+	--tone-ink: #14161c;
+	--primary: #14161c;
+	--primary-ink: #fff;
 }
 .appgpt-landing[data-sample="0"] {
-	--tn: #f5b67c;
-	--tn2: #e4a973;
+	--tone: #f5b67c;
+	--tone-deep: #e4a973;
 }
 .appgpt-landing[data-sample="1"] {
-	--tn: #ff9fbd;
-	--tn2: #ed94b0;
+	--tone: #ff9fbd;
+	--tone-deep: #ed94b0;
 }
 .appgpt-landing[data-sample="2"] {
-	--tn: #8fb4ff;
-	--tn2: #85a7ed;
+	--tone: #8fb4ff;
+	--tone-deep: #85a7ed;
 }
 .appgpt-landing[data-sample="3"] {
-	--tn: #ffa6b8;
-	--tn2: #ed9aab;
+	--tone: #ffa6b8;
+	--tone-deep: #ed9aab;
 }
 .appgpt-landing[data-sample="4"] {
-	--tn: #a8d95b;
-	--tn2: #9cca55;
+	--tone: #a8d95b;
+	--tone-deep: #9cca55;
 }
 .appgpt-landing .appgpt-rotating,
 .appgpt-landing section h3 {
@@ -563,17 +563,17 @@
 }
 .appgpt-landing .appgpt-benefits .appgpt-icon-tile,
 [data-theme="dark"] .appgpt-benefits .appgpt-icon-tile {
-	background: var(--tn);
+	background: var(--tone);
 	color: #14161c;
 }
 [data-theme="dark"] .appgpt-preview {
 	background: #1b1e26;
 }
 .appgpt-landing .appgpt-compare-table tr.is-on button {
-	color: var(--tn);
+	color: var(--tone);
 }
 .appgpt-landing .appgpt-compare-table tr.is-on button::before {
-	background: var(--tn);
+	background: var(--tone);
 	box-shadow: none;
 }
 @media (max-width: 760px) {
@@ -594,7 +594,7 @@
 	border-color: currentColor;
 }
 .appgpt-landing .appgpt-logo-image-chips i {
-	background: var(--tn);
+	background: var(--tone);
 	box-shadow: 0 0 0 3px #14161c;
 }
 
@@ -640,27 +640,27 @@
 .appgpt-logo-drawing-12 {
 	background: #e8ecff;
 }
-.appgpt-logo-logo-card {
+.appgpt-logo-logo-card-label {
 	background: #2446e0;
 	color: #fff;
 }
-.appgpt-logo-logo-card-2 {
+.appgpt-logo-logo-card-label-2 {
 	background: #0b7d55;
 	color: #fff;
 }
-.appgpt-logo-logo-card-3 {
+.appgpt-logo-logo-card-label-3 {
 	background: #b3122e;
 	color: #fff;
 }
-.appgpt-logo-logo-card-4 {
+.appgpt-logo-logo-card-label-4 {
 	background: #ffb82e;
 	color: #14161c;
 }
-.appgpt-logo-logo-card-5 {
+.appgpt-logo-logo-card-label-5 {
 	background: #101218;
 	color: #e0b85c;
 }
-.appgpt-logo-logo-card-6 {
+.appgpt-logo-logo-card-label-6 {
 	background: #ff94b4;
 	color: #14161c;
 }

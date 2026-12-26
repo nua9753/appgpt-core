@@ -18,6 +18,10 @@
 	position: absolute;
 }
 
+.appgpt-icon {
+	flex: none;
+}
+
 .appgpt-landing [hidden] {
 	display: none;
 }
@@ -54,13 +58,13 @@
 .appgpt-landing {
 	--bg: #fff;
 	--ink: #14161c;
-	--mut: #555b68;
+	--muted: #555b68;
 	--line: #e4e7ec;
 	--card: #f3f4f6;
 	--red: #ff94b4;
 	--blue: #2446e0;
-	--yel: #ffb82e;
-	--grn: #0b7d55;
+	--yellow: #ffb82e;
+	--green: #0b7d55;
 	direction: rtl;
 	font:
 		17px/1.9 Vazirmatn,
@@ -77,7 +81,7 @@
 [data-theme="dark"] .appgpt-landing {
 	--bg: #0d0e12;
 	--ink: #f2f3f5;
-	--mut: #adb3bf;
+	--muted: #adb3bf;
 	--line: #2a2d35;
 	--card: #16181d;
 }
@@ -101,7 +105,7 @@
 	font-weight: 800;
 }
 .appgpt-muted {
-	color: var(--mut);
+	color: var(--muted);
 }
 .appgpt-section-head {
 	display: flex;
@@ -171,7 +175,7 @@
 .appgpt-steps li b {
 	line-height: 1.1;
 	font-weight: 800;
-	color: var(--mut);
+	color: var(--muted);
 	grid-row: span 2;
 	transition: color 0.4s;
 }
@@ -207,10 +211,10 @@
 }
 .appgpt-table tbody th {
 	font-weight: 600;
-	color: var(--mut);
+	color: var(--muted);
 }
 .appgpt-download-band {
-	background: var(--yel);
+	background: var(--yellow);
 	color: #14161c;
 	overflow: clip;
 }
@@ -232,7 +236,7 @@
 	border: 9px solid #101218;
 	overflow: hidden;
 	background: #101218;
-	animation: bob 7s ease-in-out infinite alternate;
+	animation: appgpt-phone-pair-motion 7s ease-in-out infinite alternate;
 }
 .appgpt-phone-pair div:nth-child(1) {
 	left: 42%;
@@ -252,7 +256,7 @@
 	object-position: top;
 	border-radius: 32px;
 }
-@keyframes bob {
+@keyframes appgpt-phone-pair-motion {
 	from {
 		transform: translateY(14px);
 	}
@@ -287,10 +291,10 @@
 	border-radius: 22px;
 	object-fit: cover;
 	transform-origin: 50% 160%;
-	rotate: calc(var(--a) * 1deg);
-	animation: fan 6s ease-in-out infinite alternate;
+	rotate: calc(var(--angle) * 1deg);
+	animation: appgpt-photo-fan-motion 6s ease-in-out infinite alternate;
 }
-@keyframes fan {
+@keyframes appgpt-photo-fan-motion {
 	from {
 		transform: rotate(-3deg);
 	}
@@ -328,7 +332,7 @@
 .appgpt-faq details p {
 	padding: 0 0 24px;
 	max-width: 66ch;
-	color: var(--mut);
+	color: var(--muted);
 }
 .appgpt-stores {
 	display: flex;
@@ -385,9 +389,9 @@
 	margin-inline-start: 3px;
 	vertical-align: -5px;
 	background: currentColor;
-	animation: bl 1s steps(1) infinite;
+	animation: appgpt-typed-text-motion 1s steps(1) infinite;
 }
-@keyframes bl {
+@keyframes appgpt-typed-text-motion {
 	50% {
 		opacity: 0;
 	}
@@ -401,7 +405,7 @@
 	background: none;
 	cursor: pointer;
 	font-size: 13px;
-	color: var(--mut);
+	color: var(--muted);
 	white-space: nowrap;
 	min-height: 44px;
 }
@@ -451,7 +455,7 @@
 .appgpt-cost {
 	margin-inline-start: auto;
 	font-size: 13px;
-	color: var(--mut);
+	color: var(--muted);
 	white-space: nowrap;
 }
 .appgpt-composer {
@@ -492,7 +496,7 @@
 	border-radius: 14px;
 	background: none;
 	cursor: pointer;
-	color: var(--mut);
+	color: var(--muted);
 	font-size: 14px;
 	font-weight: 700;
 }
@@ -534,7 +538,7 @@
 .appgpt-composer-hint {
 	margin-inline-start: auto;
 	font-size: 13px;
-	color: var(--mut);
+	color: var(--muted);
 	padding-inline-end: 6px;
 }
 .appgpt-composer textarea {
@@ -602,7 +606,7 @@
 	min-width: 44px;
 	height: 40px;
 	border-radius: 13px;
-	color: var(--mut);
+	color: var(--muted);
 	font-size: 13.5px;
 }
 .appgpt-modes a:hover {
@@ -647,7 +651,7 @@
 	gap: 8px;
 	padding-block: 12px;
 	font-size: 14px;
-	color: var(--mut);
+	color: var(--muted);
 }
 .appgpt-breadcrumb a {
 	display: flex;
@@ -688,7 +692,7 @@
 	text-decoration: none;
 	font-size: 15px;
 	line-height: 1.8;
-	color: var(--mut);
+	color: var(--muted);
 }
 .appgpt-benefits a:first-child {
 	padding-right: 0;
@@ -891,8 +895,8 @@
 	max-width: 18em;
 }
 .appgpt-hero {
-	background: var(--hx);
-	color: var(--hi);
+	background: var(--button);
+	color: var(--tone-ink);
 }
 .appgpt-hero-grid {
 	display: grid;
@@ -991,7 +995,7 @@
 	cursor: pointer;
 }
 .appgpt-sample-strip {
-	background: var(--hx2);
+	background: var(--button-edge);
 	padding: 14px 0 16px;
 }
 .appgpt-sample-strip .appgpt-wrap {
@@ -1256,7 +1260,7 @@
 	margin: 2px 0 16px;
 	font-size: 15.5px;
 	line-height: 1.85;
-	color: var(--mut);
+	color: var(--muted);
 }
 .appgpt-example-text > div {
 	display: flex;
@@ -1346,25 +1350,15 @@
 	height: 100%;
 	object-fit: cover;
 	object-position: 50% 40%;
-	animation: kb 12s ease-in-out infinite alternate;
+	animation: appgpt-panel-visual-motion 12s ease-in-out infinite alternate;
 }
-@keyframes kb {
+@keyframes appgpt-panel-visual-motion {
 	to {
 		transform: scale(1.14);
 	}
 }
 [data-theme="dark"] .appgpt-example-stage {
 	background: #0d0e12;
-}
-@keyframes bl {
-	0%,
-	94%,
-	100% {
-		transform: none;
-	}
-	97% {
-		transform: scaleY(0.1);
-	}
 }
 .appgpt-composer-foot .appgpt-chip {
 	padding-inline: 11px 8px;
@@ -1467,23 +1461,23 @@
 	color: var(--ink);
 }
 .appgpt-hero .appgpt-pills li:first-child {
-	background: var(--hi);
-	color: var(--hx);
-	border-color: var(--hi);
+	background: var(--tone-ink);
+	color: var(--button);
+	border-color: var(--tone-ink);
 }
 .appgpt-benefits .appgpt-icon-tile,
 [data-theme="dark"] .appgpt-benefits .appgpt-icon-tile {
-	background: var(--hx);
-	color: var(--hi);
+	background: var(--button);
+	color: var(--tone-ink);
 }
 .appgpt-table .appgpt-ours {
-	background: var(--hx);
-	color: var(--hi);
-	border-color: color-mix(in srgb, var(--hx) 84%, #000);
+	background: var(--button);
+	color: var(--tone-ink);
+	border-color: color-mix(in srgb, var(--button) 84%, #000);
 }
 .appgpt-preview {
-	background: var(--pv);
-	color: var(--pi);
+	background: var(--primary);
+	color: var(--primary-ink);
 }
 .appgpt-checklist {
 	list-style: none;
@@ -1504,8 +1498,8 @@
 	width: 24px;
 	height: 24px;
 	border-radius: 8px;
-	background: var(--hx);
-	color: var(--hi);
+	background: var(--button);
+	color: var(--tone-ink);
 }
 .appgpt-split > :first-child {
 	margin-top: 0;
@@ -1555,7 +1549,7 @@
 .appgpt-rich-text p {
 	margin-top: 8px;
 	font-size: 16px;
-	color: var(--mut);
+	color: var(--muted);
 	line-height: 1.95;
 }
 .appgpt-example-slide {
@@ -1627,8 +1621,8 @@
 	border-radius: 22px;
 	overflow: hidden;
 	transform-origin: 50% 160%;
-	rotate: calc(var(--a) * 1deg);
-	animation: fan 6s ease-in-out infinite alternate;
+	rotate: calc(var(--angle) * 1deg);
+	animation: appgpt-photo-fan-motion 6s ease-in-out infinite alternate;
 }
 @media (max-width: 1000px) {
 	.appgpt-use-card {
@@ -1733,9 +1727,9 @@
 	transition: background-color 1.1s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .appgpt-landing .appgpt-hero {
-	background: var(--tn);
+	background: var(--tone);
 	color: #14161c;
-	--ink2: #14161c;
+	--ink-soft: #14161c;
 }
 .appgpt-landing .appgpt-rotating,
 .appgpt-landing .appgpt-rotating b,
@@ -1748,19 +1742,19 @@
 	border-color: #14161c;
 }
 .appgpt-landing .appgpt-sample-strip {
-	background: var(--tn2);
+	background: var(--tone-deep);
 }
 .appgpt-landing .appgpt-sample.is-on {
 	box-shadow: 0 0 0 3px #14161c;
 }
 .appgpt-landing .appgpt-sample::after {
-	background: var(--tn);
+	background: var(--tone);
 }
 .appgpt-landing .appgpt-composer {
 	box-shadow: none;
 }
 .appgpt-landing .appgpt-download-band {
-	background: var(--tn);
+	background: var(--tone);
 }
 .appgpt-landing .appgpt-preview {
 	color: #fff;
@@ -1769,19 +1763,19 @@
 	background: #14161c;
 }
 .appgpt-landing .appgpt-prompt-actions b:first-child {
-	background: var(--tn);
+	background: var(--tone);
 	color: #14161c;
 }
 .appgpt-landing .appgpt-table .appgpt-ours {
-	background: var(--tn);
+	background: var(--tone);
 	color: #14161c;
-	border-color: var(--tn2);
+	border-color: var(--tone-deep);
 }
 .appgpt-landing .appgpt-steps li button[aria-pressed="true"] b {
 	color: var(--ink);
 }
 .appgpt-landing .appgpt-finale {
-	background: var(--tn);
+	background: var(--tone);
 	color: #14161c;
 }
 .appgpt-landing .appgpt-finale .appgpt-button,
@@ -1837,7 +1831,7 @@
 	width: 54px;
 	height: 54px;
 	border-radius: 50%;
-	background: var(--tn);
+	background: var(--tone);
 	color: #14161c;
 	transition: background-color 1.1s;
 }
@@ -1912,7 +1906,7 @@
 	height: 26px;
 }
 .appgpt-landing .appgpt-download :focus-visible {
-	outline: 3px solid var(--tn);
+	outline: 3px solid var(--tone);
 	outline-offset: -3px;
 }
 .appgpt-landing .appgpt-hero-text .appgpt-ticks {
@@ -1963,7 +1957,7 @@
 	min-height: 60px;
 	padding: 0 30px;
 	border-radius: 30px;
-	background: var(--tn);
+	background: var(--tone);
 	color: #14161c;
 	font-family: Estedad, Vazirmatn, sans-serif;
 	font-size: 18px;
@@ -2103,6 +2097,6 @@
 	}
 }
 .appgpt-landing .appgpt-checklist li svg {
-	background: var(--tn);
+	background: var(--tone);
 	color: #14161c;
 }

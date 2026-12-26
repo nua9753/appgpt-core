@@ -202,7 +202,7 @@
 	min-width: 0;
 	border-radius: 20px;
 	overflow: hidden;
-	animation: acc 10s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+	animation: appgpt-anime-accents-motion 10s cubic-bezier(0.7, 0, 0.2, 1) infinite;
 }
 .appgpt-anime-accents > span:nth-child(1) {
 	flex-grow: 2.6;
@@ -222,7 +222,7 @@
 	object-fit: cover;
 	object-position: 50% 16%;
 }
-@keyframes acc {
+@keyframes appgpt-anime-accents-motion {
 	0%,
 	20% {
 		flex-grow: 2.6;
@@ -329,8 +329,8 @@
 }
 .appgpt-panel-visual {
 	min-height: 460px;
-	background: var(--hx);
-	color: var(--hi);
+	background: var(--button);
+	color: var(--tone-ink);
 }
 .appgpt-panel-visual > img {
 	animation: none;
@@ -355,8 +355,8 @@
 	padding-block: clamp(44px, 5vw, 72px);
 }
 .appgpt-hero-band {
-	background: var(--hx);
-	color: var(--hi);
+	background: var(--button);
+	color: var(--tone-ink);
 }
 .appgpt-hero-band .appgpt-two-columns {
 	grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
@@ -577,33 +577,33 @@
 	}
 }
 .appgpt-landing {
-	--tn: #7ccaf5;
-	--tn2: #73bce4;
-	--hx: var(--tn);
-	--hx2: var(--tn2);
-	--hi: #14161c;
-	--pv: #14161c;
-	--pi: #fff;
+	--tone: #7ccaf5;
+	--tone-deep: #73bce4;
+	--button: var(--tone);
+	--button-edge: var(--tone-deep);
+	--tone-ink: #14161c;
+	--primary: #14161c;
+	--primary-ink: #fff;
 }
 .appgpt-landing[data-sample="0"] {
-	--tn: #7ccaf5;
-	--tn2: #73bce4;
+	--tone: #7ccaf5;
+	--tone-deep: #73bce4;
 }
 .appgpt-landing[data-sample="1"] {
-	--tn: #ffa9a0;
-	--tn2: #ed9d95;
+	--tone: #ffa9a0;
+	--tone-deep: #ed9d95;
 }
 .appgpt-landing[data-sample="2"] {
-	--tn: #ffcf6b;
-	--tn2: #edc164;
+	--tone: #ffcf6b;
+	--tone-deep: #edc164;
 }
 .appgpt-landing[data-sample="3"] {
-	--tn: #c3b5ff;
-	--tn2: #b5a8ed;
+	--tone: #c3b5ff;
+	--tone-deep: #b5a8ed;
 }
 .appgpt-landing[data-sample="4"] {
-	--tn: #ff9d6e;
-	--tn2: #ed9266;
+	--tone: #ff9d6e;
+	--tone-deep: #ed9266;
 }
 .appgpt-landing .appgpt-rotating,
 .appgpt-landing section h3 {
@@ -625,7 +625,7 @@
 }
 .appgpt-landing .appgpt-benefits .appgpt-icon-tile,
 [data-theme="dark"] .appgpt-benefits .appgpt-icon-tile {
-	background: var(--tn);
+	background: var(--tone);
 	color: #14161c;
 }
 .appgpt-landing .appgpt-keywords {
@@ -635,10 +635,10 @@
 	background: #1b1e26;
 }
 .appgpt-landing .appgpt-compare-table tr.is-on button {
-	color: var(--tn);
+	color: var(--tone);
 }
 .appgpt-landing .appgpt-compare-table tr.is-on button::before {
-	background: var(--tn);
+	background: var(--tone);
 	box-shadow: none;
 }
 @media (max-width: 760px) {
@@ -659,7 +659,7 @@
 	border-color: currentColor;
 }
 .appgpt-landing .appgpt-keywords b.is-on {
-	background: var(--tn);
+	background: var(--tone);
 }
 
 .appgpt-anime-wide-tile {

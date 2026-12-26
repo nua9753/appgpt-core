@@ -27,7 +27,7 @@
 .appgpt-hero {
 	background: var(--blue);
 	color: #fff;
-	--ink2: #dfe5ff;
+	--ink-soft: #dfe5ff;
 }
 .appgpt-hero-grid {
 	display: grid;
@@ -49,7 +49,7 @@
 .appgpt-rotating {
 	font-size: clamp(20px, 2vw, 26px);
 	font-weight: 700;
-	color: var(--ink2);
+	color: var(--ink-soft);
 	margin-top: 4px;
 	line-height: 1.7;
 }
@@ -58,7 +58,7 @@
 }
 .appgpt-lead {
 	margin: 10px 0 22px;
-	color: var(--ink2);
+	color: var(--ink-soft);
 	font-size: 17px;
 	max-width: 58ch;
 }
@@ -120,23 +120,23 @@
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-	filter: blur(calc(var(--b, 0) * 1px)) saturate(calc(1 - var(--b, 0) * 0.02));
-	scale: calc(1 + var(--b, 0) * 0.006);
+	filter: blur(calc(var(--distance, 0) * 1px)) saturate(calc(1 - var(--distance, 0) * 0.02));
+	scale: calc(1 + var(--distance, 0) * 0.006);
 }
 .appgpt-video-film-1 img {
-	animation: cp0 9s ease-in-out infinite alternate;
+	animation: appgpt-video-film-1-motion 9s ease-in-out infinite alternate;
 }
 .appgpt-video-film-2 > img {
 	object-position: 50% 20%;
-	animation: cp1 9s ease-in-out infinite alternate;
+	animation: appgpt-video-film-2-motion 9s ease-in-out infinite alternate;
 }
 .appgpt-video-film-3 img {
-	animation: cp2 9s ease-in-out infinite alternate;
+	animation: appgpt-video-film-3-motion 9s ease-in-out infinite alternate;
 }
 .appgpt-video-film-4 img {
-	animation: cp3 9s ease-in-out infinite alternate;
+	animation: appgpt-video-film-4-motion 9s ease-in-out infinite alternate;
 }
-@keyframes cp0 {
+@keyframes appgpt-video-film-1-motion {
 	from {
 		transform: scale(1.02);
 	}
@@ -144,7 +144,7 @@
 		transform: scale(1.32) translate(2%, 3%);
 	}
 }
-@keyframes cp1 {
+@keyframes appgpt-video-film-2-motion {
 	from {
 		transform: scale(1.35) translateY(4%);
 	}
@@ -152,7 +152,7 @@
 		transform: scale(1.03);
 	}
 }
-@keyframes cp2 {
+@keyframes appgpt-video-film-3-motion {
 	from {
 		transform: scale(1.05) translateX(2%);
 	}
@@ -160,7 +160,7 @@
 		transform: scale(1.22) translate(-3%, -3%);
 	}
 }
-@keyframes cp3 {
+@keyframes appgpt-video-film-4-motion {
 	from {
 		transform: scale(1.22) translateX(8%);
 	}
@@ -179,9 +179,9 @@
 	);
 	-webkit-mask: repeating-linear-gradient(#000 0 22px, transparent 22px 74px);
 	mask: repeating-linear-gradient(#000 0 22px, transparent 22px 74px);
-	animation: rnf 0.55s linear infinite;
+	animation: appgpt-video-rainfall-motion 0.55s linear infinite;
 }
-@keyframes rnf {
+@keyframes appgpt-video-rainfall-motion {
 	to {
 		transform: translate(-9px, 74px);
 	}
@@ -189,7 +189,7 @@
 .appgpt-video-blur-grid {
 	position: absolute;
 	inset: 0;
-	opacity: calc(var(--b, 0) / 14);
+	opacity: calc(var(--distance, 0) / 14);
 	background: linear-gradient(
 		105deg,
 		transparent 40%,
@@ -197,9 +197,9 @@
 		transparent 60%
 	);
 	background-size: 260% 100%;
-	animation: shn 1.3s linear infinite;
+	animation: appgpt-video-blur-grid-motion 1.3s linear infinite;
 }
-@keyframes shn {
+@keyframes appgpt-video-blur-grid-motion {
 	from {
 		background-position: 130% 0;
 	}
@@ -313,7 +313,7 @@
 	position: absolute;
 	top: 0;
 	bottom: 0;
-	right: calc(var(--p, 0) * 100%);
+	right: calc(var(--position, 0) * 100%);
 	width: 3px;
 	background: #ffb82e;
 	opacity: 0;
@@ -424,25 +424,25 @@
 }
 .appgpt-video-pan-shot {
 	transform-origin: 400px 236px;
-	animation: psh 11s ease-in-out infinite alternate;
+	animation: appgpt-video-pan-shot-motion 11s ease-in-out infinite alternate;
 }
-@keyframes psh {
+@keyframes appgpt-video-pan-shot-motion {
 	to {
 		transform: scale(1.26);
 	}
 }
 .appgpt-video-rain {
-	animation: rn 0.8s linear infinite;
+	animation: appgpt-video-rain-motion 0.8s linear infinite;
 }
-@keyframes rn {
+@keyframes appgpt-video-rain-motion {
 	to {
 		transform: translate(-92px, 420px);
 	}
 }
 .appgpt-video-neon {
-	animation: neo 2.6s steps(1) infinite;
+	animation: appgpt-video-neon-motion 2.6s steps(1) infinite;
 }
-@keyframes neo {
+@keyframes appgpt-video-neon-motion {
 	0%,
 	88% {
 		opacity: 1;
@@ -458,13 +458,13 @@
 	}
 }
 .appgpt-video-blink {
-	animation: neo 1.8s infinite;
+	animation: appgpt-video-neon-motion 1.8s infinite;
 }
 .appgpt-video-hop {
 	transform-origin: 206px 286px;
-	animation: hop 1.5s cubic-bezier(0.4, 0, 0.5, 1) infinite;
+	animation: appgpt-video-hop-motion 1.5s cubic-bezier(0.4, 0, 0.5, 1) infinite;
 }
-@keyframes hop {
+@keyframes appgpt-video-hop-motion {
 	0%,
 	20% {
 		transform: scale(1.05, 0.94);
@@ -479,9 +479,9 @@
 }
 .appgpt-video-shadow {
 	transform-origin: 206px 284px;
-	animation: shd 1.5s cubic-bezier(0.4, 0, 0.5, 1) infinite;
+	animation: appgpt-video-shadow-motion 1.5s cubic-bezier(0.4, 0, 0.5, 1) infinite;
 }
-@keyframes shd {
+@keyframes appgpt-video-shadow-motion {
 	50% {
 		transform: scale(0.7);
 		opacity: 0.3;
@@ -490,12 +490,12 @@
 .appgpt-video-ear-left,
 .appgpt-video-ear-right {
 	transform-origin: 206px 130px;
-	animation: er 1.5s ease-in-out infinite;
+	animation: appgpt-video-ear-left-motion 1.5s ease-in-out infinite;
 }
 .appgpt-video-ear-right {
 	animation-delay: 0.08s;
 }
-@keyframes er {
+@keyframes appgpt-video-ear-left-motion {
 	0%,
 	100% {
 		transform: rotate(-3deg);
@@ -506,9 +506,9 @@
 }
 .appgpt-video-eye {
 	transform-origin: 209px 152px;
-	animation: eye 4s infinite;
+	animation: appgpt-video-eye-motion 4s infinite;
 }
-@keyframes eye {
+@keyframes appgpt-video-eye-motion {
 	0%,
 	94%,
 	100% {
@@ -520,9 +520,9 @@
 }
 .appgpt-video-cart {
 	transform-origin: 339px 284px;
-	animation: crt 3s ease-in-out infinite alternate;
+	animation: appgpt-video-cart-motion 3s ease-in-out infinite alternate;
 }
-@keyframes crt {
+@keyframes appgpt-video-cart-motion {
 	from {
 		transform: rotate(-5deg);
 	}
@@ -531,9 +531,9 @@
 	}
 }
 .appgpt-video-glare {
-	animation: glr 4.5s ease-in-out infinite;
+	animation: appgpt-video-glare-motion 4.5s ease-in-out infinite;
 }
-@keyframes glr {
+@keyframes appgpt-video-glare-motion {
 	from {
 		transform: translateX(-60px);
 	}
@@ -546,9 +546,9 @@
 }
 .appgpt-video-pan-shadow {
 	transform-origin: 240px 264px;
-	animation: psd 9s ease-in-out infinite alternate;
+	animation: appgpt-video-pan-shadow-motion 9s ease-in-out infinite alternate;
 }
-@keyframes psd {
+@keyframes appgpt-video-pan-shadow-motion {
 	from {
 		transform: translateX(-34px) skewX(24deg);
 	}
@@ -557,9 +557,9 @@
 	}
 }
 .appgpt-video-marble {
-	animation: mrb 9s linear infinite alternate;
+	animation: appgpt-video-marble-motion 9s linear infinite alternate;
 }
-@keyframes mrb {
+@keyframes appgpt-video-marble-motion {
 	from {
 		transform: translateX(-40px);
 	}
@@ -568,9 +568,9 @@
 	}
 }
 .appgpt-video-planet {
-	animation: orb1 9s ease-in-out infinite alternate;
+	animation: appgpt-video-planet-motion 9s ease-in-out infinite alternate;
 }
-@keyframes orb1 {
+@keyframes appgpt-video-planet-motion {
 	from {
 		transform: translateX(-90px);
 	}
@@ -582,7 +582,7 @@
 	filter: blur(5px);
 }
 .appgpt-video-steam path {
-	animation: stm 4s ease-in-out infinite;
+	animation: appgpt-video-steam-motion 4s ease-in-out infinite;
 }
 .appgpt-video-steam path:nth-child(2) {
 	animation-delay: -1.3s;
@@ -590,7 +590,7 @@
 .appgpt-video-steam path:nth-child(3) {
 	animation-delay: -2.6s;
 }
-@keyframes stm {
+@keyframes appgpt-video-steam-motion {
 	0% {
 		transform: translateY(26px);
 		opacity: 0;
@@ -604,9 +604,9 @@
 	}
 }
 .appgpt-video-ray-1 {
-	animation: ray1 7s ease-in-out infinite alternate;
+	animation: appgpt-video-ray-1-motion 7s ease-in-out infinite alternate;
 }
-@keyframes ray1 {
+@keyframes appgpt-video-ray-1-motion {
 	from {
 		opacity: 0.1;
 	}
@@ -615,44 +615,44 @@
 	}
 }
 .appgpt-video-layer-1 {
-	animation: l1 14s linear infinite alternate;
+	animation: appgpt-video-layer-1-motion 14s linear infinite alternate;
 }
 .appgpt-video-layer-2 {
-	animation: l2 14s linear infinite alternate;
+	animation: appgpt-video-layer-2-motion 14s linear infinite alternate;
 }
 .appgpt-video-layer-3 {
-	animation: l3 14s linear infinite alternate;
+	animation: appgpt-video-layer-3-motion 14s linear infinite alternate;
 }
 .appgpt-video-layer-4 {
-	animation: l4 14s linear infinite alternate;
+	animation: appgpt-video-layer-4-motion 14s linear infinite alternate;
 }
-@keyframes l1 {
+@keyframes appgpt-video-layer-1-motion {
 	to {
 		transform: translate(6px, 8px);
 	}
 }
-@keyframes l2 {
+@keyframes appgpt-video-layer-2-motion {
 	to {
 		transform: translate(14px, 26px);
 	}
 }
-@keyframes l3 {
+@keyframes appgpt-video-layer-3-motion {
 	to {
 		transform: translate(26px, 62px);
 	}
 }
-@keyframes l4 {
+@keyframes appgpt-video-layer-4-motion {
 	to {
 		transform: translate(44px, 140px);
 	}
 }
 .appgpt-video-fog-front {
-	animation: fg 16s ease-in-out infinite alternate;
+	animation: appgpt-video-fog-front-motion 16s ease-in-out infinite alternate;
 }
 .appgpt-video-fog-back {
-	animation: fg 13s ease-in-out infinite alternate-reverse;
+	animation: appgpt-video-fog-front-motion 13s ease-in-out infinite alternate-reverse;
 }
-@keyframes fg {
+@keyframes appgpt-video-fog-front-motion {
 	from {
 		transform: translateX(-90px);
 	}
@@ -672,9 +672,9 @@
 	inset: 0;
 }
 .appgpt-video-live img {
-	animation: liv 6s ease-in-out infinite;
+	animation: appgpt-video-live-motion 6s ease-in-out infinite;
 }
-@keyframes liv {
+@keyframes appgpt-video-live-motion {
 	0%,
 	100% {
 		transform: scale(1.06) rotate(0);
@@ -713,7 +713,7 @@
 	background: none;
 	font-weight: 600;
 	font-size: 15px;
-	color: var(--mut);
+	color: var(--muted);
 	white-space: nowrap;
 	cursor: pointer;
 }
@@ -826,7 +826,7 @@
 	border-radius: 5px;
 	background: #b9c4f7;
 	transform-origin: right;
-	animation: ty 4s ease-in-out infinite;
+	animation: appgpt-video-typing-motion 4s ease-in-out infinite;
 }
 .appgpt-video-typing i:nth-child(2) {
 	width: 86%;
@@ -836,7 +836,7 @@
 	width: 52%;
 	animation-delay: 0.5s;
 }
-@keyframes ty {
+@keyframes appgpt-video-typing-motion {
 	0% {
 		transform: scaleX(0);
 	}
@@ -863,9 +863,9 @@
 	border: 20px solid transparent;
 	border-left: 32px solid #ffb82e;
 	border-right: 0;
-	animation: plb 2s ease-in-out infinite alternate;
+	animation: appgpt-video-scene-motion 2s ease-in-out infinite alternate;
 }
-@keyframes plb {
+@keyframes appgpt-video-scene-motion {
 	from {
 		transform: scale(0.86);
 	}
@@ -890,7 +890,7 @@
 	height: 100%;
 	object-fit: cover;
 	border-radius: 4px;
-	animation: liv 7s ease-in-out infinite;
+	animation: appgpt-video-live-motion 7s ease-in-out infinite;
 }
 .appgpt-video-polaroid {
 	overflow: hidden;
@@ -915,7 +915,7 @@
 	overflow: hidden;
 	background: #14161c;
 	z-index: 2;
-	animation: bob 6s ease-in-out infinite alternate;
+	animation: appgpt-video-phone-photo-motion 6s ease-in-out infinite alternate;
 }
 .appgpt-video-phone-photo img {
 	width: 100%;
@@ -939,7 +939,7 @@
 .appgpt-group-visual .appgpt-video-phone-photo {
 	scale: 0.94;
 }
-@keyframes bob {
+@keyframes appgpt-video-phone-photo-motion {
 	from {
 		transform: translateY(6px);
 	}
@@ -995,7 +995,7 @@
 	height: 290px;
 }
 .appgpt-video-outcome img {
-	animation: cp0 8s ease-in-out infinite alternate;
+	animation: appgpt-video-film-1-motion 8s ease-in-out infinite alternate;
 }
 .appgpt-video-outcome + .appgpt-user-bubble {
 	font-size: 17px;
@@ -1016,9 +1016,9 @@
 	color: #14161c;
 }
 .appgpt-video-move-0 svg {
-	animation: mv0 1.4s ease-in-out infinite;
+	animation: appgpt-video-move-0-motion 1.4s ease-in-out infinite;
 }
-@keyframes mv0 {
+@keyframes appgpt-video-move-0-motion {
 	0%,
 	100% {
 		transform: translateY(5px);
@@ -1028,9 +1028,9 @@
 	}
 }
 .appgpt-video-move-1 svg {
-	animation: mv1 3s linear infinite;
+	animation: appgpt-video-move-1-motion 3s linear infinite;
 }
-@keyframes mv1 {
+@keyframes appgpt-video-move-1-motion {
 	to {
 		transform: rotateY(360deg);
 	}
@@ -1048,9 +1048,9 @@
 	border-radius: 22px;
 	overflow: hidden;
 	border: 4px solid #fff;
-	animation: rz 5s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+	animation: appgpt-video-ratio-motion 5s cubic-bezier(0.7, 0, 0.2, 1) infinite;
 }
-@keyframes rz {
+@keyframes appgpt-video-ratio-motion {
 	0%,
 	38% {
 		width: 210px;
@@ -1199,9 +1199,9 @@
 	width: 100%;
 	border-right: 4px solid #ffb82e;
 	transform: translateX(-46%);
-	animation: phd 7s linear infinite;
+	animation: appgpt-video-playhead-motion 7s linear infinite;
 }
-@keyframes phd {
+@keyframes appgpt-video-playhead-motion {
 	from {
 		transform: none;
 	}
@@ -1252,7 +1252,7 @@
 	object-fit: cover;
 	-webkit-mask: linear-gradient(90deg, #000 72%, transparent);
 	mask: linear-gradient(90deg, #000 72%, transparent);
-	animation: cp2 9s ease-in-out infinite alternate;
+	animation: appgpt-video-film-3-motion 9s ease-in-out infinite alternate;
 }
 .appgpt-video-words {
 	position: absolute;
@@ -1272,10 +1272,10 @@
 	background: #fff;
 	color: #14161c;
 	font-size: 15.5px;
-	animation: wrd 6s infinite;
-	animation-delay: calc(var(--i) * 0.35s);
+	animation: appgpt-video-words-motion 6s infinite;
+	animation-delay: calc(var(--order) * 0.35s);
 }
-@keyframes wrd {
+@keyframes appgpt-video-words-motion {
 	0% {
 		opacity: 0;
 		transform: translateX(24px);
@@ -1323,7 +1323,7 @@
 	object-fit: cover;
 }
 .appgpt-video-after img {
-	animation: cp0 7s ease-in-out infinite alternate;
+	animation: appgpt-video-film-1-motion 7s ease-in-out infinite alternate;
 }
 .appgpt-video-after em {
 	position: absolute;
@@ -1341,9 +1341,9 @@
 	font-size: 13px;
 }
 .appgpt-video-wave {
-	animation: aw 1.6s ease-in-out infinite;
+	animation: appgpt-video-wave-motion 1.6s ease-in-out infinite;
 }
-@keyframes aw {
+@keyframes appgpt-video-wave-motion {
 	50% {
 		transform: translateX(-8px);
 	}
@@ -1382,19 +1382,19 @@
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-	animation: cp0 10s ease-in-out infinite alternate;
+	animation: appgpt-video-film-1-motion 10s ease-in-out infinite alternate;
 }
 .appgpt-video-shot.appgpt-video-view-2 img {
-	animation-name: cp1;
+	animation-name: appgpt-video-film-2-motion;
 }
 .appgpt-video-shot.appgpt-video-view-3 img {
-	animation-name: liv;
+	animation-name: appgpt-video-live-motion;
 }
 .appgpt-video-shot.appgpt-video-view-4 img {
-	animation-name: cp2;
+	animation-name: appgpt-video-film-3-motion;
 }
 .appgpt-video-shot.appgpt-video-view-6 img {
-	animation-name: cp3;
+	animation-name: appgpt-video-film-4-motion;
 }
 .appgpt-video-play {
 	position: absolute;
@@ -1418,7 +1418,7 @@
 	background: var(--bg);
 }
 .appgpt-table td:nth-child(2):not(.appgpt-ours) {
-	color: var(--mut);
+	color: var(--muted);
 }
 .appgpt-band + .appgpt-download-band {
 	margin-top: 14px;
@@ -1461,9 +1461,9 @@
 	object-fit: cover;
 }
 .appgpt-video-camera-shot.appgpt-video-example-0 > span {
-	animation: k0 5s ease-in-out infinite;
+	animation: appgpt-video-example-0-motion 5s ease-in-out infinite;
 }
-@keyframes k0 {
+@keyframes appgpt-video-example-0-motion {
 	0%,
 	8% {
 		transform: scale(1);
@@ -1477,9 +1477,9 @@
 	background: #b97a2a;
 }
 .appgpt-video-camera-shot.appgpt-video-example-1 > span {
-	animation: k1 7s ease-in-out infinite alternate;
+	animation: appgpt-video-example-1-motion 7s ease-in-out infinite alternate;
 }
-@keyframes k1 {
+@keyframes appgpt-video-example-1-motion {
 	from {
 		transform: scale(1.16) rotateY(-24deg);
 	}
@@ -1488,9 +1488,9 @@
 	}
 }
 .appgpt-video-camera-shot.appgpt-video-example-2 > span {
-	animation: k2 9s ease-in-out infinite alternate;
+	animation: appgpt-video-example-2-motion 9s ease-in-out infinite alternate;
 }
-@keyframes k2 {
+@keyframes appgpt-video-example-2-motion {
 	from {
 		transform: scale(1.15) rotateX(0) translateY(4%);
 	}
@@ -1502,9 +1502,9 @@
 	object-position: 50% 26%;
 	transform-origin: 62% 34%;
 	transform: scale(1.5);
-	animation: k3 6s ease-in-out infinite alternate;
+	animation: appgpt-example-3-motion 6s ease-in-out infinite alternate;
 }
-@keyframes k3 {
+@keyframes appgpt-example-3-motion {
 	from {
 		transform: scale(1.5);
 	}
@@ -1520,9 +1520,9 @@
 	position: absolute;
 	inset: 0;
 	background: radial-gradient(circle at 22% 45%, rgba(255, 190, 90, 0.55), transparent 42%);
-	animation: flk 1.9s ease-in-out infinite alternate;
+	animation: appgpt-video-example-4-motion 1.9s ease-in-out infinite alternate;
 }
-@keyframes flk {
+@keyframes appgpt-video-example-4-motion {
 	0% {
 		opacity: 0.2;
 	}
@@ -1570,7 +1570,7 @@
 	height: 10px;
 	border-radius: 50%;
 	background: #ff94b4;
-	animation: neo 1.4s infinite;
+	animation: appgpt-video-neon-motion 1.4s infinite;
 }
 .appgpt-video-label {
 	position: absolute;
@@ -1776,7 +1776,7 @@
 		width: 160px;
 		height: 270px;
 	}
-	@keyframes rz {
+	@keyframes appgpt-video-ratio-motion {
 		0%,
 		38% {
 			width: 160px;
@@ -1900,29 +1900,29 @@
 	}
 }
 .appgpt-landing {
-	--tn: #ffb340;
-	--tn2: #f5a127;
-	--hx: var(--tn);
-	--hx2: var(--tn2);
-	--hi: #14161c;
-	--pv: #14161c;
-	--pi: #fff;
+	--tone: #ffb340;
+	--tone-deep: #f5a127;
+	--button: var(--tone);
+	--button-edge: var(--tone-deep);
+	--tone-ink: #14161c;
+	--primary: #14161c;
+	--primary-ink: #fff;
 }
 .appgpt-landing[data-sample="0"] {
-	--tn: #ffb340;
-	--tn2: #f5a127;
+	--tone: #ffb340;
+	--tone-deep: #f5a127;
 }
 .appgpt-landing[data-sample="1"] {
-	--tn: #7cc4f2;
-	--tn2: #5fb2e8;
+	--tone: #7cc4f2;
+	--tone-deep: #5fb2e8;
 }
 .appgpt-landing[data-sample="2"] {
-	--tn: #9db8ff;
-	--tn2: #86a5f7;
+	--tone: #9db8ff;
+	--tone-deep: #86a5f7;
 }
 .appgpt-landing[data-sample="3"] {
-	--tn: #ff9a62;
-	--tn2: #f5884b;
+	--tone: #ff9a62;
+	--tone-deep: #f5884b;
 }
 .appgpt-landing .appgpt-rotating,
 .appgpt-landing section h3 {
@@ -1948,7 +1948,7 @@
 }
 .appgpt-landing .appgpt-benefits .appgpt-icon-tile,
 [data-theme="dark"] .appgpt-benefits .appgpt-icon-tile {
-	background: var(--tn);
+	background: var(--tone);
 	color: #14161c;
 }
 [data-theme="dark"] .appgpt-preview {
@@ -1960,7 +1960,7 @@
 }
 .appgpt-landing .appgpt-group > div a {
 	border-color: var(--line);
-	color: var(--mut);
+	color: var(--muted);
 }
 .appgpt-landing .appgpt-group strong {
 	color: var(--ink);
@@ -1971,22 +1971,22 @@
 	color: var(--ink);
 }
 .appgpt-landing .appgpt-group a:hover em {
-	background: var(--tn);
-	border-color: var(--tn);
+	background: var(--tone);
+	border-color: var(--tone);
 	color: #14161c;
 }
 .appgpt-muted-band .appgpt-group.appgpt-group {
 	background: var(--bg);
 }
 .appgpt-landing .appgpt-compare-table tr.is-on button {
-	color: var(--tn);
+	color: var(--tone);
 }
 .appgpt-landing .appgpt-compare-table tr.is-on button::before {
-	background: var(--tn);
+	background: var(--tone);
 	box-shadow: none;
 }
 .appgpt-landing .appgpt-video-label {
-	background: var(--tn);
+	background: var(--tone);
 	color: #14161c;
 }
 @media (max-width: 760px) {
@@ -2002,7 +2002,7 @@
 	background: #14161c;
 }
 .appgpt-landing .appgpt-video-scene b {
-	border-left-color: var(--tn);
+	border-left-color: var(--tone);
 }
 .appgpt-landing .appgpt-video-typing {
 	background: var(--card);
@@ -2019,7 +2019,7 @@
 }
 .appgpt-landing .appgpt-video-move.appgpt-video-move-0,
 .appgpt-landing .appgpt-video-chorus b:first-child {
-	background: var(--tn);
+	background: var(--tone);
 	color: #14161c;
 }
 .appgpt-landing .appgpt-video-pack-pink {
@@ -2036,13 +2036,13 @@
 	background: #14161c;
 }
 .appgpt-landing .appgpt-video-way.appgpt-video-portrait .appgpt-video-screen {
-	background: var(--tn);
+	background: var(--tone);
 }
 .appgpt-landing .appgpt-video-playhead {
-	border-color: var(--tn);
+	border-color: var(--tone);
 }
 .appgpt-landing .appgpt-video-recording i {
-	background: var(--tn);
+	background: var(--tone);
 }
 @media (max-width: 760px) {
 	.appgpt-muted-band .appgpt-group.appgpt-group {

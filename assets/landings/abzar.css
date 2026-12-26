@@ -25,7 +25,7 @@
 	background: none;
 	font-weight: 600;
 	font-size: 15px;
-	color: var(--mut);
+	color: var(--muted);
 	white-space: nowrap;
 	cursor: pointer;
 }
@@ -198,12 +198,12 @@
 }
 .appgpt-panel-visual {
 	min-height: 460px;
-	background: var(--hx);
-	color: var(--hi);
+	background: var(--button);
+	color: var(--tone-ink);
 }
 .appgpt-hero-band {
-	background: var(--hx);
-	color: var(--hi);
+	background: var(--button);
+	color: var(--tone-ink);
 }
 .appgpt-hero-band .appgpt-two-columns {
 	grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
@@ -492,7 +492,7 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	transform: rotate(var(--r)) translateY(-158px) rotate(calc(-1 * var(--r)));
+	transform: rotate(var(--turn)) translateY(-158px) rotate(calc(-1 * var(--turn)));
 }
 .appgpt-abzar-ring-core {
 	position: absolute;
@@ -612,7 +612,7 @@
 		height: 62px;
 		margin: -31px;
 		border-radius: 20px;
-		transform: rotate(var(--r)) translateY(-118px) rotate(calc(-1 * var(--r)));
+		transform: rotate(var(--turn)) translateY(-118px) rotate(calc(-1 * var(--turn)));
 	}
 	.appgpt-abzar-ring-core {
 		width: 88px;
@@ -644,37 +644,37 @@
 	}
 }
 .appgpt-landing {
-	--tn: #ffb340;
-	--tn2: #eda63c;
-	--hx: var(--tn);
-	--hx2: var(--tn2);
-	--hi: #14161c;
-	--pv: #14161c;
-	--pi: #fff;
+	--tone: #ffb340;
+	--tone-deep: #eda63c;
+	--button: var(--tone);
+	--button-edge: var(--tone-deep);
+	--tone-ink: #14161c;
+	--primary: #14161c;
+	--primary-ink: #fff;
 }
 .appgpt-landing[data-sample="0"] {
-	--tn: #ffb340;
-	--tn2: #eda63c;
+	--tone: #ffb340;
+	--tone-deep: #eda63c;
 }
 .appgpt-landing[data-sample="1"] {
-	--tn: #ff9d5c;
-	--tn2: #ed9256;
+	--tone: #ff9d5c;
+	--tone-deep: #ed9256;
 }
 .appgpt-landing[data-sample="2"] {
-	--tn: #7cc4f2;
-	--tn2: #73b6e1;
+	--tone: #7cc4f2;
+	--tone-deep: #73b6e1;
 }
 .appgpt-landing[data-sample="3"] {
-	--tn: #ff9fbd;
-	--tn2: #ed94b0;
+	--tone: #ff9fbd;
+	--tone-deep: #ed94b0;
 }
 .appgpt-landing[data-sample="4"] {
-	--tn: #9edb6c;
-	--tn2: #93cc64;
+	--tone: #9edb6c;
+	--tone-deep: #93cc64;
 }
 .appgpt-landing[data-sample="5"] {
-	--tn: #ffd45e;
-	--tn2: #edc557;
+	--tone: #ffd45e;
+	--tone-deep: #edc557;
 }
 .appgpt-landing .appgpt-rotating {
 	font-weight: 800;
@@ -696,7 +696,7 @@
 }
 .appgpt-landing .appgpt-benefits .appgpt-icon-tile,
 [data-theme="dark"] .appgpt-benefits .appgpt-icon-tile {
-	background: var(--tn);
+	background: var(--tone);
 	color: #14161c;
 }
 .appgpt-landing .appgpt-group.appgpt-group {
@@ -705,7 +705,7 @@
 }
 .appgpt-landing .appgpt-group > div a {
 	border-color: var(--line);
-	color: var(--mut);
+	color: var(--muted);
 }
 .appgpt-landing .appgpt-group strong {
 	color: var(--ink);
@@ -716,8 +716,8 @@
 	color: var(--ink);
 }
 .appgpt-landing .appgpt-group a:hover em {
-	background: var(--tn);
-	border-color: var(--tn);
+	background: var(--tone);
+	border-color: var(--tone);
 	color: #14161c;
 }
 @media (max-width: 760px) {
@@ -739,7 +739,7 @@
 }
 .appgpt-landing .appgpt-abzar-bubbles i,
 .appgpt-landing .appgpt-abzar-audio {
-	background: var(--tn);
+	background: var(--tone);
 }
 .appgpt-landing .appgpt-abzar-orb {
 	background: #14161c;
@@ -827,7 +827,7 @@
 	background: #1e3a8a;
 }
 .appgpt-abzar-ring-mark {
-	background: var(--tn);
+	background: var(--tone);
 	color: #14161c;
 }
 .appgpt-abzar-ring-mark-2 {

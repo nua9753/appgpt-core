@@ -1,0 +1,487 @@
+<!-- wp:html -->
+<nav class="appgpt-breadcrumb appgpt-wrap" aria-label="مسیر صفحه">
+	<a href="/"
+		><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-home" /></svg>اپ جی‌پی‌تی</a
+	><span aria-hidden="true">‹</span><a href="/ai-assistants/">دستیارها</a><span aria-hidden="true">‹</span><b>یارانه</b>
+</nav>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-band appgpt-dastyar-tone appgpt-dastyar-tone-green appgpt-yaraneh-hero">
+	<div class="appgpt-wrap appgpt-yaraneh-hero-grid">
+		<div class="appgpt-yaraneh-hero-text">
+			<svg aria-hidden="true" class="appgpt-dastyar-empty appgpt-dastyar-mini appgpt-yaraneh-empty" width="92" height="92" viewBox="0 0 96 96">
+				<path d="M22 14h66v36H22z" fill="var(--e2)" />
+				<path d="M8 30h72v40H8z" fill="var(--o)" />
+				<circle cx="44" cy="50" r="11" fill="var(--f)" />
+				<circle cx="19" cy="41" r="3.500" fill="var(--f)" />
+				<circle cx="69" cy="59" r="3.500" fill="var(--f)" />
+				<path d="M14 76h60v9H14z" fill="var(--e3)" />
+			</svg>
+			<h1>یارانه؛ زمان واریز، مبلغ و اعتراض به دهک</h1>
+			<p class="appgpt-yaraneh-lead">بپرسید این ماه چه روزی و چقدر می‌گیرید و اگر قطع شده، از کجا پیگیری کنید. دستیار مستقل است و سامانه دولتی نیست.</p>
+			<form class="appgpt-dastyar-ask-box" action="/chat">
+				<label
+					><span class="appgpt-visually-hidden">سوال شما از دستیار یارانه</span
+					><input type="text" autocomplete="off" placeholder="مثلا: دهک ۵ هستیم، ۴ نفر؛ چقدر می‌گیریم؟" name="q" /></label
+				><button type="submit" class="appgpt-dastyar-ask-send" aria-label="ارسال">
+					<svg class="appgpt-icon" width="20" height="20" aria-hidden="true"><use href="#appgpt-icon-send" /></svg>
+				</button>
+			</form>
+			<div class="appgpt-dastyar-hero-download" data-sentinel>
+				<div class="appgpt-download" role="group" aria-label="دانلود اپ" data-download>
+					<button type="button" class="appgpt-download-toggle" aria-expanded="false" aria-label="دانلود اپ از بازار، مایکت یا مستقیم" data-toggle="download">
+						<span class="appgpt-download-icon"
+							><i class="appgpt-arrow-icon" data-motion="nudge"
+								><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-download" /></svg></i
+							><i class="appgpt-dastyar-ask-box"
+								><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-close" /></svg></i></span
+						><span class="appgpt-download-label"><b>دانلود اپ</b><small>از بازار، مایکت یا مستقیم</small></span>
+					</button>
+					<div class="appgpt-download-stores">
+						<a href="https://cafebazaar.ir/app/chat.appgpt"
+							><svg class="appgpt-icon" width="30" height="32" aria-hidden="true"><use href="#appgpt-icon-bazaar" /></svg><b>بازار</b></a
+						><a href="https://myket.ir/app/chat.appgpt"
+							><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-myket" /></svg><b>مایکت</b></a
+						><a href="/download/"
+							><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-android" /></svg><b>مستقیم</b></a
+						>
+					</div>
+				</div>
+			</div>
+			<div class="appgpt-dastyar-quick-questions" role="group" aria-label="سوال‌های آماده">
+				<button type="button" class="appgpt-dastyar-quick-question" aria-pressed="true" data-set="question:0">یارانه این ماه کی واریز می‌شود؟</button
+				><button type="button" class="appgpt-dastyar-quick-question" aria-pressed="false" data-set="question:1">مبلغ یارانه هر نفر چقدر است؟</button
+				><button type="button" class="appgpt-dastyar-quick-question" aria-pressed="false" data-set="question:2">دهکم اشتباه است؛ کجا اعتراض کنم؟</button
+				><button type="button" class="appgpt-dastyar-quick-question" aria-pressed="false" data-set="question:3">چرا یارانه‌ام قطع شد؟</button>
+			</div>
+		</div>
+		<div class="appgpt-dastyar-window" aria-live="polite">
+			<span class="appgpt-dastyar-window-head"
+				><svg aria-hidden="true" class="appgpt-dastyar-empty appgpt-yaraneh-empty" width="54" height="54" viewBox="0 0 96 96">
+					<path d="M22 14h66v36H22z" fill="var(--e2)" />
+					<path d="M8 30h72v40H8z" fill="var(--o)" />
+					<circle cx="44" cy="50" r="11" fill="var(--f)" />
+					<circle cx="19" cy="41" r="3.500" fill="var(--f)" />
+					<circle cx="69" cy="59" r="3.500" fill="var(--f)" />
+					<path d="M14 76h60v9H14z" fill="var(--e3)" /></svg
+				><b>دستیار یارانه</b></span
+			>
+			<div class="appgpt-dastyar-window-answer" data-only="question:0">
+				<p class="appgpt-dastyar-answer-question">یارانه این ماه کی واریز می‌شود؟</p>
+				<div class="appgpt-wide-tile">
+					<b class="appgpt-dastyar-window-figure">۲۵ یا ۳۰ ماه</b>دهک‌های ۱ تا ۳ روز بیست و پنجم و دهک‌های ۴ تا ۹ روز سی ام. در اسفند ۲۹ روزه، واریز دوم آخرین روز ماه است.
+				</div>
+				<a class="appgpt-yaraneh-sources" href="https://hadafmandi.ir"
+					><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-link" /></svg>سازمان هدفمندسازی یارانه‌ها</a
+				>
+			</div>
+			<div class="appgpt-dastyar-window-answer" data-only="question:1" hidden>
+				<p class="appgpt-dastyar-answer-question">مبلغ یارانه هر نفر چقدر است؟</p>
+				<div class="appgpt-wide-tile">
+					<b class="appgpt-dastyar-window-figure">۴۰۰ یا ۳۰۰ هزار تومان</b>دهک‌های ۱ تا ۳ برای هر نفر ۴۰۰ هزار و دهک‌های ۴ تا ۹ برای هر نفر ۳۰۰ هزار تومان در ماه.
+				</div>
+				<a class="appgpt-yaraneh-sources" href="https://andishemoaser.ir/"
+					><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-link" /></svg>گزارش مبلغ یارانه نقدی ۱۴۰۵</a
+				>
+			</div>
+			<div class="appgpt-dastyar-window-answer" data-only="question:2" hidden>
+				<p class="appgpt-dastyar-answer-question">دهکم اشتباه است؛ کجا اعتراض کنم؟</p>
+				<div class="appgpt-wide-tile">
+					<b class="appgpt-dastyar-window-figure"><bdi class="appgpt-dastyar-code">hemayat.sfara.ir</bdi></b
+					>با شماره موبایل سرپرست وارد شوید، پنجره خانوار را باز کنید و درخواست بررسی دهک بدهید. شماره پیگیری را نگه دارید.
+				</div>
+				<a class="appgpt-yaraneh-sources" href="https://hemayat.sfara.ir"
+					><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-link" /></svg>سامانه حمایت</a
+				>
+			</div>
+			<div class="appgpt-dastyar-window-answer" data-only="question:3" hidden>
+				<p class="appgpt-dastyar-answer-question">چرا یارانه‌ام قطع شد؟</p>
+				<div class="appgpt-wide-tile">
+					<b class="appgpt-dastyar-window-figure">معمولا به‌خاطر دهک ۱۰</b>دهک فقط از حقوق حساب نمی‌شود. درآمد، گردش حساب، خودرو، ملک و تعداد اعضا هم اثر دارند. علت را در سامانه
+					حمایت ببینید.
+				</div>
+				<a class="appgpt-yaraneh-sources" href="https://hemayat.sfara.ir"
+					><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-link" /></svg>سامانه حمایت</a
+				>
+			</div>
+			<small class="appgpt-yaraneh-checklist"
+				><svg class="appgpt-icon" width="15" height="15" aria-hidden="true"><use href="#appgpt-icon-calendar" /></svg>آخرین بررسی دانش ۳ دی ۱۴۰۵</small
+			>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-yaraneh-section appgpt-wrap appgpt-dastyar-calculator">
+	<div>
+		<h2>یارانه خانوار شما؛ چه روزی و چقدر</h2>
+		<p class="appgpt-yaraneh-lead appgpt-muted appgpt-yaraneh-lead-text">پله دهک خودتان را بزنید. اگر نمی‌دانید، در سامانه حمایت نوشته شده است.</p>
+		<div class="appgpt-dastyar-stairs" role="group" aria-label="دهک خانوار">
+			<button type="button" class="appgpt-dastyar-stair appgpt-dastyar-first appgpt-yaraneh-stair" aria-label="دهک ۱" aria-pressed="false" data-set="decile:0">۱</button
+			><button type="button" class="appgpt-dastyar-stair appgpt-dastyar-first appgpt-yaraneh-stair-2" aria-label="دهک ۲" aria-pressed="false" data-set="decile:1">۲</button
+			><button type="button" class="appgpt-dastyar-stair appgpt-dastyar-first appgpt-yaraneh-stair-3" aria-label="دهک ۳" aria-pressed="false" data-set="decile:2">۳</button
+			><button type="button" class="appgpt-dastyar-stair appgpt-dastyar-stair-middle appgpt-yaraneh-stair-4" aria-label="دهک ۴" aria-pressed="false" data-set="decile:3">۴</button
+			><button type="button" class="appgpt-dastyar-stair appgpt-dastyar-stair-middle appgpt-yaraneh-stair-5" aria-label="دهک ۵" aria-pressed="true" data-set="decile:4">۵</button
+			><button type="button" class="appgpt-dastyar-stair appgpt-dastyar-stair-middle appgpt-yaraneh-stair-6" aria-label="دهک ۶" aria-pressed="false" data-set="decile:5">۶</button
+			><button type="button" class="appgpt-dastyar-stair appgpt-dastyar-stair-middle appgpt-yaraneh-stair-7" aria-label="دهک ۷" aria-pressed="false" data-set="decile:6">۷</button
+			><button type="button" class="appgpt-dastyar-stair appgpt-dastyar-stair-middle appgpt-yaraneh-stair-8" aria-label="دهک ۸" aria-pressed="false" data-set="decile:7">۸</button
+			><button type="button" class="appgpt-dastyar-stair appgpt-dastyar-stair-middle appgpt-yaraneh-stair-9" aria-label="دهک ۹" aria-pressed="false" data-set="decile:8">۹</button
+			><button type="button" class="appgpt-dastyar-stair appgpt-dastyar-last appgpt-yaraneh-stair-10" aria-label="دهک ۱۰" aria-pressed="false" data-set="decile:9">۱۰</button>
+		</div>
+		<div class="appgpt-yaraneh-still-photo"><span>درآمد کمتر</span><span>درآمد بیشتر</span></div>
+	</div>
+	<div class="appgpt-dastyar-calculator-result">
+		<span class="appgpt-dastyar-calculator-label">تعداد اعضای خانوار</span
+		><span class="appgpt-dastyar-stepper"
+			><button type="button" aria-label="یک نفر کمتر" data-count="people:-1:1:12">
+				<svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-minus" /></svg></button
+			><b><span data-amount="people" data-value="4">۴</span></b
+			><button type="button" aria-label="یک نفر بیشتر" data-count="people:1:1:12">
+				<svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg></button
+		></span>
+		<div aria-live="polite">
+			<p class="appgpt-dastyar-result-amount"><span data-out="sum"></span></p>
+			<p class="appgpt-dastyar-result-date"><span data-out="when"></span></p>
+			<p class="appgpt-muted"><span data-out="note"></span></p>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<p class="appgpt-note appgpt-wrap appgpt-yaraneh-note">
+	تاریخ از روال هر ماه حساب می‌شود و اگر روز واریز تعطیل باشد ممکن است جابه‌جا شود. وضعیت واقعی حساب شما فقط در سامانه رسمی دیده می‌شود.
+</p>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-band appgpt-muted-band">
+	<div class="appgpt-yaraneh-section appgpt-wrap appgpt-dastyar-two-sides">
+		<div>
+			<h2>مبلغ یارانه نقدی ۱۴۰۵ برای هر دهک</h2>
+			<p class="appgpt-yaraneh-lead appgpt-muted appgpt-yaraneh-lead-text-2">
+				تا پایان آذر ۱۴۰۵ افزایش تازه‌ای برای همه اعلام نشده است. اگر خبری دیدید که از یارانه چند میلیونی می‌گوید، اول منبعش را نگاه کنید.
+			</p>
+		</div>
+		<div class="appgpt-dastyar-table-wrap">
+			<table class="appgpt-dastyar-data-table">
+				<thead>
+					<tr>
+						<th scope="col">دهک</th>
+						<th scope="col">هر نفر</th>
+						<th scope="col">خانوار ۴ نفره</th>
+						<th scope="col">روز واریز</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<th scope="row">۱ تا ۳</th>
+						<td>۴۰۰ هزار تومان</td>
+						<td>۱ میلیون و ۶۰۰ هزار تومان</td>
+						<td>۲۵ هر ماه</td>
+					</tr>
+					<tr>
+						<th scope="row">۴ تا ۹</th>
+						<td>۳۰۰ هزار تومان</td>
+						<td>۱ میلیون و ۲۰۰ هزار تومان</td>
+						<td>۳۰ هر ماه</td>
+					</tr>
+					<tr>
+						<th scope="row">۱۰</th>
+						<td>ندارد</td>
+						<td>ندارد</td>
+						<td>ندارد</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-yaraneh-section appgpt-wrap">
+	<h2>دهک بندی یارانه از روی چه چیزهایی است؟</h2>
+	<p class="appgpt-yaraneh-lead appgpt-muted appgpt-yaraneh-lead-text-3">خیلی‌ها فقط حقوقشان را حساب می‌کنند و از دهکشان تعجب می‌کنند. این پنج مورد با هم دیده می‌شود.</p>
+	<dl class="appgpt-dastyar-definitions">
+		<div>
+			<dt>درآمد ثبت شده</dt>
+			<dd>حقوق و مزایایی که کارفرما یا صندوق اعلام کرده</dd>
+		</div>
+		<div>
+			<dt>گردش حساب</dt>
+			<dd>رفت و آمد پول در حساب‌های همه اعضا</dd>
+		</div>
+		<div>
+			<dt>خودرو</dt>
+			<dd>تعداد و قیمت خودروهای به نام خانوار</dd>
+		</div>
+		<div>
+			<dt>ملک</dt>
+			<dd>خانه و زمین، و مستاجر یا مالک بودن</dd>
+		</div>
+		<div>
+			<dt>تعداد اعضا</dt>
+			<dd>همان درآمد بین چند نفر تقسیم می‌شود</dd>
+		</div>
+	</dl>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-band appgpt-dastyar-tone appgpt-dastyar-tone-green">
+	<div class="appgpt-yaraneh-section appgpt-wrap appgpt-dastyar-two-sides">
+		<div>
+			<h2>اعتراض به یارانه و دهک، قدم‌به‌قدم</h2>
+			<p class="appgpt-yaraneh-lead appgpt-yaraneh-lead-text-4">دستیار نمی‌تواند به جای شما اعتراض ثبت کند، ولی متن درخواست را با شما می‌نویسد تا کوتاه و روشن باشد.</p>
+			<a class="appgpt-yaraneh-button appgpt-light" href="https://hemayat.sfara.ir"
+				>باز کردن سامانه حمایت<svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+			></a>
+		</div>
+		<ol class="appgpt-dastyar-numbered">
+			<li>
+				<h3>با موبایل سرپرست وارد شوید</h3>
+				<p>نشانی hemayat.sfara.ir است. کد ورود پیامک می‌شود؛ آن را به کسی ندهید.</p>
+			</li>
+			<li>
+				<h3>دهک فعلی را ببینید</h3>
+				<p>در پنجره خانوار، بخش وضعیت اقتصادی.</p>
+			</li>
+			<li>
+				<h3>درخواست بررسی بدهید</h3>
+				<p>بنویسید کدام مورد اشتباه است؛ مثلا خودرویی که سال‌ها پیش فروخته‌اید.</p>
+			</li>
+			<li>
+				<h3>شماره پیگیری را نگه دارید</h3>
+				<p>نتیجه همان‌جا می‌آید. اگر نیامد، با ۰۲۱۶۳۶۹ تماس بگیرید.</p>
+			</li>
+		</ol>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-yaraneh-section appgpt-wrap appgpt-dastyar-two-sides-even">
+	<div>
+		<h2>ثبت‌نام یارانه برای جامانده و خانوار جدید</h2>
+		<p class="appgpt-yaraneh-lead appgpt-muted appgpt-yaraneh-lead-text-2">
+			بعد از ازدواج، طلاق یا جدا شدن از خانواده پدری، ترکیب خانوار باید در سامانه هدفمندسازی درست شود. نشانی آن
+			<a href="https://simin.hadafmandi.ir"><bdi class="appgpt-dastyar-code">simin.hadafmandi.ir</bdi></a> است و سرپرست باید درخواست بدهد.
+		</p>
+	</div>
+	<div>
+		<h2>استعلام یارانه بدون رفتن به بانک</h2>
+		<p class="appgpt-yaraneh-lead appgpt-muted appgpt-yaraneh-lead-text-2">
+			دهک و وضعیت خانوار در سامانه حمایت دیده می‌شود. برای سوال درباره واریز، سازمان هدفمندسازی با شماره
+			<a href="tel:+982143857"><bdi class="appgpt-dastyar-code">021-43857</bdi></a> پاسخ می‌دهد. پیامک لینک دار درباره یارانه را باز نکنید.
+		</p>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-download-band appgpt-band">
+	<div class="appgpt-wrap">
+		<div class="appgpt-download-text">
+			<h2>یادآوری روز یارانه، کنار بقیه سوال‌ها</h2>
+			<p>اپ را نصب کنید تا گفتگوی یارانه همیشه در گوشی باشد. راهنمای نصب در <a href="/download/">دانلود هوش مصنوعی فارسی</a> است.</p>
+			<div class="appgpt-yaraneh-stores">
+				<a href="https://cafebazaar.ir/app/chat.appgpt"
+					><svg class="appgpt-icon" width="30" height="32" aria-hidden="true"><use href="#appgpt-icon-bazaar" /></svg><span><small>دریافت از</small><b>کافه‌بازار</b></span></a
+				><a href="/download/"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-android" /></svg><span><small>دانلود مستقیم</small><b>اندروید</b></span></a
+				><a href="/download/"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-apple" /></svg><span><small>نسخه‌ی وب‌اپ</small><b>آیفون</b></span></a
+				>
+			</div>
+		</div>
+		<div class="appgpt-yaraneh-phone-pair" aria-hidden="true">
+			<div><img src="%img%/app-home.webp" alt loading="lazy" width="360" height="800" decoding="async" /></div>
+			<div><img src="%img%/app-templates.webp" alt loading="lazy" width="360" height="800" decoding="async" /></div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-yaraneh-section appgpt-wrap appgpt-faq">
+	<h2>سوال‌های مردم درباره یارانه</h2>
+	<div>
+		<details open>
+			<summary>
+				<h3>یارانه دی ۱۴۰۵ چه روزی واریز می‌شود؟</h3>
+				<svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>طبق روال، ۲۵ دی برای دهک‌های ۱ تا ۳ و ۳۰ دی برای دهک‌های ۴ تا ۹. اعلام نهایی با سازمان هدفمندسازی است.</p>
+		</details>
+		<details>
+			<summary>
+				<h3>یارانه یک خانوار سه نفره چقدر است؟</h3>
+				<svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>در دهک‌های ۱ تا ۳ ماهی ۱ میلیون و ۲۰۰ هزار تومان و در دهک‌های ۴ تا ۹ ماهی ۹۰۰ هزار تومان.</p>
+		</details>
+		<details>
+			<summary>
+				<h3>یارانه و کالابرگ یکی است؟</h3>
+				<svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>نه. یارانه پول نقد است و به حساب سرپرست می‌آید. کالابرگ اعتبار خرید چند کالای مشخص است و تاریخ جدا دارد.</p>
+		</details>
+		<details>
+			<summary>
+				<h3>اگر دهکم عوض شود، یارانه ماه‌های قبل را می‌دهند؟</h3>
+				<svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>تضمینی نیست و به نتیجه بررسی بستگی دارد. شماره پیگیری را نگه دارید و همین را از سازمان هدفمندسازی بپرسید.</p>
+		</details>
+		<details>
+			<summary>
+				<h3>یارانه به حساب چه کسی می‌رود؟</h3>
+				<svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>به حساب سرپرست خانوار. اگر سرپرست فوت کرده یا عوض شده، اول باید سرپرست جدید ثبت شود.</p>
+		</details>
+		<details>
+			<summary>
+				<h3>نوزاد از کی یارانه می‌گیرد؟</h3>
+				<svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>بعد از گرفتن شناسنامه و اضافه شدن به خانوار در سامانه. شروع پرداخت به زمان تایید بستگی دارد.</p>
+		</details>
+		<details>
+			<summary>
+				<h3>دستیار دهک من را می‌بیند؟</h3>
+				<svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>نه. به هیچ سامانه دولتی وصل نیست و کد ملی هم نمی‌خواهد. دهک را خودتان می‌گویید و بقیه را حساب می‌کند.</p>
+		</details>
+		<details>
+			<summary>
+				<h3>پرسیدن از دستیار یارانه پولی است؟</h3>
+				<svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>نه، تا ۲۰ پیام در هر ۵ ساعت رایگان است. بیشتر از آن را می‌شود بر اساس نیاز خرید.</p>
+		</details>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-yaraneh-section appgpt-wrap">
+	<h2 class="appgpt-yaraneh-heading">پول و حمایت، ادامه همین مسیر</h2>
+	<div class="appgpt-dastyar-related">
+		<a href="/chat"
+			><span class="appgpt-dastyar-small-icon appgpt-dastyar-tone appgpt-dastyar-tone-yellow"
+				><svg aria-hidden="true" class="appgpt-dastyar-empty appgpt-yaraneh-empty" width="52" height="52" viewBox="0 0 96 96">
+					<path d="M34 10h13v24H34z" fill="var(--e3)" />
+					<path d="M37 5h7v7h-7z" fill="var(--o)" />
+					<path d="M50 18c10-10 24-3 20 16H50z" fill="var(--e2)" />
+					<path d="M22 20c7-4 11 2 10 14H20c-2-6-1-11 2-14z" fill="var(--e2)" />
+					<path d="M8 36h80l-9 46a5 5 0 0 1-5 4H22a5 5 0 0 1-5-4z" fill="var(--o)" />
+					<path d="M28 48l3 26M48 48v26M68 48l-3 26" stroke="var(--f)" stroke-width="5" stroke-linecap="round" fill="none" /></svg></span
+			><span
+				><h3>کالابرگ</h3>
+				روز شارژ کالابرگ و مبلغ آن</span
+			></a
+		><a href="/vam-ezdevaj/"
+			><span class="appgpt-dastyar-small-icon appgpt-dastyar-tone appgpt-dastyar-tone-pink"
+				><svg aria-hidden="true" class="appgpt-dastyar-empty appgpt-yaraneh-empty" width="52" height="52" viewBox="0 0 96 96">
+					<circle cx="34" cy="58" r="23" fill="none" stroke="var(--o)" stroke-width="10" />
+					<path d="M62 35a23 23 0 1 1-17 7.500" stroke="var(--e2)" stroke-width="10" fill="none" />
+					<path d="M24 10h20l8 9-18 16-18-16z" fill="var(--e2)" />
+					<path d="M16 19h36" stroke="var(--e3)" stroke-width="3" fill="none" /></svg></span
+			><span
+				><h3>وام ازدواج</h3>
+				وام ازدواج برای خانوار تازه</span
+			></a
+		><a href="/bazneshastegi/"
+			><span class="appgpt-dastyar-small-icon appgpt-dastyar-tone appgpt-dastyar-tone-blue"
+				><svg aria-hidden="true" class="appgpt-dastyar-empty appgpt-yaraneh-empty" width="52" height="52" viewBox="0 0 96 96">
+					<path d="M18 6h60v10H18zM18 80h60v10H18z" fill="var(--o)" />
+					<path d="M25 18h46c0 18-15 22-15 30s15 12 15 30H25c0-18 15-22 15-30S25 36 25 18z" fill="var(--o)" opacity=".34" />
+					<path d="M34 32h28c-4 6-10 9-12 16h-4c-2-7-8-10-12-16zM30 78c2-10 12-12 18-16 6 4 16 6 18 16z" fill="var(--e2)" /></svg></span
+			><span
+				><h3>بازنشستگی و بیمه</h3>
+				سن و سابقه بازنشستگی</span
+			></a
+		>
+	</div>
+	<div class="appgpt-dastyar-official">
+		<a href="https://hadafmandi.ir"
+			><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-link" /></svg>سازمان هدفمندسازی یارانه‌ها</a
+		><a href="https://hemayat.sfara.ir"
+			><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-link" /></svg>سامانه حمایت</a
+		><a href="https://andishemoaser.ir/"
+			><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-link" /></svg>گزارش یارانه نقدی ۱۴۰۵</a
+		>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-yaraneh-section appgpt-wrap appgpt-dastyar-buy">
+	<div>
+		<h2>سوال یارانه رایگان است؛ برای کار بیشتر، به اندازه بخرید</h2>
+		<p class="appgpt-yaraneh-lead appgpt-muted appgpt-yaraneh-lead-text-5">
+			نامه اعتراض، پیگیری و سوال‌های خانواده معمولا در سهمیه رایگان جا می‌شود. اگر بیشتر خواستید، لازم نیست مشترک شوید.
+		</p>
+		<strong class="appgpt-dastyar-slogan">بدون اشتراک اجباری</strong>
+	</div>
+	<div class="appgpt-dastyar-buy-box">
+		<div class="appgpt-dastyar-buy-free"><b>رایگان</b><span>۲۰ پیام در هر ۵ ساعت، به اضافه یک عکس رایگان برای هر کاربر</span></div>
+		<div class="appgpt-dastyar-buy-pack">
+			<div class="appgpt-dastyar-segments" role="group" aria-label="چند پیام بیشتر">
+				<button type="button" aria-pressed="true" data-set="pack:0">۵۰ پیام بیشتر</button><button type="button" aria-pressed="false" data-set="pack:1">۱۰۰ پیام</button
+				><button type="button" aria-pressed="false" data-set="pack:2">۳۰۰ پیام</button>
+			</div>
+			<p class="appgpt-dastyar-buy-sum" aria-live="polite">
+				<b
+					><span data-only="pack:0">{{total message*50}}</span><span data-only="pack:1" hidden>{{total message*100}}</span
+					><span data-only="pack:2" hidden>{{total message*300}}</span></b
+				>
+				تومان
+			</p>
+			<small>هر پیام {{prices.message}} تومان. موجودی حساب برای عکس، ویدیو و آهنگ هم خرج می‌شود.</small>
+		</div>
+		<div class="appgpt-dastyar-buy-need">
+			<a class="appgpt-yaraneh-button" href="/pricing/"
+				>حساب بر اساس نیاز<svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+			><a class="appgpt-dastyar-buy-link" href="/pricing/">دیدن پلن‌های زرنگ، زبل و زیرک</a>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="appgpt-yaraneh-box"></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="appgpt-yaraneh-sticky" data-sticky>
+	<div class="appgpt-sticky-row">
+		<a class="appgpt-yaraneh-button appgpt-make-button" href="/chat?mode=chat">یارانه‌ام را بپرسم</a>
+		<div class="appgpt-download appgpt-download-small" role="group" aria-label="دانلود اپ" data-download>
+			<button type="button" class="appgpt-download-toggle" aria-expanded="false" aria-label="دانلود اپ از بازار، مایکت یا مستقیم" data-toggle="download">
+				<span class="appgpt-download-icon"
+					><i class="appgpt-arrow-icon" data-motion="nudge"
+						><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-download" /></svg></i
+					><i class="appgpt-dastyar-ask-box"
+						><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-close" /></svg></i></span
+				><span class="appgpt-download-label"><b>دانلود اپ</b><small>از بازار، مایکت یا مستقیم</small></span>
+			</button>
+			<div class="appgpt-download-stores">
+				<a href="https://cafebazaar.ir/app/chat.appgpt"
+					><svg class="appgpt-icon" width="30" height="32" aria-hidden="true"><use href="#appgpt-icon-bazaar" /></svg><b>بازار</b></a
+				><a href="https://myket.ir/app/chat.appgpt"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-myket" /></svg><b>مایکت</b></a
+				><a href="/download/"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-android" /></svg><b>مستقیم</b></a
+				>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /wp:html -->

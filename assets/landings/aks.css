@@ -43,7 +43,7 @@
 	background: none;
 	font-weight: 600;
 	font-size: 15px;
-	color: var(--mut);
+	color: var(--muted);
 	white-space: nowrap;
 	cursor: pointer;
 }
@@ -218,7 +218,7 @@
 	margin: 2px 0 16px;
 	font-size: 15.5px;
 	line-height: 1.85;
-	color: var(--mut);
+	color: var(--muted);
 	min-height: 3.7em;
 }
 .appgpt-example-text .appgpt-button {
@@ -262,9 +262,9 @@
 .appgpt-aks-ticker {
 	display: flex;
 	width: max-content;
-	animation: mv 60s linear infinite;
+	animation: appgpt-aks-ticker-motion 60s linear infinite;
 }
-@keyframes mv {
+@keyframes appgpt-aks-ticker-motion {
 	to {
 		transform: translateX(-50%);
 	}
@@ -379,9 +379,9 @@
 		linear-gradient(#fff, #fff) 100% 100%/34px 4px,
 		linear-gradient(#fff, #fff) 100% 100%/4px 34px;
 	background-repeat: no-repeat;
-	animation: fc 2s ease-in-out infinite alternate;
+	animation: appgpt-aks-scanner-motion 2s ease-in-out infinite alternate;
 }
-@keyframes fc {
+@keyframes appgpt-aks-scanner-motion {
 	from {
 		transform: scale(1.1);
 	}
@@ -393,9 +393,9 @@
 	position: absolute;
 	inset: 0;
 	background: linear-gradient(transparent 46%, rgba(255, 255, 255, 0.55) 50%, transparent 50.5%);
-	animation: sc 2.8s ease-in-out infinite alternate;
+	animation: appgpt-aks-scanner-motion-2 2.8s ease-in-out infinite alternate;
 }
-@keyframes sc {
+@keyframes appgpt-aks-scanner-motion-2 {
 	from {
 		transform: translateY(-45%);
 	}
@@ -411,7 +411,7 @@
 	color: #14161c;
 }
 .appgpt-compare {
-	--x: 50;
+	--compare: 50;
 	position: relative;
 	height: 540px;
 	width: 100%;
@@ -431,13 +431,13 @@
 .appgpt-before {
 	position: absolute;
 	inset: 0;
-	clip-path: inset(0 0 0 calc(var(--x) * 1%));
+	clip-path: inset(0 0 0 calc(var(--compare) * 1%));
 }
 .appgpt-compare-handle {
 	position: absolute;
 	top: 0;
 	bottom: 0;
-	left: calc(var(--x) * 1%);
+	left: calc(var(--compare) * 1%);
 	width: 4px;
 	margin-left: -2px;
 	background: #fff;
@@ -583,7 +583,7 @@
 	background: #fff;
 	border-radius: 9px;
 	z-index: 2;
-	animation: sw 5s ease-in-out infinite alternate;
+	animation: appgpt-aks-polaroid-motion 5s ease-in-out infinite alternate;
 	box-shadow: 0 18px 26px -18px rgba(70, 8, 32, 0.8);
 }
 .appgpt-aks-polaroid.appgpt-aks-polaroid-2 {
@@ -608,7 +608,7 @@
 	object-position: 50% 20%;
 	border-radius: 4px;
 }
-@keyframes sw {
+@keyframes appgpt-aks-polaroid-motion {
 	from {
 		transform: rotate(-2.5deg);
 	}
@@ -641,7 +641,7 @@
 	width: calc(25% - 7.5px);
 	height: 112px;
 	padding: 0;
-	animation: fcs 9s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+	animation: appgpt-aks-focus-motion 9s cubic-bezier(0.7, 0, 0.2, 1) infinite;
 }
 .appgpt-aks-focus::before {
 	content: "";
@@ -650,7 +650,7 @@
 	border: 4px solid #ffb82e;
 	border-radius: 16px;
 }
-@keyframes fcs {
+@keyframes appgpt-aks-focus-motion {
 	0%,
 	20% {
 		transform: none;
@@ -690,10 +690,10 @@
 .appgpt-wipe-top {
 	position: absolute;
 	inset: 0;
-	animation: wpn 6s ease-in-out infinite alternate;
+	animation: appgpt-wipe-top-motion 6s ease-in-out infinite alternate;
 	clip-path: inset(0 0 0 45%);
 }
-@keyframes wpn {
+@keyframes appgpt-wipe-top-motion {
 	0%,
 	12% {
 		clip-path: inset(0 0 0 92%);
@@ -713,7 +713,7 @@
 	min-width: 0;
 	border-radius: 20px;
 	overflow: hidden;
-	animation: acc 10s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+	animation: appgpt-aks-accents-motion 10s cubic-bezier(0.7, 0, 0.2, 1) infinite;
 }
 .appgpt-aks-accents > span:nth-child(1) {
 	flex-grow: 2.6;
@@ -733,7 +733,7 @@
 	object-fit: cover;
 	object-position: 50% 16%;
 }
-@keyframes acc {
+@keyframes appgpt-aks-accents-motion {
 	0%,
 	20% {
 		flex-grow: 2.6;
@@ -760,8 +760,8 @@
 	aspect-ratio: 3/4;
 	border-radius: 24px;
 	overflow: hidden;
-	animation: ms 8s infinite;
-	animation-delay: calc(var(--i) * 1s);
+	animation: appgpt-aks-mosaic-motion 8s infinite;
+	animation-delay: calc(var(--order) * 1s);
 }
 .appgpt-aks-mosaic img {
 	width: 100%;
@@ -783,7 +783,7 @@
 	font-size: 17px;
 	font-weight: 700;
 }
-@keyframes ms {
+@keyframes appgpt-aks-mosaic-motion {
 	0%,
 	12%,
 	100% {
@@ -813,10 +813,10 @@
 	background: #fff;
 	color: #14161c;
 	font-size: 15px;
-	animation: wrd 7s infinite;
-	animation-delay: calc(var(--i) * 0.4s);
+	animation: appgpt-aks-words-motion 7s infinite;
+	animation-delay: calc(var(--order) * 0.4s);
 }
-@keyframes wrd {
+@keyframes appgpt-aks-words-motion {
 	0% {
 		opacity: 0;
 		transform: translateY(16px);
@@ -912,9 +912,9 @@
 	filter: blur(3.5px);
 }
 :where(.appgpt-landing) [data-frame="6"] {
-	animation: rat 5s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+	animation: appgpt-landing-motion 5s cubic-bezier(0.7, 0, 0.2, 1) infinite;
 }
-@keyframes rat {
+@keyframes appgpt-landing-motion {
 	0%,
 	38% {
 		width: 281px;
@@ -932,12 +932,12 @@
 }
 .appgpt-aks-eyes {
 	transform-origin: 210px 277px;
-	animation: bl 4.5s infinite;
+	animation: appgpt-aks-eyes-motion 4.5s infinite;
 }
 .appgpt-aks-ray {
-	animation: ry 4s ease-in-out infinite alternate;
+	animation: appgpt-aks-ray-motion 4s ease-in-out infinite alternate;
 }
-@keyframes ry {
+@keyframes appgpt-aks-ray-motion {
 	from {
 		opacity: 0.65;
 	}
@@ -946,9 +946,9 @@
 	}
 }
 .appgpt-aks-steam-line {
-	animation: sm 3s ease-in-out infinite alternate;
+	animation: appgpt-aks-steam-line-motion 3s ease-in-out infinite alternate;
 }
-@keyframes sm {
+@keyframes appgpt-aks-steam-line-motion {
 	to {
 		transform: translateY(-7px);
 	}
@@ -1120,7 +1120,7 @@
 		height: 380px;
 		width: 304px;
 	}
-	@keyframes rat {
+	@keyframes appgpt-landing-motion {
 		0%,
 		38% {
 			width: 214px;
@@ -1145,31 +1145,31 @@
 	}
 }
 .appgpt-landing {
-	--tn: #ffa92e;
-	--tn2: #f59a14;
-	--hx: var(--tn);
-	--hx2: var(--tn2);
-	--hi: #14161c;
+	--tone: #ffa92e;
+	--tone-deep: #f59a14;
+	--button: var(--tone);
+	--button-edge: var(--tone-deep);
+	--tone-ink: #14161c;
 }
 .appgpt-landing[data-sample="0"] {
-	--tn: #ffa92e;
-	--tn2: #f59a14;
+	--tone: #ffa92e;
+	--tone-deep: #f59a14;
 }
 .appgpt-landing[data-sample="1"] {
-	--tn: #a8d95b;
-	--tn2: #97cb46;
+	--tone: #a8d95b;
+	--tone-deep: #97cb46;
 }
 .appgpt-landing[data-sample="2"] {
-	--tn: #66c1fa;
-	--tn2: #4db1ef;
+	--tone: #66c1fa;
+	--tone-deep: #4db1ef;
 }
 .appgpt-landing[data-sample="3"] {
-	--tn: #ff9d5c;
-	--tn2: #f68b45;
+	--tone: #ff9d5c;
+	--tone-deep: #f68b45;
 }
 .appgpt-landing[data-sample="4"] {
-	--tn: #ffd45e;
-	--tn2: #f7c743;
+	--tone: #ffd45e;
+	--tone-deep: #f7c743;
 }
 .appgpt-landing h1,
 .appgpt-landing section h2,
@@ -1202,7 +1202,7 @@
 }
 .appgpt-landing .appgpt-benefits .appgpt-icon-tile,
 [data-theme="dark"] .appgpt-benefits .appgpt-icon-tile {
-	background: var(--tn);
+	background: var(--tone);
 	color: #14161c;
 }
 .appgpt-landing .appgpt-preview {
@@ -1213,7 +1213,7 @@
 	background: #1b1e26;
 }
 .appgpt-landing .appgpt-aks-pack-trio img:nth-child(2) {
-	box-shadow: 0 0 0 4px var(--tn);
+	box-shadow: 0 0 0 4px var(--tone);
 }
 .appgpt-landing .appgpt-aks-pack-pink {
 	background: var(--card);
@@ -1228,7 +1228,7 @@
 }
 .appgpt-landing .appgpt-group > div a {
 	border-color: var(--line);
-	color: var(--mut);
+	color: var(--muted);
 }
 .appgpt-landing .appgpt-group strong,
 .appgpt-landing .appgpt-group a:hover svg {
@@ -1239,21 +1239,21 @@
 	outline: 1px solid rgba(0, 0, 0, 0.08);
 }
 .appgpt-landing .appgpt-aks-focus::before {
-	border-color: var(--tn);
+	border-color: var(--tone);
 }
 .appgpt-landing .appgpt-compare-table tr.is-on button {
-	color: var(--tn);
+	color: var(--tone);
 }
 .appgpt-landing .appgpt-compare-table tr.is-on button::before {
-	background: var(--tn);
+	background: var(--tone);
 	box-shadow: none;
 }
 .appgpt-landing .appgpt-aks-label {
-	background: var(--tn) !important;
+	background: var(--tone) !important;
 	color: #14161c !important;
 }
 .appgpt-landing .appgpt-aks-image-chips i {
-	background: var(--tn);
+	background: var(--tone);
 	box-shadow: 0 0 0 3px #14161c;
 }
 .appgpt-landing .appgpt-aks-image-chips em {
@@ -1283,7 +1283,7 @@
 .appgpt-aks-lead-block {
 	margin-bottom: 32px;
 }
-.appgpt-aks-polaroid-3 {
+.appgpt-aks-polaroid-3-text {
 	margin-top: 12px;
 }
 .appgpt-aks-photo-fan-photo {
@@ -1300,4 +1300,14 @@
 }
 .appgpt-aks-photo-fan-photo-5 {
 	animation-delay: -5s;
+}
+@keyframes appgpt-aks-eyes-motion {
+	0%,
+	94%,
+	100% {
+		transform: none;
+	}
+	97% {
+		transform: scaleY(0.1);
+	}
 }

@@ -1,54 +1,1141 @@
-<!-- wp:appgpt/breadcrumb /-->
-<!-- wp:appgpt/page-hero {"title":"خرید اشتراک هوش مصنوعی با بسته‌ی دلخواه","lead":"هر تعداد پیام، تصویر، ویدئو و آهنگ که لازم دارید.","theme":"dark","chips":[]} -->
+<!-- wp:html -->
+<nav class="appgpt-breadcrumb appgpt-wrap" aria-label="مسیر صفحه">
+	<a href="/"
+		><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-home" /></svg>اپ جی‌پی‌تی</a
+	><span aria-hidden="true">‹</span><b>قیمت‌ها</b>
+</nav>
+<!-- /wp:html -->
 
-<!-- /wp:appgpt/page-hero -->
-<!-- wp:appgpt/section -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">بسته‌ی دلخواه‌تان را بسازید</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>تعداد هر نوع خروجی و مدت استفاده را مشخص کنید. جدول، قیمت هر واحد را نشان می‌دهد و ماشین‌حساب مالیات را جداگانه حساب می‌کند.</p>
-<!-- /wp:paragraph -->
-<!-- wp:appgpt/pricing-calculator /-->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">بسته‌های آماده</h2>
-<!-- /wp:heading -->
-<!-- wp:group {"className":"ag-page-grid","layout":{"type":"default"}} -->
-<div class="wp-block-group ag-page-grid">
-<!-- wp:appgpt/price-card {"bundle":"zerang"} /-->
-<!-- wp:appgpt/price-card {"bundle":"zebel"} /-->
-<!-- wp:appgpt/price-card {"bundle":"zirak"} /-->
+<!-- wp:html -->
+<section class="appgpt-band appgpt-hero">
+	<div class="appgpt-wrap appgpt-gheymat-hero-head">
+		<h1>خرید اشتراک هوش مصنوعی به اندازه نیاز یا با پلن آماده</h1>
+		<p class="appgpt-lead">بگویید چند پیام، عکس، ویدیو یا آهنگ می‌خواهید تا مبلغ همان را ببینید. اگر حساب کردن را دوست ندارید، سه پلن آماده هم هست.</p>
+		<p class="appgpt-gheymat-slogan"><strong>بدون اشتراک اجباری</strong><span>هر خرید یک پرداخت جداست و هر وقت لازم داشتید دوباره می‌خرید.</span></p>
+	</div>
+	<div class="appgpt-wrap appgpt-hero-grid">
+		<div class="appgpt-gheymat-calculator">
+			<div class="appgpt-gheymat-calculator-modes" role="group" aria-label="روش خرید">
+				<button type="button" aria-pressed="true" data-set="mode:0">حساب بر اساس نیاز</button><button type="button" aria-pressed="false" data-set="mode:1">پلن آماده</button>
+			</div>
+			<div data-only="mode:0" data-need>
+				<div class="appgpt-gheymat-need-head">
+					<strong>چند تا لازم دارید؟</strong><button type="button" class="appgpt-gheymat-pack-pink" aria-pressed="false" data-models>انتخاب مدل</button>
+				</div>
+				<div class="appgpt-gheymat-need-row">
+					<span class="appgpt-gheymat-need-icon appgpt-gheymat-tone-green"
+						><svg class="appgpt-icon" width="20" height="20" aria-hidden="true"><use href="#appgpt-icon-chat" /></svg
+					></span>
+					<p>
+						<b>چت</b><span>هر پیام حدود <span data-rate="message">{{prices.message}}</span> تومان</span>
+					</p>
+					<div class="appgpt-gheymat-counter">
+						<button type="button" class="appgpt-gheymat-round-button" aria-label="پیام کمتر" data-count="message:-10:0:9990">
+							<svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-minus" /></svg></button
+						><output aria-label="تعداد پیام"><span data-amount="message" data-value="100">۱۰۰</span></output
+						><button type="button" class="appgpt-gheymat-round-button" aria-label="پیام بیشتر" data-count="message:10:0:9990">
+							<svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+						</button>
+					</div>
+					<select aria-label="مدل چت" data-model="message">
+						<option value="0" data-price="{{prices.message}}">AppGPT 1.1</option>
+						<option value="1" data-price="484">DeepSeek V4 Pro 0423</option>
+						<option value="2" data-price="492">GPT-6 Luna</option>
+						<option value="3" data-price="492">Claude Haiku 5.5</option>
+						<option value="4" data-price="4052">Gemini 3.8 Flash</option>
+						<option value="5" data-price="6353">Grok 4.7</option>
+						<option value="6" data-price="9818">GPT-6 Sol</option>
+						<option value="7" data-price="9818">Claude Sonnet 5.5</option>
+						<option value="8" data-price="9818">Gemini 4 Argon</option>
+						<option value="9" data-price="19635">Claude Opus 5.5</option>
+						<option value="10" data-price="49088">GPT-6 Astra</option>
+					</select>
+				</div>
+				<div class="appgpt-gheymat-need-row">
+					<span class="appgpt-gheymat-need-icon appgpt-gheymat-tone-pink"
+						><svg class="appgpt-icon" width="20" height="20" aria-hidden="true"><use href="#appgpt-icon-image" /></svg
+					></span>
+					<p>
+						<b>عکس</b><span>هر عکس حدود <span data-rate="image">{{prices.image}}</span> تومان</span>
+					</p>
+					<div class="appgpt-gheymat-counter">
+						<button type="button" class="appgpt-gheymat-round-button" aria-label="عکس کمتر" data-count="image:-1:0:9990">
+							<svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-minus" /></svg></button
+						><output aria-label="تعداد عکس"><span data-amount="image" data-value="10">۱۰</span></output
+						><button type="button" class="appgpt-gheymat-round-button" aria-label="عکس بیشتر" data-count="image:1:0:9990">
+							<svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+						</button>
+					</div>
+					<select aria-label="مدل عکس" data-model="image">
+						<option value="0" data-price="{{prices.image}}">GPT Image 2.5 Flare</option>
+						<option value="1" data-price="5390">Recraft V4.1 Flash</option>
+						<option value="2" data-price="6930">FLUX 3 Image Klein</option>
+						<option value="3" data-price="13860">Seedream 5.0 Flash</option>
+						<option value="4" data-price="13991">GPT Image 2.5 Sunburst</option>
+						<option value="5" data-price="23100">Qwen Image 3</option>
+						<option value="6" data-price="34650">Seedream 5.0 Pro</option>
+						<option value="7" data-price="36960">FLUX 3 Image</option>
+						<option value="8" data-price="44414">GPT Image 2</option>
+					</select>
+				</div>
+				<div class="appgpt-gheymat-need-row">
+					<span class="appgpt-gheymat-need-icon appgpt-gheymat-tone-blue"
+						><svg class="appgpt-icon" width="20" height="20" aria-hidden="true"><use href="#appgpt-icon-video" /></svg
+					></span>
+					<p>
+						<b>ویدیو</b><span>هر ویدیوی ۸ ثانیه‌ای حدود <span data-rate="video">{{prices.video}}</span> تومان</span>
+					</p>
+					<div class="appgpt-gheymat-counter">
+						<button type="button" class="appgpt-gheymat-round-button" aria-label="ویدیو کمتر" data-count="video:-1:0:9990">
+							<svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-minus" /></svg></button
+						><output aria-label="تعداد ویدیو"><span data-amount="video" data-value="0">۰</span></output
+						><button type="button" class="appgpt-gheymat-round-button" aria-label="ویدیو بیشتر" data-count="video:1:0:9990">
+							<svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+						</button>
+					</div>
+					<select aria-label="مدل ویدیو" data-model="video">
+						<option value="0" data-price="{{prices.video}}">Veo 3.1 Fast</option>
+						<option value="1" data-price="138600">Grok Imagine Video 1.5 Lite</option>
+						<option value="2" data-price="231000">Veo 3.1 Lite</option>
+						<option value="3" data-price="369600">Wan 2.6</option>
+						<option value="4" data-price="419127">Seedance 2.0 Fast</option>
+						<option value="5" data-price="554400">Gen-4.5</option>
+						<option value="6" data-price="1067775">Seedance 2.5</option>
+						<option value="7" data-price="1848000">Veo 3.1</option>
+					</select>
+				</div>
+				<div class="appgpt-gheymat-need-row">
+					<span class="appgpt-gheymat-need-icon appgpt-gheymat-tone-yellow"
+						><svg class="appgpt-icon" width="20" height="20" aria-hidden="true"><use href="#appgpt-icon-music" /></svg
+					></span>
+					<p>
+						<b>آهنگ</b><span>هر آهنگ حدود <span data-rate="song">{{prices.song}}</span> تومان</span>
+					</p>
+					<div class="appgpt-gheymat-counter">
+						<button type="button" class="appgpt-gheymat-round-button" aria-label="آهنگ کمتر" data-count="song:-1:0:9990">
+							<svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-minus" /></svg></button
+						><output aria-label="تعداد آهنگ"><span data-amount="song" data-value="0">۰</span></output
+						><button type="button" class="appgpt-gheymat-round-button" aria-label="آهنگ بیشتر" data-count="song:1:0:9990">
+							<svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+						</button>
+					</div>
+					<select aria-label="مدل آهنگ" data-model="song">
+						<option value="0" data-price="{{prices.song}}">Lyria 3 Pro Preview</option>
+						<option value="1" data-price="23100">Lyria 3 Clip Preview</option>
+					</select>
+				</div>
+				<div class="appgpt-gheymat-need-row">
+					<span class="appgpt-gheymat-need-icon appgpt-gheymat-tone-teal"
+						><svg class="appgpt-icon" width="20" height="20" aria-hidden="true"><use href="#appgpt-icon-microphone" /></svg
+					></span>
+					<p>
+						<b>پادکست</b><span>هر دقیقه حدود <span data-rate="podcast">{{prices.podcast}}</span> تومان</span>
+					</p>
+					<div class="appgpt-gheymat-counter">
+						<button type="button" class="appgpt-gheymat-round-button" aria-label="دقیقه پادکست کمتر" data-count="podcast:-5:0:9990">
+							<svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-minus" /></svg></button
+						><output aria-label="تعداد دقیقه پادکست"><span data-amount="podcast" data-value="0">۰</span></output
+						><button type="button" class="appgpt-gheymat-round-button" aria-label="دقیقه پادکست بیشتر" data-count="podcast:5:0:9990">
+							<svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+						</button>
+					</div>
+					<select aria-label="مدل پادکست" data-model="podcast">
+						<option value="0" data-price="{{prices.podcast}}">GPT Audio Mini</option>
+						<option value="1" data-price="56884">GPT Audio</option>
+					</select>
+				</div>
+				<div class="appgpt-gheymat-use">
+					<span>نمونه</span><button type="button" data-usage="0,5,0,0,0">عکس پروفایل</button><button type="button" data-usage="0,1,0,1,0">هدیه تولد</button
+					><button type="button" data-usage="0,1,1,0,0">یک کلیپ کوتاه</button><button type="button" data-usage="300,0,0,0,0">یک ماه چت</button>
+				</div>
+			</div>
+			<div class="appgpt-gheymat-ready-plans" data-only="mode:1" hidden>
+				<strong>کدام پلن؟</strong>
+				<div class="appgpt-gheymat-plan-picks" role="group" aria-label="پلن‌ها">
+					<button type="button" aria-pressed="true" data-sum="1215000">
+						<span>پلن زرنگ</span><b>۱٬۲۱۵٬۰۰۰ <small>تومان</small></b></button
+					><button type="button" aria-pressed="false" data-sum="2317500">
+						<span>پلن زبل</span><b>۲٬۳۱۷٬۵۰۰ <small>تومان</small></b></button
+					><button type="button" aria-pressed="false" data-sum="4752000">
+						<span>پلن زیرک</span><b>۴٬۷۵۲٬۰۰۰ <small>تومان</small></b>
+					</button>
+				</div>
+				<strong>یا مبلغ دلخواه</strong>
+				<div class="is-open" role="group" aria-label="مبلغ شارژ به تومان">
+					<button type="button" aria-pressed="false" data-sum="50000">۵۰٬۰۰۰</button><button type="button" aria-pressed="false" data-sum="100000">۱۰۰٬۰۰۰</button
+					><button type="button" aria-pressed="false" data-sum="200000">۲۰۰٬۰۰۰</button><button type="button" aria-pressed="false" data-sum="500000">۵۰۰٬۰۰۰</button>
+				</div>
+				<label class="appgpt-gheymat-amount-field"><input type="text" inputmode="numeric" aria-label="مبلغ دلخواه به تومان" data-sum-field /><span>تومان</span></label>
+				<p class="appgpt-gheymat-hint">از ۲۰٬۰۰۰ تا ۲۰٬۰۰۰٬۰۰۰ تومان</p>
+			</div>
+		</div>
+		<div class="appgpt-gheymat-receipt-side">
+			<div class="appgpt-gheymat-receipt-slot" aria-hidden="true"></div>
+			<div class="appgpt-gheymat-receipt">
+				<div class="appgpt-gheymat-receipt-head">
+					<span><span data-out="title">حساب بر اساس نیاز</span></span
+					><svg class="appgpt-icon" width="28" height="28" aria-hidden="true"><use href="#appgpt-icon-logo" /></svg>
+				</div>
+				<div class="appgpt-gheymat-receipt-line appgpt-main-photo" aria-live="polite">
+					<span>مبلغ پرداختی</span><b><span data-out="pay">{{total message*100 image*10}}</span> <small>تومان</small></b>
+				</div>
+				<div class="appgpt-gheymat-mix" aria-hidden="true" data-mix>
+					<i class="appgpt-gheymat-tone-green" data-part="message"></i><i class="appgpt-gheymat-tone-pink" data-part="image"></i
+					><i class="appgpt-gheymat-tone-blue" data-part="video"></i><i class="appgpt-gheymat-tone-yellow" data-part="song"></i
+					><i class="appgpt-gheymat-tone-teal" data-part="podcast"></i>
+				</div>
+				<p class="appgpt-gheymat-receipt-note"><span data-out="hint">هزینه تقریبی هر کار</span></p>
+				<ul class="appgpt-gheymat-receipt-items">
+					<li data-item="message">
+						<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-chat" /></svg><span><span data-out="label-message">پیام</span></span
+						><b><span data-out="worth-message"></span></b>
+					</li>
+					<li data-item="image">
+						<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-image" /></svg><span><span data-out="label-image">عکس</span></span
+						><b><span data-out="worth-image"></span></b>
+					</li>
+					<li data-item="video">
+						<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-video" /></svg><span><span data-out="label-video">ویدیو</span></span
+						><b><span data-out="worth-video"></span></b>
+					</li>
+					<li data-item="song">
+						<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-music" /></svg><span><span data-out="label-song">آهنگ</span></span
+						><b><span data-out="worth-song"></span></b>
+					</li>
+					<li data-item="podcast">
+						<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-microphone" /></svg
+						><span><span data-out="label-podcast">دقیقه پادکست</span></span
+						><b><span data-out="worth-podcast"></span></b>
+					</li>
+				</ul>
+				<div class="is-open appgpt-gheymat-text-card" role="group" aria-label="مدت اعتبار">
+					<button type="button" aria-pressed="true" data-set="term:0">۳۰ روز<small>۱۰٪ هدیه</small></button
+					><button type="button" aria-pressed="false" data-set="term:1">۹۰ روز<small>۵٪ هدیه</small></button
+					><button type="button" aria-pressed="false" data-set="term:2">بدون انقضا<small>بدون هدیه</small></button>
+				</div>
+				<p class="appgpt-gheymat-receipt-note"><span data-out="term">مانده شارژ بعد از ۳۰ روز از بین می‌رود.</span></p>
+				<div class="appgpt-gheymat-receipt-line">
+					<span>هدیه شارژ</span><b class="appgpt-gheymat-receipt-line-title"><span data-out="gift"></span></b>
+				</div>
+				<div class="appgpt-gheymat-receipt-line">
+					<span>موجودی بعد از پرداخت</span><b><span data-out="balance"></span> تومان</b>
+				</div>
+				<a class="appgpt-gheymat-button" href="/chat/pricing">ادامه و پرداخت</a>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div aria-hidden="true" data-sentinel class="appgpt-gheymat-box"></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-wrap appgpt-benefits" aria-label="خیال راحت">
+	<a href="/money-back/"
+		><span class="appgpt-gheymat-icon-tile"
+			><svg class="appgpt-icon" width="21" height="21" aria-hidden="true"><use href="#appgpt-icon-refund" /></svg></span
+		><span><strong>بازگشت کل پول</strong>تا ۷ روز و با مصرف کمتر از ۱۰٪. بعد از آن هم اعتبار مصرف‌نشده برمی‌گردد.</span
+		><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+	><a href="/chat/pricing"
+		><span class="appgpt-gheymat-icon-tile"
+			><svg class="appgpt-icon" width="21" height="21" aria-hidden="true"><use href="#appgpt-icon-invoice" /></svg></span
+		><span><strong>فاکتور رسمی</strong>برای شخص با کد ملی و برای شرکت با شناسه ملی.</span
+		><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+	><a href="/chat/pricing"
+		><span class="appgpt-gheymat-icon-tile"
+			><svg class="appgpt-icon" width="21" height="21" aria-hidden="true"><use href="#appgpt-icon-card" /></svg></span
+		><span><strong>همه کارت‌های شتاب</strong>پرداخت تومانی، بدون ارز و واسطه.</span
+		><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+	></a>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-band appgpt-muted-band">
+	<div class="appgpt-wrap">
+		<div class="appgpt-section-head">
+			<h2>پلن‌های اشتراک هوش مصنوعی</h2>
+			<p class="appgpt-muted">هر پلن یک پرداخت با مبلغ مشخص است. موجودی اش را هر طور بخواهید بین چت، عکس، ویدیو، آهنگ و پادکست خرج می‌کنید.</p>
+		</div>
+		<div class="appgpt-gheymat-plans">
+			<article class="appgpt-gheymat-plan appgpt-gheymat-frame">
+				<span class="appgpt-panel-text">بدون پرداخت</span>
+				<h3>پلن رایگان</h3>
+				<p>برای شروع و چت روزمره</p>
+				<p class="appgpt-gheymat-paper">۰ <small>تومان</small></p>
+				<p class="appgpt-gheymat-page">چت با AppGPT 1.1 و ساخت یک عکس</p>
+				<ul class="appgpt-gheymat-receipt-items">
+					<li>
+						<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-chat" /></svg><span>پیام در هر ۵ ساعت</span><b>۲۰</b>
+					</li>
+					<li>
+						<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-image" /></svg><span>عکس رایگان برای هر کاربر</span><b>۱</b>
+					</li>
+				</ul>
+				<a class="appgpt-gheymat-button" href="/chat">شروع رایگان</a>
+			</article>
+			<article class="appgpt-gheymat-plan appgpt-gheymat-tone-pink">
+				<span class="appgpt-panel-text">اعتبار ۳۰ روزه</span>
+				<h3>پلن زرنگ</h3>
+				<p>برای کار شخصی، بیشتر چت و عکس</p>
+				<p class="appgpt-gheymat-paper">۱٬۲۱۵٬۰۰۰ <small>تومان</small></p>
+				<p class="appgpt-gheymat-page">با هدیه ۱۰٪، موجودی شما <b>۱٬۳۳۶٬۵۰۰ تومان</b> می‌شود.</p>
+				<p class="appgpt-gheymat-plan-sample">مثلا همه این‌ها با هم</p>
+				<ul class="appgpt-gheymat-receipt-items">
+					<li>
+						<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-chat" /></svg><span>پیام</span><b>۵۰۰</b>
+					</li>
+					<li>
+						<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-image" /></svg><span>عکس</span><b>۳۰</b>
+					</li>
+					<li>
+						<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-video" /></svg><span>ویدیو</span><b>۱</b>
+					</li>
+					<li>
+						<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-music" /></svg><span>آهنگ</span><b>۳</b>
+					</li>
+				</ul>
+				<a class="appgpt-gheymat-button" href="/chat/pricing">خرید پلن زرنگ</a>
+			</article>
+			<article class="appgpt-gheymat-plan appgpt-gheymat-tone-yellow">
+				<span class="appgpt-panel-text">اعتبار ۳۰ روزه</span>
+				<h3>پلن زبل</h3>
+				<p>برای کسی که مرتب محتوا می‌سازد</p>
+				<p class="appgpt-gheymat-paper">۲٬۳۱۷٬۵۰۰ <small>تومان</small></p>
+				<p class="appgpt-gheymat-page">با هدیه ۱۰٪، موجودی شما <b>۲٬۵۴۹٬۲۵۰ تومان</b> می‌شود.</p>
+				<p class="appgpt-gheymat-plan-sample">مثلا همه این‌ها با هم</p>
+				<ul class="appgpt-gheymat-receipt-items">
+					<li>
+						<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-chat" /></svg><span>پیام</span><b>۱٬۰۰۰</b>
+					</li>
+					<li>
+						<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-image" /></svg><span>عکس</span><b>۵۰</b>
+					</li>
+					<li>
+						<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-video" /></svg><span>ویدیو</span><b>۲</b>
+					</li>
+					<li>
+						<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-music" /></svg><span>آهنگ</span><b>۵</b>
+					</li>
+				</ul>
+				<a class="appgpt-gheymat-button" href="/chat/pricing">خرید پلن زبل</a>
+			</article>
+			<article class="appgpt-gheymat-plan appgpt-gheymat-tone-blue">
+				<span class="appgpt-panel-text">اعتبار ۳۰ روزه</span>
+				<h3>پلن زیرک</h3>
+				<p>برای پروژه بزرگ و ویدیوی بیشتر</p>
+				<p class="appgpt-gheymat-paper">۴٬۷۵۲٬۰۰۰ <small>تومان</small></p>
+				<p class="appgpt-gheymat-page">با هدیه ۱۰٪، موجودی شما <b>۵٬۲۲۷٬۲۰۰ تومان</b> می‌شود.</p>
+				<p class="appgpt-gheymat-plan-sample">مثلا همه این‌ها با هم</p>
+				<ul class="appgpt-gheymat-receipt-items">
+					<li>
+						<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-chat" /></svg><span>پیام</span><b>۲٬۰۰۰</b>
+					</li>
+					<li>
+						<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-image" /></svg><span>عکس</span><b>۱۰۰</b>
+					</li>
+					<li>
+						<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-video" /></svg><span>ویدیو</span><b>۵</b>
+					</li>
+					<li>
+						<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-music" /></svg><span>آهنگ</span><b>۱۰</b>
+					</li>
+				</ul>
+				<a class="appgpt-gheymat-button" href="/chat/pricing">خرید پلن زیرک</a>
+			</article>
+		</div>
+		<h3 class="appgpt-gheymat-plan-compare-title">مقایسه پلن زرنگ، زبل و زیرک</h3>
+		<table class="appgpt-table appgpt-gheymat-plan-table">
+			<caption class="appgpt-visually-hidden">
+				مقایسه پلن‌ها
+			</caption>
+			<thead>
+				<tr>
+					<th scope="col">موضوع</th>
+					<th scope="col">پلن زرنگ</th>
+					<th scope="col">پلن زبل</th>
+					<th scope="col">پلن زیرک</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th scope="row">قیمت</th>
+					<td data-l="پلن زرنگ">۱٬۲۱۵٬۰۰۰ تومان</td>
+					<td data-l="پلن زبل">۲٬۳۱۷٬۵۰۰ تومان</td>
+					<td data-l="پلن زیرک">۴٬۷۵۲٬۰۰۰ تومان</td>
+				</tr>
+				<tr>
+					<th scope="row">موجودی با هدیه</th>
+					<td data-l="پلن زرنگ">۱٬۳۳۶٬۵۰۰ تومان</td>
+					<td data-l="پلن زبل">۲٬۵۴۹٬۲۵۰ تومان</td>
+					<td data-l="پلن زیرک">۵٬۲۲۷٬۲۰۰ تومان</td>
+				</tr>
+				<tr>
+					<th scope="row">اعتبار</th>
+					<td data-l="پلن زرنگ">۳۰ روز</td>
+					<td data-l="پلن زبل">۳۰ روز</td>
+					<td data-l="پلن زیرک">۳۰ روز</td>
+				</tr>
+				<tr>
+					<th scope="row">اگر فقط چت کنید</th>
+					<td data-l="پلن زرنگ">۲٬۱۹۸ پیام</td>
+					<td data-l="پلن زبل">۴٬۱۹۲ پیام</td>
+					<td data-l="پلن زیرک">۸٬۵۹۷ پیام</td>
+				</tr>
+				<tr>
+					<th scope="row">اگر فقط عکس بسازید</th>
+					<td data-l="پلن زرنگ">۱۲۹ عکس</td>
+					<td data-l="پلن زبل">۲۴۷ عکس</td>
+					<td data-l="پلن زیرک">۵۰۷ عکس</td>
+				</tr>
+				<tr>
+					<th scope="row">اگر فقط ویدیو بسازید</th>
+					<td data-l="پلن زرنگ">۲ ویدیو</td>
+					<td data-l="پلن زبل">۵ ویدیو</td>
+					<td data-l="پلن زیرک">۱۱ ویدیو</td>
+				</tr>
+				<tr>
+					<th scope="row">اگر فقط آهنگ بسازید</th>
+					<td data-l="پلن زرنگ">۲۸ آهنگ</td>
+					<td data-l="پلن زبل">۵۵ آهنگ</td>
+					<td data-l="پلن زیرک">۱۱۳ آهنگ</td>
+				</tr>
+				<tr>
+					<th scope="row">اگر فقط پادکست بسازید</th>
+					<td data-l="پلن زرنگ">۵۵۰ دقیقه</td>
+					<td data-l="پلن زبل">۱٬۰۵۰ دقیقه</td>
+					<td data-l="پلن زیرک">۲٬۱۵۴ دقیقه</td>
+				</tr>
+			</tbody>
+		</table>
+		<p class="appgpt-gheymat-hint appgpt-gheymat-hint-text">
+			تعدادها با مدل‌های پیش فرض و هدیه ۳۰ روزه حساب شده است. برای پلن‌ها هم می‌توانید اعتبار ۹۰ روزه یا بدون انقضا انتخاب کنید؛ هدیه آن‌ها ۵٪ و صفر است.
+		</p>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap">
+	<div class="appgpt-section-head">
+		<h2>پلن بخرم یا بر اساس نیاز حساب کنم؟</h2>
+		<p class="appgpt-muted">قیمت هر پیام، عکس، ویدیو و آهنگ در هر دو روش یکی است. فرقشان فقط این است که مبلغ را چه کسی تعیین می‌کند.</p>
+	</div>
+	<div class="appgpt-gheymat-which">
+		<article class="appgpt-gheymat-tone-green">
+			<h3>حساب بر اساس نیاز</h3>
+			<p>پیشنهاد ما برای بیشتر آدم‌ها. وقتی می‌دانید چه می‌خواهید، تعداد را می‌زنید و همان مبلغ را می‌دهید.</p>
+			<ul>
+				<li>شروع از ۲۰٬۰۰۰ تومان</li>
+				<li>مناسب خرید یک‌باره، مثل ۵ عکس پروفایل یا یک آهنگ تولد</li>
+				<li>انتخاب مدل برای هر کار</li>
+			</ul>
+			<button type="button" class="appgpt-gheymat-button appgpt-light" data-start="0"><span data-out="start-0">حساب می‌کنم</span></button>
+		</article>
+		<article>
+			<h3>پلن آماده</h3>
+			<p>وقتی کارتان زیاد و متنوع است و نمی‌خواهید هر بار حساب کنید، یک مبلغ آماده برمی‌دارید.</p>
+			<ul>
+				<li>سه مبلغ مشخص، از ۱٬۲۱۵٬۰۰۰ تومان</li>
+				<li>مناسب کار هر روزه با چند ابزار</li>
+				<li>اگر زودتر تمام شد، هر مبلغی خواستید اضافه می‌کنید</li>
+			</ul>
+			<button type="button" class="appgpt-gheymat-button" data-start="1"><span data-out="start-1">پلن می‌خواهم</span></button>
+		</article>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-band appgpt-dark-band">
+	<div class="appgpt-wrap">
+		<div class="appgpt-section-head">
+			<h2>قیمت مدل‌های هوش مصنوعی به تومان</h2>
+			<p>همه مدل‌ها با همان یک کیف پول کار می‌کنند و لازم نیست برای هر کدام اکانت جدا بخرید.</p>
+			<div class="appgpt-tabs" role="group" aria-label="نوع کار">
+				<button type="button" aria-pressed="true" data-set="price:0">چت</button><button type="button" aria-pressed="false" data-set="price:1">عکس</button
+				><button type="button" aria-pressed="false" data-set="price:2">ویدیو</button><button type="button" aria-pressed="false" data-set="price:3">آهنگ</button
+				><button type="button" aria-pressed="false" data-set="price:4">پادکست</button>
+			</div>
+		</div>
+		<table class="appgpt-gheymat-meta-table" data-only="price:0">
+			<caption class="appgpt-visually-hidden">
+				قیمت مدل‌های چت
+			</caption>
+			<thead>
+				<tr>
+					<th scope="col">مدل</th>
+					<th scope="col">هر پیام (تومان)</th>
+					<th scope="col">برای چه کاری</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th scope="row"><bdi>DeepSeek V4 Pro 0423</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>۴۸۴</b><i class="appgpt-gheymat-tone-green appgpt-gheymat-tone-green-mark"></i></td>
+					<td>متن بلند و کد</td>
+				</tr>
+				<tr>
+					<th scope="row"><bdi>GPT-6 Luna</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>۴۹۲</b><i class="appgpt-gheymat-tone-green appgpt-gheymat-tone-green-mark"></i></td>
+					<td>سریع و کم هزینه</td>
+				</tr>
+				<tr>
+					<th scope="row"><bdi>Claude Haiku 5.5</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>۴۹۲</b><i class="appgpt-gheymat-tone-green appgpt-gheymat-tone-green-mark"></i></td>
+					<td>جواب کوتاه و سریع</td>
+				</tr>
+				<tr>
+					<th scope="row"><bdi>AppGPT 1.1</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>{{prices.message}}</b><i class="appgpt-gheymat-tone-green appgpt-gheymat-tone-green-mark"></i></td>
+					<td>پیش فرض اپ، در سهمیه رایگان بدون هزینه</td>
+				</tr>
+				<tr>
+					<th scope="row"><bdi>Gemini 3.8 Flash</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>۴٬۰۵۲</b><i class="appgpt-gheymat-tone-green appgpt-gheymat-tone-green-mark-2"></i></td>
+					<td>سریع</td>
+				</tr>
+				<tr>
+					<th scope="row"><bdi>Grok 4.7</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>۶٬۳۵۳</b><i class="appgpt-gheymat-tone-green appgpt-gheymat-tone-green-mark-3"></i></td>
+					<td>گفتگوی عمومی</td>
+				</tr>
+				<tr>
+					<th scope="row"><bdi>GPT-6 Sol</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>۹٬۸۱۸</b><i class="appgpt-gheymat-tone-green appgpt-gheymat-tone-green-mark-4"></i></td>
+					<td>کارهای روزمره جدی</td>
+				</tr>
+				<tr>
+					<th scope="row"><bdi>Claude Sonnet 5.5</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>۹٬۸۱۸</b><i class="appgpt-gheymat-tone-green appgpt-gheymat-tone-green-mark-4"></i></td>
+					<td>نوشتن و کدنویسی</td>
+				</tr>
+				<tr>
+					<th scope="row"><bdi>Gemini 4 Argon</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>۹٬۸۱۸</b><i class="appgpt-gheymat-tone-green appgpt-gheymat-tone-green-mark-4"></i></td>
+					<td>تحلیل و پژوهش</td>
+				</tr>
+				<tr>
+					<th scope="row"><bdi>Claude Opus 5.5</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>۱۹٬۶۳۵</b><i class="appgpt-gheymat-tone-green appgpt-gheymat-tone-green-mark-5"></i></td>
+					<td>کار سنگین و دقیق</td>
+				</tr>
+				<tr>
+					<th scope="row"><bdi>GPT-6 Astra</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>۴۹٬۰۸۸</b><i class="appgpt-gheymat-tone-green appgpt-gheymat-tone-green-mark-6"></i></td>
+					<td>سخت‌ترین مسئله‌ها</td>
+				</tr>
+			</tbody>
+		</table>
+		<table class="appgpt-gheymat-meta-table" data-only="price:1" hidden>
+			<caption class="appgpt-visually-hidden">
+				قیمت مدل‌های عکس
+			</caption>
+			<thead>
+				<tr>
+					<th scope="col">مدل</th>
+					<th scope="col">هر عکس (تومان)</th>
+					<th scope="col">برای چه کاری</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th scope="row"><bdi>Recraft V4.1 Flash</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>۵٬۳۹۰</b><i class="appgpt-gheymat-tone-pink appgpt-gheymat-tone-pink-mark"></i></td>
+					<td>کم هزینه‌ترین در این فهرست</td>
+				</tr>
+				<tr>
+					<th scope="row"><bdi>FLUX 3 Image Klein</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>۶٬۹۳۰</b><i class="appgpt-gheymat-tone-pink appgpt-gheymat-tone-pink-mark-2"></i></td>
+					<td>طرح اولیه سریع</td>
+				</tr>
+				<tr>
+					<th scope="row"><bdi>GPT Image 2.5 Flare</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>{{prices.image}}</b><i class="appgpt-gheymat-tone-pink appgpt-gheymat-tone-pink-mark-3"></i></td>
+					<td>پیش فرض اپ</td>
+				</tr>
+				<tr>
+					<th scope="row"><bdi>Seedream 5.0 Flash</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>۱۳٬۸۶۰</b><i class="appgpt-gheymat-tone-pink appgpt-gheymat-tone-pink-mark-4"></i></td>
+					<td>سریع</td>
+				</tr>
+				<tr>
+					<th scope="row"><bdi>GPT Image 2.5 Sunburst</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>۱۳٬۹۹۱</b><i class="appgpt-gheymat-tone-pink appgpt-gheymat-tone-pink-mark-5"></i></td>
+					<td>عکس با جزئیات</td>
+				</tr>
+				<tr>
+					<th scope="row"><bdi>Qwen Image 3</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>۲۳٬۱۰۰</b><i class="appgpt-gheymat-tone-pink appgpt-gheymat-tone-pink-mark-6"></i></td>
+					<td>ساخته Alibaba</td>
+				</tr>
+				<tr>
+					<th scope="row"><bdi>Seedream 5.0 Pro</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>۳۴٬۶۵۰</b><i class="appgpt-gheymat-tone-pink appgpt-gheymat-tone-pink-mark-7"></i></td>
+					<td>عکس با جزئیات بیشتر</td>
+				</tr>
+				<tr>
+					<th scope="row"><bdi>FLUX 3 Image</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>۳۶٬۹۶۰</b><i class="appgpt-gheymat-tone-pink appgpt-gheymat-tone-pink-mark-8"></i></td>
+					<td>نسخه کامل FLUX 3</td>
+				</tr>
+				<tr>
+					<th scope="row"><bdi>GPT Image 2</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>۴۴٬۴۱۴</b><i class="appgpt-gheymat-tone-pink appgpt-gheymat-tone-pink-mark-9"></i></td>
+					<td>نسل قبلی GPT Image</td>
+				</tr>
+			</tbody>
+		</table>
+		<table class="appgpt-gheymat-meta-table" data-only="price:2" hidden>
+			<caption class="appgpt-visually-hidden">
+				قیمت مدل‌های ویدیو
+			</caption>
+			<thead>
+				<tr>
+					<th scope="col">مدل</th>
+					<th scope="col">هر ویدیوی ۸ ثانیه‌ای (تومان)</th>
+					<th scope="col">برای چه کاری</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th scope="row"><bdi>Grok Imagine Video 1.5 Lite</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>۱۳۸٬۶۰۰</b><i class="appgpt-gheymat-tone-blue appgpt-gheymat-tone-blue-mark"></i></td>
+					<td>کم هزینه‌ترین در این فهرست</td>
+				</tr>
+				<tr>
+					<th scope="row"><bdi>Veo 3.1 Lite</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>۲۳۱٬۰۰۰</b><i class="appgpt-gheymat-tone-blue appgpt-gheymat-tone-blue-mark-2"></i></td>
+					<td>نسخه سبک Veo</td>
+				</tr>
+				<tr>
+					<th scope="row"><bdi>Wan 2.6</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>۳۶۹٬۶۰۰</b><i class="appgpt-gheymat-tone-blue appgpt-gheymat-tone-blue-mark-3"></i></td>
+					<td>ساخته Alibaba</td>
+				</tr>
+				<tr>
+					<th scope="row"><bdi>Seedance 2.0 Fast</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>۴۱۹٬۱۲۷</b><i class="appgpt-gheymat-tone-blue appgpt-gheymat-tone-blue-mark-4"></i></td>
+					<td>نسخه سریع Seedance</td>
+				</tr>
+				<tr>
+					<th scope="row"><bdi>Veo 3.1 Fast</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>{{prices.video}}</b><i class="appgpt-gheymat-tone-blue appgpt-gheymat-tone-blue-mark-5"></i></td>
+					<td>پیش فرض اپ</td>
+				</tr>
+				<tr>
+					<th scope="row"><bdi>Gen-4.5</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>۵۵۴٬۴۰۰</b><i class="appgpt-gheymat-tone-blue appgpt-gheymat-tone-blue-mark-6"></i></td>
+					<td>ساخته Runway</td>
+				</tr>
+				<tr>
+					<th scope="row"><bdi>Seedance 2.5</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>۱٬۰۶۷٬۷۷۵</b><i class="appgpt-gheymat-tone-blue appgpt-gheymat-tone-blue-mark-7"></i></td>
+					<td>نسخه کامل Seedance</td>
+				</tr>
+				<tr>
+					<th scope="row"><bdi>Veo 3.1</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>۱٬۸۴۸٬۰۰۰</b><i class="appgpt-gheymat-tone-blue appgpt-gheymat-tone-blue-mark-8"></i></td>
+					<td>نسخه کامل Veo</td>
+				</tr>
+			</tbody>
+		</table>
+		<table class="appgpt-gheymat-meta-table" data-only="price:3" hidden>
+			<caption class="appgpt-visually-hidden">
+				قیمت مدل‌های آهنگ
+			</caption>
+			<thead>
+				<tr>
+					<th scope="col">مدل</th>
+					<th scope="col">هر آهنگ (تومان)</th>
+					<th scope="col">برای چه کاری</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th scope="row"><bdi>Lyria 3 Clip Preview</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>۲۳٬۱۰۰</b><i class="appgpt-gheymat-tone-yellow appgpt-gheymat-tone-yellow-mark"></i></td>
+					<td>کلیپ کوتاه موسیقی</td>
+				</tr>
+				<tr>
+					<th scope="row"><bdi>Lyria 3 Pro Preview</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>{{prices.song}}</b><i class="appgpt-gheymat-tone-yellow appgpt-gheymat-tone-yellow-mark-2"></i></td>
+					<td>پیش فرض اپ، آهنگ کامل</td>
+				</tr>
+			</tbody>
+		</table>
+		<table class="appgpt-gheymat-meta-table" data-only="price:4" hidden>
+			<caption class="appgpt-visually-hidden">
+				قیمت مدل‌های پادکست
+			</caption>
+			<thead>
+				<tr>
+					<th scope="col">مدل</th>
+					<th scope="col">هر دقیقه پادکست (تومان)</th>
+					<th scope="col">برای چه کاری</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th scope="row"><bdi>GPT Audio Mini</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>{{prices.podcast}}</b><i class="appgpt-gheymat-tone-teal appgpt-gheymat-tone-teal-mark"></i></td>
+					<td>پیش فرض اپ</td>
+				</tr>
+				<tr>
+					<th scope="row"><bdi>GPT Audio</bdi></th>
+					<td class="appgpt-gheymat-price-column"><b>۵۶٬۸۸۴</b><i class="appgpt-gheymat-tone-teal appgpt-gheymat-tone-teal-mark-2"></i></td>
+					<td>نسخه کامل صدای GPT</td>
+				</tr>
+			</tbody>
+		</table>
+		<p class="appgpt-gheymat-main">
+			مدل‌های پرکاربرد اینجا آمده‌اند. قیمت همه مدل‌ها، از جمله ۴۶ مدل عکس و ۲۶ مدل ویدیو، در <a href="/chat/pricing">ماشین‌حساب اپ</a> است. قیمت چت برای پاسخ ۵۰۰ کلمه‌ای حساب شده
+			است.
+		</p>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap">
+	<div class="appgpt-section-head">
+		<h2>سه نمونه حساب بر اساس نیاز</h2>
+		<p class="appgpt-muted">بدون سکه و توکن. هر سطر همان چیزی است که از کیف پول کم می‌شود.</p>
+	</div>
+	<div class="appgpt-gheymat-examples">
+		<article>
+			<div class="appgpt-gheymat-example-photos">
+				<img src="%img%/linkedin-2.webp" alt width="300" height="400" decoding="async" loading="lazy" /><img
+					src="%img%/sketch-2.webp"
+					alt
+					width="284"
+					height="379"
+					decoding="async"
+					loading="lazy"
+				/><img src="%img%/sky-2.webp" alt width="284" height="378" decoding="async" loading="lazy" /><span class="appgpt-gheymat-badge"
+					><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-image" /></svg>۳ عکس</span
+				>
+			</div>
+			<h3>عکس پروفایل در سه سبک</h3>
+			<div class="appgpt-gheymat-receipt-line"><span class="appgpt-muted">۳ عکس با GPT Image 2.5 Flare</span><b>۳۰٬۹۲۱</b></div>
+			<div class="appgpt-gheymat-receipt-line appgpt-gheymat-example-total"><b>جمع</b><b>۳۰٬۹۲۱ تومان</b></div>
+		</article>
+		<article>
+			<div class="appgpt-gheymat-example-photos">
+				<img src="%img%/birthday.webp" alt width="284" height="379" decoding="async" loading="lazy" /><span class="appgpt-gheymat-badge"
+					><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-music" /></svg>۱ آهنگ + ۱ عکس</span
+				>
+			</div>
+			<h3>هدیه تولد</h3>
+			<div class="appgpt-gheymat-receipt-line"><span class="appgpt-muted">یک آهنگ کامل با Lyria 3 Pro</span><b>{{prices.song}}</b></div>
+			<div class="appgpt-gheymat-receipt-line"><span class="appgpt-muted">یک عکس کارت تولد</span><b>{{prices.image}}</b></div>
+			<div class="appgpt-gheymat-receipt-line appgpt-gheymat-example-total"><b>جمع</b><b>۵۶٬۵۰۷ تومان</b></div>
+		</article>
+		<article>
+			<div class="appgpt-gheymat-example-photos">
+				<img src="%img%/sunset.webp" alt width="284" height="379" decoding="async" loading="lazy" /><span class="appgpt-gheymat-badge"
+					><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-video" /></svg>۱ ویدیو</span
+				>
+			</div>
+			<h3>کلیپ ۸ ثانیه‌ای از یک عکس</h3>
+			<div class="appgpt-gheymat-receipt-line"><span class="appgpt-muted">ساخت عکس اول</span><b>{{prices.image}}</b></div>
+			<div class="appgpt-gheymat-receipt-line"><span class="appgpt-muted">ویدیوی ۸ ثانیه‌ای با Veo 3.1 Fast</span><b>{{prices.video}}</b></div>
+			<div class="appgpt-gheymat-receipt-line appgpt-gheymat-example-total"><b>جمع</b><b>۴۷۲٬۳۰۷ تومان</b></div>
+		</article>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap">
+	<div class="appgpt-section-head">
+		<h2>به جای خرید چت جی‌پی‌تی، همه مدل‌ها در یک اشتراک</h2>
+		<p class="appgpt-muted">این‌ها اکانت رسمی ChatGPT، Gemini یا Claude نیستند. خود مدل‌ها را داخل اپ جی‌پی‌تی و با پرداخت تومانی استفاده می‌کنید. قیمت‌ها برای هر پیام است.</p>
+	</div>
+	<div class="appgpt-gheymat-facts">
+		<article>
+			<h3>به جای خرید اکانت چت جی‌پی‌تی</h3>
+			<p class="appgpt-muted">GPT-6 Luna، GPT-6 Sol و GPT-6 Astra، سه مدل OpenAI، در همین کیف پول هستند.</p>
+			<div class="appgpt-gheymat-receipt-line"><bdi>GPT-6 Luna</bdi><b>۴۹۲ تومان</b></div>
+			<div class="appgpt-gheymat-receipt-line"><bdi>GPT-6 Sol</bdi><b>۹٬۸۱۸ تومان</b></div>
+			<div class="appgpt-gheymat-receipt-line"><bdi>GPT-6 Astra</bdi><b>۴۹٬۰۸۸ تومان</b></div>
+		</article>
+		<article>
+			<h3>به جای خرید اکانت جمینی</h3>
+			<p class="appgpt-muted">مدل‌های Gemini گوگل برای چت و Veo برای ویدیو، بدون اکانت جدا.</p>
+			<div class="appgpt-gheymat-receipt-line"><bdi>Gemini 3.8 Flash</bdi><b>۴٬۰۵۲ تومان</b></div>
+			<div class="appgpt-gheymat-receipt-line"><bdi>Gemini 4 Argon</bdi><b>۹٬۸۱۸ تومان</b></div>
+		</article>
+		<article>
+			<h3>به جای خرید اکانت Claude</h3>
+			<p class="appgpt-muted">از Haiku سریع تا Opus برای کار سنگین؛ هزینه همان پیام را می‌دهید.</p>
+			<div class="appgpt-gheymat-receipt-line"><bdi>Claude Haiku 5.5</bdi><b>۴۹۲ تومان</b></div>
+			<div class="appgpt-gheymat-receipt-line"><bdi>Claude Sonnet 5.5</bdi><b>۹٬۸۱۸ تومان</b></div>
+			<div class="appgpt-gheymat-receipt-line"><bdi>Claude Opus 5.5</bdi><b>۱۹٬۶۳۵ تومان</b></div>
+		</article>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-band appgpt-muted-band">
+	<div class="appgpt-wrap appgpt-gheymat-steps">
+		<div>
+			<h2>خرید اشتراک در سه قدم</h2>
+			<ol>
+				<li>
+					<button type="button" aria-pressed="true" data-set="step:0">
+						<b>۱</b>
+						<h3>وارد شوید</h3>
+						<span class="appgpt-muted">چت با AppGPT 1.1 در سهمیه رایگان پولی نمی‌خواهد و یک عکس هم رایگان می‌سازید.</span>
+					</button>
+				</li>
+				<li>
+					<button type="button" aria-pressed="false" data-set="step:1">
+						<b>۲</b>
+						<h3>بر اساس نیاز یا با پلن بخرید</h3>
+						<span class="appgpt-muted">مدت اعتبار را انتخاب کنید و کد تخفیف را در همان صفحه بزنید.</span>
+					</button>
+				</li>
+				<li>
+					<button type="button" aria-pressed="false" data-set="step:2">
+						<b>۳</b>
+						<h3>بسازید</h3>
+						<span class="appgpt-muted">هزینه هر کار بعد از انجامش از کیف پول کم می‌شود.</span>
+					</button>
+				</li>
+			</ol>
+		</div>
+		<div class="appgpt-preview" aria-hidden="true">
+			<div class="is-on" data-show="step:0">
+				<span class="appgpt-user-bubble">چت با AppGPT 1.1 رایگان است</span><span class="appgpt-user-bubble appgpt-user">سلام، برای تولد مادرم چه بنویسم؟</span>
+			</div>
+			<div data-show="step:1">
+				<span class="appgpt-gheymat-wallet"><small>کیف پول</small><b>۱۱۰٬۰۰۰ تومان</b><em>۱۰٬۰۰۰ تومان هدیه</em></span>
+			</div>
+			<div data-show="step:2">
+				<span class="appgpt-gheymat-result-photo"
+					><img src="%img%/birthday.webp" alt width="284" height="379" decoding="async" loading="lazy" /><small>یک عکس، {{prices.image}} تومان</small></span
+				><span class="appgpt-gheymat-wallet appgpt-gheymat-result-note"><small>مانده کیف پول</small><b>۹۹٬۶۹۳ تومان</b></span>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap">
+	<h2 class="appgpt-gheymat-spaced">اعتبار ۳۰ روزه، ۹۰ روزه یا بدون انقضا</h2>
+	<div class="appgpt-gheymat-durations">
+		<div>
+			<em>۱۰٪ هدیه</em>
+			<h3>۳۰ روز</h3>
+			<p class="appgpt-muted">برای وقتی که کارتان مشخص است و همین ماه انجامش می‌دهید. مانده بعد از ۳۰ روز از بین می‌رود.</p>
+		</div>
+		<div>
+			<em>۵٪ هدیه</em>
+			<h3>۹۰ روز</h3>
+			<p class="appgpt-muted">برای استفاده پراکنده در یک فصل. مانده بعد از ۹۰ روز از بین می‌رود.</p>
+		</div>
+		<div>
+			<em>بی تاریخ</em>
+			<h3>بدون انقضا</h3>
+			<p class="appgpt-muted">هدیه ندارد، ولی موجودی تاریخ پایان هم ندارد. برای کسی که گاهی سر می‌زند.</p>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-band appgpt-muted-band">
+	<div class="appgpt-wrap">
+		<div class="appgpt-lead-block appgpt-gheymat-lead-block">
+			<h2>خرید اکانت هوش مصنوعی خارجی یا اشتراک اپ جی‌پی‌تی؟</h2>
+			<p>
+				اگر هر روز و زیاد با یک سرویس خارجی کار می‌کنید، اکانت ماهانه همان سرویس هم می‌تواند به صرفه باشد. برای مصرف متغیر، حساب بر اساس نیاز معمولا ارزان تر تمام می‌شود، چون پول
+				روزهای بی کار را نمی‌دهید.
+			</p>
+		</div>
+		<table class="appgpt-table">
+			<caption class="appgpt-visually-hidden">
+				مقایسه کیف پول اپ جی‌پی‌تی با اکانت ماهانه خارجی
+			</caption>
+			<thead>
+				<tr>
+					<th scope="col">موضوع</th>
+					<th scope="col" class="appgpt-gheymat-ours">اشتراک اپ جی‌پی‌تی</th>
+					<th scope="col">اکانت ماهانه خارجی</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th scope="row">پرداخت</th>
+					<td data-l="اشتراک اپ جی پی تی" class="appgpt-gheymat-ours">تومانی، با همه کارت‌های شتاب</td>
+					<td data-l="اکانت ماهانه خارجی">ارزی، یا ریالی از راه واسطه</td>
+				</tr>
+				<tr>
+					<th scope="row">شروع از</th>
+					<td data-l="اشتراک اپ جی پی تی" class="appgpt-gheymat-ours">۲۰٬۰۰۰ تومان</td>
+					<td data-l="اکانت ماهانه خارجی">مبلغ ثابت ماهانه</td>
+				</tr>
+				<tr>
+					<th scope="row">ماهی که کم کار می‌کنید</th>
+					<td data-l="اشتراک اپ جی پی تی" class="appgpt-gheymat-ours">فقط همان مصرف را می‌دهید</td>
+					<td data-l="اکانت ماهانه خارجی">کل مبلغ ماه را می‌دهید</td>
+				</tr>
+				<tr>
+					<th scope="row">مدل‌ها</th>
+					<td data-l="اشتراک اپ جی پی تی" class="appgpt-gheymat-ours">مدل‌های چند شرکت در یک حساب</td>
+					<td data-l="اکانت ماهانه خارجی">بیشتر، مدل‌های همان شرکت</td>
+				</tr>
+				<tr>
+					<th scope="row">دسترسی در ایران</th>
+					<td data-l="اشتراک اپ جی پی تی" class="appgpt-gheymat-ours">بدون فیلترشکن</td>
+					<td data-l="اکانت ماهانه خارجی">بیشتر وقت‌ها با فیلترشکن</td>
+				</tr>
+				<tr>
+					<th scope="row">فاکتور رسمی</th>
+					<td data-l="اشتراک اپ جی پی تی" class="appgpt-gheymat-ours">دارد، برای شخص و شرکت</td>
+					<td data-l="اکانت ماهانه خارجی">بسته به فروشنده</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-band appgpt-gheymat-refund">
+	<div class="appgpt-wrap appgpt-lead-block">
+		<div>
+			<h2>ضمانت بازگشت وجه</h2>
+			<p class="appgpt-gheymat-lead-block-text">اگر شارژ کردید و به کارتان نیامد، پول در این شرایط برمی‌گردد.</p>
+			<a class="appgpt-gheymat-button appgpt-light" href="/money-back/">شرایط کامل بازگشت وجه</a>
+		</div>
+		<dl>
+			<div>
+				<dt>تا ۷ روز، با مصرف کمتر از ۱۰٪</dt>
+				<dd>کل مبلغ شارژ برمی‌گردد. از بخش پشتیبانی تیکت بزنید.</dd>
+			</div>
+			<div>
+				<dt>اعتبار مصرف‌نشده</dt>
+				<dd>اگر از این شرط گذشته باشید، فقط اعتبار مصرف‌نشده برمی‌گردد و به همان کارتی واریز می‌شود که با آن پرداخت کرده‌اید.</dd>
+			</div>
+			<div>
+				<dt>ساخت ناموفق</dt>
+				<dd>اگر خطا از سمت ما باشد، اعتبار همان ساخت برمی‌گردد.</dd>
+			</div>
+			<div>
+				<dt>خرید از کافه‌بازار و مایکت</dt>
+				<dd>بازپرداخت طبق قانون همان فروشگاه انجام می‌شود.</dd>
+			</div>
+		</dl>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-download-band appgpt-band">
+	<div class="appgpt-wrap">
+		<div class="appgpt-download-text">
+			<h2>کیف پول روی گوشی هم همراهتان است</h2>
+			<p>اپ اندروید را نصب کنید یا نسخه وب را در آیفون به صفحه اصلی اضافه کنید. راهنما در <a href="/download/">دانلود هوش مصنوعی فارسی</a> است.</p>
+			<div class="appgpt-stores">
+				<a href="https://cafebazaar.ir/app/chat.appgpt"
+					><svg class="appgpt-icon" width="30" height="32" aria-hidden="true"><use href="#appgpt-icon-bazaar" /></svg><span><small>دریافت از</small><b>کافه‌بازار</b></span></a
+				><a href="/download/"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-android" /></svg><span><small>دانلود مستقیم</small><b>اندروید</b></span></a
+				><a href="/download/"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-apple" /></svg><span><small>نسخه‌ی وب‌اپ</small><b>آیفون</b></span></a
+				>
+			</div>
+		</div>
+		<div class="appgpt-phone-pair" aria-hidden="true">
+			<div><img src="%img%/app-home-2.webp" alt width="360" height="800" decoding="async" loading="lazy" /></div>
+			<div><img src="%img%/app-templates-2.webp" alt width="360" height="800" decoding="async" loading="lazy" /></div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-finale appgpt-band">
+	<div class="appgpt-wrap">
+		<h2>با ۲۰٬۰۰۰ تومان شروع کنید</h2>
+		<p>اول رایگان چت کنید و یک عکس رایگان بسازید. هر وقت لازم شد، بر اساس نیاز بخرید یا یک پلن بردارید.</p>
+		<a class="appgpt-gheymat-button appgpt-light" href="/chat">شروع با چت رایگان</a>
+	</div>
+	<div class="appgpt-photo-fan" aria-hidden="true">
+		<img src="%img%/horse.webp" alt style="--angle: -28" class="appgpt-gheymat-photo-fan-photo" width="284" height="378" decoding="async" loading="lazy" /><img
+			src="%img%/swing.webp"
+			alt
+			style="--angle: 28"
+			class="appgpt-gheymat-photo-fan-photo-2"
+			width="284"
+			height="379"
+			decoding="async"
+			loading="lazy"
+		/><img src="%img%/rain.webp" alt style="--angle: -14" class="appgpt-gheymat-photo-fan-photo-3" width="448" height="733" decoding="async" loading="lazy" /><img
+			src="%img%/sunset.webp"
+			alt
+			style="--angle: 14"
+			class="appgpt-gheymat-photo-fan-photo-4"
+			width="284"
+			height="379"
+			decoding="async"
+			loading="lazy"
+		/><img src="%img%/toon-2.webp" alt style="--angle: 0" class="appgpt-gheymat-photo-fan-photo-5" width="534" height="733" decoding="async" loading="lazy" />
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap appgpt-faq">
+	<h2>سؤال‌های متداول خرید اشتراک هوش مصنوعی</h2>
+	<div>
+		<details open>
+			<summary>
+				<span>اشتراک هوش مصنوعی اپ جی‌پی‌تی را به چند روش می‌شود خرید؟</span
+				><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>دو روش. یا تعداد پیام، عکس، ویدیو، آهنگ و پادکست را می‌زنید و همان مبلغ را می‌دهید، یا یکی از پلن‌های زرنگ، زبل و زیرک را می‌خرید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>پلن‌های زرنگ، زبل و زیرک چه فرقی دارند؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>فرقشان مبلغ و موجودی است. زرنگ ۱٬۲۱۵٬۰۰۰، زبل ۲٬۳۱۷٬۵۰۰ و زیرک ۴٬۷۵۲٬۰۰۰ تومان است. همه مدل‌ها و ابزارها در هر سه باز است.</p>
+		</details>
+		<details>
+			<summary>
+				<span>پلن ارزان تر تمام می‌شود یا حساب بر اساس نیاز؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>قیمت هر کار و درصد هدیه در هر دو یکی است. اگر مصرفتان کم یا نامشخص است، بر اساس نیاز بخرید تا پول اضافه ندهید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>آیا باید هر ماه اشتراک بخرم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>نه، اشتراک اجباری نداریم. هر خرید یک پرداخت جداست و هر وقت لازم داشتید دوباره می‌خرید، از ۲۰٬۰۰۰ تومان به بالا.</p>
+		</details>
+		<details>
+			<summary>
+				<span>هوش مصنوعی پولی چه فرقی با رایگان دارد؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>
+				در پلن رایگان با AppGPT 1.1 چت می‌کنید، ۲۰ پیام در هر ۵ ساعت، و یک عکس هم رایگان می‌سازید. با خرید، عکس‌های بیشتر، ویدیو، آهنگ و پادکست و مدل‌هایی مثل GPT-6، Gemini 4 و
+				Claude هم باز می‌شود.
+			</p>
+		</details>
+		<details>
+			<summary>
+				<span>بهترین هوش مصنوعی پولی برای من کدام است؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>
+				به کارتان بستگی دارد. برای جواب سریع GPT-6 Luna یا Claude Haiku 5.5 کم هزینه است و برای مسئله سخت GPT-6 Astra یا Claude Opus 5.5. چون همه در یک حساب است، می‌توانید با یک
+				پیام امتحان و مقایسه کنید.
+			</p>
+		</details>
+		<details>
+			<summary>
+				<span>ساخت یک عکس با هوش مصنوعی چقدر هزینه دارد؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>
+				عکس اول برای هر کاربر رایگان است. بعد از آن با مدل پیش فرض GPT Image 2.5 Flare حدود {{prices.image}} تومان. ارزان‌ترین مدل جدول، Recraft V4.1 Flash، حدود ۵٬۳۹۰ تومان است.
+			</p>
+		</details>
+		<details>
+			<summary>
+				<span>هزینه ساخت ویدیو با هوش مصنوعی چقدر است؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>یک ویدیوی ۸ ثانیه‌ای با Veo 3.1 Fast حدود {{prices.video}} تومان می‌شود. با Grok Imagine Video 1.5 Lite همین طول حدود ۱۳۸٬۶۰۰ تومان است.</p>
+		</details>
+		<details>
+			<summary>
+				<span>ساخت آهنگ و پادکست چند تومان است؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>آهنگ کامل حدود {{prices.song}} تومان و کلیپ کوتاه موسیقی حدود ۲۳٬۱۰۰ تومان. هر دقیقه پادکست با مدل پیش فرض حدود {{prices.podcast}} تومان است.</p>
+		</details>
+		<details>
+			<summary>
+				<span>چرا هزینه چت ثابت نیست؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>چون به مدل و طول متن بستگی دارد. عددهای جدول برای پاسخ ۵۰۰ کلمه‌ای است؛ پاسخ کوتاه تر کمتر و گفتگوی طولانی بیشتر هزینه دارد.</p>
+		</details>
+		<details>
+			<summary>
+				<span>اعتبار پلن و شارژ تا کی است؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>۳۰ یا ۹۰ روز، هر کدام که موقع خرید انتخاب کنید؛ بعد از آن مانده از بین می‌رود. اگر بدون انقضا بخرید، هدیه ندارد ولی تاریخ پایان هم ندارد.</p>
+		</details>
+		<details>
+			<summary>
+				<span>اگر پلن زودتر تمام شود چه می‌شود؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>چت با AppGPT 1.1 در سهمیه رایگان ادامه دارد. برای بقیه کارها می‌توانید فقط به اندازه همان کار شارژ کنید و لازم نیست پلن کامل بخرید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>در چه شرایطی پولم برمی‌گردد؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>
+				اگر تا ۷ روز بعد از پرداخت کمتر از ۱۰٪ شارژ را مصرف کرده باشید، کل مبلغ برمی‌گردد. در غیر این صورت، اعتبار مصرف‌نشده قابل بازپرداخت است. درخواست را با تیکت پشتیبانی
+				بفرستید.
+			</p>
+		</details>
+		<details>
+			<summary>
+				<span>برای شرکت فاکتور رسمی می‌دهید؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>فاکتور با شناسه ملی و کد اقتصادی شرکت یا کد ملی شخص صادر می‌شود و بعد از هر پرداخت در تنظیمات، بخش اشتراک و پرداخت، قابل دانلود است.</p>
+		</details>
+		<details>
+			<summary>
+				<span>با خرید اشتراک، اکانت رسمی ChatGPT می‌گیرم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>نه. اکانت اپ جی‌پی‌تی می‌گیرید که مدل‌های GPT هم داخلش هست. با آن وارد سایت OpenAI نمی‌شوید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>برای ماهی ۳۰ عکس و ۴ آهنگ پلن لازم دارم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>نه. جمعش حدود ۴۹۴٬۰۱۰ تومان می‌شود که از پلن زرنگ کمتر است، پس بر اساس نیاز بخرید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>فقط یک آهنگ تولد می‌خواهم؛ چقدر شارژ کنم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>یک آهنگ کامل حدود {{prices.song}} تومان است، پس شارژ ۵۰٬۰۰۰ تومانی برای یک آهنگ کافی است. اگر می‌خواهید چند نسخه بسازید، مبلغ را بیشتر بگیرید.</p>
+		</details>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="appgpt-gheymat-sticky" data-sticky>
+	<div class="appgpt-sticky-row">
+		<a class="appgpt-gheymat-button appgpt-make-button" href="/chat">رایگان شروع کن</a>
+		<div class="appgpt-download appgpt-download-small" role="group" aria-label="دانلود اپ" data-download>
+			<button type="button" class="appgpt-download-toggle" aria-expanded="false" aria-label="دانلود اپ از بازار، مایکت یا مستقیم" data-toggle="download">
+				<span class="appgpt-download-icon"
+					><i class="appgpt-arrow-icon" data-motion="nudge"
+						><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-download" /></svg></i
+					><i class="appgpt-close-icon"
+						><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-close" /></svg></i></span
+				><span class="appgpt-download-label"><b>دانلود اپ</b><small>از بازار، مایکت یا مستقیم</small></span>
+			</button>
+			<div class="appgpt-download-stores">
+				<a href="https://cafebazaar.ir/app/chat.appgpt"
+					><svg class="appgpt-icon" width="30" height="32" aria-hidden="true"><use href="#appgpt-icon-bazaar" /></svg><b>بازار</b></a
+				><a href="https://myket.ir/app/chat.appgpt"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-myket" /></svg><b>مایکت</b></a
+				><a href="/download/"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-android" /></svg><b>مستقیم</b></a
+				>
+			</div>
+		</div>
+	</div>
 </div>
-<!-- /wp:group -->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section {"width":"prose"} -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">قواعد خرید و استفاده</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>سهمیه‌ی پیام، تصویر، ویدیو و آهنگ جداست. از سهمیه‌ی هر بخش فقط برای همان کار استفاده می‌کنید و باقی‌مانده‌ی آن بعد از پایان مدت به بسته‌ی بعد منتقل نمی‌شود.</p>
-<!-- /wp:paragraph -->
-<!-- wp:paragraph -->
-<p>اگر کد تخفیف دارید در مرحله‌ی پرداخت وارد کنید. پرداخت ریالی با کارت‌های عضو شبکه‌ی شتاب انجام می‌شود.</p>
-<!-- /wp:paragraph -->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section {"width":"prose","setting":"{{brand.enamad}}"} -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">نماد اعتماد الکترونیکی</h2>
-<!-- /wp:heading -->
-<!-- wp:appgpt/button {"label":"مشاهده‌ی نماد اعتماد الکترونیکی","href":"#appgpt-seal","variant":"outline"} /-->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">خرید بسته‌ی ریالی یا خرید اکانت خارجی</h2>
-<!-- /wp:heading -->
-<!-- wp:appgpt/comparison-table {"caption":"تفاوت روش استفاده","columns":["اپ جی‌پی‌تی","خرید اکانت خارجی"],"rows":[{"label":"پرداخت","values":["ریالی با کارت شتاب","بسته به سرویس و روش پرداخت"]},{"label":"دسترسی","values":["بدون فیلترشکن","بسته به دسترسی به سرویس"]},{"label":"زبان","values":["رابط و پشتیبانی فارسی","بسته به سرویس"]},{"label":"ابزارها","values":["گفتگو و ساخت عکس، ویدیو و آهنگ در یک اپ","بر اساس امکانات اکانت"]}]} /-->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section {"width":"prose"} -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">پرسش‌های پرتکرار</h2>
-<!-- /wp:heading -->
-<!-- wp:appgpt/faq {"items":[{"q":"بسته‌ی دلخواه چطور کار می‌کند؟","a":"تعداد پیام، تصویر، ویدیو و آهنگ را پیش از خرید انتخاب می‌کنید. مصرف هر نوع خروجی از بخش همان نوع کم می‌شود."},{"q":"بسته تا چه زمانی اعتبار دارد؟","a":"در بسته‌ی دلخواه مدت را انتخاب می‌کنید. تاریخ پایان در ماشین‌حساب نمایش داده می‌شود. اعتبار بسته‌ی آماده کنار نام آن نوشته شده است."},{"q":"اگر سهمیه‌ی یکی از بخش‌ها تمام شود چه می‌شود؟","a":"اعتبار بخش‌های دیگر برای همان بخش‌ها قابل استفاده است. برای ادامه‌ی کاری که سهمیه‌اش تمام شده، باید برای همان نوع خروجی اعتبار تهیه کنید."},{"q":"برای فاکتور رسمی از کجا سؤال بپرسم؟","a":"پیش از پرداخت، وضعیت صدور فاکتور برای خرید خود را از پشتیبانی بپرسید."},{"q":"در چه شرایطی امکان بازگشت وجه هست؟","a":"شرایط اعتبار ساخت ناموفق، اعتبار مصرف‌نشده و خرید از فروشگاه‌ها در صفحه‌ی \u003ca href=\"/money-back\"\u003eضمانت بازگشت وجه\u003c/a\u003e توضیح داده شده است."},{"q":"چت رایگان با پیام بسته چه فرقی دارد؟","a":"سقف استفاده‌ی مدل‌های رایگان در خود اپ نوشته شده است. برای پیامی که از بسته استفاده می‌کند، مصرف اعتبار در گزارش حساب ثبت می‌شود."},{"q":"از خارج ایران چطور پرداخت کنم؟","a":"{{pricing.payment_abroad}}"}]} /-->
-<!-- /wp:appgpt/section -->
+<!-- /wp:html -->

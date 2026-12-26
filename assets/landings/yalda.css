@@ -173,7 +173,7 @@
 	filter: grayscale(0.75) contrast(0.82) brightness(0.92) blur(0.7px);
 }
 .appgpt-compare {
-	--x: 50;
+	--compare: 50;
 	position: relative;
 	height: 540px;
 	width: 100%;
@@ -193,13 +193,13 @@
 .appgpt-before {
 	position: absolute;
 	inset: 0;
-	clip-path: inset(0 0 0 calc(var(--x) * 1%));
+	clip-path: inset(0 0 0 calc(var(--compare) * 1%));
 }
 .appgpt-compare-handle {
 	position: absolute;
 	top: 0;
 	bottom: 0;
-	left: calc(var(--x) * 1%);
+	left: calc(var(--compare) * 1%);
 	width: 4px;
 	margin-left: -2px;
 	background: #fff;
@@ -322,8 +322,8 @@
 }
 .appgpt-panel-visual {
 	min-height: 460px;
-	background: var(--hx);
-	color: var(--hi);
+	background: var(--button);
+	color: var(--tone-ink);
 }
 .appgpt-panel-visual > .appgpt-drawing {
 	position: absolute;
@@ -406,8 +406,8 @@
 	flex: 1 1 320px;
 }
 .appgpt-yalda-mode-list li:nth-child(even) {
-	background: var(--hx);
-	color: var(--hi);
+	background: var(--button);
+	color: var(--tone-ink);
 	border-radius: 6px 26px 26px 26px;
 }
 .appgpt-yalda-themes {
@@ -496,33 +496,33 @@
 	}
 }
 .appgpt-landing {
-	--tn: #ffb868;
-	--tn2: #edab61;
-	--hx: var(--tn);
-	--hx2: var(--tn2);
-	--hi: #14161c;
-	--pv: #14161c;
-	--pi: #fff;
+	--tone: #ffb868;
+	--tone-deep: #edab61;
+	--button: var(--tone);
+	--button-edge: var(--tone-deep);
+	--tone-ink: #14161c;
+	--primary: #14161c;
+	--primary-ink: #fff;
 }
 .appgpt-landing[data-sample="0"] {
-	--tn: #ffb868;
-	--tn2: #edab61;
+	--tone: #ffb868;
+	--tone-deep: #edab61;
 }
 .appgpt-landing[data-sample="1"] {
-	--tn: #ff9fb0;
-	--tn2: #ed94a4;
+	--tone: #ff9fb0;
+	--tone-deep: #ed94a4;
 }
 .appgpt-landing[data-sample="2"] {
-	--tn: #ffc46b;
-	--tn2: #edb664;
+	--tone: #ffc46b;
+	--tone-deep: #edb664;
 }
 .appgpt-landing[data-sample="3"] {
-	--tn: #9bd36c;
-	--tn2: #90c464;
+	--tone: #9bd36c;
+	--tone-deep: #90c464;
 }
 .appgpt-landing[data-sample="4"] {
-	--tn: #ffae4a;
-	--tn2: #eda245;
+	--tone: #ffae4a;
+	--tone-deep: #eda245;
 }
 .appgpt-landing .appgpt-rotating,
 .appgpt-landing section h3 {
@@ -543,10 +543,10 @@
 	font-size: clamp(42px, 7vw, 92px);
 }
 .appgpt-landing .appgpt-compare-table tr.is-on button {
-	color: var(--tn);
+	color: var(--tone);
 }
 .appgpt-landing .appgpt-compare-table tr.is-on button::before {
-	background: var(--tn);
+	background: var(--tone);
 	box-shadow: none;
 }
 @media (max-width: 760px) {
@@ -558,7 +558,7 @@
 	}
 }
 .appgpt-landing .appgpt-yalda-mode-list li:nth-child(even) {
-	background: var(--tn);
+	background: var(--tone);
 	color: #14161c;
 }
 
