@@ -26,6 +26,11 @@
 	font-family: inherit;
 }
 
+.appgpt-landing.is-paused .appgpt-while-moving,
+.appgpt-landing:not(.is-paused) .appgpt-while-paused {
+	display: none;
+}
+
 :where(.appgpt-landing) * {
 	box-sizing: border-box;
 }
@@ -1703,6 +1708,7 @@
 	}
 }
 .appgpt-landing .appgpt-hero,
+.appgpt-landing,
 .appgpt-landing .appgpt-finale,
 .appgpt-landing .appgpt-faq {
 	font-family: Estedad, Vazirmatn, sans-serif;
