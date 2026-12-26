@@ -4,17 +4,17 @@
 	const SPEED = 780; // Degrees per second while the wheel waits for the answer.
 	const STORE = 'appgpt-wheel';
 
-	document.querySelectorAll( '.agw' ).forEach( ( root ) => {
+	document.querySelectorAll( '.appgpt-gardoone' ).forEach( ( root ) => {
 		const find = ( selector ) => root.querySelector( selector );
-		const button = find( 'button.agw-go' );
-		const box = find( '.agw-wheel' );
-		const turn = find( '.agw-turn' );
-		const pin = find( '.agw-pin' );
-		const eyes = find( '.agw-eyes' );
-		const status = find( '.agw-status' );
-		const sound = find( '.agw-sound' );
-		const win = find( '.agw-win' );
-		const slices = [ ...root.querySelectorAll( '.agw-turn [data-key]' ) ];
+		const button = find( 'button.appgpt-gardoone-go' );
+		const box = find( '.appgpt-gardoone-wheel' );
+		const turn = find( '.appgpt-gardoone-turn' );
+		const pin = find( '.appgpt-gardoone-pin' );
+		const eyes = find( '.appgpt-gardoone-eyes' );
+		const status = find( '.appgpt-gardoone-status' );
+		const sound = find( '.appgpt-gardoone-sound' );
+		const win = find( '.appgpt-gardoone-win' );
+		const slices = [ ...root.querySelectorAll( '.appgpt-gardoone-turn [data-key]' ) ];
 		const step = 360 / ( slices.length || 1 );
 
 		let angle = 0;
@@ -125,18 +125,18 @@
 
 		function showPrize() {
 			const art = find( 'template[data-icon="' + prize.icon + '"]' );
-			const gift = find( '.agw-gift' );
+			const gift = find( '.appgpt-gardoone-gift' );
 			gift.replaceChildren();
 			if ( art ) {
 				gift.append( art.content.cloneNode( true ) );
 			}
 			const lost = prize.icon === 'none';
 			root.classList.toggle( 'is-lost', lost );
-			find( '#agw-prize' ).textContent = lost
+			find( '#appgpt-gardoone-prize' ).textContent = lost
 				? 'این بار پوچ بود'
 				: persian( prize.name );
-			find( '.agw-code bdi' ).textContent = prize.code;
-			find( '.agw-lost p' ).textContent = wait() + ' دوباره شانس دارید.';
+			find( '.appgpt-gardoone-code bdi' ).textContent = prize.code;
+			find( '.appgpt-gardoone-lost p' ).textContent = wait() + ' دوباره شانس دارید.';
 			win.showModal();
 		}
 
@@ -150,7 +150,7 @@
 		}
 
 		function confetti() {
-			const canvas = find( '.agw-confetti' );
+			const canvas = find( '.appgpt-gardoone-confetti' );
 			const pen = canvas.getContext( '2d' );
 			const bounds = root.getBoundingClientRect();
 			const wheel = box.getBoundingClientRect();
@@ -327,7 +327,7 @@
 
 		// Eyes follow the pointer, and the star blinks now and then.
 		window.addEventListener( 'pointermove', ( event ) => {
-			const hub = find( '.agw-hub' ).getBoundingClientRect();
+			const hub = find( '.appgpt-gardoone-hub' ).getBoundingClientRect();
 			const x = event.clientX - hub.left - hub.width / 2;
 			const y = event.clientY - hub.top - hub.height / 2;
 			const far = Math.max( 90, Math.hypot( x, y ) );
@@ -350,12 +350,12 @@
 		win.addEventListener( 'click', ( event ) => {
 			if (
 				event.target === win ||
-				event.target.closest( '.agw-close' )
+				event.target.closest( '.appgpt-gardoone-close' )
 			) {
 				win.close();
 			}
 		} );
-		find( '.agw-code button' ).addEventListener(
+		find( '.appgpt-gardoone-code button' ).addEventListener(
 			'click',
 			async ( event ) => {
 				const copy = event.currentTarget;
@@ -365,7 +365,7 @@
 				} catch {
 					copy.ownerDocument.defaultView
 						.getSelection()
-						.selectAllChildren( find( '.agw-code bdi' ) );
+						.selectAllChildren( find( '.appgpt-gardoone-code bdi' ) );
 					copy.textContent = 'انتخاب شد';
 				}
 				window.setTimeout( () => {
@@ -375,7 +375,7 @@
 			}
 		);
 		// Keep the ad's own tags on the way into the app.
-		root.querySelectorAll( '.agw-use' ).forEach( ( link ) => {
+		root.querySelectorAll( '.appgpt-gardoone-use' ).forEach( ( link ) => {
 			const target = new URL( link.href, window.location.href );
 			new URLSearchParams( window.location.search ).forEach(
 				( value, key ) => {
@@ -392,7 +392,7 @@
 			return;
 		}
 		button.addEventListener( 'click', () => spin() );
-		find( '.agw-hub' ).addEventListener( 'click', () => spin() );
+		find( '.appgpt-gardoone-hub' ).addEventListener( 'click', () => spin() );
 
 		// Grab the wheel and throw it.
 		let grab = null;
@@ -407,7 +407,7 @@
 				Math.PI
 			);
 		};
-		find( '.agw-disc' ).addEventListener( 'pointerdown', ( event ) => {
+		find( '.appgpt-gardoone-disc' ).addEventListener( 'pointerdown', ( event ) => {
 			if ( ! spinning && ! prize ) {
 				grab = {
 					at: heading( event ),
@@ -417,7 +417,7 @@
 				event.currentTarget.setPointerCapture( event.pointerId );
 			}
 		} );
-		find( '.agw-disc' ).addEventListener( 'pointermove', ( event ) => {
+		find( '.appgpt-gardoone-disc' ).addEventListener( 'pointermove', ( event ) => {
 			if ( ! grab || spinning ) {
 				return;
 			}
@@ -441,8 +441,8 @@
 				settle();
 			}
 		};
-		find( '.agw-disc' ).addEventListener( 'pointerup', release );
-		find( '.agw-disc' ).addEventListener( 'pointercancel', release );
+		find( '.appgpt-gardoone-disc' ).addEventListener( 'pointerup', release );
+		find( '.appgpt-gardoone-disc' ).addEventListener( 'pointercancel', release );
 
 		const calm = window.matchMedia( '(prefers-reduced-motion: reduce)' );
 		prize = read();

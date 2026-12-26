@@ -1,28 +1,43 @@
-/* The same blue, tint, yellow and ink as the wheel above it. */
-.agx {
-	--agx-blue: #2446e0;
-	--agx-tint: #dfe6ff;
-	--agx-yellow: #ffb82e;
-	--agx-ink: #14161c;
+@font-face {
+	font-family: Estedad;
+	font-weight: 400 900;
+	font-display: swap;
+	src: url("../../../assets/fonts/Estedad.woff2") format("woff2");
+	unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+2010-2011, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+@font-face {
+	font-family: Estedad;
+	font-weight: 400 900;
+	font-display: swap;
+	src: url("../../../assets/fonts/Estedad-Latin.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+02BB-02BC, U+02C6, U+02DA, U+2000-200B, U+200F, U+2012-206F, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
+
+.appgpt-moarefi {
+	--appgpt-moarefi-blue: #8fb4ff;
+	--appgpt-moarefi-tint: #8fb4ff;
+	--appgpt-moarefi-yellow: #8fb4ff;
+	--appgpt-moarefi-ink: #14161c;
 	color: var(--foreground, #14161c);
-	font-family: var(--font-sans);
+	font-family: Estedad, Vazirmatn, sans-serif;
 	font-size: 16.5px;
 	line-height: 1.85;
 	text-align: start;
 	direction: rtl;
 }
 
-.agx * {
+.appgpt-moarefi * {
 	box-sizing: border-box;
 }
 
-.appgpt-managed #main > .agx {
+.appgpt-managed #main > .appgpt-moarefi {
 	max-width: 1228px;
 	margin: 0 auto;
 	padding: 48px 24px 72px;
 }
 
-#main .agx :is(h2, h3, p, ol, ul, li) {
+#main .appgpt-moarefi :is(h2, h3, p, ol, ul, li) {
 	max-width: none;
 	margin: 0;
 	padding: 0;
@@ -33,47 +48,47 @@
 	text-align: inherit;
 }
 
-#main .agx a {
+#main .appgpt-moarefi a {
 	color: inherit;
 	letter-spacing: 0;
 }
 
-.agx a:focus-visible {
-	outline: 3px solid var(--agx-yellow);
+.appgpt-moarefi a:focus-visible {
+	outline: 3px solid var(--appgpt-moarefi-ink);
 	outline-offset: 3px;
 }
 
-.agx img {
+.appgpt-moarefi img {
 	display: block;
 	max-width: none;
 	height: auto;
 }
 
-.agx-head {
+.appgpt-moarefi-head {
 	display: grid;
 	grid-template-columns: 5fr 7fr;
 	align-items: center;
 	gap: 12px 40px;
 }
 
-#main .agx h2 {
-	font-size: clamp(28px, 3.2vw, 42px);
-	font-weight: 800;
+#main .appgpt-moarefi h2 {
+	font-size: clamp(30px, 3.6vw, 48px);
+	font-weight: 900;
 	line-height: 1.4;
 }
 
-.agx-head p {
+.appgpt-moarefi-head p {
 	font-size: 17.5px;
 }
 
-#main .agx .agx-cards {
+#main .appgpt-moarefi .appgpt-moarefi-cards {
 	display: grid;
 	grid-template-columns: repeat(12, minmax(0, 1fr));
 	gap: 16px;
 	margin-top: 32px;
 }
 
-.agx-card {
+.appgpt-moarefi-card {
 	position: relative;
 	display: flex;
 	grid-column: span 7;
@@ -82,114 +97,113 @@
 	border-radius: 32px;
 }
 
-#main .agx .is-photo {
-	background: var(--agx-tint);
-	color: var(--agx-ink);
+#main .appgpt-moarefi .is-photo {
+	background: var(--appgpt-moarefi-tint);
+	color: var(--appgpt-moarefi-ink);
 }
 
-#main .agx .is-chat {
+#main .appgpt-moarefi .is-chat {
 	flex-direction: column;
 	grid-column: span 5;
-	background: var(--agx-blue);
+	background: var(--appgpt-moarefi-ink);
 	color: #fff;
 }
 
-#main .agx .is-music {
+#main .appgpt-moarefi .is-music {
 	flex-direction: column;
 	grid-column: span 5;
-	background: var(--agx-yellow);
-	color: var(--agx-ink);
+	background: #f3f4f6;
+	color: var(--appgpt-moarefi-ink);
 }
 
-#main .agx .is-video {
+#main .appgpt-moarefi .is-video {
 	background: #0b0c10;
 	color: #fff;
 }
 
-.agx-text {
+.appgpt-moarefi-text {
 	position: relative;
 	z-index: 1;
 	flex: none;
 	padding: 28px 28px 0;
 }
 
-.agx :is(.is-photo, .is-video) .agx-text {
+.appgpt-moarefi :is(.is-photo, .is-video) .appgpt-moarefi-text {
 	width: 50%;
 	padding-bottom: 28px;
 }
 
-#main .agx h3 {
-	font-size: 23px;
+#main .appgpt-moarefi h3 {
+	font-size: 21.5px;
 	font-weight: 800;
 	line-height: 1.5;
 }
 
-#main .agx h3 a {
+#main .appgpt-moarefi h3 a {
 	text-decoration: none;
 }
 
-/* The whole card opens the page that its title names. */
-.agx h3 a::after {
+.appgpt-moarefi h3 a::after {
 	position: absolute;
 	z-index: 2;
 	inset: 0;
 	content: "";
 }
 
-.agx-text:has(a) {
+.appgpt-moarefi-text:has(a) {
 	position: static;
 }
 
-#main .agx h3 a:hover {
+#main .appgpt-moarefi h3 a:hover {
 	text-decoration: underline;
 	text-underline-offset: 6px;
 }
 
-.agx-card p {
+.appgpt-moarefi-card p {
 	margin-top: 6px;
 	text-wrap: pretty;
 }
 
-.agx-art {
+.appgpt-moarefi-art {
 	position: relative;
 	flex: 1;
 	min-width: 0;
 }
 
-.agx .is-photo img {
+.appgpt-moarefi .is-photo img {
 	position: absolute;
 	top: 50%;
 	left: 50%;
 	width: min(42%, 170px);
 	border: 5px solid #fff;
 	border-radius: 18px;
-	box-shadow: 0 14px 30px -12px rgba(8, 16, 66, 0.5);
-	transform: translate(-50%, -50%) translateX(var(--x, 0)) rotate(var(--r, 0deg));
+	box-shadow: 0 14px 30px -12px rgba(20, 22, 28, 0.5);
+	transform: translate(-50%, -50%) translateX(var(--shift, 0)) rotate(var(--turn, 0deg));
 	transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 
-.agx .is-photo img:nth-child(1) {
-	--x: -56%;
-	--r: -10deg;
+.appgpt-moarefi .is-photo img:nth-child(1) {
+	--shift: -56%;
+	--turn: -10deg;
 }
 
-.agx .is-photo img:nth-child(2) {
-	--x: 56%;
-	--r: 10deg;
+.appgpt-moarefi .is-photo img:nth-child(2) {
+	--shift: 56%;
+	--turn: 10deg;
 }
 
-.agx .is-photo:hover img:nth-child(1) {
-	--x: -63%;
-	--r: -14deg;
+.appgpt-moarefi .is-photo:hover img:nth-child(1) {
+	--shift: -63%;
+	--turn: -14deg;
 }
 
-.agx .is-photo:hover img:nth-child(2) {
-	--x: 63%;
-	--r: 14deg;
+.appgpt-moarefi .is-photo:hover img:nth-child(2) {
+	--shift: 63%;
+	--turn: 14deg;
 }
 
-.agx-prompt,
-.agx-reply {
+.appgpt-moarefi-prompt,
+.appgpt-moarefi-reply {
 	display: block;
 	width: fit-content;
 	max-width: 88%;
@@ -199,28 +213,28 @@
 	line-height: 1.75;
 }
 
-.agx-prompt {
+.appgpt-moarefi-prompt {
 	border-start-start-radius: 6px;
 	background: #fff;
-	color: var(--agx-ink);
+	color: var(--appgpt-moarefi-ink);
 	font-weight: 600;
 }
 
-.agx-reply {
+.appgpt-moarefi-reply {
 	margin-top: 10px;
 	margin-inline-start: auto;
 	border-end-end-radius: 6px;
-	background: #1d39ba;
+	background: rgba(255, 255, 255, 0.12);
 }
 
-.agx :is(.is-chat, .is-music) .agx-art {
+.appgpt-moarefi :is(.is-chat, .is-music) .appgpt-moarefi-art {
 	display: flex;
 	flex-direction: column;
 	justify-content: flex-end;
 	padding: 22px 28px 28px;
 }
 
-.agx-bars {
+.appgpt-moarefi-bars {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -228,26 +242,26 @@
 	margin-top: 16px;
 }
 
-.agx-bars i {
+.appgpt-moarefi-bars i {
 	width: 6px;
 	border-radius: 6px;
-	background: var(--agx-ink);
-	animation: agx-bar 1.5s ease-in-out infinite alternate;
+	background: var(--appgpt-moarefi-ink);
+	animation: appgpt-moarefi-bar 1.5s ease-in-out infinite alternate;
 }
 
-@keyframes agx-bar {
+@keyframes appgpt-moarefi-bar {
 
 	from {
 		transform: scaleY(0.35);
 	}
 }
 
-.agx .is-video .agx-art {
+.appgpt-moarefi .is-video .appgpt-moarefi-art {
 	position: absolute;
 	inset: 0;
 }
 
-.agx .is-video img {
+.appgpt-moarefi .is-video img {
 	position: absolute;
 	inset-block: 0;
 	inset-inline-end: 0;
@@ -257,7 +271,7 @@
 	mask-image: linear-gradient(to left, transparent, #000 42%);
 }
 
-.agx-play {
+.appgpt-moarefi-play {
 	position: absolute;
 	inset-block-start: 24px;
 	inset-inline-end: 24px;
@@ -267,28 +281,28 @@
 	width: 60px;
 	height: 60px;
 	border-radius: 50%;
-	background: var(--agx-yellow);
-	color: var(--agx-ink);
+	background: var(--appgpt-moarefi-yellow);
+	color: var(--appgpt-moarefi-ink);
 }
 
-.agx-play path {
+.appgpt-moarefi-play path {
 	fill: currentcolor;
 }
 
-.agx .is-video .agx-prompt {
+.appgpt-moarefi .is-video .appgpt-moarefi-prompt {
 	position: absolute;
 	inset-block-end: 26px;
 	inset-inline-start: 28px;
 }
 
-#main .agx .agx-more {
+#main .appgpt-moarefi .appgpt-moarefi-more {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 10px;
 	margin-top: 18px;
 }
 
-#main .agx .agx-more a {
+#main .appgpt-moarefi .appgpt-moarefi-more a {
 	display: flex;
 	align-items: center;
 	min-height: 46px;
@@ -300,11 +314,11 @@
 	text-decoration: none;
 }
 
-#main .agx .agx-more a:hover {
+#main .appgpt-moarefi .appgpt-moarefi-more a:hover {
 	border-color: currentcolor;
 }
 
-#main .agx .agx-facts {
+#main .appgpt-moarefi .appgpt-moarefi-facts {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 	gap: 24px 32px;
@@ -313,198 +327,216 @@
 	font-size: 15.5px;
 }
 
-.agx-facts strong {
+.appgpt-moarefi-facts strong {
 	display: block;
 	font-size: 20px;
 	font-weight: 800;
 }
 
-.agx-start {
+.appgpt-moarefi-start {
 	display: grid;
 	grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
 	gap: 40px;
 	overflow: hidden;
 	padding: 48px 48px 0;
 	border-radius: clamp(28px, 3.4vw, 46px);
-	background: var(--agx-blue);
-	color: #fff;
+	background: var(--appgpt-moarefi-blue);
+	color: var(--appgpt-moarefi-ink);
 }
 
-.agx-start > div:first-child {
+.appgpt-moarefi-start > div:first-child {
 	align-self: center;
 	padding-bottom: 48px;
 }
 
-.agx-start ol {
+.appgpt-moarefi-start ol {
 	counter-reset: step;
 }
 
-#main .agx .agx-start li {
+#main .appgpt-moarefi .appgpt-moarefi-start li {
 	display: flex;
 	gap: 16px;
 	margin-top: 16px;
 }
 
-.agx-start li::before {
+.appgpt-moarefi-start li::before {
 	flex: none;
 	width: 26px;
-	color: var(--agx-yellow);
+	color: var(--appgpt-moarefi-ink);
 	font-size: 34px;
-	font-weight: 800;
+	font-weight: 900;
 	line-height: 1.5;
 	content: counter(step, persian);
 	counter-increment: step;
 }
 
-.agx-start li strong {
+.appgpt-moarefi-start li strong {
 	display: block;
 	font-size: 18.5px;
 }
 
-.agx-go {
+.appgpt-moarefi-go {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 12px;
 	margin-top: 28px;
 }
 
-#main .agx :is(.agx-go a, .agx-back) {
+#main .appgpt-moarefi :is(.appgpt-moarefi-go a, .appgpt-moarefi-back) {
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	min-height: 58px;
 	padding: 6px 30px;
-	border-radius: 18px;
+	border-radius: 99px;
 	font-size: 18px;
 	font-weight: 700;
 	text-decoration: none;
 	transition: transform 0.15s;
 }
 
-#main .agx :is(.agx-go a, .agx-back):hover {
+#main .appgpt-moarefi :is(.appgpt-moarefi-go a, .appgpt-moarefi-back):hover {
 	transform: translateY(-2px);
 }
 
-#main .agx .agx-go a {
-	border: 1.5px solid rgba(255, 255, 255, 0.6);
+#main .appgpt-moarefi .appgpt-moarefi-go a {
+	border: 1.5px solid var(--appgpt-moarefi-ink);
 }
 
-#main .agx .agx-go .is-main,
-#main .agx .agx-back {
-	border-color: var(--agx-yellow);
-	background: var(--agx-yellow);
-	color: var(--agx-ink);
+#main .appgpt-moarefi .appgpt-moarefi-go .is-main,
+#main .appgpt-moarefi .appgpt-moarefi-back {
+	border-color: var(--appgpt-moarefi-ink);
+	background: var(--appgpt-moarefi-ink);
+	color: #fff;
 }
 
-.agx-phones {
+.appgpt-moarefi-phones {
 	position: relative;
 	min-height: 440px;
 }
 
-.agx-phones img {
+.appgpt-moarefi-phones img {
 	position: absolute;
 	top: 0;
 	right: 0;
 	width: min(56%, 256px);
 	border: 7px solid #0b0c10;
 	border-radius: 36px;
-	box-shadow: 0 24px 50px -18px rgba(8, 16, 66, 0.7);
+	box-shadow: 0 24px 50px -18px rgba(20, 22, 28, 0.7);
 }
 
-.agx-phones img:first-child {
+.appgpt-moarefi-phones img:first-child {
 	top: 56px;
 	right: auto;
 	left: 0;
 }
 
-#main .agx .agx-back {
+#main .appgpt-moarefi .appgpt-moarefi-back {
 	width: fit-content;
 	min-width: 230px;
 	margin: 40px auto 0;
 }
 
+[data-theme="dark"] #main .appgpt-moarefi .is-chat,
+[data-theme="dark"] #main .appgpt-moarefi .is-music {
+	background: #1b1e26;
+}
+
+[data-theme="dark"] #main .appgpt-moarefi .is-music {
+	color: #f4f5f7;
+}
+
+[data-theme="dark"] .appgpt-moarefi-bars i {
+	background: var(--appgpt-moarefi-blue);
+}
+
+[data-theme="dark"] #main .appgpt-moarefi .appgpt-moarefi-back {
+	background: #fff;
+	color: var(--appgpt-moarefi-ink);
+}
+
 @media (max-width: 860px) {
 
-	.appgpt-managed #main > .agx {
+	.appgpt-managed #main > .appgpt-moarefi {
 		padding: 32px 14px 48px;
 	}
 
-	.agx-head {
+	.appgpt-moarefi-head {
 		grid-template-columns: minmax(0, 1fr);
 		padding-inline: 4px;
 	}
 
-	.agx-head p {
+	.appgpt-moarefi-head p {
 		font-size: 16.5px;
 	}
 
-	#main .agx .agx-cards {
+	#main .appgpt-moarefi .appgpt-moarefi-cards {
 		gap: 12px;
 		margin-top: 22px;
 	}
 
-	#main .agx .agx-card {
+	#main .appgpt-moarefi .appgpt-moarefi-card {
 		flex-direction: column;
 		grid-column: 1 / -1;
 		min-height: 0;
 		border-radius: 26px;
 	}
 
-	#main .agx .agx-text {
+	#main .appgpt-moarefi .appgpt-moarefi-text {
 		width: auto;
 		padding: 22px 20px 0;
 	}
 
-	#main .agx h3 {
-		font-size: 21px;
+	#main .appgpt-moarefi h3 {
+		font-size: 22px;
 	}
 
-	.agx .is-photo .agx-art {
+	.appgpt-moarefi .is-photo .appgpt-moarefi-art {
 		flex: none;
 		height: 236px;
 	}
 
-	.agx .is-photo img {
+	.appgpt-moarefi .is-photo img {
 		width: 132px;
 	}
 
-	.agx :is(.is-chat, .is-music) .agx-art {
+	.appgpt-moarefi :is(.is-chat, .is-music) .appgpt-moarefi-art {
 		padding: 18px 20px 22px;
 	}
 
-	.agx .is-video .agx-art {
+	.appgpt-moarefi .is-video .appgpt-moarefi-art {
 		position: relative;
 		inset: auto;
 		flex: none;
 		height: 270px;
 	}
 
-	.agx .is-video img {
+	.appgpt-moarefi .is-video img {
 		width: 100%;
 		mask-image: linear-gradient(transparent, #000 40%);
 	}
 
-	.agx-play {
+	.appgpt-moarefi-play {
 		inset-block-start: 50%;
 		inset-inline-end: calc(50% - 30px);
 		margin-top: -30px;
 	}
 
-	.agx .is-video .agx-prompt {
+	.appgpt-moarefi .is-video .appgpt-moarefi-prompt {
 		inset-block-end: 20px;
 		inset-inline-start: 20px;
 	}
 
-	#main .agx .agx-more {
+	#main .appgpt-moarefi .appgpt-moarefi-more {
 		gap: 8px;
 	}
 
-	#main .agx .agx-more a {
+	#main .appgpt-moarefi .appgpt-moarefi-more a {
 		padding-inline: 15px;
 		font-size: 14.5px;
 	}
 
-	#main .agx .agx-facts {
+	#main .appgpt-moarefi .appgpt-moarefi-facts {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 22px 16px;
 		margin-block: 34px;
@@ -512,32 +544,32 @@
 		font-size: 14.5px;
 	}
 
-	.agx-facts strong {
+	.appgpt-moarefi-facts strong {
 		font-size: 17.5px;
 	}
 
-	.agx-start {
+	.appgpt-moarefi-start {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 0;
 		padding: 28px 20px 0;
 	}
 
-	.agx-start > div:first-child {
+	.appgpt-moarefi-start > div:first-child {
 		padding-bottom: 32px;
 	}
 
-	.agx-go a {
+	.appgpt-moarefi-go a {
 		flex: 1 1 auto;
 	}
 
-	.agx-phones {
+	.appgpt-moarefi-phones {
 		width: 100%;
 		max-width: 400px;
 		min-height: 340px;
 		margin-inline: auto;
 	}
 
-	#main .agx .agx-back {
+	#main .appgpt-moarefi .appgpt-moarefi-back {
 		width: 100%;
 		margin-top: 24px;
 	}

@@ -1,31 +1,46 @@
-/* One rounded colour panel, like the other landings: blue, white and yellow. */
-.agw {
-	--agw-blue: #2446e0;
-	--agw-deep: #1d39ba;
-	--agw-night: #14226e;
-	--agw-tint: #dfe6ff;
-	--agw-yellow: #ffb82e;
-	--agw-ink: #14161c;
+@font-face {
+	font-family: Estedad;
+	font-weight: 400 900;
+	font-display: swap;
+	src: url("../../../assets/fonts/Estedad.woff2") format("woff2");
+	unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+2010-2011, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+@font-face {
+	font-family: Estedad;
+	font-weight: 400 900;
+	font-display: swap;
+	src: url("../../../assets/fonts/Estedad-Latin.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+02BB-02BC, U+02C6, U+02DA, U+2000-200B, U+200F, U+2012-206F, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
+
+.appgpt-gardoone {
+	--appgpt-gardoone-blue: #8fb4ff;
+	--appgpt-gardoone-deep: color-mix(in srgb, #8fb4ff 93%, #14161c);
+	--appgpt-gardoone-night: #14161c;
+	--appgpt-gardoone-tint: #f3f4f6;
+	--appgpt-gardoone-yellow: #ffb82e;
+	--appgpt-gardoone-ink: #14161c;
 	position: relative;
 	color: var(--foreground, #14161c);
-	font-family: var(--font-sans);
+	font-family: Estedad, Vazirmatn, sans-serif;
 	font-size: 17px;
 	line-height: 1.8;
 	text-align: start;
 	direction: rtl;
 }
 
-.agw * {
+.appgpt-gardoone * {
 	box-sizing: border-box;
 }
 
-.appgpt-managed #main > .agw {
+.appgpt-managed #main > .appgpt-gardoone {
 	max-width: none;
 	margin: 0;
 	padding: 0 clamp(8px, 1.5vw, 20px) 40px;
 }
 
-#main .agw :is(h1, h2, p, ol, ul, li) {
+#main .appgpt-gardoone :is(h1, h2, p, ol, ul, li) {
 	max-width: none;
 	margin: 0;
 	padding: 0;
@@ -36,25 +51,25 @@
 	text-align: inherit;
 }
 
-#main .agw :is(button, a) {
+#main .appgpt-gardoone :is(button, a) {
 	font-family: inherit;
 	letter-spacing: 0;
 	cursor: pointer;
 }
 
-.agw :is(button, a, summary):focus-visible {
-	outline: 3px solid var(--agw-yellow);
+.appgpt-gardoone :is(button, a, summary):focus-visible {
+	outline: 3px solid var(--appgpt-gardoone-ink);
 	outline-offset: 3px;
 }
 
-.agw-panel {
+.appgpt-gardoone-panel {
 	overflow: clip;
 	border-radius: clamp(28px, 3.4vw, 46px);
-	background: var(--agw-blue);
-	color: #fff;
+	background: var(--appgpt-gardoone-blue);
+	color: var(--appgpt-gardoone-ink);
 }
 
-.agw-stage {
+.appgpt-gardoone-stage {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
 	align-items: center;
@@ -64,13 +79,13 @@
 	padding: 48px 24px 36px;
 }
 
-.agw-pills {
+.appgpt-gardoone-pills {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 8px;
 }
 
-#main .agw .agw-pills li {
+#main .appgpt-gardoone .appgpt-gardoone-pills li {
 	padding: 3px 14px;
 	border: 1.5px solid currentcolor;
 	border-radius: 99px;
@@ -78,31 +93,31 @@
 	font-weight: 600;
 }
 
-#main .agw .agw-pills li:first-child {
-	border-color: #fff;
-	background: #fff;
-	color: var(--agw-blue);
+#main .appgpt-gardoone .appgpt-gardoone-pills li:first-child {
+	border-color: var(--appgpt-gardoone-ink);
+	background: var(--appgpt-gardoone-ink);
+	color: #fff;
 }
 
-#main .agw h1 {
+#main .appgpt-gardoone h1 {
 	margin-top: 14px;
-	font-size: clamp(33px, 4vw, 54px);
-	font-weight: 800;
+	font-size: clamp(36px, 4.5vw, 62px);
+	font-weight: 900;
 	line-height: 1.35;
 }
 
-.agw h1 span {
+.appgpt-gardoone h1 span {
 	display: inline-block;
 }
 
-#main .agw .agw-lead {
+#main .appgpt-gardoone .appgpt-gardoone-lead {
 	max-width: 44ch;
 	margin-top: 8px;
 	font-size: 17.5px;
 	text-wrap: balance;
 }
 
-#main .agw .agw-go {
+#main .appgpt-gardoone .appgpt-gardoone-go {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -111,32 +126,32 @@
 	margin-top: 24px;
 	padding: 6px 34px;
 	border: 0;
-	border-radius: 20px;
-	background: var(--agw-yellow);
-	color: var(--agw-ink);
+	border-radius: 99px;
+	background: var(--appgpt-gardoone-ink);
+	color: #fff;
 	font-size: 21px;
 	font-weight: 800;
 	text-decoration: none;
 	transition: transform 0.15s;
 }
 
-#main .agw .agw-go:hover {
+#main .appgpt-gardoone .appgpt-gardoone-go:hover {
 	transform: translateY(-2px);
 }
 
-#main .agw .agw-go:active,
-#main .agw .agw-go[aria-disabled="true"] {
+#main .appgpt-gardoone .appgpt-gardoone-go:active,
+#main .appgpt-gardoone .appgpt-gardoone-go[aria-disabled="true"] {
 	transform: scale(0.97);
 }
 
-#main .agw .agw-status {
+#main .appgpt-gardoone .appgpt-gardoone-status {
 	min-height: 1.8em;
 	margin-top: 8px;
 	font-size: 15px;
 	font-weight: 500;
 }
 
-.agw-wheel {
+.appgpt-gardoone-wheel {
 	position: relative;
 	width: 100%;
 	max-width: 480px;
@@ -146,129 +161,128 @@
 	user-select: none;
 }
 
-.agw-disc {
+.appgpt-gardoone-disc {
 	display: block;
 	width: 100%;
 	height: 100%;
 	border-radius: 50%;
-	box-shadow: 0 30px 60px -20px rgba(8, 16, 66, 0.55);
+	box-shadow: 0 30px 60px -20px rgba(20, 22, 28, 0.55);
 	cursor: grab;
 }
 
-.agw-disc:active {
+.appgpt-gardoone-disc:active {
 	cursor: grabbing;
 }
 
-.agw-turn {
+.appgpt-gardoone-turn {
 	will-change: transform;
 }
 
-.agw-rim {
-	fill: url(#agw-gold);
+.appgpt-gardoone-rim {
+	fill: url(#appgpt-gardoone-gold);
 	stroke: #fff3cf;
 	stroke-width: 4;
 }
 
-.agw-edge {
-	fill: var(--agw-night);
+.appgpt-gardoone-edge {
+	fill: var(--appgpt-gardoone-night);
 }
 
-.agw-shade {
-	fill: url(#agw-shade);
+.appgpt-gardoone-shade {
+	fill: url(#appgpt-gardoone-shade);
 	pointer-events: none;
 }
 
-.agw-peg {
-	fill: var(--agw-yellow);
-	stroke: var(--agw-night);
+.appgpt-gardoone-peg {
+	fill: var(--appgpt-gardoone-yellow);
+	stroke: var(--appgpt-gardoone-night);
 	stroke-width: 5;
 }
 
-/* Two sets of bulbs take turns; they hurry while the wheel spins. */
-.agw-bulbs circle {
+.appgpt-gardoone-bulbs circle {
 	fill: #fff;
-	animation: agw-bulb 1.6s steps(1) infinite;
+	animation: appgpt-gardoone-bulb 1.6s steps(1) infinite;
 }
 
-.agw-bulbs circle:nth-child(2n) {
+.appgpt-gardoone-bulbs circle:nth-child(2n) {
 	animation-delay: -0.8s;
 }
 
-.agw.is-spinning .agw-bulbs circle {
+.appgpt-gardoone.is-spinning .appgpt-gardoone-bulbs circle {
 	animation-duration: 0.36s;
 }
 
-.agw.is-spinning .agw-bulbs circle:nth-child(2n) {
+.appgpt-gardoone.is-spinning .appgpt-gardoone-bulbs circle:nth-child(2n) {
 	animation-delay: -0.18s;
 }
 
-@keyframes agw-bulb {
+@keyframes appgpt-gardoone-bulb {
 
 	50% {
 		fill: #d98200;
 	}
 }
 
-.agw .is-white .s {
+.appgpt-gardoone .is-white .is-part-slice {
 	fill: #fff;
 }
 
-.agw .is-sky .s {
-	fill: #b9c8ff;
+.appgpt-gardoone .is-sky .is-part-slice {
+	fill: #8fb4ff;
 }
 
-.agw .is-gold .s {
-	fill: #ffc94f;
+.appgpt-gardoone .is-gold .is-part-slice {
+	fill: #ffd05e;
 }
 
-.agw .is-navy .s {
-	fill: var(--agw-night);
+.appgpt-gardoone .is-navy .is-part-slice {
+	fill: var(--appgpt-gardoone-night);
 }
 
-.agw-turn text {
-	fill: var(--agw-ink);
-	font-family: var(--font-sans);
+.appgpt-gardoone-turn text {
+	fill: var(--appgpt-gardoone-ink);
+	font-family: Estedad, Vazirmatn, sans-serif;
 	font-weight: 800;
 	text-anchor: middle;
 	direction: rtl;
 }
 
-.agw-turn .is-navy text {
+.appgpt-gardoone-turn .is-navy text {
 	fill: #fff;
 }
 
-.agw svg .f {
+.appgpt-gardoone svg .is-part-frame {
 	fill: #fff;
-	filter: drop-shadow(0 2px 3px rgba(8, 16, 66, 0.3));
+	filter: drop-shadow(0 2px 3px rgba(20, 22, 28, 0.3));
 }
 
-.agw svg .y {
-	fill: var(--agw-yellow);
+.appgpt-gardoone svg .is-part-gold {
+	fill: var(--appgpt-gardoone-yellow);
 }
 
-.agw svg .b {
-	fill: var(--agw-blue);
+.appgpt-gardoone svg .is-part-tint {
+	fill: var(--appgpt-gardoone-blue);
 }
 
-.agw svg .k {
-	fill: var(--agw-ink);
+.appgpt-gardoone svg .is-part-ink {
+	fill: var(--appgpt-gardoone-ink);
 }
 
-.agw svg .g {
-	fill: #aab6e6;
-	stroke: #aab6e6;
+.appgpt-gardoone svg .is-part-star {
+	fill: #8a90a0;
+	stroke: #8a90a0;
 	stroke-width: 16;
 	stroke-linejoin: round;
 }
 
-.agw svg .l {
+.appgpt-gardoone svg .is-part-line {
 	fill: none;
-	stroke: var(--agw-ink);
+	stroke: var(--appgpt-gardoone-ink);
 	stroke-width: 7;
 	stroke-linecap: round;
 }
 
-.agw-hub {
+.appgpt-gardoone-hub {
 	position: absolute;
 	inset: 38%;
 	width: 24%;
@@ -277,70 +291,70 @@
 	cursor: pointer;
 }
 
-.agw-hub-ring {
-	fill: var(--agw-blue);
+.appgpt-gardoone-hub-ring {
+	fill: var(--appgpt-gardoone-ink);
 	stroke: #fff;
 	stroke-width: 14;
 }
 
-.agw-star > path:first-child {
-	fill: var(--agw-yellow);
-	stroke: var(--agw-yellow);
+.appgpt-gardoone-star > path:first-child {
+	fill: var(--appgpt-gardoone-yellow);
+	stroke: var(--appgpt-gardoone-yellow);
 	stroke-width: 16;
 	stroke-linejoin: round;
 }
 
-.agw-star {
+.appgpt-gardoone-star {
 	transition: transform 0.5s cubic-bezier(0.3, 1.8, 0.5, 1);
 }
 
-.agw-eyes {
+.appgpt-gardoone-eyes {
 	transition: transform 0.12s linear;
 }
 
-.agw-open {
-	fill: var(--agw-ink);
+.appgpt-gardoone-open {
+	fill: var(--appgpt-gardoone-ink);
 	transform-origin: 0 -8px;
 	transition: transform 0.09s;
 }
 
-.agw.is-blink .agw-open {
+.appgpt-gardoone.is-blink .appgpt-gardoone-open {
 	transform: scaleY(0.1);
 }
 
-.agw :is(.agw-dizzy, .agw-joy, .agw-smile, .agw-sad) {
+.appgpt-gardoone :is(.appgpt-gardoone-dizzy, .appgpt-gardoone-joy, .appgpt-gardoone-smile, .appgpt-gardoone-sad) {
 	fill: none;
-	stroke: var(--agw-ink);
+	stroke: var(--appgpt-gardoone-ink);
 	stroke-width: 6;
 	stroke-linecap: round;
 }
 
-.agw-wow {
-	fill: var(--agw-ink);
+.appgpt-gardoone-wow {
+	fill: var(--appgpt-gardoone-ink);
 }
 
-.agw :is(.agw-dizzy, .agw-joy, .agw-wow, .agw-sad),
-.agw.is-spinning :is(.agw-open, .agw-smile),
-.agw.is-won .agw-open,
-.agw.is-lost .agw-smile {
+.appgpt-gardoone :is(.appgpt-gardoone-dizzy, .appgpt-gardoone-joy, .appgpt-gardoone-wow, .appgpt-gardoone-sad),
+.appgpt-gardoone.is-spinning :is(.appgpt-gardoone-open, .appgpt-gardoone-smile),
+.appgpt-gardoone.is-won .appgpt-gardoone-open,
+.appgpt-gardoone.is-lost .appgpt-gardoone-smile {
 	display: none;
 }
 
-.agw.is-spinning :is(.agw-dizzy, .agw-wow),
-.agw.is-won .agw-joy,
-.agw.is-lost .agw-sad {
+.appgpt-gardoone.is-spinning :is(.appgpt-gardoone-dizzy, .appgpt-gardoone-wow),
+.appgpt-gardoone.is-won .appgpt-gardoone-joy,
+.appgpt-gardoone.is-lost .appgpt-gardoone-sad {
 	display: inline;
 }
 
-.agw.is-spinning .agw-star {
-	animation: agw-shake 0.24s linear infinite;
+.appgpt-gardoone.is-spinning .appgpt-gardoone-star {
+	animation: appgpt-gardoone-shake 0.24s linear infinite;
 }
 
-.agw.is-won .agw-star {
+.appgpt-gardoone.is-won .appgpt-gardoone-star {
 	transform: scale(1.1) rotate(8deg);
 }
 
-@keyframes agw-shake {
+@keyframes appgpt-gardoone-shake {
 
 	0%,
 	100% {
@@ -352,25 +366,25 @@
 	}
 }
 
-.agw-pin {
+.appgpt-gardoone-pin {
 	position: absolute;
 	top: -6%;
 	left: 44.4%;
 	width: 11.2%;
 	overflow: visible;
 	transform-origin: 50% 25%;
-	filter: drop-shadow(0 4px 6px rgba(8, 16, 66, 0.35));
+	filter: drop-shadow(0 4px 6px rgba(20, 22, 28, 0.35));
 	pointer-events: none;
 }
 
-.agw-pin path {
+.appgpt-gardoone-pin path {
 	fill: #fff;
-	stroke: var(--agw-night);
+	stroke: var(--appgpt-gardoone-night);
 	stroke-width: 5;
 	stroke-linejoin: round;
 }
 
-#main .agw .agw-sound {
+#main .appgpt-gardoone .appgpt-gardoone-sound {
 	position: absolute;
 	inset-block-end: -4px;
 	inset-inline-start: -4px;
@@ -382,11 +396,11 @@
 	padding: 0;
 	border: 0;
 	background: none;
-	color: #fff;
+	color: var(--appgpt-gardoone-ink);
 }
 
-.agw-sound svg,
-.agw-close svg {
+.appgpt-gardoone-sound svg,
+.appgpt-gardoone-close svg {
 	width: 24px;
 	fill: none;
 	stroke: currentcolor;
@@ -395,47 +409,47 @@
 	stroke-linejoin: round;
 }
 
-.agw-sound .off,
-.agw-sound[aria-pressed="false"] .on {
+.appgpt-gardoone-sound .off,
+.appgpt-gardoone-sound[aria-pressed="false"] .on {
 	display: none;
 }
 
-.agw-sound[aria-pressed="false"] .off {
+.appgpt-gardoone-sound[aria-pressed="false"] .off {
 	display: inline;
 }
 
-#main .agw .agw-how {
+#main .appgpt-gardoone .appgpt-gardoone-how {
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: center;
 	gap: 4px clamp(20px, 5vw, 72px);
 	padding: 14px 24px;
-	background: var(--agw-deep);
+	background: var(--appgpt-gardoone-deep);
 	font-size: 15.5px;
 	font-weight: 600;
 }
 
-.agw-how li {
+.appgpt-gardoone-how li {
 	display: flex;
 	align-items: center;
 	gap: 9px;
 }
 
-.agw-how b {
-	color: var(--agw-yellow);
+.appgpt-gardoone-how b {
+	color: var(--appgpt-gardoone-ink);
 	font-size: 24px;
 	font-weight: 800;
 	line-height: 1.5;
 }
 
-.agw-rules {
+.appgpt-gardoone-rules {
 	max-width: 1228px;
 	margin: 14px auto 0;
 	padding-inline: 24px;
 	font-size: 15px;
 }
 
-.agw-rules summary {
+.appgpt-gardoone-rules summary {
 	display: inline-block;
 	min-height: 44px;
 	padding-block: 8px;
@@ -443,13 +457,13 @@
 	cursor: pointer;
 }
 
-.agw-rules ul {
+.appgpt-gardoone-rules ul {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 2px 28px;
 }
 
-.agw-win {
+.appgpt-gardoone-win {
 	width: min(400px, calc(100vw - 32px));
 	max-height: calc(100dvh - 24px);
 	margin: auto;
@@ -458,19 +472,19 @@
 	border: 0;
 	border-radius: 30px;
 	background: #fff;
-	color: var(--agw-ink);
+	color: var(--appgpt-gardoone-ink);
 	text-align: center;
 }
 
-.agw-win[open] {
-	animation: agw-pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+.appgpt-gardoone-win[open] {
+	animation: appgpt-gardoone-pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
 }
 
-.agw-win::backdrop {
-	background: rgba(8, 12, 40, 0.6);
+.appgpt-gardoone-win::backdrop {
+	background: rgba(20, 22, 28, 0.6);
 }
 
-@keyframes agw-pop {
+@keyframes appgpt-gardoone-pop {
 
 	from {
 		opacity: 0;
@@ -478,7 +492,7 @@
 	}
 }
 
-#main .agw .agw-close {
+#main .appgpt-gardoone .appgpt-gardoone-close {
 	position: absolute;
 	inset-block-start: 12px;
 	inset-inline-end: 12px;
@@ -493,39 +507,39 @@
 	color: inherit;
 }
 
-.agw-gift svg {
+.appgpt-gardoone-gift svg {
 	width: 168px;
 	height: 158px;
 }
 
-#main .agw .agw-win h2 {
+#main .appgpt-gardoone .appgpt-gardoone-win h2 {
 	outline: 0;
 	font-size: 34px;
 	font-weight: 800;
 	line-height: 1.5;
 }
 
-.agw-win p {
+.appgpt-gardoone-win p {
 	font-size: 15.5px;
 	text-wrap: balance;
 }
 
-.agw.is-lost .agw-won,
-.agw:not(.is-lost) .agw-lost {
+.appgpt-gardoone.is-lost .appgpt-gardoone-won,
+.appgpt-gardoone:not(.is-lost) .appgpt-gardoone-lost {
 	display: none;
 }
 
-.agw-code {
+.appgpt-gardoone-code {
 	display: flex;
 	align-items: center;
 	gap: 8px;
 	margin-block: 12px;
 	padding: 7px;
 	border-radius: 18px;
-	background: var(--agw-tint);
+	background: var(--appgpt-gardoone-tint);
 }
 
-.agw-code bdi {
+.appgpt-gardoone-code bdi {
 	flex: 1;
 	font-size: 21px;
 	font-weight: 800;
@@ -534,7 +548,7 @@
 	user-select: all;
 }
 
-#main .agw .agw-code button {
+#main .appgpt-gardoone .appgpt-gardoone-code button {
 	flex: none;
 	min-width: 98px;
 	min-height: 48px;
@@ -542,26 +556,26 @@
 	border: 0;
 	border-radius: 13px;
 	background: #fff;
-	color: var(--agw-ink);
+	color: var(--appgpt-gardoone-ink);
 	font-size: 16px;
 	font-weight: 700;
 }
 
-#main .agw .agw-use {
+#main .appgpt-gardoone .appgpt-gardoone-use {
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	min-height: 58px;
 	margin-top: 16px;
-	border-radius: 18px;
-	background: var(--agw-blue);
+	border-radius: 99px;
+	background: var(--appgpt-gardoone-ink);
 	color: #fff;
 	font-size: 18px;
 	font-weight: 700;
 	text-decoration: none;
 }
 
-.agw-confetti {
+.appgpt-gardoone-confetti {
 	position: absolute;
 	inset: 0;
 	width: 100%;
@@ -571,48 +585,47 @@
 
 @media (max-width: 860px) {
 
-	.agw-stage {
+	.appgpt-gardoone-stage {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 0;
 		padding: 22px 18px 16px;
 		text-align: center;
 	}
 
-	/* Title, wheel, button: the thumb reaches the button on the first screen. */
-	.agw-copy {
+	.appgpt-gardoone-copy {
 		display: contents;
 	}
 
-	#main .agw .agw-pills {
+	#main .appgpt-gardoone .appgpt-gardoone-pills {
 		justify-content: center;
 		order: 1;
 	}
 
-	#main .agw .agw-pills li {
+	#main .appgpt-gardoone .appgpt-gardoone-pills li {
 		padding-block: 1px;
 		font-size: 13px;
 	}
 
-	#main .agw h1 {
+	#main .appgpt-gardoone h1 {
 		order: 2;
 		margin-top: 8px;
-		font-size: clamp(26px, 7.6vw, 40px);
+		font-size: clamp(29px, 8.4vw, 44px);
 	}
 
-	#main .agw .agw-lead {
+	#main .appgpt-gardoone .appgpt-gardoone-lead {
 		order: 3;
 		margin: 2px auto 0;
 		font-size: 15px;
 	}
 
-	.agw-wheel {
+	.appgpt-gardoone-wheel {
 		order: 4;
 		width: min(100%, 48svh);
 		min-width: min(100%, 280px);
 		margin-top: 28px;
 	}
 
-	#main .agw .agw-go {
+	#main .appgpt-gardoone .appgpt-gardoone-go {
 		order: 5;
 		position: relative;
 		justify-self: center;
@@ -621,33 +634,33 @@
 		margin-top: 18px;
 	}
 
-	#main .agw .agw-status {
+	#main .appgpt-gardoone .appgpt-gardoone-status {
 		order: 6;
 		min-height: 0;
 		margin-top: 6px;
 		font-size: 14px;
 	}
 
-	#main .agw .agw-status:empty {
+	#main .appgpt-gardoone .appgpt-gardoone-status:empty {
 		display: none;
 	}
 
-	#main .agw .agw-how {
+	#main .appgpt-gardoone .appgpt-gardoone-how {
 		justify-content: space-between;
 		gap: 4px 8px;
 		padding: 10px 18px;
 		font-size: 13px;
 	}
 
-	.agw-how li {
+	.appgpt-gardoone-how li {
 		gap: 5px;
 	}
 
-	.agw-how b {
+	.appgpt-gardoone-how b {
 		font-size: 18px;
 	}
 
-	.agw-rules {
+	.appgpt-gardoone-rules {
 		padding-inline: 14px;
 	}
 }

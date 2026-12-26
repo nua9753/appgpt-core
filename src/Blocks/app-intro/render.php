@@ -21,8 +21,8 @@ return static function ( View $view, array $attributes ): string {
 		return '' !== $link ? '<a href="' . esc_url( $link ) . '">' . esc_html( $text ) . '</a>' : esc_html( $text );
 	};
 	$card   = static fn ( string $name, string $title, string $text, string $art ): string =>
-		'<li class="agx-card is-' . $name . '"><div class="agx-text"><h3>' . $title . '</h3><p>' . esc_html( $text ) . '</p></div><div class="agx-art" aria-hidden="true">' . $art . '</div></li>';
-	$prompt = static fn ( string $text ): string => '<span class="agx-prompt">' . esc_html( $text ) . '</span>';
+		'<li class="appgpt-moarefi-card is-' . $name . '"><div class="appgpt-moarefi-text"><h3>' . $title . '</h3><p>' . esc_html( $text ) . '</p></div><div class="appgpt-moarefi-art" aria-hidden="true">' . $art . '</div></li>';
+	$prompt = static fn ( string $text ): string => '<span class="appgpt-moarefi-prompt">' . esc_html( $text ) . '</span>';
 
 	$bars = '';
 	foreach ( array( 34, 58, 82, 46, 70, 100, 62, 88, 40, 74, 96, 54, 80, 44, 66, 90, 50, 72, 36, 60, 84, 48 ) as $index => $height ) {
@@ -32,23 +32,23 @@ return static function ( View $view, array $attributes ): string {
 	$cards = $card(
 		'photo',
 		$anchor( '/ai-image', 'ساخت عکس با هوش مصنوعی' ),
-		'بنویسید چه عکسی می خواهید، یا عکس خودتان را بدهید و یک قالب آماده انتخاب کنید.',
+		'بنویسید چه عکسی می‌خواهید، یا عکس خودتان را بدهید و یک قالب آماده انتخاب کنید.',
 		$image( 'retro', 330, 430 ) . $image( 'scrap', 330, 430 ) . $image( 'caric', 330, 430 )
 	) . $card(
 		'chat',
 		'چت رایگان با هوش مصنوعی',
 		'سوال بپرسید، متن بنویسید، ترجمه کنید یا فایل و PDF بدهید تا خلاصه کند.',
-		$prompt( 'یک کپشن کوتاه برای کافه ام بنویس' ) . '<span class="agx-reply">یک فنجان حال خوب، همین نزدیکی. امروز مهمان ما باشید.</span>'
+		$prompt( 'یک کپشن کوتاه برای کافه‌ام بنویس' ) . '<span class="appgpt-moarefi-reply">یک فنجان حال خوب، همین نزدیکی. امروز مهمان ما باشید.</span>'
 	) . $card(
 		'music',
 		$anchor( '/ai-music', 'ساخت آهنگ با هوش مصنوعی' ),
 		'موضوع و حال و هوا را بگویید یا شعر خودتان را بدهید تا آهنگش را بشنوید.',
-		$prompt( 'آهنگ شاد برای تولد سارا' ) . '<span class="agx-bars">' . $bars . '</span>'
+		$prompt( 'آهنگ شاد برای تولد سارا' ) . '<span class="appgpt-moarefi-bars">' . $bars . '</span>'
 	) . $card(
 		'video',
 		$anchor( '/ai-video', 'ساخت ویدیو با هوش مصنوعی' ),
 		'یک صحنه را توصیف کنید یا به یک عکس جان بدهید تا ویدیوی کوتاه بسازد.',
-		$image( 'moon', 640, 500 ) . '<span class="agx-play">' . $view->icon( 'play', 26 ) . '</span>' . $prompt( 'فضانوردی که از ماه، زمین را تماشا می کند' )
+		$image( 'moon', 640, 500 ) . '<span class="appgpt-moarefi-play">' . $view->icon( 'play', 26 ) . '</span>' . $prompt( 'فضانوردی که از ماه، زمین را تماشا می‌کند' )
 	);
 
 	$more = '';
@@ -65,10 +65,10 @@ return static function ( View $view, array $attributes ): string {
 
 	$facts = '';
 	foreach ( array(
-		array( 'چت رایگان', 'سهمیه چت هر ۵ ساعت دوباره پر می شود.' ),
-		array( 'یک عکس هدیه', 'هر کاربر یک بار، رایگان عکس می سازد.' ),
+		array( 'چت رایگان', 'سهمیه چت هر ۵ ساعت دوباره پر می‌شود.' ),
+		array( 'یک عکس هدیه', 'هر کاربر یک بار، رایگان عکس می‌سازد.' ),
 		array( 'بدون اشتراک اجباری', 'هر عکس، ویدیو و آهنگ قیمت خودش را دارد.' ),
-		array( 'بازگشت اعتبار', 'اگر ساختی ناموفق باشد، اعتبارش برمی گردد.' ),
+		array( 'بازگشت اعتبار', 'اگر ساختی ناموفق باشد، اعتبارش برمی‌گردد.' ),
 	) as $fact ) {
 		$facts .= '<li><strong>' . esc_html( $fact[0] ) . '</strong>' . esc_html( $fact[1] ) . '</li>';
 	}
@@ -76,8 +76,8 @@ return static function ( View $view, array $attributes ): string {
 	$steps = '';
 	foreach ( array(
 		array( 'با شماره موبایل وارد شوید', 'ایمیل، شماره خارجی و فیلترشکن لازم نیست.' ),
-		array( 'به فارسی بنویسید چه می خواهید', 'لازم نیست مدل انتخاب کنید؛ اپ مدل مناسب را پیدا می کند.' ),
-		array( 'نتیجه را بگیرید', 'ساخته هایتان روی گوشی و کامپیوتر، در یک حساب می ماند.' ),
+		array( 'به فارسی بنویسید چه می‌خواهید', 'لازم نیست مدل انتخاب کنید؛ اپ مدل مناسب را پیدا می‌کند.' ),
+		array( 'نتیجه را بگیرید', 'ساخته‌هایتان روی گوشی و کامپیوتر، در یک حساب می‌ماند.' ),
 	) as $step ) {
 		$steps .= '<li><div><strong>' . esc_html( $step[0] ) . '</strong>' . esc_html( $step[1] ) . '</div></li>';
 	}
@@ -85,12 +85,12 @@ return static function ( View $view, array $attributes ): string {
 	$download = $view->link( '/download' );
 	$back     = $view->text( $attributes, 'back' );
 
-	return '<section class="agx" id="about-app"><div class="agx-head"><h2>' . $view->text( $attributes, 'title' ) . '</h2><p>' . $view->text( $attributes, 'text' ) . '</p></div>'
-		. '<ul class="agx-cards">' . $cards . '</ul>'
-		. ( '' !== $more ? '<ul class="agx-more">' . $more . '</ul>' : '' )
-		. '<ul class="agx-facts">' . $facts . '</ul>'
-		. '<div class="agx-start"><div><h2>شروع کار با اپ جی پی تی</h2><ol>' . $steps . '</ol><div class="agx-go"><a class="is-main" href="' . esc_url( home_url( '/chat' ) ) . '">شروع رایگان</a>'
+	return '<section class="appgpt-moarefi" id="about-app"><div class="appgpt-moarefi-head"><h2>' . $view->text( $attributes, 'title' ) . '</h2><p>' . $view->text( $attributes, 'text' ) . '</p></div>'
+		. '<ul class="appgpt-moarefi-cards">' . $cards . '</ul>'
+		. ( '' !== $more ? '<ul class="appgpt-moarefi-more">' . $more . '</ul>' : '' )
+		. '<ul class="appgpt-moarefi-facts">' . $facts . '</ul>'
+		. '<div class="appgpt-moarefi-start"><div><h2>شروع کار با اپ جی‌پی‌تی</h2><ol>' . $steps . '</ol><div class="appgpt-moarefi-go"><a class="is-main" href="' . esc_url( home_url( '/chat' ) ) . '">شروع رایگان</a>'
 		. ( '' !== $download ? '<a href="' . esc_url( $download ) . '">دانلود هوش مصنوعی</a>' : '' ) . '</div></div>'
-		. '<div class="agx-phones">' . $image( 'app-templates', 480, 1066, 'قالب های آماده عکس در اپ جی پی تی' ) . $image( 'app-home', 480, 1066, 'صفحه اول اپ جی پی تی' ) . '</div></div>'
-		. ( '' !== $back ? '<a class="agx-back" href="#wheel">' . $back . '</a>' : '' ) . '</section>';
+		. '<div class="appgpt-moarefi-phones">' . $image( 'app-templates', 480, 1066, 'قالب‌های آماده عکس در اپ جی‌پی‌تی' ) . $image( 'app-home', 480, 1066, 'صفحه اول اپ جی‌پی‌تی' ) . '</div></div>'
+		. ( '' !== $back ? '<a class="appgpt-moarefi-back" href="#wheel">' . $back . '</a>' : '' ) . '</section>';
 };
