@@ -48,18 +48,25 @@ final class Landing {
 
 	public function preload(): void {
 		if ( '' !== $this->current() ) {
-			printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>', esc_url( $this->view->asset( 'assets/fonts/Estedad.woff2' ) ) );
+			$this->font();
 		}
+	}
+
+	public function font(): void {
+		printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>', esc_url( $this->view->asset( 'assets/fonts/Estedad.woff2' ) ) );
 	}
 
 	public function assets(): void {
 		$look = $this->current();
-		if ( '' === $look ) {
-			return;
+		if ( '' !== $look ) {
+			$this->load( $look, $this->parts() );
 		}
+	}
+
+	public function load( string $look, array $parts ): void {
 		$this->enqueue( 'landing', array() );
 		$needs = array( 'appgpt-landing' );
-		foreach ( array( ...$this->parts(), $look ) as $name ) {
+		foreach ( array( ...$parts, $look ) as $name ) {
 			$this->enqueue( $name, $needs );
 			$needs = array( 'appgpt-' . $name, ...$needs );
 		}
@@ -70,8 +77,13 @@ final class Landing {
 		if ( '' === $look || post_password_required( $post ) ) {
 			return $content;
 		}
+		return $this->dress( $content, $look );
+	}
+
+	public function dress( string $content, string $look, string $tone = '' ): string {
 		$content = $this->links( $this->fill( $content ) );
-		return $this->sprite( $content ) . sprintf( '<div class="appgpt-landing appgpt-%s" data-look="%s" data-sample="0">%s</div>', esc_attr( $look ), esc_attr( $look ), $content );
+		$style   = '' !== $tone ? ' style="' . esc_attr( "--tone:$tone;--tone-deep:color-mix(in srgb,$tone 93%,#14161c)" ) . '"' : '';
+		return $this->sprite( $content ) . sprintf( '<div class="appgpt-landing appgpt-%1$s" data-look="%1$s" data-sample="0"%2$s>%3$s</div>', esc_attr( $look ), $style, $content );
 	}
 
 	public static function questions( string $html ): array {

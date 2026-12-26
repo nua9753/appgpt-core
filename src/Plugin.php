@@ -11,6 +11,7 @@ use AppGPT\Core\Admin\Screen;
 use AppGPT\Core\Blocks\Library;
 use AppGPT\Core\Blocks\View;
 use AppGPT\Core\Blog\Summary;
+use AppGPT\Core\Magazine\Magazine;
 use AppGPT\Core\Pages\Announcement;
 use AppGPT\Core\Pages\Manager;
 use AppGPT\Core\Pages\Landing;
@@ -45,6 +46,7 @@ final class Plugin {
 		( new Library( $this->file, $pages, $view, $templates ) )->register();
 		$landing = new Landing( $this->file, $pages, $view );
 		$landing->register();
+		( new Magazine( $this->file, $view, $landing ) )->register();
 		( new Layout( $pages, $view, $landing ) )->register();
 		( new Announcement( $pages, $view ) )->register();
 		( new Catalog( $view, $pages ) )->register();

@@ -1,0 +1,195 @@
+.appgpt-gomshode-spaced {
+	margin-bottom: 32px;
+}
+.appgpt-landing .appgpt-majale-composer .appgpt-button.appgpt-outline {
+	color: #14161c;
+}
+.appgpt-majale-chat > * {
+	min-width: 0;
+}
+.appgpt-majale-user-bubble.appgpt-majale-large {
+	font-size: 20px;
+}
+.appgpt-majale-user-bubble.appgpt-gomshode-blink {
+	background: #101218;
+	color: #fff;
+}
+.appgpt-majale-bubble h1 {
+	font-size: clamp(28px, 3.6vw, 46px);
+	margin-bottom: 8px;
+}
+.appgpt-majale-lost-doors {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 14px;
+}
+.appgpt-majale-lost-doors a {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-height: 200px;
+	padding: 24px;
+	border-radius: 28px 28px 8px 28px;
+	text-decoration: none;
+	transition: transform 0.2s;
+}
+.appgpt-majale-lost-doors a:hover {
+	transform: translateY(-5px);
+}
+.appgpt-majale-lost-doors strong {
+	font-size: 21px;
+	line-height: 1.6;
+	margin-top: 6px;
+}
+.appgpt-majale-lost-doors.appgpt-gomshode-doors {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.appgpt-majale-lost-doors.appgpt-gomshode-doors a {
+	min-height: 170px;
+}
+.appgpt-majale-lost-doors.appgpt-gomshode-doors strong {
+	margin-top: auto;
+}
+.appgpt-gomshode-code {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-bottom: 10px;
+	direction: ltr;
+}
+.appgpt-gomshode-code i {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: clamp(92px, 15vw, 170px);
+	aspect-ratio: 1;
+	border-radius: 44px 44px 12px 44px;
+	background: var(--blue);
+	font-style: normal;
+	font-size: clamp(70px, 11vw, 130px);
+	font-weight: 900;
+	line-height: 1;
+}
+.appgpt-gomshode-code i:nth-child(2) {
+	background: var(--yellow);
+	color: #14161c;
+	border-radius: 50%;
+}
+.appgpt-gomshode-code i:nth-child(3) {
+	background: var(--green);
+	border-radius: 44px 44px 44px 12px;
+}
+.appgpt-majale-lost .appgpt-majale-search-box .appgpt-button {
+	min-height: 46px;
+	padding: 0 20px;
+	font-size: 15px;
+}
+@media (max-width: 1000px) {
+	.appgpt-majale-lost-doors,
+	.appgpt-majale-lost-doors.appgpt-gomshode-doors {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@media (max-width: 760px) {
+	.appgpt-majale-lost-doors {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 10px;
+	}
+	.appgpt-majale-lost-doors a {
+		min-height: 0;
+		padding: 20px;
+	}
+	.appgpt-majale-lost-doors.appgpt-gomshode-doors {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.appgpt-majale-lost-doors.appgpt-gomshode-doors a {
+		min-height: 150px;
+		padding: 18px;
+	}
+	.appgpt-majale-lost-doors.appgpt-gomshode-doors strong {
+		font-size: 17px;
+	}
+	.appgpt-gomshode-code {
+		gap: 8px;
+	}
+	.appgpt-gomshode-code i {
+		width: 84px;
+		border-radius: 26px 26px 8px 26px;
+		font-size: 62px;
+	}
+	.appgpt-gomshode-code svg {
+		width: 46px;
+		height: 46px;
+	}
+	.appgpt-majale-lost .appgpt-majale-search-box {
+		flex-wrap: wrap;
+		border-radius: 28px;
+	}
+	.appgpt-majale-lost .appgpt-majale-search-box input {
+		flex: 1 1 100%;
+	}
+	.appgpt-majale-lost .appgpt-majale-search-box .appgpt-button {
+		flex: 1;
+	}
+}
+.appgpt-landing {
+	--tone: #c9b3ff;
+	--tone-deep: #bba6ed;
+	--button: var(--tone);
+	--button-edge: var(--tone-deep);
+	--tone-ink: #14161c;
+	--primary: #14161c;
+	--primary-ink: #fff;
+}
+.appgpt-landing[data-sample="0"] {
+	--tone: #c9b3ff;
+	--tone-deep: #bba6ed;
+}
+.appgpt-landing h1 {
+	font-family: Estedad, Vazirmatn, sans-serif;
+	font-weight: 900;
+	letter-spacing: -0.012em;
+}
+.appgpt-landing h1 {
+	font-size: clamp(45px, 5.6vw, 76px);
+	line-height: 1.24;
+}
+@media (max-width: 760px) {
+	.appgpt-landing h1 {
+		font-size: 45px;
+	}
+}
+.appgpt-landing .appgpt-majale-hero:not(.appgpt-muted-band):not(.appgpt-hero) {
+	background: var(--tone) !important;
+	color: #14161c !important;
+}
+@media (max-width: 760px) {
+	.appgpt-landing .appgpt-majale-hero .appgpt-button {
+		padding-inline: 16px;
+		font-size: 15px;
+	}
+}
+
+.appgpt-gomshode-band {
+	background: var(--red);
+	color: #14161c;
+}
+.appgpt-gomshode-star {
+	flex: none;
+}
+.appgpt-gomshode-door {
+	background: var(--red);
+	color: #14161c;
+}
+.appgpt-gomshode-door-2 {
+	background: var(--blue);
+	color: #fff;
+}
+.appgpt-gomshode-door-3 {
+	background: var(--yellow);
+	color: #14161c;
+}
+.appgpt-gomshode-door-4 {
+	background: var(--green);
+	color: #fff;
+}

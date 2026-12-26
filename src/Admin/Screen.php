@@ -22,6 +22,8 @@ final class Screen {
 	private const CAPABILITY = 'manage_options';
 	private const TABS       = array(
 		'pages'    => 'برگه‌ها',
+		'prices'   => 'قیمت‌ها',
+		'magazine' => 'بلاگ و اخبار',
 		'brand'    => 'برند و تماس',
 		'policy'   => 'ضمانت بازگشت وجه',
 		'trend'    => 'باکس ترند',
@@ -187,7 +189,7 @@ final class Screen {
 		);
 		register_rest_route(
 			'appgpt/v1',
-			'/settings/(?P<group>brand|policy|trend|announce|wheel)',
+			'/settings/(?P<group>prices|brand|policy|trend|announce|wheel|magazine)',
 			array(
 				array(
 					'methods'             => 'GET',

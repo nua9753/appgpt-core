@@ -66,7 +66,11 @@
       "مدل هوش مصنوعی",
       "مدل‌های هوش مصنوعی"
     ],
-    "base": "CollectionPage"
+    "base": "CollectionPage",
+    "look": "modelha",
+    "parts": [
+      "model"
+    ]
   },
   "ai-image": {
     "path": "/ai-image",
@@ -503,6 +507,22 @@
     "look": "vam",
     "parts": [
       "dastyar"
+    ]
+  },
+  "claude": {
+    "path": "/claude",
+    "label": "مدل کلود",
+    "title": "کلود | هوش مصنوعی Claude به فارسی - اپ جی‌پی‌تی",
+    "heading": "کلود (Claude)، هوش مصنوعی برای نوشتن و کد",
+    "description": "کلود، هوش مصنوعی شرکت Anthropic، در اپ جی‌پی‌تی: مقایسه سه نسخه، هزینه هر پیام به تومان و پرامپت آماده فارسی.",
+    "keywords": [
+      "کلود",
+      "هوش مصنوعی Claude"
+    ],
+    "base": "WebPage",
+    "look": "claude",
+    "parts": [
+      "model"
     ]
   }
 }

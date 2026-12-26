@@ -11,7 +11,7 @@ use AppGPT\Core\Pages\Wheel;
 use WP_Error;
 
 final class Settings {
-	public const GROUPS = array( 'pricing', 'prices', 'brand', 'policy', 'trend', 'announce', 'wheel' );
+	public const GROUPS = array( 'pricing', 'prices', 'brand', 'policy', 'trend', 'announce', 'wheel', 'magazine' );
 
 	/**
 	 * Return the editable field definitions.
@@ -184,6 +184,12 @@ final class Settings {
 				'video'   => array( 'هر ویدیوی ۸ ثانیه‌ای (تومان)', 'positive', 462000 ),
 				'song'    => array( 'هر آهنگ (تومان)', 'positive', 46200 ),
 				'podcast' => array( 'هر دقیقه پادکست (تومان)', 'positive', 2426 ),
+			);
+		}
+		if ( 'magazine' === $group ) {
+			return array(
+				'enabled'   => array( 'طرح تازه‌ی بلاگ و اخبار روشن باشد', 'switch', false ),
+				'questions' => array( 'سؤال‌های آماده‌ی پایان مقاله (هر سؤال یک خط)', 'textarea', "این مطلب را ساده‌تر توضیح بده.\nیک نمونه‌ی واقعی و قدم به قدم بگو.\nاز کجا شروع کنم؟" ),
 			);
 		}
 		if ( 'brand' === $group ) {

@@ -1,0 +1,973 @@
+.appgpt-landing {
+	--bg: #fff;
+	--ink: #14161c;
+	--muted: #555b68;
+	--line: #e4e7ec;
+	--card: #f3f4f6;
+	direction: rtl;
+	font:
+		17px/1.9 Vazirmatn,
+		Tahoma,
+		sans-serif;
+	background: var(--bg);
+	color: var(--ink);
+	overflow: clip;
+	min-height: 100%;
+	transition:
+		background 0.4s,
+		color 0.4s;
+}
+.appgpt-table .appgpt-claude-ours {
+	background: var(--blue);
+	color: #fff;
+	font-weight: 700;
+	border-color: var(--tone-deep);
+}
+.appgpt-model-composer {
+	position: relative;
+	z-index: 3;
+	background: var(--bg);
+	color: var(--ink);
+}
+[data-theme="dark"] .appgpt-model-composer {
+	background: #16181d;
+	border-color: #3a3e48;
+}
+.appgpt-model-composer:focus-within {
+	border-color: var(--ink);
+}
+.appgpt-composer-foot {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.appgpt-model-composer textarea {
+	display: block;
+	width: 100%;
+	height: 84px;
+	padding: 12px 8px;
+	border: 0;
+	background: none;
+	resize: none;
+	outline: none;
+	font: inherit;
+	color: inherit;
+}
+.appgpt-model-composer textarea::placeholder {
+	color: #6a707c;
+	opacity: 1;
+}
+[data-theme="dark"] .appgpt-model-composer textarea::placeholder {
+	color: #a0a6b2;
+}
+.appgpt-model-composer {
+	max-width: none;
+	margin: 0;
+	padding: 12px;
+	border: 0;
+	border-radius: 26px;
+	box-shadow: 0 34px 60px -34px rgba(10, 12, 20, 0.6);
+}
+.appgpt-model-composer textarea {
+	font-size: 18px;
+}
+[data-theme="dark"] .appgpt-model-composer {
+	box-shadow: none;
+}
+@media (max-width: 760px) {
+	.appgpt-landing {
+		font-size: 16px;
+	}
+	.appgpt-model-composer textarea {
+		font-size: 16.5px;
+	}
+}
+.appgpt-claude-spaced {
+	margin-bottom: 32px;
+}
+.appgpt-tabs {
+	display: flex;
+	gap: 4px;
+	padding: 5px;
+	border-radius: 18px;
+	background: var(--bg);
+	max-width: 100%;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+.appgpt-tabs button {
+	min-height: 46px;
+	padding: 0 18px;
+	border: 0;
+	border-radius: 14px;
+	background: none;
+	font-weight: 600;
+	font-size: 15px;
+	color: var(--muted);
+	white-space: nowrap;
+	cursor: pointer;
+}
+.appgpt-tabs button[aria-pressed="true"] {
+	background: var(--ink);
+	color: var(--bg);
+}
+@media (max-width: 760px) {
+	.appgpt-lead {
+		font-size: 16px;
+		margin-bottom: 18px;
+	}
+	.appgpt-tabs {
+		margin-inline: -18px;
+		border-radius: 0;
+		max-width: none;
+		padding-inline: 18px;
+		background: none;
+	}
+	.appgpt-tabs button {
+		background: var(--bg);
+	}
+	.appgpt-section-head .appgpt-tabs {
+		width: calc(100% + 36px);
+	}
+}
+.appgpt-avatar {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	background: var(--ink);
+	color: var(--bg);
+	flex: none;
+}
+.appgpt-landing .appgpt-model-composer {
+	background: #fff;
+	color: #14161c;
+}
+.appgpt-landing .appgpt-model-composer .appgpt-composer-foot {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 0;
+	margin-top: 10px;
+}
+.appgpt-avatar.appgpt-model-large {
+	width: 50px;
+	height: 50px;
+	background: #101218;
+	color: #fff;
+}
+.appgpt-model-bubble {
+	position: relative;
+	flex: 1;
+	min-width: 0;
+	padding: 22px 28px;
+	border-radius: 28px 8px 28px 28px;
+	background: #101218;
+	color: #fff;
+}
+.appgpt-model-bubble > p {
+	font-size: 19px;
+	line-height: 2.05;
+}
+.appgpt-model-reply {
+	display: flex;
+	gap: 14px;
+	align-items: flex-start;
+}
+.appgpt-model-hero {
+	padding-block: clamp(34px, 4.4vw, 60px);
+}
+.appgpt-model-label {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 40px;
+	padding: 0 15px;
+	border-radius: 99px;
+	background: #f3f4f6;
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+}
+[data-theme="dark"] .appgpt-landing {
+	--read: var(--tone);
+}
+.appgpt-model-app-card {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 28px;
+	border-radius: 28px;
+	background: var(--blue);
+	color: #fff;
+}
+.appgpt-model-app-card .appgpt-avatar {
+	width: 46px;
+	height: 46px;
+	background: #fff;
+	color: #14161c;
+}
+.appgpt-model-app-card strong {
+	font-size: 23px;
+	line-height: 1.6;
+}
+.appgpt-model-app-card p {
+	font-size: 15.5px;
+}
+.appgpt-model-app-card .appgpt-button {
+	margin-top: auto;
+}
+.appgpt-model-card-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 40px 28px;
+}
+.appgpt-model-card {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+}
+.appgpt-model-card-cover {
+	display: block;
+	width: 100%;
+	border-radius: 26px;
+	overflow: hidden;
+}
+.appgpt-model-card-cover img {
+	width: 100%;
+	aspect-ratio: 3/2;
+	object-fit: cover;
+	transition: transform 0.5s;
+}
+.appgpt-model-card:hover .appgpt-model-card-cover img {
+	transform: scale(1.04);
+}
+.appgpt-model-card-title {
+	padding: 12px 20px;
+	border-radius: 24px 24px 6px 24px;
+	background: var(--title-tone);
+	color: var(--title-ink);
+	font-weight: 800;
+}
+.appgpt-model-card-title a {
+	text-decoration: none;
+}
+.appgpt-model-card .appgpt-model-card-title {
+	position: relative;
+	margin: -14px 12px 0 24px;
+	font-size: 18px;
+	line-height: 1.75;
+	box-shadow: 0 0 0 5px var(--bg);
+}
+.appgpt-model-card-answer {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	margin-top: 14px;
+	width: 100%;
+}
+.appgpt-model-card-text {
+	flex: 1;
+	min-width: 0;
+	padding: 14px 18px;
+	border-radius: 22px 6px 22px 22px;
+	background: var(--card);
+	font-size: 15.5px;
+	line-height: 1.95;
+}
+.appgpt-model-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+	font-size: 13.5px;
+	color: var(--muted);
+}
+.appgpt-model-card-text .appgpt-model-meta {
+	margin-top: 8px;
+}
+.appgpt-model-card-grid .appgpt-model-app-card {
+	align-self: stretch;
+}
+@media (max-width: 1000px) {
+	.appgpt-model-card-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@media (max-width: 760px) {
+	.appgpt-model-card-grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 36px;
+	}
+}
+.appgpt-landing .appgpt-model-label {
+	color: #14161c;
+}
+.appgpt-model-news-row {
+	display: grid;
+	grid-template-columns: 64px 170px minmax(0, 1fr);
+	gap: 20px;
+	align-items: start;
+	padding-block: 24px;
+	border-bottom: 1px solid var(--line);
+}
+.appgpt-model-news-row time {
+	font-size: 15px;
+	font-weight: 700;
+	color: var(--muted);
+	padding-top: 4px;
+}
+.appgpt-model-news-cover {
+	text-decoration: none;
+}
+.appgpt-model-news-title {
+	display: flex;
+	align-items: flex-end;
+	aspect-ratio: 16/10;
+	padding: 12px 14px;
+	border-radius: 22px 22px 6px 22px;
+	font-size: 24px;
+	font-weight: 800;
+	line-height: 1.2;
+	overflow: hidden;
+}
+.appgpt-model-news-row h3 {
+	font-size: 20px;
+	line-height: 1.75;
+}
+.appgpt-model-news-row h3 a {
+	text-decoration: none;
+}
+.appgpt-model-news-row h3 a:hover {
+	text-decoration: underline;
+}
+.appgpt-model-news-row p {
+	margin-top: 6px;
+	font-size: 15.5px;
+	line-height: 1.95;
+	color: var(--muted);
+}
+.appgpt-claude-view-4 {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 12px;
+}
+.appgpt-claude-view-4 > * {
+	padding: 24px;
+	border-radius: 28px 28px 8px 28px;
+}
+.appgpt-claude-view-4 bdi {
+	font-size: 25px;
+	font-weight: 800;
+}
+.appgpt-claude-view-4 p {
+	margin-top: 8px;
+	font-size: 15.5px;
+	line-height: 1.95;
+}
+.appgpt-model-versions > * {
+	display: flex;
+	flex-direction: column;
+}
+.appgpt-model-versions small {
+	font-size: 14px;
+	font-weight: 600;
+}
+.appgpt-model-versions strong {
+	margin-top: auto;
+	padding-top: 20px;
+	font-size: 28px;
+	line-height: 1.5;
+}
+.appgpt-model-question {
+	justify-self: start;
+	width: fit-content;
+	max-width: 88%;
+	padding: 12px 22px;
+	border-radius: 24px 24px 6px 24px;
+	background: var(--ink);
+	color: var(--bg);
+	font-weight: 700;
+	font-size: 17px;
+}
+@media (max-width: 760px) {
+	.appgpt-model-reply {
+		gap: 0;
+		flex-direction: column;
+	}
+	.appgpt-model-reply .appgpt-avatar.appgpt-model-large {
+		width: 42px;
+		height: 42px;
+		margin-bottom: 8px;
+	}
+	.appgpt-model-bubble {
+		width: 100%;
+		padding: 18px 18px;
+		border-radius: 24px 8px 24px 24px;
+		flex: none;
+	}
+	.appgpt-model-bubble > p {
+		font-size: 16.5px;
+		line-height: 2;
+	}
+}
+
+.appgpt-landing .appgpt-model-hero .appgpt-model-bubble .appgpt-button {
+	margin-top: 16px;
+}
+.appgpt-model-question.appgpt-model-picker-question {
+	background: #fff;
+	color: #14161c;
+}
+.appgpt-model-hub {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+	gap: clamp(28px, 4.5vw, 64px);
+	align-items: center;
+}
+.appgpt-model-picker {
+	display: grid;
+	gap: 14px;
+	min-width: 0;
+}
+.appgpt-model-picker-tasks {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+.appgpt-model-picker-tasks button {
+	min-height: 46px;
+	padding: 0 18px;
+	border: 1.5px solid rgba(255, 255, 255, 0.55);
+	border-radius: 99px;
+	background: none;
+	color: #fff;
+	font-size: 15.5px;
+	font-weight: 600;
+	cursor: pointer;
+}
+.appgpt-model-picker-tasks button[aria-pressed="true"] {
+	background: #fff;
+	color: #14161c;
+	border-color: #fff;
+}
+.appgpt-model-pick-name {
+	font-size: clamp(23px, 2.4vw, 31px);
+	line-height: 1.5;
+}
+.appgpt-model-picker .appgpt-model-bubble > p {
+	font-size: 17px;
+	min-height: 4.1em;
+}
+.appgpt-model-pick-price {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+.appgpt-model-pick-price b {
+	display: block;
+	font-size: 23px;
+}
+.appgpt-landing .appgpt-model-pick-price .appgpt-button {
+	margin: 0;
+}
+.appgpt-model-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+}
+.appgpt-model-maker {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 24px;
+	border-radius: 30px;
+	background: var(--card);
+}
+.appgpt-model-maker header {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+.appgpt-model-logo {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 58px;
+	height: 58px;
+	border-radius: 20px 20px 6px 20px;
+	background: var(--title-tone);
+	color: var(--title-ink);
+	font-size: 27px;
+	font-weight: 800;
+	flex: none;
+}
+.appgpt-model-company {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-bottom: 16px;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.7;
+}
+.appgpt-model-company .appgpt-model-logo {
+	background: #101218;
+	color: #fff;
+}
+.appgpt-model-maker h3 {
+	font-size: 22px;
+	line-height: 1.5;
+}
+.appgpt-model-maker h3 small {
+	font-size: 15px;
+	font-weight: 500;
+	color: var(--muted);
+}
+.appgpt-model-maker header p {
+	font-size: 14px;
+	color: var(--muted);
+}
+.appgpt-model-maker > p {
+	font-size: 15.5px;
+}
+.appgpt-model-maker ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.appgpt-model-maker li {
+	display: flex;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 9px 0;
+	border-top: 1px solid var(--line);
+	font-size: 15px;
+}
+.appgpt-model-maker li b {
+	font-size: 16.5px;
+}
+.appgpt-model-unit {
+	font-size: 13.5px;
+	color: var(--muted);
+}
+.appgpt-model-maker .appgpt-button {
+	margin-top: auto;
+	align-self: flex-start;
+}
+.appgpt-model-note {
+	margin-top: 22px;
+	font-size: 15px;
+}
+.appgpt-model-hub h1 {
+	font-size: clamp(30px, 3.9vw, 52px);
+}
+.appgpt-stage-slide {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 6px;
+	padding: 6px;
+	border-radius: 22px;
+	background: rgba(255, 255, 255, 0.55);
+}
+.appgpt-stage-slide button {
+	min-height: 62px;
+	padding: 6px 4px;
+	border: 0;
+	border-radius: 17px;
+	background: none;
+	color: #14161c;
+	font-weight: 800;
+	font-size: 17px;
+	line-height: 1.5;
+	cursor: pointer;
+}
+.appgpt-stage-slide small {
+	display: block;
+	font-size: 13.5px;
+	font-weight: 500;
+}
+.appgpt-stage-slide button[aria-pressed="true"] {
+	background: #101218;
+	color: #fff;
+}
+.appgpt-landing .appgpt-model-ask {
+	padding: 22px;
+}
+.appgpt-model-ask-version {
+	font-size: 16px;
+	line-height: 1.9;
+}
+.appgpt-model-ask-version b {
+	display: block;
+	font-size: 20px;
+}
+.appgpt-model-ask-cost {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+	margin: 16px 0;
+}
+.appgpt-model-ask-cost div {
+	padding: 12px 16px;
+	border-radius: 18px;
+	background: #f3f4f6;
+}
+.appgpt-model-ask-cost span {
+	font-size: 14px;
+	color: #555b68;
+}
+.appgpt-model-ask-cost b {
+	display: block;
+	font-size: 25px;
+	line-height: 1.5;
+}
+.appgpt-model-ask-cost small {
+	font-size: 14px;
+	font-weight: 600;
+}
+.appgpt-landing .appgpt-model-ask textarea {
+	display: block;
+	position: static;
+	width: 100%;
+	height: 84px;
+	min-height: 0;
+	padding: 12px 2px;
+	border: 0;
+	border-top: 1px solid #e3e6eb;
+	background: none;
+	resize: none;
+	outline: 0;
+	font-size: 17px;
+	color: #14161c;
+}
+.appgpt-model-ask:focus-within {
+	outline: 3px solid var(--blue);
+}
+.appgpt-model-ask .appgpt-composer-foot {
+	justify-content: space-between;
+}
+.appgpt-landing .appgpt-model-ask .appgpt-button {
+	background: #14161c;
+	color: #fff;
+}
+.appgpt-model-prompts {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px;
+}
+.appgpt-model-prompts button {
+	display: block;
+	padding: 22px 24px;
+	border: 0;
+	border-radius: 26px 26px 8px 26px;
+	background: var(--bg);
+	text-align: right;
+	cursor: pointer;
+	transition: transform 0.2s;
+}
+.appgpt-model-prompts button:hover {
+	transform: translateY(-4px);
+}
+.appgpt-model-prompts strong {
+	display: block;
+	font-size: 18px;
+}
+.appgpt-model-prompts span {
+	display: block;
+	margin-top: 4px;
+	font-size: 15.5px;
+	line-height: 2;
+	color: var(--muted);
+}
+.appgpt-model-news .appgpt-model-news-row {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 6px;
+	padding-top: 0;
+}
+.appgpt-model-news .appgpt-model-news-row + .appgpt-model-news-row {
+	padding-top: 20px;
+}
+.appgpt-model-news .appgpt-model-news-cover {
+	display: none;
+}
+.appgpt-model-news .appgpt-model-news-row h3 {
+	font-size: 18px;
+}
+@media (max-width: 1000px) {
+	.appgpt-model-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.appgpt-model-hub {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+@media (max-width: 760px) {
+	.appgpt-model-prompts,
+	.appgpt-claude-view-4 {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.appgpt-model-news-row {
+		grid-template-columns: 96px minmax(0, 1fr);
+		gap: 4px 14px;
+	}
+	.appgpt-model-news-row time {
+		grid-column: 1/-1;
+		padding: 0;
+	}
+	.appgpt-model-news-title {
+		font-size: 16px;
+		padding: 9px 10px;
+		border-radius: 16px 16px 5px 16px;
+	}
+	.appgpt-model-news-row h3 {
+		font-size: 17.5px;
+	}
+	.appgpt-model-news-row p {
+		font-size: 15px;
+	}
+	.appgpt-model-ask-version {
+		font-size: 15.5px;
+	}
+	.appgpt-model-ask-cost b {
+		font-size: 21px;
+	}
+}
+.appgpt-landing .appgpt-model-composer {
+	container-type: inline-size;
+}
+@media (max-width: 760px) {
+	.appgpt-model-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.appgpt-model-picker .appgpt-model-bubble > p {
+		font-size: 16px;
+	}
+}
+.appgpt-landing {
+	--tone: #8fb4ff;
+	--tone-deep: #85a7ed;
+	--button: var(--tone);
+	--button-edge: var(--tone-deep);
+	--tone-ink: #14161c;
+	--primary: #14161c;
+	--primary-ink: #fff;
+}
+.appgpt-landing[data-sample="0"] {
+	--tone: #8fb4ff;
+	--tone-deep: #85a7ed;
+}
+.appgpt-landing h1 {
+	font-family: Estedad, Vazirmatn, sans-serif;
+	font-weight: 900;
+	letter-spacing: -0.012em;
+}
+.appgpt-landing {
+	font-family: Estedad, Vazirmatn, sans-serif;
+}
+.appgpt-landing .appgpt-model-composer,
+.appgpt-landing .appgpt-model-composer * {
+	font-family: Vazirmatn, sans-serif;
+}
+.appgpt-landing .appgpt-button {
+	font-weight: 700;
+}
+.appgpt-landing h1 {
+	font-size: clamp(45px, 5.6vw, 76px);
+	line-height: 1.24;
+}
+.appgpt-landing section h2 {
+	font-size: clamp(30px, 3.6vw, 48px);
+	line-height: 1.34;
+}
+.appgpt-landing .appgpt-finale h2 {
+	font-size: clamp(42px, 7vw, 92px);
+}
+.appgpt-landing .appgpt-table .appgpt-claude-ours {
+	transition: background-color 1.1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.appgpt-landing .appgpt-model-composer {
+	box-shadow: none;
+}
+.appgpt-landing .appgpt-table .appgpt-claude-ours {
+	background: var(--tone);
+	color: #14161c;
+	border-color: var(--tone-deep);
+}
+@media (max-width: 760px) {
+	.appgpt-landing h1 {
+		font-size: 45px;
+	}
+	.appgpt-landing .appgpt-finale h2 {
+		font-size: 46px;
+	}
+}
+
+.appgpt-landing .appgpt-lead {
+	color: inherit;
+}
+.appgpt-landing {
+	--red: var(--tone);
+	--gray-darker: #2b2f3b;
+	--pale: color-mix(in srgb, var(--tone) 34%, #fff);
+	--on-dark-body: #d5d8e0;
+	--on-dark-muted: #7d8493;
+	--gray-dark: #4a5060;
+	--black: #14161c;
+	--thumb-quiet: #c4c9d3;
+}
+.appgpt-landing {
+	--green: #14161c;
+	--blue: #2b2f3b;
+	--yellow: var(--pale);
+	--read: var(--tone);
+}
+[data-theme="dark"] .appgpt-landing {
+	--green: #2b2f3b;
+	--blue: #3a3f4d;
+}
+.appgpt-landing .appgpt-model-app-card {
+	background: #14161c;
+}
+[data-theme="dark"] .appgpt-model-app-card {
+	background: #1f232d;
+}
+.appgpt-landing section h3 {
+	font-weight: 800;
+}
+.appgpt-landing .appgpt-model-hero:not(.appgpt-muted-band):not(.appgpt-hero) {
+	background: var(--tone) !important;
+	color: #14161c !important;
+}
+.appgpt-landing .appgpt-model-hero:not(.appgpt-muted-band) .appgpt-lead {
+	color: inherit;
+}
+.appgpt-landing
+	.appgpt-model-hero:not(.appgpt-muted-band)
+	button:not([aria-pressed="true"]):not(.appgpt-button):not(.appgpt-model-round-button) {
+	color: #14161c;
+	border-color: rgba(20, 22, 28, 0.45);
+}
+.appgpt-landing .appgpt-model-hero:not(.appgpt-muted-band) button[aria-pressed="true"] {
+	background: #14161c;
+	color: #fff;
+	border-color: #14161c;
+}
+@media (max-width: 760px) {
+	.appgpt-landing .appgpt-model-hero .appgpt-button {
+		padding-inline: 16px;
+		font-size: 15px;
+	}
+}
+
+.appgpt-model-fit {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 14px;
+}
+.appgpt-model-fit article {
+	padding: 24px 26px;
+	border-radius: 26px;
+	background: var(--card);
+}
+.appgpt-model-fit h3 {
+	margin: 0 0 8px;
+}
+.appgpt-model-fit p {
+	margin: 0;
+}
+.appgpt-model-fit a {
+	text-decoration: underline;
+	text-underline-offset: 4px;
+	font-weight: 700;
+}
+@media (max-width: 760px) {
+	.appgpt-model-fit {
+		grid-template-columns: 1fr;
+	}
+}
+
+.appgpt-landing .appgpt-model-logo.appgpt-model-logo-real {
+	background: #fff;
+	color: #14161c;
+	box-shadow: inset 0 0 0 1px rgba(20, 22, 28, 0.1);
+}
+.appgpt-landing .appgpt-model-company .appgpt-model-logo.appgpt-model-logo-real {
+	width: 64px;
+	height: 64px;
+	border-radius: 18px;
+}
+.appgpt-landing .appgpt-model-company .appgpt-model-logo.appgpt-model-logo-real svg {
+	width: 42px;
+	height: 42px;
+}
+
+.appgpt-claude-band {
+	background: var(--yellow);
+	color: #14161c;
+}
+.appgpt-claude-view-4-card {
+	background: var(--red);
+	color: #14161c;
+}
+.appgpt-claude-view-4-card-2 {
+	background: var(--blue);
+	color: #fff;
+}
+.appgpt-claude-view-4-card-3 {
+	background: #101218;
+	color: #fff;
+}
+.appgpt-claude-text {
+	margin-top: 14px;
+}
+.appgpt-claude-news-title {
+	background: var(--card);
+	color: var(--muted);
+}
+.appgpt-claude-photo-fan-photo {
+	animation-delay: -1s;
+}
+.appgpt-claude-photo-fan-photo-2 {
+	animation-delay: -2s;
+}
+.appgpt-claude-photo-fan-photo-3 {
+	animation-delay: -3s;
+}
+.appgpt-claude-photo-fan-photo-4 {
+	animation-delay: -4s;
+}
+.appgpt-claude-photo-fan-photo-5 {
+	animation-delay: -5s;
+}
+
+.appgpt-modelha-band {
+	background: var(--blue);
+	color: #fff;
+}
+.appgpt-modelha-logo-icon {
+	flex: none;
+}
+.appgpt-modelha-photo-fan-photo {
+	animation-delay: -1s;
+}
+.appgpt-modelha-photo-fan-photo-2 {
+	animation-delay: -2s;
+}
+.appgpt-modelha-photo-fan-photo-3 {
+	animation-delay: -3s;
+}
+.appgpt-modelha-photo-fan-photo-4 {
+	animation-delay: -4s;
+}
+.appgpt-modelha-photo-fan-photo-5 {
+	animation-delay: -5s;
+}
+.appgpt-model-card-cover img {
+	height: auto;
+}

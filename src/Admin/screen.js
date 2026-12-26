@@ -21,15 +21,27 @@
 		TextareaControl,
 		ToggleControl,
 	} = wp.components;
-	// Prices are managed in the app and its pricing page, not here.
 	const tabs = {
 		pages: 'برگه‌ها',
+		prices: 'قیمت‌ها',
+		magazine: 'بلاگ و اخبار',
 		brand: 'برند و تماس',
 		policy: 'ضمانت بازگشت وجه',
 		trend: 'باکس ترند',
 		announce: 'اعلان',
 		wheel: 'گردونه شانس',
 		summary: 'خلاصه‌ی مطالب',
+	};
+	const groupTitles = {
+		prices: 'قیمت هر کار به تومان',
+		magazine: 'طرح بلاگ، مقاله و اخبار',
+		policy: 'متن‌های ضمانت بازگشت وجه',
+	};
+	const groupNotes = {
+		prices: 'این عددها همان لحظه در همه‌ی لندینگ‌ها عوض می‌شوند. آن‌ها را با قیمت داخل اپ یکی نگه دارید.',
+		magazine:
+			'با روشن شدن، بلاگ، مقاله، خبر، دسته، برچسب، نویسنده، جستجو و صفحه‌ی ۴۰۴ با طرح تازه نشان داده می‌شوند. متن و نشانی‌ها عوض نمی‌شوند.',
+		policy: 'هر تغییر را همان لحظه در پیش‌نمایش می‌بینید.',
 	};
 	// Pages missing from these groups are listed under «سایر».
 	const pageGroups = [
@@ -822,7 +834,7 @@
 				? grouped( fields, brandSections, ( [ key ] ) => key )
 				: [
 						[
-							'متن‌های ضمانت بازگشت وجه',
+							groupTitles[ group ],
 							// Short answers first, long texts after them.
 							[
 								...fields.filter(
@@ -884,7 +896,7 @@
 						{ className: 'appgpt-note' },
 						group === 'brand'
 							? progress( list ) + ' مورد پر شده است.'
-							: 'هر تغییر را همان لحظه در پیش‌نمایش می‌بینید.'
+							: groupNotes[ group ]
 					),
 					h(
 						'div',
@@ -3330,7 +3342,7 @@
 			current === 'announce' && h( Announce, props ),
 			current === 'wheel' && h( Wheel, props ),
 			current === 'summary' && h( Summaries, props ),
-			[ 'brand', 'policy' ].includes( current ) &&
+			[ 'brand', 'policy', 'prices', 'magazine' ].includes( current ) &&
 				h( Settings, { ...props, group: current } ),
 			question && h( ConfirmDialog, question )
 		);
