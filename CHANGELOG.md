@@ -3,6 +3,7 @@
 ## [1.17.1]
 
 - The header stays on one line without sideways scroll on tablets and small laptops when the menu has seven items.
+- Menu icons carry only their drawing, so the text of a menu link is its own name and note.
 
 ## [1.17.0]
 
