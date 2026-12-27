@@ -46,6 +46,42 @@
 	--tone: #7fdc9f;
 }
 
+.appgpt-menu-edit {
+	--tone: #ff9fbd;
+}
+
+.appgpt-menu-background {
+	--tone: #7ccaf5;
+}
+
+.appgpt-menu-porsesh {
+	--tone: #68d6a4;
+}
+
+.appgpt-menu-claude {
+	--tone: #ffb07a;
+}
+
+.appgpt-menu-yaraneh {
+	--tone: #7fdc9f;
+}
+
+.appgpt-menu-bazneshastegi {
+	--tone: #8fb4ff;
+}
+
+.appgpt-menu-sana {
+	--tone: #ffd05e;
+}
+
+.appgpt-menu-tabir {
+	--tone: #c3a6ff;
+}
+
+.appgpt-menu-vam {
+	--tone: #ff9ec4;
+}
+
 .appgpt-menu-sign {
 	flex: none;
 	display: grid;

@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.17.0]
+
+- The header menu knows the photo editor, background removal, ask AI, Claude, the assistants page and its five assistants, each with its own icon and colour.
+- Retirement page: the required record for women stays at 30 years, in the text, the questions and the calculator.
+- Subsidy page: a new question on the Iran Wallet share of deciles 8 and 9, and the Friday payday in Dey.
+- The question box and the main button of the assistant pages open the assistants list of the app.
+
 ## [1.16.0]
 
 - «درباره‌ی ما», «ضمانت بازگشت وجه» and «حریم خصوصی» use the same look as the other pages.

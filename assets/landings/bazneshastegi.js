@@ -19,8 +19,8 @@
 		'اسفند',
 	];
 	const AGES = [
-		{ early: 50, normal: 60, last: 62 },
-		{ early: 45, normal: 55, last: 55 },
+		{ early: 50, normal: 60, last: 62, cap: 35 },
+		{ early: 45, normal: 55, last: 55, cap: 30 },
 	];
 
 	const today = () => {
@@ -71,12 +71,12 @@
 		);
 
 	const paint = () => {
-		const { early, normal, last } = AGES[ groups.gender.now ];
+		const { early, normal, last, cap } = AGES[ groups.gender.now ];
 		const { age, years } = counts;
 		const now = today();
 		const at = ( wanted ) => now + ( wanted - age ) * YEAR;
 		const lastAge = persian.format( last );
-		const added = extra( years );
+		const added = Math.min( extra( years ), cap * YEAR - FULL );
 		const needed = FULL + added;
 		const full = LAW + needed - years * YEAR;
 		const before = LAW + FULL - years * YEAR;
@@ -84,7 +84,7 @@
 		let end = full;
 		let why = added
 			? `قانون جدید ${ span( added ) } به سابقه لازم شما اضافه کرده است.`
-			: 'قانون جدید چیزی به سابقه لازم شما اضافه نمی‌کند.';
+			: 'قانون جدید چیزی به ۳۰ سال سابقه لازم شما اضافه نمی‌کند.';
 		if ( added && at( last ) < full ) {
 			end = Math.max( at( last ), before );
 			why = `پیش از کامل شدن سابقه به ${ lastAge } سالگی می‌رسید و افزایش قانون جدید همان‌جا متوقف می‌شود.`;
