@@ -1,12 +1,4 @@
 <?php
-/**
- * Renders the AppGPT download-cards block.
- *
- * Android stores and the direct file always show; a store whose link is not
- * set yet shows as «به‌زودی» until it is filled in under اپ جی‌پی‌تی › برند.
- *
- * @package AppGPT\Core
- */
 
 use AppGPT\Core\Blocks\View;
 

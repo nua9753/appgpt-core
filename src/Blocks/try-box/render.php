@@ -1,9 +1,4 @@
 <?php
-/**
- * Renders the AppGPT try-box block: the same composer people see in the AppGPT app.
- *
- * @package AppGPT\Core
- */
 
 use AppGPT\Core\Blocks\View;
 

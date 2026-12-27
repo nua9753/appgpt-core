@@ -1,151 +1,919 @@
-<!-- wp:appgpt/breadcrumb /-->
-<!-- wp:appgpt/section {"width":"full","background":"dark"} -->
-<!-- wp:group {"className":"agi-hero","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-hero">
-<!-- wp:appgpt/page-hero {"title":"متحرک سازی عکس با هوش مصنوعی","lead":"عکس را پیوست کنید و بگویید چه چیزی حرکت کند؛ هوش مصنوعی اپ جی‌پی‌تی از عکس ثابت ویدیوی کوتاه می‌سازد. لبخند، پلک زدن، حرکت مو در باد یا چرخش دوربین دور محصول؛ مناسب استوری و ریلز.","theme":"dark","align":"start","chips":["ساخت ویدیو با عکس","عکس قدیمی خانوادگی","عکس محصول","پرداخت ریالی"]} -->
-<!-- wp:appgpt/rotating-words {"prefix":"متحرک کردن","words":["عکس خودتان","عکس قدیمی پدربزرگ","عکس محصول","منظره‌ی سفر","تصویر انیمه"]} /-->
-<!-- wp:group {"className":"agi-try","layout":{"type":"default"},"anchor":"appgpt-try"} -->
-<div id="appgpt-try" class="wp-block-group agi-try">
-<!-- wp:appgpt/try-box {"mode":"video","prompt":"این عکس را متحرک کن؛ لبخند ملایم، پلک زدن طبیعی و حرکت آرام مو در باد، دوربین ثابت","cta":"بساز"} /-->
+<!-- wp:html -->
+<nav class="appgpt-breadcrumb appgpt-wrap" aria-label="مسیر صفحه">
+	<a href="/"
+		><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-home" /></svg>اپ جی‌پی‌تی</a
+	><span aria-hidden="true">‹</span><b>متحرک سازی عکس با هوش مصنوعی</b>
+</nav>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-band appgpt-hero">
+	<div class="appgpt-wrap appgpt-hero-grid">
+		<div class="appgpt-hero-text">
+			<ul class="appgpt-pills">
+				<li>ساخت ویدیو با عکس</li>
+				<li>عکس قدیمی خانوادگی</li>
+				<li>عکس محصول</li>
+				<li>پرداخت ریالی</li>
+			</ul>
+			<h1>متحرک سازی عکس با هوش مصنوعی</h1>
+			<p class="appgpt-rotating">
+				<span class="appgpt-visually-hidden">متحرک کردن عکس خودتان، عکس قدیمی پدربزرگ، عکس محصول، منظره‌ی سفر، تصویر انیمه</span
+				><span aria-hidden="true"
+					>متحرک کردن
+					<b class="appgpt-rotating-words"
+						><i class="is-on" data-show="sample:0">عکس خودتان</i><i data-show="sample:1">عکس قدیمی پدربزرگ</i><i data-show="sample:2">عکس محصول</i
+						><i data-show="sample:3">منظره‌ی سفر</i><i data-show="sample:4">تصویر انیمه</i></b
+					></span
+				>
+			</p>
+			<p class="appgpt-lead">
+				عکس را پیوست کنید و بگویید چه چیزی تکان بخورد؛ هوش مصنوعی اپ جی‌پی‌تی از آن ویدیوی کوتاه می‌سازد. مثلاً لبخند، پلک زدن، موی در باد یا چرخش دوربین دور محصول.
+			</p>
+			<div class="appgpt-composer" role="group" aria-label="شروع ساخت با هوش مصنوعی">
+				<div class="appgpt-composer-head">
+					<div class="appgpt-modes" role="group" aria-label="نوع ساخت">
+						<a href="/chat?mode=auto" aria-label="خودکار" title="خودکار"
+							><i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-spark" /></svg></i></a
+						><a href="/chat?mode=chat" aria-label="گفتگو" title="گفتگو"
+							><i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-chat" /></svg></i></a
+						><a href="/chat?mode=image" aria-label="تصویر" title="تصویر"
+							><i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-image" /></svg></i></a
+						><button type="button" aria-pressed="true" aria-label="ویدئو">
+							<i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-video" /></svg></i
+							><span>ویدئو</span></button
+						><a href="/chat?mode=music" aria-label="موسیقی" title="موسیقی"
+							><i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-music" /></svg></i
+						></a>
+					</div>
+					<span class="appgpt-composer-hint">از متن یا جان دادن به یک عکس</span>
+				</div>
+				<div class="appgpt-prompt-field">
+					<textarea aria-label="دستور خود را بنویسید" data-prompt></textarea
+					><span
+						class="appgpt-typed-text"
+						aria-hidden="true"
+						data-typed='["این عکس را متحرک کن؛ لبخند ملایم، پلک زدن طبیعی و حرکت آرام مو در باد، دوربین ثابت","این عکس قدیمی خانوادگی را زنده کن؛ لبخند طبیعی، نگاه به دوربین و حرکت ملایم، حس نوستالژی حفظ شود","از این عکس محصول ویدیوی کوتاه بساز؛ دوربین آرام دور محصول بچرخد و نور روی آن برق بزند","این عکس منظره را زنده کن؛ ابرها حرکت کنند، آب موج بردارد و برگ‌ها در باد تکان بخورند","این تصویر انیمه‌ای را متحرک کن؛ پلک زدن، حرکت مو و برق چشم‌ها، پس‌زمینه کمی تکان بخورد"]'
+						>این عکس را متحرک کن؛ لبخند ملایم، پلک زدن طبیعی و حرکت آرام مو در باد، دوربین ثابت</span
+					>
+				</div>
+				<div class="appgpt-composer-foot">
+					<a class="appgpt-attach" href="/chat" aria-label="افزودن عکس یا فایل"
+						><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg></a
+					><button type="button" class="appgpt-improve" aria-pressed="false" data-toggle="improve"><i></i>بهبوددهنده‌ی پرامپت</button
+					><span class="appgpt-chips"
+						><span class="appgpt-chip"
+							><bdi>Veo 3.1 Fast</bdi><svg class="appgpt-icon" width="14" height="14" aria-hidden="true"><use href="#appgpt-icon-chevron" /></svg></span
+						><span class="appgpt-chip"
+							><bdi>۸ ثانیه</bdi><svg class="appgpt-icon" width="14" height="14" aria-hidden="true"><use href="#appgpt-icon-chevron" /></svg></span></span
+					><span class="appgpt-cost">حدود {{prices.video}} تومان</span
+					><a
+						class="appgpt-send is-ready"
+						href="/chat?mode=video&q=%D8%A7%DB%8C%D9%86%20%D8%B9%DA%A9%D8%B3%20%D8%B1%D8%A7%20%D9%85%D8%AA%D8%AD%D8%B1%DA%A9%20%DA%A9%D9%86%D8%9B%20%D9%84%D8%A8%D8%AE%D9%86%D8%AF%20%D9%85%D9%84%D8%A7%DB%8C%D9%85%D8%8C%20%D9%BE%D9%84%DA%A9%20%D8%B2%D8%AF%D9%86%20%D8%B7%D8%A8%DB%8C%D8%B9%DB%8C%20%D9%88%20%D8%AD%D8%B1%DA%A9%D8%AA%20%D8%A2%D8%B1%D8%A7%D9%85%20%D9%85%D9%88%20%D8%AF%D8%B1%20%D8%A8%D8%A7%D8%AF%D8%8C%20%D8%AF%D9%88%D8%B1%D8%A8%DB%8C%D9%86%20%D8%AB%D8%A7%D8%A8%D8%AA"
+						aria-label="ارسال"
+						data-send="video"
+						><svg class="appgpt-icon" width="20" height="20" aria-hidden="true"><use href="#appgpt-icon-send" /></svg
+					></a>
+				</div>
+			</div>
+			<div data-sentinel>
+				<div class="appgpt-download" role="group" aria-label="دانلود اپ" data-download>
+					<button type="button" class="appgpt-download-toggle" aria-expanded="false" aria-label="دانلود اپ از بازار، مایکت یا مستقیم" data-toggle="download">
+						<span class="appgpt-download-icon"
+							><i class="appgpt-arrow-icon" data-motion="nudge"
+								><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-download" /></svg></i
+							><i class="appgpt-close-icon"
+								><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-close" /></svg></i></span
+						><span class="appgpt-download-label"><b>دانلود اپ</b><small>از بازار، مایکت یا مستقیم</small></span>
+					</button>
+					<div class="appgpt-download-stores">
+						<a href="https://cafebazaar.ir/app/chat.appgpt"
+							><svg class="appgpt-icon" width="30" height="32" aria-hidden="true"><use href="#appgpt-icon-bazaar" /></svg><b>بازار</b></a
+						><a href="https://myket.ir/app/chat.appgpt"
+							><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-myket" /></svg><b>مایکت</b></a
+						><a href="/download/"
+							><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-android" /></svg><b>مستقیم</b></a
+						>
+					</div>
+				</div>
+			</div>
+			<ul class="appgpt-ticks">
+				<li>
+					<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-check" /></svg>گفتگو رایگان
+				</li>
+				<li>
+					<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-check" /></svg>ضمانت بازگشت وجه
+				</li>
+				<li>
+					<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-check" /></svg>بسته‌ی دلخواه
+				</li>
+			</ul>
+		</div>
+		<div class="appgpt-motion-stage">
+			<svg class="appgpt-motaharek-filter" aria-hidden="true">
+				<filter id="wnd" x="-5%" y="-5%" width="110%" height="110%">
+					<feTurbulence type="fractalNoise" baseFrequency=".011 .02" numOctaves="2" seed="7" />
+					<feDisplacementMap in="SourceGraphic" scale="14" xChannelSelector="R" yChannelSelector="G" data-motion="wind" />
+				</filter>
+			</svg>
+			<div class="appgpt-main-photo">
+				<div class="appgpt-stage-slide is-on" data-show="sample:0">
+					<span class="appgpt-motaharek-alive appgpt-motaharek-hair"
+						><span class="appgpt-motaharek-layer" data-motion="zoom"
+							><img src="%img%/windhair.webp" alt width="368" height="470" decoding="async" /><span class="appgpt-motaharek-living-mask"
+								><img src="%img%/windhair.webp" alt width="368" height="470" decoding="async" /></span></span
+						><i class="appgpt-motaharek-shine" data-motion="shine"></i
+					></span>
+				</div>
+				<div class="appgpt-stage-slide" data-show="sample:1">
+					<span class="appgpt-motaharek-alive appgpt-motaharek-old-photo"
+						><span class="appgpt-motaharek-layer" data-motion="zoom"><img src="%img%/girl60.webp" alt width="518" height="686" decoding="async" /></span
+						><i class="appgpt-motaharek-shine" data-motion="shine"></i
+					></span>
+				</div>
+				<div class="appgpt-stage-slide" data-show="sample:2">
+					<span class="appgpt-motaharek-alive appgpt-motaharek-product"
+						><span class="appgpt-motaharek-layer" data-motion="zoom"><img src="%img%/bottle.webp" alt width="454" height="686" decoding="async" /></span
+						><i class="appgpt-motaharek-shine" data-motion="shine"></i
+					></span>
+				</div>
+				<div class="appgpt-stage-slide" data-show="sample:3">
+					<span class="appgpt-motaharek-alive appgpt-motaharek-water"
+						><span class="appgpt-motaharek-layer" data-motion="zoom"
+							><img src="%img%/lake.webp" alt width="800" height="534" decoding="async" /><span class="appgpt-motaharek-living-mask"
+								><img src="%img%/lake.webp" alt width="800" height="534" decoding="async" /></span></span
+						><i class="appgpt-motaharek-shine" data-motion="shine"></i
+					></span>
+				</div>
+				<div class="appgpt-stage-slide" data-show="sample:4">
+					<span class="appgpt-motaharek-alive appgpt-motaharek-grass"
+						><span class="appgpt-motaharek-layer" data-motion="zoom"
+							><img src="%img%/ghibli-2.webp" alt width="368" height="470" decoding="async" /><span class="appgpt-motaharek-living-mask"
+								><img src="%img%/ghibli-2.webp" alt width="368" height="470" decoding="async" /></span></span
+						><i class="appgpt-motaharek-shine" data-motion="shine"></i
+					></span>
+				</div>
+				<small class="appgpt-tag-after">ویدیوی متحرک</small><span class="appgpt-motaharek-thumb-bar"><i data-progress></i></span>
+			</div>
+			<div class="appgpt-motaharek-small-photo">
+				<div class="appgpt-stage-slide is-on" data-show="sample:0"><img src="%img%/windhair.webp" alt width="368" height="470" decoding="async" /></div>
+				<div class="appgpt-stage-slide" data-show="sample:1"><img src="%img%/girl60.webp" alt width="518" height="686" decoding="async" /></div>
+				<div class="appgpt-stage-slide" data-show="sample:2"><img src="%img%/bottle.webp" alt width="454" height="686" decoding="async" /></div>
+				<div class="appgpt-stage-slide" data-show="sample:3"><img src="%img%/lake.webp" alt width="800" height="534" decoding="async" /></div>
+				<div class="appgpt-stage-slide" data-show="sample:4"><img src="%img%/ghibli-2.webp" alt width="368" height="470" decoding="async" /></div>
+				<small class="appgpt-tag-before">عکس ثابت</small>
+			</div>
+			<div class="appgpt-prompt-bar">
+				<button type="button" aria-label="پخش یا توقف حرکت" data-toggle="motion">
+					<svg
+						aria-hidden="true"
+						width="18"
+						height="18"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.8"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						class="appgpt-while-moving appgpt-motaharek-prompt-bar-icon"
+					>
+						<path d="M8 5v14M16 5v14" /></svg
+					><svg
+						aria-hidden="true"
+						width="18"
+						height="18"
+						viewBox="0 0 24 24"
+						fill="currentColor"
+						stroke="currentColor"
+						stroke-width="1.8"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						class="appgpt-while-paused appgpt-motaharek-prompt-bar-icon"
+					>
+						<path d="M8 5l11 7-11 7z" /></svg
+					>پخش حرکت
+				</button>
+			</div>
+		</div>
+	</div>
+	<div class="appgpt-sample-strip">
+		<div class="appgpt-wrap" role="group" aria-label="نمونه‌های آماده">
+			<button
+				type="button"
+				class="appgpt-sample appgpt-sample-1 is-on"
+				aria-pressed="true"
+				aria-label="نمونه ۱: این عکس را متحرک کن؛ لبخند ملایم، پلک زدن طبیعی و حرکت آرام مو در باد، دوربین ثابت"
+				data-show="sample:0"
+				data-set="sample:0"
+			>
+				<img src="%img%/windhair.webp" alt width="368" height="470" decoding="async" /><span class="appgpt-sample-name">عکس خودتان</span></button
+			><button
+				type="button"
+				class="appgpt-sample appgpt-sample-2"
+				aria-pressed="false"
+				aria-label="نمونه ۲: این عکس قدیمی خانوادگی را زنده کن؛ لبخند طبیعی، نگاه به دوربین و حرکت ملایم، حس نوستالژی حفظ شود"
+				data-show="sample:1"
+				data-set="sample:1"
+			>
+				<img src="%img%/girl60.webp" alt width="518" height="686" decoding="async" /><span class="appgpt-sample-name">عکس قدیمی پدربزرگ</span></button
+			><button
+				type="button"
+				class="appgpt-sample appgpt-sample-3"
+				aria-pressed="false"
+				aria-label="نمونه ۳: از این عکس محصول ویدیوی کوتاه بساز؛ دوربین آرام دور محصول بچرخد و نور روی آن برق بزند"
+				data-show="sample:2"
+				data-set="sample:2"
+			>
+				<img src="%img%/bottle.webp" alt width="454" height="686" decoding="async" /><span class="appgpt-sample-name">عکس محصول</span></button
+			><button
+				type="button"
+				class="appgpt-sample appgpt-sample-4"
+				aria-pressed="false"
+				aria-label="نمونه ۴، منظره‌ی سفر: این عکس منظره را زنده کن؛ ابرها حرکت کنند، آب موج بردارد و برگ‌ها در باد تکان بخورند"
+				data-show="sample:3"
+				data-set="sample:3"
+			>
+				<img src="%img%/lake.webp" alt width="800" height="534" decoding="async" /><span class="appgpt-sample-name">منظره‌ی سفر</span></button
+			><button
+				type="button"
+				class="appgpt-sample appgpt-sample-5"
+				aria-pressed="false"
+				aria-label="نمونه ۵: این تصویر انیمه‌ای را متحرک کن؛ پلک زدن، حرکت مو و برق چشم‌ها، پس‌زمینه کمی تکان بخورد"
+				data-show="sample:4"
+				data-set="sample:4"
+			>
+				<img src="%img%/ghibli-2.webp" alt width="368" height="470" decoding="async" /><span class="appgpt-sample-name">تصویر انیمه</span>
+			</button>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-wrap appgpt-benefits" aria-label="خیال راحت">
+	<a href="/chat"
+		><span class="appgpt-icon-tile"
+			><svg class="appgpt-icon" width="21" height="21" aria-hidden="true"><use href="#appgpt-icon-chat" /></svg></span
+		><span><strong>گفتگو رایگان</strong>چت رایگان است و فقط برای خود ویدیو اعتبار می‌خرید.</span
+		><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+	><a href="/money-back/"
+		><span class="appgpt-icon-tile"
+			><svg class="appgpt-icon" width="21" height="21" aria-hidden="true"><use href="#appgpt-icon-refund" /></svg></span
+		><span><strong>ضمانت بازگشت وجه</strong>اگر ویدیویی ساخته نشد، اعتبارش برمی‌گردد.</span
+		><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+	><a href="/chat/pricing"
+		><span class="appgpt-icon-tile"
+			><svg class="appgpt-icon" width="21" height="21" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg></span
+		><span><strong>بسته‌ی دلخواه</strong>هر چند ویدیو که می‌خواهید، همان قدر بخرید.</span
+		><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+	></a>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap">
+	<div class="appgpt-section-head">
+		<h2>پرامپت‌های آماده برای متحرک سازی عکس</h2>
+		<p class="appgpt-muted">عکس را در اپ پیوست کنید و روی «همین را بساز» بزنید.</p>
+	</div>
+	<div class="appgpt-example-grid appgpt-three-columns">
+		<article class="appgpt-example appgpt-item-1">
+			<div class="appgpt-example-image">
+				<span class="appgpt-motaharek-alive appgpt-motaharek-hair"
+					><span class="appgpt-motaharek-layer" data-motion="zoom"
+						><img src="%img%/beauty.webp" alt width="368" height="470" decoding="async" loading="lazy" /><span class="appgpt-motaharek-living-mask"
+							><img src="%img%/beauty.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span></span
+					><i class="appgpt-motaharek-shine" data-motion="shine"></i
+				></span>
+			</div>
+			<div class="appgpt-example-text">
+				<strong>لبخند و پلک</strong>
+				<p>این عکس را متحرک کن؛ لبخند ملایم، پلک زدن طبیعی و حرکت آرام سر، دوربین ثابت، چهره همان بماند</p>
+				<small class="appgpt-note"
+					><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-info" /></svg>اول عکس را پیوست کنید</small
+				>
+				<div>
+					<a
+						class="appgpt-button"
+						href="/chat?mode=video&amp;q=%D8%A7%DB%8C%D9%86%20%D8%B9%DA%A9%D8%B3%20%D8%B1%D8%A7%20%D9%85%D8%AA%D8%AD%D8%B1%DA%A9%20%DA%A9%D9%86%D8%9B%20%D9%84%D8%A8%D8%AE%D9%86%D8%AF%20%D9%85%D9%84%D8%A7%DB%8C%D9%85%D8%8C%20%D9%BE%D9%84%DA%A9%20%D8%B2%D8%AF%D9%86%20%D8%B7%D8%A8%DB%8C%D8%B9%DB%8C%20%D9%88%20%D8%AD%D8%B1%DA%A9%D8%AA%20%D8%A2%D8%B1%D8%A7%D9%85%20%D8%B3%D8%B1%D8%8C%20%D8%AF%D9%88%D8%B1%D8%A8%DB%8C%D9%86%20%D8%AB%D8%A7%D8%A8%D8%AA%D8%8C%20%DA%86%D9%87%D8%B1%D9%87%20%D9%87%D9%85%D8%A7%D9%86%20%D8%A8%D9%85%D8%A7%D9%86%D8%AF"
+						>همین را بساز</a
+					><button type="button" class="appgpt-button appgpt-outline" data-copy="این عکس را متحرک کن؛ لبخند ملایم، پلک زدن طبیعی و حرکت آرام سر، دوربین ثابت، چهره همان بماند">
+						<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-copy" /></svg><span aria-live="polite">کپی پرامپت</span>
+					</button>
+				</div>
+			</div>
+		</article>
+		<article class="appgpt-example appgpt-item-2">
+			<div class="appgpt-example-image">
+				<span class="appgpt-motaharek-alive appgpt-motaharek-old-photo"
+					><span class="appgpt-motaharek-layer" data-motion="zoom"><img src="%img%/girl60.webp" alt width="518" height="686" decoding="async" loading="lazy" /></span
+					><i class="appgpt-motaharek-shine" data-motion="shine"></i
+				></span>
+			</div>
+			<div class="appgpt-example-text">
+				<strong>عکس قدیمی خانوادگی</strong>
+				<p>این عکس قدیمی خانوادگی را زنده کن؛ لبخند طبیعی، نگاه به دوربین و حرکت ملایم، حس نوستالژی حفظ شود</p>
+				<small class="appgpt-note"
+					><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-info" /></svg>اول عکس را پیوست کنید</small
+				>
+				<div>
+					<a
+						class="appgpt-button"
+						href="/chat?mode=video&amp;q=%D8%A7%DB%8C%D9%86%20%D8%B9%DA%A9%D8%B3%20%D9%82%D8%AF%DB%8C%D9%85%DB%8C%20%D8%AE%D8%A7%D9%86%D9%88%D8%A7%D8%AF%DA%AF%DB%8C%20%D8%B1%D8%A7%20%D8%B2%D9%86%D8%AF%D9%87%20%DA%A9%D9%86%D8%9B%20%D9%84%D8%A8%D8%AE%D9%86%D8%AF%20%D8%B7%D8%A8%DB%8C%D8%B9%DB%8C%D8%8C%20%D9%86%DA%AF%D8%A7%D9%87%20%D8%A8%D9%87%20%D8%AF%D9%88%D8%B1%D8%A8%DB%8C%D9%86%20%D9%88%20%D8%AD%D8%B1%DA%A9%D8%AA%20%D9%85%D9%84%D8%A7%DB%8C%D9%85%D8%8C%20%D8%AD%D8%B3%20%D9%86%D9%88%D8%B3%D8%AA%D8%A7%D9%84%DA%98%DB%8C%20%D8%AD%D9%81%D8%B8%20%D8%B4%D9%88%D8%AF"
+						>همین را بساز</a
+					><button type="button" class="appgpt-button appgpt-outline" data-copy="این عکس قدیمی خانوادگی را زنده کن؛ لبخند طبیعی، نگاه به دوربین و حرکت ملایم، حس نوستالژی حفظ شود">
+						<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-copy" /></svg><span aria-live="polite">کپی پرامپت</span>
+					</button>
+				</div>
+			</div>
+		</article>
+		<article class="appgpt-example appgpt-item-3">
+			<div class="appgpt-example-image">
+				<span class="appgpt-motaharek-alive appgpt-motaharek-hair"
+					><span class="appgpt-motaharek-layer" data-motion="zoom"
+						><img src="%img%/windhair.webp" alt width="368" height="470" decoding="async" loading="lazy" /><span class="appgpt-motaharek-living-mask"
+							><img src="%img%/windhair.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span></span
+					><i class="appgpt-motaharek-shine" data-motion="shine"></i
+				></span>
+			</div>
+			<div class="appgpt-example-text">
+				<strong>مو در باد</strong>
+				<p>این عکس را متحرک کن؛ باد ملایم موها و لباس را تکان دهد، نور غروب روی صورت، دوربین کمی جلو برود</p>
+				<small class="appgpt-note"
+					><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-info" /></svg>اول عکس را پیوست کنید</small
+				>
+				<div>
+					<a
+						class="appgpt-button"
+						href="/chat?mode=video&amp;q=%D8%A7%DB%8C%D9%86%20%D8%B9%DA%A9%D8%B3%20%D8%B1%D8%A7%20%D9%85%D8%AA%D8%AD%D8%B1%DA%A9%20%DA%A9%D9%86%D8%9B%20%D8%A8%D8%A7%D8%AF%20%D9%85%D9%84%D8%A7%DB%8C%D9%85%20%D9%85%D9%88%D9%87%D8%A7%20%D9%88%20%D9%84%D8%A8%D8%A7%D8%B3%20%D8%B1%D8%A7%20%D8%AA%DA%A9%D8%A7%D9%86%20%D8%AF%D9%87%D8%AF%D8%8C%20%D9%86%D9%88%D8%B1%20%D8%BA%D8%B1%D9%88%D8%A8%20%D8%B1%D9%88%DB%8C%20%D8%B5%D9%88%D8%B1%D8%AA%D8%8C%20%D8%AF%D9%88%D8%B1%D8%A8%DB%8C%D9%86%20%DA%A9%D9%85%DB%8C%20%D8%AC%D9%84%D9%88%20%D8%A8%D8%B1%D9%88%D8%AF"
+						>همین را بساز</a
+					><button type="button" class="appgpt-button appgpt-outline" data-copy="این عکس را متحرک کن؛ باد ملایم موها و لباس را تکان دهد، نور غروب روی صورت، دوربین کمی جلو برود">
+						<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-copy" /></svg><span aria-live="polite">کپی پرامپت</span>
+					</button>
+				</div>
+			</div>
+		</article>
+		<article class="appgpt-example appgpt-item-4">
+			<div class="appgpt-example-image">
+				<span class="appgpt-motaharek-alive appgpt-motaharek-product"
+					><span class="appgpt-motaharek-layer" data-motion="zoom"><img src="%img%/bottle.webp" alt width="454" height="686" decoding="async" loading="lazy" /></span
+					><i class="appgpt-motaharek-shine" data-motion="shine"></i
+				></span>
+			</div>
+			<div class="appgpt-example-text">
+				<strong>چرخش دور محصول</strong>
+				<p>از این عکس محصول ویدیوی کوتاه بساز؛ دوربین آرام دور محصول بچرخد و نور روی آن برق بزند</p>
+				<small class="appgpt-note"
+					><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-info" /></svg>اول عکس را پیوست کنید</small
+				>
+				<div>
+					<a
+						class="appgpt-button"
+						href="/chat?mode=video&amp;q=%D8%A7%D8%B2%20%D8%A7%DB%8C%D9%86%20%D8%B9%DA%A9%D8%B3%20%D9%85%D8%AD%D8%B5%D9%88%D9%84%20%D9%88%DB%8C%D8%AF%DB%8C%D9%88%DB%8C%20%DA%A9%D9%88%D8%AA%D8%A7%D9%87%20%D8%A8%D8%B3%D8%A7%D8%B2%D8%9B%20%D8%AF%D9%88%D8%B1%D8%A8%DB%8C%D9%86%20%D8%A2%D8%B1%D8%A7%D9%85%20%D8%AF%D9%88%D8%B1%20%D9%85%D8%AD%D8%B5%D9%88%D9%84%20%D8%A8%DA%86%D8%B1%D8%AE%D8%AF%20%D9%88%20%D9%86%D9%88%D8%B1%20%D8%B1%D9%88%DB%8C%20%D8%A2%D9%86%20%D8%A8%D8%B1%D9%82%20%D8%A8%D8%B2%D9%86%D8%AF"
+						>همین را بساز</a
+					><button type="button" class="appgpt-button appgpt-outline" data-copy="از این عکس محصول ویدیوی کوتاه بساز؛ دوربین آرام دور محصول بچرخد و نور روی آن برق بزند">
+						<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-copy" /></svg><span aria-live="polite">کپی پرامپت</span>
+					</button>
+				</div>
+			</div>
+		</article>
+		<article class="appgpt-example appgpt-item-5">
+			<div class="appgpt-example-image">
+				<span class="appgpt-motaharek-alive appgpt-motaharek-water"
+					><span class="appgpt-motaharek-layer" data-motion="zoom"
+						><img src="%img%/lake.webp" alt width="800" height="534" decoding="async" loading="lazy" /><span class="appgpt-motaharek-living-mask"
+							><img src="%img%/lake.webp" alt width="800" height="534" decoding="async" loading="lazy" /></span></span
+					><i class="appgpt-motaharek-shine" data-motion="shine"></i
+				></span>
+			</div>
+			<div class="appgpt-example-text">
+				<strong>منظره‌ی زنده</strong>
+				<p>این عکس منظره را زنده کن؛ ابرها حرکت کنند، آب موج بردارد و برگ‌ها در باد تکان بخورند</p>
+				<small class="appgpt-note"
+					><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-info" /></svg>اول عکس را پیوست کنید</small
+				>
+				<div>
+					<a
+						class="appgpt-button"
+						href="/chat?mode=video&amp;q=%D8%A7%DB%8C%D9%86%20%D8%B9%DA%A9%D8%B3%20%D9%85%D9%86%D8%B8%D8%B1%D9%87%20%D8%B1%D8%A7%20%D8%B2%D9%86%D8%AF%D9%87%20%DA%A9%D9%86%D8%9B%20%D8%A7%D8%A8%D8%B1%D9%87%D8%A7%20%D8%AD%D8%B1%DA%A9%D8%AA%20%DA%A9%D9%86%D9%86%D8%AF%D8%8C%20%D8%A2%D8%A8%20%D9%85%D9%88%D8%AC%20%D8%A8%D8%B1%D8%AF%D8%A7%D8%B1%D8%AF%20%D9%88%20%D8%A8%D8%B1%DA%AF%20%D9%87%D8%A7%20%D8%AF%D8%B1%20%D8%A8%D8%A7%D8%AF%20%D8%AA%DA%A9%D8%A7%D9%86%20%D8%A8%D8%AE%D9%88%D8%B1%D9%86%D8%AF"
+						>همین را بساز</a
+					><button type="button" class="appgpt-button appgpt-outline" data-copy="این عکس منظره را زنده کن؛ ابرها حرکت کنند، آب موج بردارد و برگ‌ها در باد تکان بخورند">
+						<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-copy" /></svg><span aria-live="polite">کپی پرامپت</span>
+					</button>
+				</div>
+			</div>
+		</article>
+		<article class="appgpt-example appgpt-item-6">
+			<div class="appgpt-example-image">
+				<span class="appgpt-motaharek-alive appgpt-motaharek-grass"
+					><span class="appgpt-motaharek-layer" data-motion="zoom"
+						><img src="%img%/ghibli-2.webp" alt width="368" height="470" decoding="async" loading="lazy" /><span class="appgpt-motaharek-living-mask"
+							><img src="%img%/ghibli-2.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span></span
+					><i class="appgpt-motaharek-shine" data-motion="shine"></i
+				></span>
+			</div>
+			<div class="appgpt-example-text">
+				<strong>انیمه‌ی متحرک</strong>
+				<p>این تصویر انیمه‌ای را متحرک کن؛ پلک زدن، حرکت مو و برق چشم‌ها، پس‌زمینه کمی تکان بخورد</p>
+				<small class="appgpt-note"
+					><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-info" /></svg>اول عکس را پیوست کنید</small
+				>
+				<div>
+					<a
+						class="appgpt-button"
+						href="/chat?mode=video&amp;q=%D8%A7%DB%8C%D9%86%20%D8%AA%D8%B5%D9%88%DB%8C%D8%B1%20%D8%A7%D9%86%DB%8C%D9%85%D9%87%20%D8%A7%DB%8C%20%D8%B1%D8%A7%20%D9%85%D8%AA%D8%AD%D8%B1%DA%A9%20%DA%A9%D9%86%D8%9B%20%D9%BE%D9%84%DA%A9%20%D8%B2%D8%AF%D9%86%D8%8C%20%D8%AD%D8%B1%DA%A9%D8%AA%20%D9%85%D9%88%20%D9%88%20%D8%A8%D8%B1%D9%82%20%DA%86%D8%B4%D9%85%20%D9%87%D8%A7%D8%8C%20%D9%BE%D8%B3%20%D8%B2%D9%85%DB%8C%D9%86%D9%87%20%DA%A9%D9%85%DB%8C%20%D8%AA%DA%A9%D8%A7%D9%86%20%D8%A8%D8%AE%D9%88%D8%B1%D8%AF"
+						>همین را بساز</a
+					><button type="button" class="appgpt-button appgpt-outline" data-copy="این تصویر انیمه‌ای را متحرک کن؛ پلک زدن، حرکت مو و برق چشم‌ها، پس‌زمینه کمی تکان بخورد">
+						<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-copy" /></svg><span aria-live="polite">کپی پرامپت</span>
+					</button>
+				</div>
+			</div>
+		</article>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-band appgpt-muted-band appgpt-stacked">
+	<div class="appgpt-wrap">
+		<div class="appgpt-section-head">
+			<h2>قالب‌های آماده برای عکس متحرک</h2>
+			<p class="appgpt-muted">با یکی از این قالب‌ها از عکس خودتان عکس تازه‌ای بسازید و بعد همان را در اپ جی‌پی‌تی متحرک کنید.</p>
+		</div>
+	</div>
+	<div class="appgpt-marquee">
+		<div class="appgpt-marquee-row" data-motion="mq">
+			<div class="appgpt-marquee-group">
+				<a class="appgpt-template" href="/chat?tpl=tpl-image-mw5bw5pf"
+					><span class="appgpt-template-image"><img src="%img%/birds2.webp" alt="پرتره‌ای که پرنده می‌شود" width="368" height="470" decoding="async" loading="lazy" /></span
+					><b>پرتره‌ای که پرنده می‌شود</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5bxzs4"
+					><span class="appgpt-template-image"><img src="%img%/ringdance.webp" alt="رقص زوج مقابل حلقه‌ی نور" width="368" height="470" decoding="async" loading="lazy" /></span
+					><b>رقص زوج مقابل حلقه‌ی نور</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5cgphz"
+					><span class="appgpt-template-image"><img src="%img%/windhair.webp" alt="موهای باد خورده در غروب" width="368" height="470" decoding="async" loading="lazy" /></span
+					><b>موهای باد خورده در غروب</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5bvwkb"
+					><span class="appgpt-template-image"><img src="%img%/doll.webp" alt="عروسک سه‌بعدی رقصان" width="368" height="470" decoding="async" loading="lazy" /></span
+					><b>عروسک سه‌بعدی رقصان</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5cmjor"
+					><span class="appgpt-template-image"><img src="%img%/street.webp" alt="پرتره میان جمعیت محو" width="453" height="686" decoding="async" loading="lazy" /></span
+					><b>پرتره میان جمعیت محو</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5bx833"
+					><span class="appgpt-template-image"><img src="%img%/road.webp" alt="قدم زدن در جاده‌ی مه‌آلود" width="368" height="470" decoding="async" loading="lazy" /></span
+					><b>قدم زدن در جاده‌ی مه‌آلود</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5bvym1"
+					><span class="appgpt-template-image"><img src="%img%/moto.webp" alt="موتورسوار در جنگل" width="300" height="400" decoding="async" loading="lazy" /></span
+					><b>موتورسوار در جنگل</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5dj7qc"
+					><span class="appgpt-template-image"><img src="%img%/swing-2.webp" alt="تاب قلبی در باغ شبانه" width="368" height="470" decoding="async" loading="lazy" /></span
+					><b>تاب قلبی در باغ شبانه</b></a
+				>
+			</div>
+			<div class="appgpt-marquee-group" aria-hidden="true">
+				<a class="appgpt-template" href="/chat?tpl=tpl-image-mw5bw5pf" tabindex="-1"
+					><span class="appgpt-template-image"><img src="%img%/birds2.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span><b>پرتره‌ای که پرنده می‌شود</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5bxzs4" tabindex="-1"
+					><span class="appgpt-template-image"><img src="%img%/ringdance.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span
+					><b>رقص زوج مقابل حلقه‌ی نور</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5cgphz" tabindex="-1"
+					><span class="appgpt-template-image"><img src="%img%/windhair.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span
+					><b>موهای باد خورده در غروب</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5bvwkb" tabindex="-1"
+					><span class="appgpt-template-image"><img src="%img%/doll.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span><b>عروسک سه‌بعدی رقصان</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5cmjor" tabindex="-1"
+					><span class="appgpt-template-image"><img src="%img%/street.webp" alt width="453" height="686" decoding="async" loading="lazy" /></span><b>پرتره میان جمعیت محو</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5bx833" tabindex="-1"
+					><span class="appgpt-template-image"><img src="%img%/road.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span><b>قدم زدن در جاده‌ی مه‌آلود</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5bvym1" tabindex="-1"
+					><span class="appgpt-template-image"><img src="%img%/moto.webp" alt width="300" height="400" decoding="async" loading="lazy" /></span><b>موتورسوار در جنگل</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5dj7qc" tabindex="-1"
+					><span class="appgpt-template-image"><img src="%img%/swing-2.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span><b>تاب قلبی در باغ شبانه</b></a
+				>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-download-band appgpt-band">
+	<div class="appgpt-wrap">
+		<div class="appgpt-download-text">
+			<h2>اپ را نصب کنید یا بسته بخرید</h2>
+			<p>اپ اندروید را از کافه‌بازار یا مستقیم بگیرید تا عکس را راحت از گالری بفرستید. اگر نمی‌خواهید چیزی نصب کنید، بسته‌ی دلخواه‌تان را بخرید و در مرورگر ادامه بدهید.</p>
+			<div class="appgpt-stores">
+				<a href="https://cafebazaar.ir/app/chat.appgpt"
+					><svg class="appgpt-icon" width="30" height="32" aria-hidden="true"><use href="#appgpt-icon-bazaar" /></svg><span><small>دریافت از</small><b>کافه‌بازار</b></span></a
+				><a href="/download/"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-android" /></svg><span><small>دانلود مستقیم</small><b>اندروید</b></span></a
+				><a href="/download/"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-apple" /></svg><span><small>نسخه‌ی وب‌اپ</small><b>آیفون</b></span></a
+				>
+			</div>
+		</div>
+		<div class="appgpt-phone-pair" aria-hidden="true">
+			<div><img src="%img%/app-templates.webp" alt width="360" height="800" decoding="async" loading="lazy" /></div>
+			<div><img src="%img%/app-home.webp" alt width="360" height="800" decoding="async" loading="lazy" /></div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-band">
+	<div class="appgpt-wrap appgpt-steps">
+		<div>
+			<h2>چطور در اپ جی‌پی‌تی عکس را متحرک کنیم؟</h2>
+			<ol>
+				<li>
+					<button type="button" aria-pressed="true" data-set="step:0">
+						<b>۱</b>
+						<h3>حالت ویدیو را باز کنید</h3>
+						<span class="appgpt-muted">در اپ جی‌پی‌تی بخش ساخت ویدیو را باز کنید و عکس را از گالری پیوست کنید.</span>
+					</button>
+				</li>
+				<li>
+					<button type="button" aria-pressed="false" data-set="step:1">
+						<b>۲</b>
+						<h3>حرکت را بنویسید</h3>
+						<span class="appgpt-muted">صورت، مو، آب، ابر یا دوربین؟ یکی دو حرکت ساده بخواهید، چون با حرکت‌های زیاد تصویر به هم می‌ریزد.</span>
+					</button>
+				</li>
+				<li>
+					<button type="button" aria-pressed="false" data-set="step:2">
+						<b>۳</b>
+						<h3>بگویید چه بماند</h3>
+						<span class="appgpt-muted">بنویسید «چهره همان بماند» یا «محصول تغییر نکند».</span>
+					</button>
+				</li>
+				<li>
+					<button type="button" aria-pressed="false" data-set="step:3">
+						<b>۴</b>
+						<h3>ویدیو را ببینید و بفرستید</h3>
+						<span class="appgpt-muted">ویدیو در «ساخته‌های من» می‌ماند و از همان‌جا برای استوری یا پیام‌رسان برش می‌دارید.</span>
+					</button>
+				</li>
+			</ol>
+		</div>
+		<div class="appgpt-preview" aria-hidden="true">
+			<div class="is-on" data-show="step:0">
+				<span class="appgpt-result"><img src="%img%/windhair.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span
+				><span class="appgpt-prompt-actions"
+					><b
+						><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>پیوست عکس</b
+					></span
+				>
+			</div>
+			<div data-show="step:1"><span class="appgpt-user-bubble">لبخند ملایم، باد آرام در موها، دوربین ثابت</span></div>
+			<div data-show="step:2">
+				<span class="appgpt-result"
+					><span class="appgpt-motaharek-alive appgpt-motaharek-hair"
+						><span class="appgpt-motaharek-layer" data-motion="zoom"
+							><img src="%img%/windhair.webp" alt width="368" height="470" decoding="async" loading="lazy" /><span class="appgpt-motaharek-living-mask"
+								><img src="%img%/windhair.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span></span
+						><i class="appgpt-motaharek-shine" data-motion="shine"></i></span
+				></span>
+			</div>
+			<div data-show="step:3">
+				<span class="appgpt-result"><img src="%img%/ghibli-2.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span
+				><span class="appgpt-prompt-actions"
+					><b
+						><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-save" /></svg>دانلود</b
+					><b
+						><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-redo" /></svg>نسخه‌ی دیگر</b
+					></span
+				>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-band appgpt-muted-band">
+	<div class="appgpt-wrap">
+		<div class="appgpt-lead-block">
+			<h2>متحرک سازی عکس با هوش مصنوعی چطور کار می‌کند؟</h2>
+			<div class="appgpt-split">
+				<p>
+					هوش مصنوعی عکس شما را فریم اول ویدیو می‌گیرد و فریم‌های بعدی را خودش می‌سازد. پلک بسته و باز می‌شود، مو تکان می‌خورد و نور با دوربین عوض می‌شود. نتیجه ویدیویی چندثانیه‌ای
+					است که از همان عکس شروع می‌شود.
+				</p>
+			</div>
+		</div>
+		<div class="appgpt-motaharek-frames" aria-hidden="true">
+			<span data-motion="frame"><img src="%img%/windhair.webp" alt width="368" height="470" decoding="async" loading="lazy" /><small>۱</small></span
+			><span data-motion="frame"><img src="%img%/windhair.webp" alt width="368" height="470" decoding="async" loading="lazy" /><small>۲</small></span
+			><span data-motion="frame"><img src="%img%/windhair.webp" alt width="368" height="470" decoding="async" loading="lazy" /><small>۳</small></span
+			><span data-motion="frame"><img src="%img%/windhair.webp" alt width="368" height="470" decoding="async" loading="lazy" /><small>۴</small></span
+			><span data-motion="frame"><img src="%img%/windhair.webp" alt width="368" height="470" decoding="async" loading="lazy" /><small>۵</small></span
+			><span data-motion="frame"><img src="%img%/windhair.webp" alt width="368" height="470" decoding="async" loading="lazy" /><small>۶</small></span
+			><span data-motion="frame"><img src="%img%/windhair.webp" alt width="368" height="470" decoding="async" loading="lazy" /><small>۷</small></span
+			><span data-motion="frame"><img src="%img%/windhair.webp" alt width="368" height="470" decoding="async" loading="lazy" /><small>۸</small></span>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap appgpt-panels">
+	<div class="appgpt-panel appgpt-reverse">
+		<div class="appgpt-panel-text">
+			<h2>ساخت ویدیو با عکس</h2>
+			<p>
+				سلفی، عکس سفر، عکس محصول یا تصویری که با <a href="/ai-image/">ساخت عکس با هوش مصنوعی</a> ساخته‌اید، همه می‌توانند شروع ویدیو باشند. بگویید صحنه چطور ادامه پیدا کند. اگر
+				عکسی ندارید و می‌خواهید از متن شروع کنید، به <a href="/ai-video/">ساخت ویدیو با هوش مصنوعی</a> بروید.
+			</p>
+		</div>
+		<div class="appgpt-panel-visual" aria-hidden="true">
+			<span class="appgpt-motaharek-alive appgpt-motaharek-hair"
+				><span class="appgpt-motaharek-layer" data-motion="zoom"
+					><img src="%img%/couple.webp" alt width="551" height="686" decoding="async" loading="lazy" /><span class="appgpt-motaharek-living-mask"
+						><img src="%img%/couple.webp" alt width="551" height="686" decoding="async" loading="lazy" /></span></span
+				><i class="appgpt-motaharek-shine" data-motion="shine"></i
+			></span>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap">
+	<div class="appgpt-section-head"><h2>هوش مصنوعی ساخت ویدیو با عکس برای چه کارهایی؟</h2></div>
+	<div class="appgpt-use-grid appgpt-four-cards">
+		<article class="appgpt-use-card">
+			<div class="appgpt-use-visual" aria-hidden="true"><img src="%img%/girl60.webp" alt width="518" height="686" decoding="async" loading="lazy" /></div>
+			<div class="appgpt-rich-text">
+				<h3>زنده کردن عکس قدیمی</h3>
+				<p>
+					عکس پدربزرگ، مادربزرگ یا عروسی قدیمی را متحرک کنید تا لبخندشان را دوباره ببینید. عکس خط‌خورده یا تار را اول با <a href="/photo-enhancer/">افزایش کیفیت عکس</a> درست کنید،
+					چون خط و لکه‌ها هم با صورت حرکت می‌کنند.
+				</p>
+			</div>
+		</article>
+		<article class="appgpt-use-card">
+			<div class="appgpt-use-visual" aria-hidden="true"><img src="%img%/bottle.webp" alt width="454" height="686" decoding="async" loading="lazy" /></div>
+			<div class="appgpt-rich-text">
+				<h3>عکس محصول برای فروشگاه و تبلیغ</h3>
+				<p>با یک عکس ساده، چرخش دوربین و برق نور تیزر کوتاهی برای پست فروش یا استوری دارید. بنویسید شکل و نوشته‌ی محصول عوض نشود.</p>
+			</div>
+		</article>
+		<article class="appgpt-use-card">
+			<div class="appgpt-use-visual" aria-hidden="true"><img src="%img%/lake.webp" alt width="800" height="534" decoding="async" loading="lazy" /></div>
+			<div class="appgpt-rich-text">
+				<h3>عکس سفر و منظره</h3>
+				<p>ابر، آب، برگ و آتش راحت‌تر از آدم‌ها حرکت می‌گیرند، چون کسی دنبال شباهتشان نیست. اگر بار اولتان است، از عکس سفر شروع کنید.</p>
+			</div>
+		</article>
+		<article class="appgpt-use-card">
+			<div class="appgpt-use-visual" aria-hidden="true"><img src="%img%/ghibli-2.webp" alt width="368" height="470" decoding="async" loading="lazy" /></div>
+			<div class="appgpt-rich-text">
+				<h3>تصویر انیمه‌ای متحرک</h3>
+				<p>عکستان را با <a href="/photo-to-anime/">تبدیل عکس به انیمه</a> انیمه‌ای کنید و بعد همان را متحرک کنید. برای پروفایل و استوری خوب است.</p>
+			</div>
+		</article>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section">
+	<div class="appgpt-band appgpt-dark-band appgpt-section">
+		<div class="appgpt-wrap">
+			<div class="appgpt-lead-block">
+				<h2>چه عکسی بهتر متحرک می‌شود؟</h2>
+				<div class="appgpt-split">
+					<ul class="appgpt-checklist">
+						<li>
+							<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-check" /></svg
+							><span>عکسی بدهید که واضح باشد و یک سوژه‌ی مشخص داشته باشد؛ پس‌زمینه‌ی شلوغ حرکت را عجیب می‌کند.</span>
+						</li>
+						<li>
+							<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-check" /></svg><span>برای لبخند و پلک زدن، صورت رو به دوربین باشد.</span>
+						</li>
+						<li>
+							<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-check" /></svg
+							><span>حرکت کم بخواهید؛ با حرکت بزرگ ممکن است چهره عوض شود.</span>
+						</li>
+						<li>
+							<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-check" /></svg><span>برای عکس دیگران، اول از خودشان اجازه بگیرید.</span>
+						</li>
+					</ul>
+				</div>
+			</div>
+			<div class="appgpt-before-after">
+				<div class="appgpt-example-stage" aria-hidden="true">
+					<div class="appgpt-example-slide is-on" data-show="example:0">
+						<span class="appgpt-motaharek-alive appgpt-motaharek-hair"
+							><span class="appgpt-motaharek-layer" data-motion="zoom"
+								><img src="%img%/windhair.webp" alt width="368" height="470" decoding="async" loading="lazy" /><span class="appgpt-motaharek-living-mask"
+									><img src="%img%/windhair.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span></span
+							><i class="appgpt-motaharek-shine" data-motion="shine"></i
+						></span>
+					</div>
+					<div class="appgpt-example-slide" data-show="example:1">
+						<span class="appgpt-motaharek-alive appgpt-motaharek-old-photo"
+							><span class="appgpt-motaharek-layer" data-motion="zoom"><img src="%img%/red80.webp" alt width="284" height="379" decoding="async" loading="lazy" /></span
+							><i class="appgpt-motaharek-shine" data-motion="shine"></i
+						></span>
+					</div>
+					<div class="appgpt-example-slide" data-show="example:2">
+						<span class="appgpt-motaharek-alive appgpt-motaharek-product"
+							><span class="appgpt-motaharek-layer" data-motion="zoom"><img src="%img%/bottle.webp" alt width="454" height="686" decoding="async" loading="lazy" /></span
+							><i class="appgpt-motaharek-shine" data-motion="shine"></i
+						></span>
+					</div>
+					<div class="appgpt-example-slide" data-show="example:3">
+						<span class="appgpt-motaharek-alive appgpt-motaharek-water"
+							><span class="appgpt-motaharek-layer" data-motion="zoom"
+								><img src="%img%/lake.webp" alt width="800" height="534" decoding="async" loading="lazy" /><span class="appgpt-motaharek-living-mask"
+									><img src="%img%/lake.webp" alt width="800" height="534" decoding="async" loading="lazy" /></span></span
+							><i class="appgpt-motaharek-shine" data-motion="shine"></i
+						></span>
+					</div>
+				</div>
+				<div>
+					<table class="appgpt-compare-table appgpt-example-3">
+						<caption class="appgpt-visually-hidden">
+							حرکت مناسب برای هر نوع عکس
+						</caption>
+						<thead>
+							<tr>
+								<th scope="col">عکس</th>
+								<th scope="col">حرکت پیشنهادی</th>
+								<th scope="col">نتیجه</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr class="is-on" data-show="example:0">
+								<th scope="row"><button type="button" aria-pressed="true" data-set="example:0">پرتره</button></th>
+								<td data-label="حرکت پیشنهادی">لبخند، پلک، حرکت آرام سر</td>
+								<td data-label="نتیجه">زنده و طبیعی</td>
+							</tr>
+							<tr data-show="example:1">
+								<th scope="row"><button type="button" aria-pressed="false" data-set="example:1">عکس قدیمی</button></th>
+								<td data-label="حرکت پیشنهادی">لبخند ملایم و نگاه به دوربین</td>
+								<td data-label="نتیجه">نوستالژیک و احساسی</td>
+							</tr>
+							<tr data-show="example:2">
+								<th scope="row"><button type="button" aria-pressed="false" data-set="example:2">محصول</button></th>
+								<td data-label="حرکت پیشنهادی">چرخش دوربین و برق نور</td>
+								<td data-label="نتیجه">تیزر تبلیغاتی</td>
+							</tr>
+							<tr data-show="example:3">
+								<th scope="row"><button type="button" aria-pressed="false" data-set="example:3">منظره</button></th>
+								<td data-label="حرکت پیشنهادی">حرکت ابر، آب و برگ</td>
+								<td data-label="نتیجه">کلیپ آرام و سینمایی</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap">
+	<div class="appgpt-lead-block">
+		<h2>متحرک سازی عکس رایگان است؟</h2>
+		<div class="appgpt-split">
+			<p>
+				ویدیو رایگان نیست، ولی گفتگو برای آماده کردن پرامپت تا سقف سهمیه رایگان است. قیمت ویدیو را پیش از ارسال می‌بینید و اگر ساخت به‌خاطر خطای سیستم ناموفق باشد، اعتبارش
+				برمی‌گردد. عکستان فقط برای همان کار استفاده می‌شود؛ جزئیات در <a href="/privacy/">حریم خصوصی</a> و <a href="/terms/">قوانین و مقررات</a> آمده است.
+			</p>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-wrap">
+	<div class="appgpt-author">
+		<span aria-hidden="true"
+			><svg class="appgpt-icon" width="30" height="30" aria-hidden="true"><use href="#appgpt-icon-logo" /></svg
+		></span>
+		<p><strong>تیم محتوای اپ جی‌پی‌تی · راهنمای متحرک سازی عکس</strong>این راهنما را تیم اپ جی‌پی‌تی بر اساس کار روزانه با همین ابزار نوشته است.</p>
+		<p class="appgpt-muted">به‌روزرسانی ۱۷ آذر ۱۴۰۵</p>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-finale appgpt-band">
+	<div class="appgpt-wrap">
+		<h2>عکستان را متحرک کنید</h2>
+		<p>عکس را پیوست کنید و بگویید چه چیزی حرکت کند.</p>
+		<a class="appgpt-button appgpt-light" href="/chat">شروع ساختن با هوش مصنوعی</a>
+	</div>
+	<div class="appgpt-photo-fan" aria-hidden="true">
+		<span class="appgpt-fan-card appgpt-motaharek-fan-card" style="--angle: -28"><img src="%img%/doll.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span
+		><span class="appgpt-fan-card appgpt-motaharek-fan-card-2" style="--angle: 28"><img src="%img%/swing-2.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span
+		><span class="appgpt-fan-card appgpt-motaharek-fan-card-3" style="--angle: -14"><img src="%img%/road.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span
+		><span class="appgpt-fan-card appgpt-motaharek-fan-card-4" style="--angle: 14"><img src="%img%/birds2.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span
+		><span class="appgpt-fan-card appgpt-motaharek-fan-card-5" style="--angle: 0"><img src="%img%/windhair.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap appgpt-faq">
+	<h2>سؤال‌های رایج درباره‌ی متحرک سازی عکس</h2>
+	<div>
+		<details open>
+			<summary>
+				<span>چطور عکس را با هوش مصنوعی متحرک کنم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>در اپ جی‌پی‌تی بخش ویدیو را باز کنید، عکس را پیوست کنید و بگویید چه چیزی تکان بخورد؛ مثلاً «لبخند ملایم و پلک زدن، چهره همان بماند».</p>
+		</details>
+		<details>
+			<summary>
+				<span>عکس قدیمی را می‌شود زنده کرد؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>بله. اگر تار یا خط‌خورده است، اول کیفیتش را بالا ببرید و بعد متحرکش کنید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>ویدیوی ساخته‌شده چند ثانیه است؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>چند ثانیه. برای استوری، ریلز و پیام تبریک همین اندازه بس است.</p>
+		</details>
+		<details>
+			<summary>
+				<span>چهره در ویدیو تغییر می‌کند؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>با حرکت کم و جمله‌ی «چهره همان بماند» شباهت بیشتر می‌ماند. اگر حرکت بزرگ بخواهید، احتمال عوض شدن چهره بالا می‌رود.</p>
+		</details>
+		<details>
+			<summary>
+				<span>ساخت ویدیو با عکس محصول هم ممکن است؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>بله. بنویسید دوربین دور محصول بچرخد یا نور رویش برق بزند.</p>
+		</details>
+		<details>
+			<summary>
+				<span>متحرک سازی عکس رایگان است؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>نه. ساخت ویدیو از اعتبار کم می‌شود، ولی چت تا سقف سهمیه رایگان است و پرامپت را می‌توانید همان‌جا آماده کنید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>می‌توانم عکس دیگران را متحرک کنم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>فقط با اجازه‌ی خودشان. ساخت ویدیوی جعلی از آدم واقعی بدون رضایتش مجاز نیست.</p>
+		</details>
+		<details>
+			<summary>
+				<span>روی گوشی هم می‌شود عکس را متحرک کرد؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>بله. در اپ اندروید یا وب‌اپ آیفون، عکس را مستقیم از گالری پیوست کنید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>فیلترشکن لازم است؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>نه. با اینترنت معمولی باز می‌شود و پرداختش ریالی است.</p>
+		</details>
+		<details>
+			<summary>
+				<span>اگر ویدیو خوب نشد چه کنم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>حرکت را ساده‌تر کنید یا عکس واضح‌تری بدهید. اگر ساخت به‌خاطر خطای سیستم ناموفق باشد، اعتبارش برمی‌گردد.</p>
+		</details>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="appgpt-sticky" data-sticky>
+	<div class="appgpt-sticky-row">
+		<a class="appgpt-button appgpt-make-button" href="/chat?mode=video">عکسم را متحرک کن</a>
+		<div class="appgpt-download appgpt-download-small" role="group" aria-label="دانلود اپ" data-download>
+			<button type="button" class="appgpt-download-toggle" aria-expanded="false" aria-label="دانلود اپ از بازار، مایکت یا مستقیم" data-toggle="download">
+				<span class="appgpt-download-icon"
+					><i class="appgpt-arrow-icon" data-motion="nudge"
+						><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-download" /></svg></i
+					><i class="appgpt-close-icon"
+						><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-close" /></svg></i></span
+				><span class="appgpt-download-label"><b>دانلود اپ</b><small>از بازار، مایکت یا مستقیم</small></span>
+			</button>
+			<div class="appgpt-download-stores">
+				<a href="https://cafebazaar.ir/app/chat.appgpt"
+					><svg class="appgpt-icon" width="30" height="32" aria-hidden="true"><use href="#appgpt-icon-bazaar" /></svg><b>بازار</b></a
+				><a href="https://myket.ir/app/chat.appgpt"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-myket" /></svg><b>مایکت</b></a
+				><a href="/download/"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-android" /></svg><b>مستقیم</b></a
+				>
+			</div>
+		</div>
+	</div>
 </div>
-<!-- /wp:group -->
-<!-- wp:list {"className":"agi-checks"} -->
-<ul class="wp-block-list agi-checks">
-<!-- wp:list-item -->
-<li>گفتگو رایگان</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>ضمانت بازگشت وجه</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>بسته‌ی دلخواه</li>
-<!-- /wp:list-item -->
-</ul>
-<!-- /wp:list -->
-<!-- /wp:appgpt/page-hero -->
-<!-- wp:appgpt/art {"variant":"compare","items":[{"label":"عکس ثابت","from":"#e7e5e4","to":"#78716c","image":"/api/public/template-gallery/pb-prampt-aks-dhh-60-2dr3wt/cover?format=webp","effect":"old"},{"label":"ویدیوی متحرک","from":"#fed7aa","to":"#b45309","image":"/api/public/template-gallery/pb-prampt-aks-dhh-60-2dr3wt/cover?format=webp","effect":"motion"}]} /-->
-</div>
-<!-- /wp:group -->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section -->
-<!-- wp:group {"className":"agi-trio","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-trio">
-<!-- wp:appgpt/tool-card {"title":"گفتگو رایگان","description":"چت با هوش مصنوعی رایگان است؛ فقط برای ساخت ویدیو اعتبار می‌خرید.","icon":"message-square","href":"/chat"} /-->
-<!-- wp:appgpt/tool-card {"title":"ضمانت بازگشت وجه","description":"اگر ساخت ناموفق باشد، اعتبارش برمی‌گردد.","icon":"check","href":"/money-back"} /-->
-<!-- wp:appgpt/tool-card {"title":"بسته‌ی دلخواه","description":"به اندازه‌ی نیازتان بخرید، نه بیشتر.","icon":"plus","href":"/chat/pricing"} /-->
-</div>
-<!-- /wp:group -->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section {"anchor":"examples"} -->
-<!-- wp:group {"className":"agi-head","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-head">
-<!-- wp:heading -->
-<h2 class="wp-block-heading">پرامپت‌های آماده برای متحرک سازی عکس</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>عکس را در اپ پیوست کنید و روی «همین را بساز» بزنید.</p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-<!-- wp:appgpt/music-demo {"variant":"styles","mode":"video","items":[{"label":"لبخند و پلک","prompt":"این عکس را متحرک کن؛ لبخند ملایم، پلک زدن طبیعی و حرکت آرام سر، دوربین ثابت، چهره همان بماند","icon":"heart","from":"#be185d","to":"#4c0519","note":"اول عکس را پیوست کنید"},{"label":"عکس قدیمی خانوادگی","prompt":"این عکس قدیمی خانوادگی را زنده کن؛ لبخند طبیعی، نگاه به دوربین و حرکت ملایم، حس نوستالژی حفظ شود","icon":"clock","from":"#a16207","to":"#451a03","note":"اول عکس را پیوست کنید"},{"label":"مو در باد","prompt":"این عکس را متحرک کن؛ باد ملایم موها و لباس را تکان دهد، نور غروب روی صورت، دوربین کمی جلو برود","icon":"sparkles","from":"#ea580c","to":"#7c2d12","note":"اول عکس را پیوست کنید"},{"label":"چرخش دور محصول","prompt":"از این عکس محصول ویدیوی کوتاه بساز؛ دوربین آرام دور محصول بچرخد و نور روی آن برق بزند","icon":"gift","from":"#7c3aed","to":"#1e1b4b","note":"اول عکس را پیوست کنید"},{"label":"منظره‌ی زنده","prompt":"این عکس منظره را زنده کن؛ ابرها حرکت کنند، آب موج بردارد و برگ‌ها در باد تکان بخورند","icon":"image","from":"#0e7490","to":"#14532d","note":"اول عکس را پیوست کنید"},{"label":"انیمه‌ی متحرک","prompt":"این تصویر انیمه‌ای را متحرک کن؛ پلک زدن، حرکت مو و برق چشم‌ها، پس‌زمینه کمی تکان بخورد","icon":"moon","from":"#4338ca","to":"#831843","note":"اول عکس را پیوست کنید"}]} /-->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section {"anchor":"templates"} -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">قالب‌های آماده برای عکس متحرک</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>اول با یکی از این قالب‌ها از عکس خودتان عکس تازه بسازید، بعد همان را در اپ جی‌پی‌تی متحرک کنید.</p>
-<!-- /wp:paragraph -->
-<!-- wp:appgpt/art {"variant":"cards","items":[{"label":"پرتره‌ای که پرنده می‌شود","from":"#bae6fd","to":"#1e3a8a","ratio":"3 / 4","image":"/api/public/template-gallery/tpl-image-mw5bw5pf/cover?format=webp","href":"/chat?tpl=tpl-image-mw5bw5pf"},{"label":"رقص زوج مقابل حلقه‌ی نور","from":"#bae6fd","to":"#1e3a8a","ratio":"3 / 4","image":"/api/public/template-gallery/tpl-image-mw5bxzs4/cover?format=webp","href":"/chat?tpl=tpl-image-mw5bxzs4"},{"label":"موهای باد خورده در غروب","from":"#bae6fd","to":"#1e3a8a","ratio":"3 / 4","image":"/api/public/template-gallery/tpl-image-mw5cgphz/cover?format=webp","href":"/chat?tpl=tpl-image-mw5cgphz"},{"label":"عروسک سه‌بعدی رقصان","from":"#bae6fd","to":"#1e3a8a","ratio":"3 / 4","image":"/api/public/template-gallery/tpl-image-mw5bvwkb/cover?format=webp","href":"/chat?tpl=tpl-image-mw5bvwkb"},{"label":"پرتره میان جمعیت محو","from":"#bae6fd","to":"#1e3a8a","ratio":"3 / 4","image":"/api/public/template-gallery/tpl-image-mw5cmjor/cover?format=webp","href":"/chat?tpl=tpl-image-mw5cmjor"},{"label":"قدم زدن در جاده‌ی مه‌آلود","from":"#bae6fd","to":"#1e3a8a","ratio":"3 / 4","image":"/api/public/template-gallery/tpl-image-mw5bx833/cover?format=webp","href":"/chat?tpl=tpl-image-mw5bx833"},{"label":"موتورسوار در جنگل","from":"#bae6fd","to":"#1e3a8a","ratio":"3 / 4","image":"/api/public/template-gallery/tpl-image-mw5bvym1/cover?format=webp","href":"/chat?tpl=tpl-image-mw5bvym1"},{"label":"تاب قلبی در باغ شبانه","from":"#bae6fd","to":"#1e3a8a","ratio":"3 / 4","image":"/api/public/template-gallery/tpl-image-mw5dj7qc/cover?format=webp","href":"/chat?tpl=tpl-image-mw5dj7qc"}]} /-->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section {"background":"dark","anchor":"get-app"} -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">اپ را نصب کنید یا بسته بخرید</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>عکس‌هایتان را روی گوشی متحرک کنید؛ اپ اندروید را از کافه‌بازار یا مستقیم دانلود کنید، یا همین حالا بسته‌ی دلخواه‌تان را بخرید.</p>
-<!-- /wp:paragraph -->
-<!-- wp:appgpt/store-buttons {"ios":"/download"} /-->
-<!-- wp:appgpt/button {"label":"خرید بسته‌ی دلخواه","href":"/chat/pricing","variant":"secondary","size":"lg","round":true} /-->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">چطور در اپ جی‌پی‌تی عکس را متحرک کنیم؟</h2>
-<!-- /wp:heading -->
-<!-- wp:appgpt/step-list {"steps":[{"title":"حالت ویدیو را باز کنید","text":"در اپ جی‌پی‌تی بخش ساخت ویدیو را انتخاب کنید و عکس را از گالری پیوست کنید."},{"title":"حرکت را بنویسید","text":"بگویید چه چیزی تکان بخورد: صورت، مو، آب، ابر یا دوربین. یک یا دو حرکت ساده بهترین نتیجه را می‌دهد."},{"title":"بگویید چه بماند","text":"جمله‌ی «چهره همان بماند» یا «محصول تغییر نکند» را اضافه کنید."},{"title":"ویدیو را ببینید و بفرستید","text":"ویدیو در «ساخته‌های من» می‌ماند؛ آن را در استوری یا پیام‌رسان بفرستید."}]} /-->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section {"width":"prose"} -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">متحرک سازی عکس با هوش مصنوعی چطور کار می‌کند؟</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>هوش مصنوعی عکس شما را به‌عنوان اولین فریم ویدیو در نظر می‌گیرد و فریم‌های بعدی را طوری می‌سازد که حرکت طبیعی به نظر برسد؛ پلک آرام بسته و باز می‌شود، مو با باد تکان می‌خورد و نور با حرکت دوربین عوض می‌شود. نتیجه یک ویدیوی کوتاه چندثانیه‌ای است که از همان عکس شروع می‌شود.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">ساخت ویدیو با عکس</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>هر عکسی می‌تواند شروع یک ویدیو باشد: عکس سلفی، عکس سفر، عکس محصول یا تصویری که با [appgpt_anchor path="/ai-image" text="ساخت عکس با هوش مصنوعی"] ساخته‌اید. کافی است بگویید صحنه چطور ادامه پیدا کند. برای ساختن ویدیو از متن خالی، [appgpt_anchor path="/ai-video" text="ساخت ویدیو با هوش مصنوعی"] را ببینید.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">هوش مصنوعی ساخت ویدیو با عکس برای چه کارهایی؟</h2>
-<!-- /wp:heading -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">زنده کردن عکس قدیمی</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>عکس پدربزرگ، مادربزرگ یا عکس عروسی قدیمی را متحرک کنید تا لبخندشان را دوباره ببینید. اگر عکس خط‌خورده یا تار است، اول با [appgpt_anchor path="/photo-enhancer" text="افزایش کیفیت عکس"] بازسازی‌اش کنید؛ نتیجه‌ی متحرک خیلی طبیعی‌تر می‌شود.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">عکس محصول برای فروشگاه و تبلیغ</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>یک عکس ساده‌ی محصول با چرخش دوربین و برق نور به تیزر کوتاه تبدیل می‌شود؛ مناسب پست فروش و استوری.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">عکس سفر و منظره</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>ابر، آب، برگ و آتش بهترین چیزها برای متحرک شدن هستند و عکس سفر را به یک کلیپ زنده تبدیل می‌کنند.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">تصویر انیمه‌ای متحرک</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>عکس خودتان را با [appgpt_anchor path="/photo-to-anime" text="تبدیل عکس به انیمه"] انیمه‌ای کنید و بعد همان را متحرک کنید؛ پروفایل و استوری متحرکی که کسی شبیهش را ندارد.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">چه عکسی بهتر متحرک می‌شود؟</h2>
-<!-- /wp:heading -->
-<!-- wp:list {"className":"agr-checklist"} -->
-<ul class="wp-block-list agr-checklist">
-<!-- wp:list-item -->
-<li>عکس واضح با سوژه‌ی مشخص؛ پس‌زمینه‌ی خیلی شلوغ حرکت را عجیب می‌کند.</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>صورت رو به دوربین برای لبخند و پلک بهترین نتیجه را دارد.</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>حرکت کم و طبیعی بخواهید؛ حرکت‌های بزرگ ممکن است چهره را تغییر دهند.</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>برای عکس دیگران، اول از خودشان اجازه بگیرید.</li>
-<!-- /wp:list-item -->
-</ul>
-<!-- /wp:list -->
-<!-- wp:appgpt/comparison-table {"caption":"حرکت مناسب برای هر نوع عکس","corner":"عکس","columns":["حرکت پیشنهادی","نتیجه"],"rows":[{"label":"پرتره","values":["لبخند، پلک، حرکت آرام سر","زنده و طبیعی"]},{"label":"عکس قدیمی","values":["لبخند ملایم و نگاه به دوربین","نوستالژیک و احساسی"]},{"label":"محصول","values":["چرخش دوربین و برق نور","تیزر تبلیغاتی"]},{"label":"منظره","values":["حرکت ابر، آب و برگ","کلیپ آرام و سینمایی"]}]} /-->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">متحرک سازی عکس رایگان است؟</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>گفتگو با هوش مصنوعی در اپ جی‌پی‌تی رایگان است، اما ساخت ویدیو از عکس اعتبار مصرف می‌کند. اشتراک ماهانه لازم نیست و اگر ساخت به‌خاطر خطای سیستم ناموفق باشد، اعتبارش برمی‌گردد. عکس شما فقط برای همان کار استفاده می‌شود؛ جزئیات در [appgpt_anchor path="/privacy" text="حریم خصوصی"] و [appgpt_anchor path="/terms" text="قوانین و مقررات"] آمده است.</p>
-<!-- /wp:paragraph -->
-<!-- wp:appgpt/author-box {"name":"تیم محتوای اپ جی‌پی‌تی","role":"راهنمای متحرک سازی عکس","bio":"این راهنما را تیم اپ جی‌پی‌تی بر اساس کار روزانه با همین ابزار نوشته است.","updated":"2026-12-08"} /-->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/cta-banner {"title":"عکستان را متحرک کنید","text":"عکس را پیوست کنید و بگویید چه چیزی حرکت کند؛ ویدیو چند لحظه بعد آماده است.","href":"/chat?mode=video"} /-->
-<!-- wp:appgpt/section {"width":"prose","anchor":"faq"} -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">سؤال‌های رایج درباره‌ی متحرک سازی عکس</h2>
-<!-- /wp:heading -->
-<!-- wp:appgpt/faq {"items":[{"q":"چطور عکس را با هوش مصنوعی متحرک کنم؟","a":"در اپ جی‌پی‌تی بخش ویدیو را باز کنید، عکس را پیوست کنید و بنویسید چه چیزی حرکت کند؛ مثلاً «لبخند ملایم و پلک زدن، چهره همان بماند»."},{"q":"عکس قدیمی را می‌شود زنده کرد؟","a":"بله. اگر عکس تار یا خط‌خورده است، اول کیفیتش را بالا ببرید و بعد متحرکش کنید."},{"q":"ویدیوی ساخته‌شده چند ثانیه است؟","a":"ویدیوها کوتاه و چندثانیه‌ای هستند؛ مناسب استوری، ریلز و پیام تبریک."},{"q":"چهره در ویدیو تغییر می‌کند؟","a":"با حرکت‌های کم و جمله‌ی «چهره همان بماند» شباهت حفظ می‌شود. حرکت‌های بزرگ ممکن است چهره را کمی تغییر دهند."},{"q":"ساخت ویدیو با عکس محصول هم ممکن است؟","a":"بله. بنویسید دوربین دور محصول بچرخد یا نور روی آن برق بزند؛ برای تیزر و استوری فروش عالی است."},{"q":"متحرک سازی عکس رایگان است؟","a":"چت رایگان است و ساخت ویدیو از عکس اعتبار مصرف می‌کند؛ اشتراک ماهانه لازم نیست."},{"q":"می‌توانم عکس دیگران را متحرک کنم؟","a":"فقط با اجازه‌ی خودشان. ساخت ویدیوی جعلی از آدم‌های واقعی بدون رضایتشان مجاز نیست."},{"q":"روی گوشی هم می‌شود عکس را متحرک کرد؟","a":"بله. عکس را مستقیم از گالری گوشی در اپ اندروید یا وب‌اپ آیفون پیوست کنید."},{"q":"فیلترشکن لازم است؟","a":"نه. اپ جی‌پی‌تی با اینترنت معمولی کار می‌کند و پرداخت آن ریالی است."},{"q":"اگر ویدیو خوب نشد چه کنم؟","a":"حرکت را ساده‌تر توصیف کنید یا عکس واضح‌تری بدهید. اگر ساخت به‌خاطر خطای سیستم ناموفق باشد، اعتبارش برمی‌گردد."}]} /-->
-<!-- /wp:appgpt/section -->
+<!-- /wp:html -->

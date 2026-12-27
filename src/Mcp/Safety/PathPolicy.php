@@ -1,8 +1,4 @@
 <?php
-/** Resolves paths inside the WordPress installation and rejects links.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Mcp\Safety;
 
@@ -68,7 +64,6 @@ final class PathPolicy {
 		return $resolved;
 	}
 
-	/** A new file: it must not exist, and its folder must already exist inside the site (mu-plugins may be created). */
 	private function creatable( string $root, string $path, string $lower ): string|WP_Error {
 		if ( file_exists( $path ) ) {
 			return $this->denied();

@@ -1,9 +1,4 @@
 <?php
-/**
- * Registers the dynamic blocks, editor, managed template, and front-end assets.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Blocks;
 
@@ -14,7 +9,6 @@ use WP_Block;
 use WP_Post;
 
 final class Library {
-	/** @var array<string, array<string, mixed>> */
 	private array $blocks = array();
 
 	private const STYLES = array(
@@ -80,7 +74,6 @@ final class Library {
 		);
 	}
 
-	/** @param array<string, mixed> $attributes Normalized block attributes. */
 	public function render( array $attributes, string $content, WP_Block $block ): string {
 		$name    = substr( (string) $block->name, strlen( 'appgpt/' ) );
 		$managed = $this->managed();
@@ -98,7 +91,6 @@ final class Library {
 		return $html;
 	}
 
-	/** @param array<string, mixed> $block Parsed block. */
 	public function skip_hidden_section( ?string $rendered, array $block ): ?string {
 		return 'appgpt/section' === ( $block['blockName'] ?? '' ) && false === ( $block['attrs']['enabled'] ?? true ) ? '' : $rendered;
 	}
@@ -112,9 +104,6 @@ final class Library {
 		return $this->managed() ? 'lang="fa-IR" dir="rtl"' : $attributes;
 	}
 
-	/** @param list<string> $classes Existing body classes.
-	 * @return list<string>
-	 */
 	public function body( array $classes ): array {
 		if ( $this->managed() ) {
 			$classes[] = 'appgpt-managed';
@@ -125,7 +114,6 @@ final class Library {
 	public function head(): void {
 		if ( $this->managed() ) {
 			printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>', esc_url( $this->view->asset( 'assets/fonts/Vazirmatn.woff2' ) ) );
-			// A classic theme sets data-theme itself; a second source would mix light and dark on one page.
 			if ( ! wp_is_block_theme() ) {
 				return;
 			}
@@ -133,9 +121,6 @@ final class Library {
 		}
 	}
 
-	/** @param array<array<string, mixed>> $categories Existing block categories.
-	 * @return array<array<string, mixed>>
-	 */
 	public function category( array $categories ): array {
 		$categories[] = array(
 			'slug'  => 'appgpt',

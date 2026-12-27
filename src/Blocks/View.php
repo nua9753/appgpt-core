@@ -1,9 +1,4 @@
 <?php
-/**
- * Shared rendering primitives for the AppGPT blocks.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Blocks;
 
@@ -11,7 +6,6 @@ use AppGPT\Core\Seo\Adapter;
 use AppGPT\Core\Settings\Settings;
 
 final class View {
-	/** @var list<array<string, mixed>>|null */
 	private ?array $home_examples = null;
 
 	public function __construct(
@@ -24,13 +18,11 @@ final class View {
 		return plugins_url( $path, $this->plugin_file );
 	}
 
-	/** @param array<string, mixed> $attributes Block attributes. */
 	public function part( string $name, array $attributes = array(), string $content = '' ): string {
 		$render = require __DIR__ . '/' . $name . '/render.php';
 		return $render( $this, $attributes, $content );
 	}
 
-	/** @param array<string, mixed> $attributes Block attributes. */
 	public function block( string $name, array $attributes = array() ): string {
 		return render_block(
 			array(
@@ -43,7 +35,6 @@ final class View {
 		);
 	}
 
-	/** @param array<string, mixed> $data Block attributes. */
 	public function value( array $data, string $key, string $fallback = '' ): string {
 		$value = $data[ $key ] ?? '';
 		if ( ! is_scalar( $value ) ) {
@@ -52,7 +43,7 @@ final class View {
 		$value = (string) $value;
 		if ( str_contains( $value, '{{' ) ) {
 			$value = (string) preg_replace_callback(
-				'/\{\{(brand|pricing|policy|trend)\.([a-z_]+)\}\}/',
+				'/\{\{(brand|prices|pricing|policy|trend)\.([a-z_]+)\}\}/',
 				function ( array $parts ): string {
 					if ( 'trend' === $parts[1] && ! $this->trend_active() ) {
 						return '';
@@ -69,7 +60,6 @@ final class View {
 		return '' !== trim( $value ) ? $value : $fallback;
 	}
 
-	/** Whether the seasonal trend box is switched on and, if it hides after its date, not yet past it. */
 	public function trend_active(): bool {
 		$trend = $this->settings->get( 'trend' );
 		if ( true !== $trend['enabled'] ) {
@@ -82,12 +72,10 @@ final class View {
 		return true;
 	}
 
-	/** @param array<string, mixed> $data Block attributes. */
 	public function text( array $data, string $key, string $fallback = '' ): string {
 		return esc_html( $this->value( $data, $key, $fallback ) );
 	}
 
-	/** @param array<string, mixed> $data Block attributes. */
 	public function rich( array $data, string $key ): string {
 		$html = new \WP_HTML_Tag_Processor( wp_kses_post( $this->value( $data, $key ) ) );
 		while ( $html->next_tag( array( 'tag_name' => 'A' ) ) ) {
@@ -99,17 +87,11 @@ final class View {
 		return $html->get_updated_html();
 	}
 
-	/** @param array<string, mixed> $data Block attributes.
-	 * @return list<array<string, mixed>>
-	 */
 	public function rows( array $data, string $key ): array {
 		$rows = $data[ $key ] ?? array();
 		return is_array( $rows ) ? array_values( array_filter( $rows, 'is_array' ) ) : array();
 	}
 
-	/** @param array<string, mixed> $data Block attributes.
-	 * @return list<string>
-	 */
 	public function values( array $data, string $key ): array {
 		$values = $data[ $key ] ?? array();
 		if ( ! is_array( $values ) ) {
@@ -125,13 +107,11 @@ final class View {
 		return $resolved;
 	}
 
-	/** @param array<string, mixed> $data Block attributes. */
 	public function anchor( array $data ): string {
 		$value = sanitize_title( $this->value( $data, 'anchor' ) );
 		return '' !== $value ? ' id="' . esc_attr( rawurldecode( $value ) ) . '"' : '';
 	}
 
-	/** @param array<string, mixed> $data Heading attributes. */
 	public function paragraph( array $data, string $key, string $class_name = '' ): string {
 		$value = $this->text( $data, $key );
 		return '' !== $value ? '<p class="' . esc_attr( $class_name ) . '">' . $value . '</p>' : '';
@@ -177,7 +157,6 @@ final class View {
 		return $host && 0 === strcasecmp( $host, (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) ? esc_url_raw( $value, array( 'http', 'https' ) ) : '';
 	}
 
-	/** @return list<array<string, mixed>> */
 	public function home_examples(): array {
 		if ( null !== $this->home_examples ) {
 			return $this->home_examples;
@@ -220,7 +199,6 @@ final class View {
 		return $this->home_examples;
 	}
 
-	/** @param array<string, mixed> $data Image attributes. */
 	public function image( array $data, int $width, int $height, string $class_name = '', string $sizes = '' ): string {
 		$lcp = ! empty( $data['eager'] );
 		$id  = absint( $data['attachmentId'] ?? 0 );

@@ -1,8 +1,4 @@
 <?php
-/** Generate optimized assets while preserving the original attachment.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Mcp\Tools;
 
@@ -41,11 +37,6 @@ final class ImageOptimizer {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $args Resize controls.
-	 * @param array<string, mixed> $identity Active credential.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function optimize( array $args, array $identity ): array|WP_Error {
 		$id = (int) $args['id'];
 		if ( ! current_user_can( 'upload_files' ) || ! current_user_can( 'edit_post', $id ) || ! wp_attachment_is_image( $id ) ) {

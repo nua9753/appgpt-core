@@ -1,9 +1,4 @@
 <?php
-/**
- * Renders the AppGPT legal-document block.
- *
- * @package AppGPT\Core
- */
 
 use AppGPT\Core\Blocks\View;
 

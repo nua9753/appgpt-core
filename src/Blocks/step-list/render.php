@@ -1,9 +1,4 @@
 <?php
-/**
- * Renders the AppGPT step-list block.
- *
- * @package AppGPT\Core
- */
 
 use AppGPT\Core\Blocks\View;
 

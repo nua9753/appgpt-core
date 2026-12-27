@@ -1,9 +1,4 @@
 <?php
-/**
- * Full-width shell and publication checks for active AppGPT pages.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Pages;
 
@@ -13,7 +8,7 @@ use AppGPT\Core\Plugin;
 use WP_Post;
 
 final class Layout {
-	public function __construct( private Manager $pages, private View $view ) {}
+	public function __construct( private Manager $pages, private View $view, private Landing $landing ) {}
 
 	public function register(): void {
 		add_filter( 'template_include', array( $this, 'template' ), 99 );
@@ -30,7 +25,6 @@ final class Layout {
 		return $post instanceof WP_Post && ( $this->pages->active_definition( $post ) || $this->pages->article_type( $post ) ) ? __DIR__ . '/page-shell.php' : $template;
 	}
 
-	/** @param array<string, mixed>|string $atts Supported setting display parameters. */
 	public function setting( array|string $atts ): string {
 		if ( ! is_array( $atts ) || ! $this->current() ) {
 			return '';
@@ -43,7 +37,6 @@ final class Layout {
 		return '' !== $value ? '<p>' . $this->view->text( $atts, 'label' ) . esc_html( $value ) . $this->view->text( $atts, 'suffix' ) . '</p>' : '';
 	}
 
-	/** @param array<string, mixed>|string $atts Published target and keyword. */
 	public function anchor( array|string $atts ): string {
 		if ( ! is_array( $atts ) || ! $this->current() ) {
 			return '';
@@ -53,7 +46,6 @@ final class Layout {
 		return '' !== $url ? '<a href="' . esc_url( $url ) . '">' . $text . '</a>' : $text;
 	}
 
-	/** @param array<string, mixed>|string $atts Dynamic content options. */
 	public function content( array|string $atts ): string {
 		if ( ! is_array( $atts ) || ! $this->current() ) {
 			return '';
@@ -75,7 +67,6 @@ final class Layout {
 				$video  = $this->view->media_url( (string) $brand['teaser_url'] );
 				$poster = $this->view->media_url( (string) $brand['teaser_poster'] );
 				return $video ? '<section class="ag-teaser-section" aria-label="ویدیوی معرفی اپ جی‌پی‌تی"><video class="ag-teaser" controls preload="none" width="1280" height="720" src="' . esc_url( $video ) . '"' . ( $poster ? ' poster="' . esc_url( $poster ) . '"' : '' ) . '></video></section>' : '';
-			// Keep rendering the shortcodes in homepages activated from earlier releases.
 			case 'marquee':
 				return $this->view->block( 'marquee-columns', array( 'useHomeExamples' => true ) );
 			case 'examples':
@@ -85,21 +76,14 @@ final class Layout {
 		return '';
 	}
 
-	/** @param list<string> $errors Existing publication errors.
-	 * @param array<string, mixed> $definition Approved page definition.
-	 * @return list<string>
-	 */
 	public function validate( array $errors, WP_Post $post, array $definition ): array {
-		$headings = $this->hero_titles( parse_blocks( $post->post_content ) );
-		if ( array( $definition['heading'] ?? '' ) !== $headings || preg_match( '/<h1\b/i', $post->post_content ) ) {
+		$headings = array_merge( $this->hero_titles( parse_blocks( $post->post_content ) ), Landing::titles( $post->post_content ) );
+		if ( array( $definition['heading'] ?? '' ) !== $headings ) {
 			$errors[] = 'برگه باید دقیقاً یک عنوان اصلی مطابق مشخصات داشته باشد.';
 		}
 		return $errors;
 	}
 
-	/** @param list<array<string, mixed>> $blocks Parsed blocks.
-	 * @return list<string>
-	 */
 	private function hero_titles( array $blocks ): array {
 		$titles = array();
 		foreach ( $blocks as $block ) {
@@ -108,7 +92,7 @@ final class Layout {
 			if ( 'appgpt/section' === $name && ! ( $atts['enabled'] ?? true ) ) {
 				continue;
 			}
-			if ( 'appgpt/page-hero' === $name ) {
+			if ( in_array( $name, array( 'appgpt/page-hero', 'appgpt/lucky-wheel' ), true ) ) {
 				$titles[] = (string) ( $atts['title'] ?? '' );
 			}
 			$titles = array_merge( $titles, $this->hero_titles( $block['innerBlocks'] ?? array() ) );
@@ -121,9 +105,6 @@ final class Layout {
 		return $post instanceof WP_Post && $this->pages->active_definition( $post ) ? $post : null;
 	}
 
-	/** @param array<string, mixed> $graph Rank Math schema.
-	 * @return array<string, mixed>
-	 */
 	public function schema( array $graph, bool $native_identity = false ): array {
 		$post = $this->current();
 		if ( ! $post ) {
@@ -145,7 +126,7 @@ final class Layout {
 		if ( 'home' === $key ) {
 			return $this->home_schema( $graph, $native_identity );
 		}
-		if ( in_array( $key, array( 'ai-image', 'ai-music', 'birthday-song', 'yalda', 'ai-logo', 'ai-video', 'ai-animation', 'animate-photo', 'photo-enhancer', 'photo-to-anime' ), true ) ) {
+		if ( in_array( $key, array( 'ai-image', 'ai-music', 'birthday-song', 'yalda', 'ai-logo', 'ai-video', 'ai-animation', 'animate-photo', 'photo-enhancer', 'photo-to-anime', 'ai-photo-editor', 'remove-background', 'ask-ai' ), true ) ) {
 			return $this->tool_schema( $graph, $post, (string) ( $this->pages->active_definition( $post )['heading'] ?? '' ) );
 		}
 		if ( 'pricing' !== $key ) {
@@ -176,9 +157,6 @@ final class Layout {
 		return $graph;
 	}
 
-	/** @param array<string, mixed> $graph SEO graph.
-	 * @return array<string, mixed>
-	 */
 	private function home_schema( array $graph, bool $native_identity ): array {
 		$graph = $this->organization( $graph, $native_identity );
 		foreach ( $graph as $id => $node ) {
@@ -212,9 +190,6 @@ final class Layout {
 		return $graph;
 	}
 
-	/** @param array<string, mixed> $graph SEO graph.
-	 * @return array<string, mixed>
-	 */
 	private function tool_schema( array $graph, WP_Post $post, string $name ): array {
 		$url                           = get_permalink( $post );
 		$graph['appgptWebApplication'] = array(
@@ -230,7 +205,7 @@ final class Layout {
 		);
 
 		$items = array();
-		foreach ( $this->tool_links( parse_blocks( $post->post_content ) ) as $name => $link ) {
+		foreach ( $this->tool_links( parse_blocks( $post->post_content ) ) + $this->landing->tools( $post->post_content ) as $name => $link ) {
 			$items[] = array(
 				'@type'    => 'ListItem',
 				'position' => count( $items ) + 1,
@@ -250,11 +225,6 @@ final class Layout {
 		return $graph;
 	}
 
-	/** Published tool cards of the tools section only, so the list never points to a draft.
-	 *
-	 * @param array<array<string, mixed>> $blocks Parsed blocks.
-	 * @return array<string, string>
-	 */
 	private function tool_links( array $blocks, bool $inside = false ): array {
 		$links = array();
 		foreach ( $blocks as $block ) {
@@ -275,9 +245,6 @@ final class Layout {
 		return $links;
 	}
 
-	/** @param array<string, mixed> $graph SEO graph.
-	 * @return array<string, mixed>
-	 */
 	private function mobile_application( array $graph, WP_Post $post ): array {
 		$brand    = $this->view->settings->get( 'brand' );
 		$app      = array(
@@ -310,9 +277,6 @@ final class Layout {
 		return $graph;
 	}
 
-	/** @param array<string, mixed> $graph SEO graph.
-	 * @return array<string, mixed>
-	 */
 	private function organization( array $graph, bool $native_identity ): array {
 		$brand        = $this->view->settings->get( 'brand' );
 		$organization = array(
@@ -372,8 +336,11 @@ final class Layout {
 	}
 
 	public function enqueue(): void {
-		wp_enqueue_style( 'appgpt-pages', $this->view->asset( 'assets/css/pages.css' ), array( 'appgpt-block-base' ), Plugin::VERSION );
 		$post = $this->current();
+		if ( $post && '' !== $this->landing->look( $post ) ) {
+			return;
+		}
+		wp_enqueue_style( 'appgpt-pages', $this->view->asset( 'assets/css/pages.css' ), array( 'appgpt-block-base' ), Plugin::VERSION );
 		if ( $post && 'home' === get_post_meta( $post->ID, Manager::KEY, true ) ) {
 			wp_enqueue_script( 'appgpt-home', $this->view->asset( 'assets/js/home.js' ), array(), Plugin::VERSION, true );
 		}

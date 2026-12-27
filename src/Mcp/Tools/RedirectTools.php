@@ -1,8 +1,4 @@
 <?php
-/** Bounded redirects for WordPress routes.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Mcp\Tools;
 
@@ -60,15 +56,10 @@ final class RedirectTools {
 		return $path;
 	}
 
-	/** @return array<string, mixed> */
 	private function rules(): array {
 		return (array) get_option( self::OPTION, array() );
 	}
 
-	/**
-	 * @param array<string, mixed> $rules Stored rules.
-	 * @return array<string, mixed>|null
-	 */
 	private function match( string $path, array $rules ): ?array {
 		$exact = $rules[ $path ] ?? null;
 		if ( $exact && $exact['enabled'] && 'exact' === $exact['match'] ) {
@@ -85,7 +76,6 @@ final class RedirectTools {
 		return $prefix;
 	}
 
-	/** @param array<string, mixed> $rule Current rule. */
 	private function local_destination( array $rule ): string {
 		if ( $rule['external'] || 410 === $rule['status'] ) {
 			return '';
@@ -93,11 +83,6 @@ final class RedirectTools {
 		return $this->path( $rule['destination'] );
 	}
 
-	/**
-	 * @param array<string, mixed> $args New fields.
-	 * @param array<string, mixed> $before Existing rule.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	private function normalize( array $args, array $before = array() ): array|WP_Error {
 		$source      = $this->path( $args['source'] );
 		$status      = (int) ( $args['status'] ?? $before['status'] ?? 301 );
@@ -131,7 +116,6 @@ final class RedirectTools {
 		);
 	}
 
-	/** @param array<string, mixed> $rules Candidate redirect graph. */
 	private function validate( array $rules ): ?WP_Error {
 		if ( count( $rules ) > 2000 ) {
 			return new WP_Error( 'redirect_limit', 'سقف تعداد تغییر مسیرها پر شده است.' );
@@ -154,10 +138,6 @@ final class RedirectTools {
 		return null;
 	}
 
-	/**
-	 * @param array<string, mixed> $args Tool input.
-	 * @return array<string, mixed>
-	 */
 	public function listing( array $args ): array {
 		$offset = max( 0, (int) ( $args['cursor'] ?? 0 ) );
 		$items  = array_slice( array_values( $this->rules() ), $offset, 50 );
@@ -172,11 +152,6 @@ final class RedirectTools {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $args Rule input.
-	 * @param array<string, mixed> $identity Active credential.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function change( string $tool, array $args, array $identity ): array|WP_Error {
 		$source = $this->path( $args['source'] );
 		if ( ! $source || ! current_user_can( 'manage_options' ) ) {
@@ -220,11 +195,6 @@ final class RedirectTools {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $args CSV and approval.
-	 * @param array<string, mixed> $identity Active credential.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function import( array $args, array $identity, bool $write ): array|WP_Error {
 		if ( $write && ! current_user_can( 'manage_options' ) ) {
 			return new WP_Error( 'forbidden', 'مجوز ورود قوانین وجود ندارد.' );
@@ -277,11 +247,6 @@ final class RedirectTools {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $rules Candidate rules.
-	 * @param array<string, mixed> $result Tool results.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	private function save( array $rules, array $result ): array|WP_Error {
 		return $rules === $this->rules() || update_option( self::OPTION, $rules, false )
 			? $result + array( 'applied' => true )
@@ -292,7 +257,6 @@ final class RedirectTools {
 		return md5( home_url() . "\0" . $source );
 	}
 
-	/** Where hits are counted: a persistent object cache, APCu, or a short-lived transient buffer. */
 	private function backend(): string {
 		if ( wp_using_ext_object_cache() ) {
 			return 'object_cache';
@@ -300,7 +264,6 @@ final class RedirectTools {
 		return function_exists( 'apcu_enabled' ) && apcu_enabled() ? 'apcu' : 'transient';
 	}
 
-	/** @return array<string, mixed> Keys hits, last (both source => value) and flushed (timestamp). */
 	private function buffer(): array {
 		$buffer = get_transient( self::BUFFER );
 		return is_array( $buffer ) && isset( $buffer['hits'], $buffer['last'], $buffer['flushed'] ) ? $buffer : array(
@@ -310,7 +273,6 @@ final class RedirectTools {
 		);
 	}
 
-	/** Moves buffered hits into the saved totals; concurrent requests may lose a few hits, which is acceptable for analytics. */
 	private function persist_buffer(): void {
 		$buffer = $this->buffer();
 		delete_transient( self::BUFFER );
@@ -356,10 +318,6 @@ final class RedirectTools {
 		}
 	}
 
-	/**
-	 * @param array<string, int|string> $saved Persisted counter checkpoint.
-	 * @return array{hits:int,last:?string,checkpoint:int}
-	 */
 	private function activity( string $source, array $saved ): array {
 		$key  = $this->counter( $source );
 		$hits = false;

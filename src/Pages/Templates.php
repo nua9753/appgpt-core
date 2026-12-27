@@ -1,11 +1,4 @@
 <?php
-/**
- * App templates chosen for the cards of a landing, stored apart from its content.
- *
- * A rebuild replaces the page content; choices kept here survive it.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Pages;
 
@@ -20,21 +13,14 @@ final class Templates {
 		'cards'    => 'قالب‌های آماده',
 	);
 
-	/** @var array<int, array<string, array{title: string, items: list<array<string, mixed>>}>> */
 	private array $parsed = array();
 
 	public function __construct( private Manager $pages ) {}
 
-	/** Whether an active page has cards that open an app template. */
 	public function available( WP_Post $post ): bool {
 		return null !== $this->pages->active_definition( $post ) && array() !== $this->places( $post );
 	}
 
-	/**
-	 * Current cards of every place on one page.
-	 *
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function get( string $key ): array|WP_Error {
 		$post = $this->page( $key );
 		if ( is_wp_error( $post ) ) {
@@ -59,10 +45,6 @@ final class Templates {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $input Cards by place.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function save( string $key, array $input ): array|WP_Error {
 		$post = $this->page( $key );
 		if ( is_wp_error( $post ) ) {
@@ -76,7 +58,6 @@ final class Templates {
 			if ( null === $clean || ! isset( $places[ $id ] ) ) {
 				return new WP_Error( 'appgpt_templates', 'فهرست قالب‌ها معتبر نیست.', array( 'status' => 400 ) );
 			}
-			// No choice, or the page's own cards: later template updates keep reaching the page.
 			if ( ! $clean || $clean === $this->originals( $places[ $id ]['items'] ) ) {
 				unset( $page[ $id ] );
 			} else {
@@ -91,12 +72,6 @@ final class Templates {
 		return $this->get( $key );
 	}
 
-	/**
-	 * Swap the items of an art block for the ones chosen in the dashboard.
-	 *
-	 * @param array<string, mixed> $attributes Art block attributes.
-	 * @return array<string, mixed>
-	 */
 	public function apply( WP_Post $post, array $attributes ): array {
 		if ( ! isset( self::PLACES[ $attributes['variant'] ?? '' ] ) || ! $this->pages->active_definition( $post ) ) {
 			return $attributes;
@@ -119,16 +94,10 @@ final class Templates {
 		return '/chat?tpl=' . $slug;
 	}
 
-	/** The template behind a cover address, or an empty string for any other image. */
 	public static function slug_from_cover( string $url ): string {
 		return preg_match( '#/api/public/template-gallery/([A-Za-z0-9_-]+)/cover(?:\?|$)#D', $url, $match ) ? $match[1] : '';
 	}
 
-	/**
-	 * @param list<array{slug: string, label: string}> $chosen    Chosen templates.
-	 * @param list<array<string, mixed>>               $originals Items written in the page.
-	 * @return list<array<string, mixed>>
-	 */
 	private function cards( array $chosen, array $originals ): array {
 		$known = array();
 		foreach ( $originals as $item ) {
@@ -148,7 +117,6 @@ final class Templates {
 		return $cards;
 	}
 
-	/** @return array<string, array{title: string, items: list<array<string, mixed>>}> */
 	private function places( WP_Post $post ): array {
 		if ( ! isset( $this->parsed[ $post->ID ] ) ) {
 			$places = array();
@@ -174,11 +142,6 @@ final class Templates {
 		return $this->parsed[ $post->ID ];
 	}
 
-	/**
-	 * Items of a block made of app templates alone, so a choice never drops another kind of card.
-	 *
-	 * @return list<array<string, mixed>>
-	 */
 	private function template_items( mixed $items ): array {
 		$found = array();
 		foreach ( is_array( $items ) ? $items : array() as $item ) {
@@ -190,15 +153,10 @@ final class Templates {
 		return $found;
 	}
 
-	/** @param array<string, mixed> $item Card item. */
 	private function slug( array $item ): string {
 		return is_string( $item['href'] ?? null ) && preg_match( '#/chat\?tpl=([A-Za-z0-9_-]+)$#D', $item['href'], $match ) ? $match[1] : '';
 	}
 
-	/**
-	 * @param list<array<string, mixed>> $items Items written in the page.
-	 * @return list<array{slug: string, label: string}>
-	 */
 	private function originals( array $items ): array {
 		return array_map(
 			fn ( array $item ): array => array(
@@ -209,10 +167,6 @@ final class Templates {
 		);
 	}
 
-	/**
-	 * @param array<mixed> $items Submitted cards.
-	 * @return list<array{slug: string, label: string}>|null
-	 */
 	private function sanitize( array $items ): ?array {
 		if ( count( $items ) > self::LIMIT ) {
 			return null;
@@ -229,14 +183,12 @@ final class Templates {
 		return array_values( $clean );
 	}
 
-	/** @return list<array{slug: string, label: string}>|null */
 	private function chosen( string $key, string $place ): ?array {
 		$items = $this->stored()[ $key ][ $place ] ?? null;
 		$items = is_array( $items ) ? $this->sanitize( $items ) : null;
 		return $items ? $items : null;
 	}
 
-	/** @return array<string, mixed> */
 	private function stored(): array {
 		$stored = get_option( self::OPTION, array() );
 		return is_array( $stored ) ? $stored : array();

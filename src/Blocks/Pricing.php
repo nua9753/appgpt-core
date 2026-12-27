@@ -1,9 +1,4 @@
 <?php
-/**
- * Shared calculation and display conventions for pricing blocks.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Blocks;
 
@@ -20,10 +15,6 @@ final class Pricing {
 		'zirak'  => 'زیرک',
 	);
 
-	/** @param array<string, int> $quantities Selected quantities.
-	 * @param array<string, bool|int|string> $settings Pricing settings.
-	 * @return array{net: int, tax: int, total: int}
-	 */
 	public static function totals( array $quantities, array $settings ): array {
 		$net = 0;
 		foreach ( array_keys( self::UNITS ) as $unit ) {

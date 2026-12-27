@@ -1,9 +1,4 @@
 <?php
-/**
- * Lifecycle checks against a disposable WordPress installation with Rank Math.
- *
- * @package AppGPT\Core
- */
 
 use AppGPT\Core\Pages\Manager;
 use AppGPT\Core\Seo\Provider;

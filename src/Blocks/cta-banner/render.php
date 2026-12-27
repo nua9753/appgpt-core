@@ -1,9 +1,4 @@
 <?php
-/**
- * Renders the AppGPT cta-banner block.
- *
- * @package AppGPT\Core
- */
 
 use AppGPT\Core\Blocks\View;
 

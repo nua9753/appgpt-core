@@ -1,8 +1,4 @@
 <?php
-/** Shared post resolution and publication checks.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Mcp\Tools;
 
@@ -27,7 +23,6 @@ final class Content {
 
 	public const TYPES = array( 'page', 'post', 'agm_news' );
 
-	/** @return array<string, array<string, mixed>> */
 	public static function selector(): array {
 		return array(
 			'id'        => Registry::field( 'integer' ),
@@ -61,7 +56,6 @@ final class Content {
 		return 0;
 	}
 
-	/** @param array<string, mixed> $args Post selector. */
 	public static function post( array $args ): ?WP_Post {
 		$id = (int) ( $args['id'] ?? 0 );
 		if ( $id < 1 && ! empty( $args['url'] ) ) {
@@ -78,7 +72,6 @@ final class Content {
 		return ( 'publish' === $post->post_status && '' === $post->post_password ) || current_user_can( 'edit_post', $post->ID );
 	}
 
-	/** @return array<string, mixed> */
 	public static function row( WP_Post $post ): array {
 		$date    = get_post_datetime( $post, 'modified', 'gmt' );
 		$created = get_post_datetime( $post, 'date', 'gmt' );
@@ -108,7 +101,6 @@ final class Content {
 		return '';
 	}
 
-	/** @return array<string, list<array<string, string>>> */
 	public static function inspect( string $html ): array {
 		$result = array(
 			'headings' => array(),
@@ -145,7 +137,6 @@ final class Content {
 		return $result;
 	}
 
-	/** @return array{blocking: list<string>, warnings: list<string>} */
 	public static function publish_checks( WP_Post $post, Adapter $seo ): array {
 		$errors   = array();
 		$warnings = array();

@@ -1,9 +1,4 @@
 <?php
-/**
- * Renders the AppGPT art block: lightweight illustrated tiles with CSS-only motion.
- *
- * @package AppGPT\Core
- */
 
 use AppGPT\Core\Blocks\View;
 

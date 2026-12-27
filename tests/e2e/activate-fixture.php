@@ -1,9 +1,4 @@
 <?php
-/**
- * Activates one page on an isolated WordPress installation via WP-CLI.
- *
- * @package AppGPT\Core
- */
 
 use AppGPT\Core\Pages\Manager;
 use AppGPT\Core\Seo\Provider;

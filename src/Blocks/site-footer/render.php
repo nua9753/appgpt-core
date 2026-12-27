@@ -1,9 +1,4 @@
 <?php
-/**
- * Renders the AppGPT site-footer block.
- *
- * @package AppGPT\Core
- */
 
 use AppGPT\Core\Blocks\View;
 use AppGPT\Core\Settings\Enamad;

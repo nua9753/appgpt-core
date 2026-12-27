@@ -1,220 +1,1659 @@
-<!-- wp:appgpt/breadcrumb /-->
-<!-- wp:appgpt/section {"width":"full","background":"dark"} -->
-<!-- wp:group {"className":"agi-hero","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-hero">
-<!-- wp:appgpt/page-hero {"title":"ساخت ویدیو با هوش مصنوعی","lead":"صحنه را به فارسی توصیف کنید یا یک عکس بدهید؛ هوش مصنوعی ساخت ویدیو در اپ جی‌پی‌تی ویدیوی کوتاه با حرکت دوربین و جزئیات سینمایی می‌سازد. مدل انتخاب نمی‌کنید، فیلترشکن نمی‌خواهد و پرداخت ریالی است.","theme":"dark","align":"start","chips":["ویدیو از متن فارسی","ویدیو با عکس","روی گوشی","پرداخت ریالی"]} -->
-<!-- wp:appgpt/rotating-words {"prefix":"ویدیو برای","words":["ریلز اینستاگرام","تیزر محصول","تبریک تولد","انیمیشن کودک","استوری یلدا"]} /-->
-<!-- wp:group {"className":"agi-try","layout":{"type":"default"},"anchor":"appgpt-try"} -->
-<div id="appgpt-try" class="wp-block-group agi-try">
-<!-- wp:appgpt/try-box {"mode":"video","prompt":"ویدیوی کوتاه سینمایی از قایقی روی دریای آرام هنگام غروب، نور طلایی و حرکت آرام دوربین به جلو","cta":"بساز"} /-->
+<!-- wp:html -->
+<nav class="appgpt-breadcrumb appgpt-wrap" aria-label="مسیر صفحه">
+	<a href="/"
+		><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-home" /></svg>اپ جی‌پی‌تی</a
+	><span aria-hidden="true">‹</span><b>ساخت ویدیو با هوش مصنوعی</b>
+</nav>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-band appgpt-hero">
+	<div class="appgpt-wrap appgpt-hero-grid">
+		<div class="appgpt-hero-text">
+			<ul class="appgpt-pills">
+				<li>ویدیو از متن فارسی</li>
+				<li>ویدیو با عکس</li>
+				<li>روی گوشی</li>
+				<li>پرداخت ریالی</li>
+			</ul>
+			<h1>ساخت ویدیو با هوش مصنوعی</h1>
+			<p class="appgpt-rotating">
+				<span class="appgpt-visually-hidden">ویدیو برای ریلز اینستاگرام، تیزر محصول، تبریک تولد، انیمیشن کودک، استوری یلدا</span
+				><span aria-hidden="true"
+					>ویدیو برای
+					<b class="appgpt-rotating-words"
+						><i class="is-on" data-show="shot:0">ریلز اینستاگرام</i><i data-show="shot:1">تیزر محصول</i><i data-show="shot:2">تبریک تولد</i><i data-show="shot:3">انیمیشن کودک</i
+						><i data-show="shot:4">استوری یلدا</i></b
+					></span
+				>
+			</p>
+			<p class="appgpt-lead">
+				بنویسید در ویدیو چه اتفاقی بیفتد، یا عکسی بدهید تا جان بگیرد. هوش مصنوعی ساخت ویدیو در اپ جی‌پی‌تی فارسی می‌فهمد، بدون فیلترشکن کار می‌کند و پولش را ریالی می‌دهید.
+			</p>
+			<div class="appgpt-composer" role="group" aria-label="شروع ساخت با هوش مصنوعی">
+				<div class="appgpt-composer-head">
+					<div class="appgpt-modes" role="group" aria-label="نوع ساخت">
+						<a href="/chat?mode=auto" aria-label="خودکار" title="خودکار"
+							><i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-spark" /></svg></i></a
+						><a href="/chat?mode=chat" aria-label="گفتگو" title="گفتگو"
+							><i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-chat" /></svg></i></a
+						><a href="/chat?mode=image" aria-label="تصویر" title="تصویر"
+							><i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-image" /></svg></i></a
+						><button type="button" aria-pressed="true" aria-label="ویدئو">
+							<i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-video" /></svg></i
+							><span>ویدئو</span></button
+						><a href="/chat?mode=music" aria-label="موسیقی" title="موسیقی"
+							><i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-music" /></svg></i
+						></a>
+					</div>
+					<span class="appgpt-composer-hint">از متن یا جان دادن به یک عکس</span>
+				</div>
+				<div class="appgpt-prompt-field">
+					<textarea aria-label="دستور خود را بنویسید" data-prompt></textarea
+					><span
+						class="appgpt-typed-text"
+						aria-hidden="true"
+						data-typed='["غروب آفتاب روی دریاچه، نور طلایی، حرکت آرام دوربین","زنی با چتر شفاف زیر باران، نمای آهسته","فضانوردی روی ماه با تلسکوپ، زمین در پس‌زمینه","ویدیوی تبریک یلدا، خانواده کنار کرسی"]'
+						>غروب آفتاب روی دریاچه، نور طلایی، حرکت آرام دوربین</span
+					>
+				</div>
+				<div class="appgpt-composer-foot">
+					<a class="appgpt-attach" href="/chat" aria-label="افزودن عکس یا فایل"
+						><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg></a
+					><button type="button" class="appgpt-improve" aria-pressed="false" data-toggle="improve"><i></i>بهبوددهنده‌ی پرامپت</button
+					><span class="appgpt-chips"
+						><span class="appgpt-chip"
+							><bdi>Veo 3.1 Fast</bdi><svg class="appgpt-icon" width="14" height="14" aria-hidden="true"><use href="#appgpt-icon-chevron" /></svg></span
+						><span class="appgpt-chip"
+							><bdi>۸ ثانیه</bdi><svg class="appgpt-icon" width="14" height="14" aria-hidden="true"><use href="#appgpt-icon-chevron" /></svg></span></span
+					><span class="appgpt-cost">حدود {{prices.video}} تومان</span
+					><a
+						class="appgpt-send is-ready"
+						href="/chat?mode=video&q=%D8%BA%D8%B1%D9%88%D8%A8%20%D8%A2%D9%81%D8%AA%D8%A7%D8%A8%20%D8%B1%D9%88%DB%8C%20%D8%AF%D8%B1%DB%8C%D8%A7%DA%86%D9%87%D8%8C%20%D9%86%D9%88%D8%B1%20%D8%B7%D9%84%D8%A7%DB%8C%DB%8C%D8%8C%20%D8%AD%D8%B1%DA%A9%D8%AA%20%D8%A2%D8%B1%D8%A7%D9%85%20%D8%AF%D9%88%D8%B1%D8%A8%DB%8C%D9%86"
+						aria-label="ارسال"
+						data-send="video"
+						><svg class="appgpt-icon" width="20" height="20" aria-hidden="true"><use href="#appgpt-icon-send" /></svg
+					></a>
+				</div>
+			</div>
+			<div data-sentinel>
+				<div class="appgpt-download" role="group" aria-label="دانلود اپ" data-download>
+					<button type="button" class="appgpt-download-toggle" aria-expanded="false" aria-label="دانلود اپ از بازار، مایکت یا مستقیم" data-toggle="download">
+						<span class="appgpt-download-icon"
+							><i class="appgpt-arrow-icon" data-motion="nudge"
+								><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-download" /></svg></i
+							><i class="appgpt-close-icon"
+								><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-close" /></svg></i></span
+						><span class="appgpt-download-label"><b>دانلود اپ</b><small>از بازار، مایکت یا مستقیم</small></span>
+					</button>
+					<div class="appgpt-download-stores">
+						<a href="https://cafebazaar.ir/app/chat.appgpt"
+							><svg class="appgpt-icon" width="30" height="32" aria-hidden="true"><use href="#appgpt-icon-bazaar" /></svg><b>بازار</b></a
+						><a href="https://myket.ir/app/chat.appgpt"
+							><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-myket" /></svg><b>مایکت</b></a
+						><a href="/download/"
+							><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-android" /></svg><b>مستقیم</b></a
+						>
+					</div>
+				</div>
+			</div>
+			<ul class="appgpt-ticks">
+				<li>
+					<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-check" /></svg>گفتگو رایگان
+				</li>
+				<li>
+					<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-check" /></svg>ضمانت بازگشت وجه
+				</li>
+				<li>
+					<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-check" /></svg>بسته‌ی دلخواه
+				</li>
+			</ul>
+		</div>
+		<div class="appgpt-video-studio">
+			<div class="appgpt-viewfinder" data-follow="sample" data-frame="0" data-viewfinder>
+				<div class="appgpt-video-film appgpt-video-film-1 is-on" data-show="sample:0">
+					<img src="%img%/lake.webp" alt="غروب آفتاب روی دریاچه، نور طلایی، حرکت آرام دوربین" width="800" height="534" decoding="async" />
+				</div>
+				<div class="appgpt-video-film appgpt-video-film-2" data-show="sample:1">
+					<img src="%img%/rain.webp" alt="زنی با چتر شفاف زیر باران، نمای آهسته" width="448" height="733" decoding="async" /><span
+						class="appgpt-video-rainfall"
+						aria-hidden="true"
+					></span>
+				</div>
+				<div class="appgpt-video-film appgpt-video-film-3" data-show="sample:2">
+					<img src="%img%/moon.webp" alt="فضانوردی روی ماه با تلسکوپ، زمین در پس‌زمینه" width="732" height="733" decoding="async" />
+				</div>
+				<div class="appgpt-video-film appgpt-video-film-4" data-show="sample:3">
+					<img src="%img%/yalda.webp" alt="ویدیوی تبریک یلدا، خانواده کنار کرسی" width="800" height="584" decoding="async" />
+				</div>
+				<span class="appgpt-video-blur-grid" aria-hidden="true"></span>
+				<div class="appgpt-prompt-bar">
+					<button type="button" aria-label="پخش یا توقف حرکت" data-toggle="motion">
+						<svg
+							aria-hidden="true"
+							width="18"
+							height="18"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.8"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							class="appgpt-while-moving appgpt-video-prompt-bar-icon"
+						>
+							<path d="M8 5v14M16 5v14" /></svg
+						><svg
+							aria-hidden="true"
+							width="18"
+							height="18"
+							viewBox="0 0 24 24"
+							fill="currentColor"
+							stroke="currentColor"
+							stroke-width="1.8"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							class="appgpt-while-paused appgpt-video-prompt-bar-icon"
+						>
+							<path d="M8 5l11 7-11 7z" /></svg
+						>پخش حرکت</button
+					><span class="appgpt-video-timeline" aria-hidden="true"><i data-progress></i></span><time data-clock>۰:۰۰</time>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="appgpt-sample-strip" role="group" aria-label="نمونه‌های آماده">
+		<div class="appgpt-wrap">
+			<button
+				type="button"
+				class="appgpt-sample is-on"
+				aria-pressed="true"
+				aria-label="نمونه ۱: غروب آفتاب روی دریاچه، نور طلایی، حرکت آرام دوربین"
+				data-show="sample:0"
+				data-set="sample:0"
+			>
+				<span class="appgpt-video-confetti" aria-hidden="true"
+					><img src="%img%/lake.webp" alt width="800" height="534" decoding="async" /><img src="%img%/lake.webp" alt width="800" height="534" decoding="async" /><img
+						src="%img%/lake.webp"
+						alt
+						width="800"
+						height="534"
+						decoding="async" /><img src="%img%/lake.webp" alt width="800" height="534" decoding="async" /><img
+						src="%img%/lake.webp"
+						alt
+						width="800"
+						height="534"
+						decoding="async" /><img src="%img%/lake.webp" alt width="800" height="534" decoding="async" /><img
+						src="%img%/lake.webp"
+						alt
+						width="800"
+						height="534"
+						decoding="async" /></span
+				><span class="appgpt-sample-name">افقی</span></button
+			><button type="button" class="appgpt-sample" aria-pressed="false" aria-label="نمونه ۲، عمودی: زنی با چتر شفاف زیر باران، نمای آهسته" data-show="sample:1" data-set="sample:1">
+				<span class="appgpt-video-confetti" aria-hidden="true"
+					><img src="%img%/rain.webp" alt width="448" height="733" decoding="async" /><img src="%img%/rain.webp" alt width="448" height="733" decoding="async" /><img
+						src="%img%/rain.webp"
+						alt
+						width="448"
+						height="733"
+						decoding="async" /><img src="%img%/rain.webp" alt width="448" height="733" decoding="async" /><img
+						src="%img%/rain.webp"
+						alt
+						width="448"
+						height="733"
+						decoding="async" /><img src="%img%/rain.webp" alt width="448" height="733" decoding="async" /><img
+						src="%img%/rain.webp"
+						alt
+						width="448"
+						height="733"
+						decoding="async" /></span
+				><span class="appgpt-sample-name">عمودی</span></button
+			><button type="button" class="appgpt-sample" aria-pressed="false" aria-label="نمونه ۳: فضانوردی روی ماه با تلسکوپ، زمین در پس‌زمینه" data-show="sample:2" data-set="sample:2">
+				<span class="appgpt-video-confetti" aria-hidden="true"
+					><img src="%img%/moon.webp" alt width="732" height="733" decoding="async" /><img src="%img%/moon.webp" alt width="732" height="733" decoding="async" /><img
+						src="%img%/moon.webp"
+						alt
+						width="732"
+						height="733"
+						decoding="async" /><img src="%img%/moon.webp" alt width="732" height="733" decoding="async" /><img
+						src="%img%/moon.webp"
+						alt
+						width="732"
+						height="733"
+						decoding="async" /><img src="%img%/moon.webp" alt width="732" height="733" decoding="async" /><img
+						src="%img%/moon.webp"
+						alt
+						width="732"
+						height="733"
+						decoding="async" /></span
+				><span class="appgpt-sample-name">مربع</span></button
+			><button type="button" class="appgpt-sample" aria-pressed="false" aria-label="نمونه ۴: ویدیوی تبریک یلدا، خانواده کنار کرسی" data-show="sample:3" data-set="sample:3">
+				<span class="appgpt-video-confetti" aria-hidden="true"
+					><img src="%img%/yalda.webp" alt width="800" height="584" decoding="async" /><img src="%img%/yalda.webp" alt width="800" height="584" decoding="async" /><img
+						src="%img%/yalda.webp"
+						alt
+						width="800"
+						height="584"
+						decoding="async" /><img src="%img%/yalda.webp" alt width="800" height="584" decoding="async" /><img
+						src="%img%/yalda.webp"
+						alt
+						width="800"
+						height="584"
+						decoding="async" /><img src="%img%/yalda.webp" alt width="800" height="584" decoding="async" /><img
+						src="%img%/yalda.webp"
+						alt
+						width="800"
+						height="584"
+						decoding="async" /></span
+				><span class="appgpt-sample-name">افقی</span>
+			</button>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-wrap appgpt-benefits" aria-label="خیال راحت">
+	<a href="/chat"
+		><span class="appgpt-icon-tile"
+			><svg class="appgpt-icon" width="21" height="21" aria-hidden="true"><use href="#appgpt-icon-chat" /></svg></span
+		><span><strong>گفتگو رایگان</strong>چت رایگان است و فقط برای ساخت ویدیو اعتبار می‌خرید.</span
+		><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+	><a href="/money-back/"
+		><span class="appgpt-icon-tile"
+			><svg class="appgpt-icon" width="21" height="21" aria-hidden="true"><use href="#appgpt-icon-refund" /></svg></span
+		><span><strong>ضمانت بازگشت وجه</strong>اگر ویدیویی ساخته نشد، اعتبارش برمی‌گردد.</span
+		><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+	><a href="/chat/pricing"
+		><span class="appgpt-icon-tile"
+			><svg class="appgpt-icon" width="21" height="21" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg></span
+		><span><strong>بسته‌ی دلخواه</strong>هر چند ویدیو که لازم دارید، همان قدر بخرید.</span
+		><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+	></a>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap">
+	<div class="appgpt-section-head">
+		<h2>نمونه ویدیوهایی که می‌توانید بسازید</h2>
+		<p class="appgpt-muted">از هر کدام خوشتان آمد «همین را بساز» را بزنید. درخواستش آماده در اپ باز می‌شود و می‌توانید عوضش کنید.</p>
+	</div>
+	<div class="appgpt-example-grid">
+		<article class="appgpt-example appgpt-video-wide-example">
+			<div class="appgpt-example-image">
+				<svg aria-hidden="true" class="appgpt-drawing" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice">
+					<defs>
+						<linearGradient id="cs" x1="0" y1="0" x2="0" y2="1">
+							<stop offset="0" stop-color="#0c1236" />
+							<stop offset="1" stop-color="#3a3f8f" />
+						</linearGradient>
+						<linearGradient id="cr" x1="0" y1="0" x2="0" y2="1">
+							<stop offset="0" stop-color="#262b5e" />
+							<stop offset="1" stop-color="#0a0d22" />
+						</linearGradient>
+					</defs>
+					<rect width="800" height="420" fill="url(#cs)" />
+					<g class="appgpt-video-pan-shot">
+						<rect x="170" y="176" width="26" height="60" fill="#1d2358" />
+						<rect x="182" y="182" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="175" y="197" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="189" y="212" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="200" y="156" width="26" height="80" fill="#1d2358" />
+						<rect x="212" y="162" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="205" y="177" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="205" y="192" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="230" y="198" width="26" height="38" fill="#1d2358" />
+						<rect x="235" y="204" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="242" y="219" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="249" y="234" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="260" y="169" width="26" height="67" fill="#1d2358" />
+						<rect x="265" y="175" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="265" y="190" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="279" y="205" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="290" y="160" width="26" height="76" fill="#1d2358" />
+						<rect x="302" y="166" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="295" y="181" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="295" y="196" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="320" y="173" width="26" height="63" fill="#1d2358" />
+						<rect x="325" y="179" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="325" y="194" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="339" y="209" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="350" y="173" width="26" height="63" fill="#1d2358" />
+						<rect x="362" y="179" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="355" y="194" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="355" y="209" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="380" y="167" width="26" height="69" fill="#1d2358" />
+						<rect x="392" y="173" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="399" y="188" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="399" y="203" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="410" y="159" width="26" height="77" fill="#1d2358" />
+						<rect x="415" y="165" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="429" y="180" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="422" y="195" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="440" y="157" width="26" height="79" fill="#1d2358" />
+						<rect x="459" y="163" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="445" y="178" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="445" y="193" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="470" y="175" width="26" height="61" fill="#1d2358" />
+						<rect x="482" y="181" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="482" y="196" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="475" y="211" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="500" y="168" width="26" height="68" fill="#1d2358" />
+						<rect x="505" y="174" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="512" y="189" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="519" y="204" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="530" y="167" width="26" height="69" fill="#1d2358" />
+						<rect x="549" y="173" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="535" y="188" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="542" y="203" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="560" y="152" width="26" height="84" fill="#1d2358" />
+						<rect x="579" y="158" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="572" y="173" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="572" y="188" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="590" y="149" width="26" height="87" fill="#1d2358" />
+						<rect x="595" y="155" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="595" y="170" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="602" y="185" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="620" y="173" width="26" height="63" fill="#1d2358" />
+						<rect x="625" y="179" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="625" y="194" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<rect x="625" y="209" width="4" height="6" fill="#ffcf6b" opacity=".8" />
+						<path d="M394 236l4-128h4l4 128z" fill="#2b3275" />
+						<path d="M384 112h32l-6 17h-20z" fill="#3b4391" />
+						<path d="M399 60h2v52h-2z" fill="#3b4391" />
+						<circle class="appgpt-video-blink" cx="400" cy="60" r="3.500" fill="#ff94b4" />
+						<path d="M0 420L340 234h120L800 420z" fill="url(#cr)" />
+						<path d="M0 -30L120 56V352L0 420z" fill="#141945" />
+						<path class="appgpt-video-neon" style="animation-delay: -0s" d="M14.399999999999999 249L105.6 240v36L14.399999999999999 303z" fill="#ff94b4" />
+						<path d="M14.399999999999999 311L105.6 280V349L14.399999999999999 414z" fill="#ffd98a" opacity=".5" />
+						<rect x="29" y="40" width="24" height="29" fill="#ffcf6b" opacity="0.85" />
+						<rect x="77" y="67" width="24" height="25" fill="#ffcf6b" opacity="0.67" />
+						<rect x="29" y="102" width="24" height="29" fill="#ffcf6b" opacity="0.42" />
+						<rect x="77" y="120" width="24" height="25" fill="#ffcf6b" opacity="0.38" />
+						<rect x="29" y="164" width="24" height="29" fill="#ffcf6b" opacity="0.67" />
+						<rect x="77" y="173" width="24" height="25" fill="#ffcf6b" opacity="0.44" />
+						<path d="M120 352L0 420L180 426L180 356z" fill="#ff94b4" opacity=".2" />
+						<path d="M120 70L210 120V304L120 352z" fill="#1b2157" />
+						<path class="appgpt-video-neon" style="animation-delay: -0.8s" d="M130.8 245L199.2 234v22L130.8 279z" fill="#ffb82e" />
+						<path d="M130.8 287L199.2 261V301L130.8 346z" fill="#ffd98a" opacity=".5" />
+						<rect x="142" y="113" width="18" height="18" fill="#ffcf6b" opacity="0.64" />
+						<rect x="178" y="128" width="18" height="15" fill="#ffcf6b" opacity="0.45" />
+						<rect x="142" y="152" width="18" height="18" fill="#ffcf6b" opacity="0.77" />
+						<rect x="178" y="161" width="18" height="15" fill="#ffcf6b" opacity="0.49" />
+						<rect x="142" y="191" width="18" height="18" fill="#ffcf6b" opacity="0.78" />
+						<path d="M210 304L120 352L255 358L255 308z" fill="#ffb82e" opacity=".2" />
+						<path d="M210 128L280 160V266L210 304z" fill="#222966" />
+						<path class="appgpt-video-neon" style="animation-delay: -1.4s" d="M218.4 237L271.6 226v13L218.4 258z" fill="#4fd3e0" />
+						<path d="M218.4 266L271.6 243V263L218.4 298z" fill="#ffd98a" opacity=".5" />
+						<rect x="227" y="155" width="14" height="11" fill="#ffcf6b" opacity="0.50" />
+						<rect x="227" y="179" width="14" height="11" fill="#ffcf6b" opacity="0.39" />
+						<rect x="255" y="184" width="14" height="9" fill="#ffcf6b" opacity="0.49" />
+						<rect x="227" y="203" width="14" height="11" fill="#ffcf6b" opacity="0.51" />
+						<rect x="255" y="204" width="14" height="9" fill="#ffcf6b" opacity="0.51" />
+						<path d="M280 266L210 304L315 310L315 270z" fill="#4fd3e0" opacity=".2" />
+						<path d="M280 166L340 190V234L280 266z" fill="#2a3175" />
+						<path class="appgpt-video-neon" style="animation-delay: -0.6s" d="M287.2 228L332.8 217v5L287.2 240z" fill="#fff3c4" />
+						<path d="M287.2 248L332.8 228V231L287.2 260z" fill="#ffd98a" opacity=".5" />
+						<rect x="318" y="189" width="12" height="4" fill="#ffcf6b" opacity="0.78" />
+						<rect x="294" y="195" width="12" height="6" fill="#ffcf6b" opacity="0.69" />
+						<rect x="294" y="208" width="12" height="6" fill="#ffcf6b" opacity="0.80" />
+						<path d="M340 234L280 266L370 272L370 238z" fill="#fff3c4" opacity=".2" />
+						<path d="M800 -30L680 56V352L800 420z" fill="#141945" />
+						<path class="appgpt-video-neon" style="animation-delay: -1s" d="M785.6 249L694.4 240v36L785.6 303z" fill="#ffb82e" />
+						<path d="M785.6 311L694.4 280V349L785.6 414z" fill="#ffd98a" opacity=".5" />
+						<rect x="699" y="67" width="24" height="25" fill="#ffcf6b" opacity="0.43" />
+						<rect x="747" y="102" width="24" height="29" fill="#ffcf6b" opacity="0.53" />
+						<rect x="699" y="120" width="24" height="25" fill="#ffcf6b" opacity="0.53" />
+						<rect x="747" y="164" width="24" height="29" fill="#ffcf6b" opacity="0.85" />
+						<rect x="699" y="173" width="24" height="25" fill="#ffcf6b" opacity="0.57" />
+						<path d="M680 352L800 420L620 426L620 356z" fill="#ffb82e" opacity=".2" />
+						<path d="M680 70L590 120V304L680 352z" fill="#1b2157" />
+						<path class="appgpt-video-neon" style="animation-delay: -1.8s" d="M669.2 245L600.8 234v22L669.2 279z" fill="#4fd3e0" />
+						<path d="M669.2 287L600.8 261V301L669.2 346z" fill="#ffd98a" opacity=".5" />
+						<rect x="604" y="128" width="18" height="15" fill="#ffcf6b" opacity="0.41" />
+						<rect x="604" y="161" width="18" height="15" fill="#ffcf6b" opacity="0.65" />
+						<rect x="640" y="191" width="18" height="18" fill="#ffcf6b" opacity="0.65" />
+						<rect x="604" y="194" width="18" height="15" fill="#ffcf6b" opacity="0.64" />
+						<path d="M590 304L680 352L545 358L545 308z" fill="#4fd3e0" opacity=".2" />
+						<path d="M590 128L520 160V266L590 304z" fill="#222966" />
+						<path class="appgpt-video-neon" style="animation-delay: -2.4s" d="M581.6 237L528.4 226v13L581.6 258z" fill="#ff94b4" />
+						<path d="M581.6 266L528.4 243V263L581.6 298z" fill="#ffd98a" opacity=".5" />
+						<rect x="559" y="155" width="14" height="11" fill="#ffcf6b" opacity="0.37" />
+						<rect x="531" y="164" width="14" height="9" fill="#ffcf6b" opacity="0.50" />
+						<rect x="559" y="179" width="14" height="11" fill="#ffcf6b" opacity="0.68" />
+						<rect x="531" y="204" width="14" height="9" fill="#ffcf6b" opacity="0.60" />
+						<path d="M520 266L590 304L485 310L485 270z" fill="#ff94b4" opacity=".2" />
+						<path d="M520 166L460 190V234L520 266z" fill="#2a3175" />
+						<path class="appgpt-video-neon" style="animation-delay: -1.6s" d="M512.8 228L467.2 217v5L512.8 240z" fill="#ffb82e" />
+						<path d="M512.8 248L467.2 228V231L512.8 260z" fill="#ffd98a" opacity=".5" />
+						<rect x="470" y="189" width="12" height="4" fill="#ffcf6b" opacity="0.67" />
+						<rect x="494" y="195" width="12" height="6" fill="#ffcf6b" opacity="0.46" />
+						<path d="M460 234L520 266L430 272L430 238z" fill="#ffb82e" opacity=".2" />
+						<path d="M398 246h3l1 6h-5z" fill="#c8cdf5" opacity=".6" />
+						<path d="M396 278h8l2 12h-13z" fill="#c8cdf5" opacity=".6" />
+						<path d="M392 326h16l5 21h-26z" fill="#c8cdf5" opacity=".6" />
+						<path d="M386 392h28l8 34h-45z" fill="#c8cdf5" opacity=".6" />
+						<g>
+							<path d="M428 292q2-22 14-22h40q12 0 16 22l4 6v24h-78v-24z" fill="#0b0e24" />
+							<path d="M438 290q2-13 9-13h30q7 0 10 13z" fill="#4c55a8" />
+							<path d="M427 300h13v7h-13zM486 300h13v7h-13z" fill="#ff5f7e" />
+							<path d="M430 322h10v66h-10zM486 322h10v70h-10z" fill="#ff5f7e" opacity=".34" />
+						</g>
+					</g>
+					<g class="appgpt-video-rain" stroke="#cfd6ff" stroke-width="1.300" opacity=".5">
+						<path d="M518 -207l-5 21" />
+						<path d="M407 -153l-4 18" />
+						<path d="M312 -368l-5 24" />
+						<path d="M558 -301l-6 26" />
+						<path d="M648 249l-3 15" />
+						<path d="M486 -24l-4 16" />
+						<path d="M420 -205l-4 19" />
+						<path d="M324 -117l-6 29" />
+						<path d="M798 237l-5 24" />
+						<path d="M814 10l-7 30" />
+						<path d="M200 250l-5 22" />
+						<path d="M326 -19l-6 29" />
+						<path d="M56 -134l-4 20" />
+						<path d="M25 -16l-4 18" />
+						<path d="M765 -145l-3 15" />
+						<path d="M151 284l-6 28" />
+						<path d="M562 63l-6 26" />
+						<path d="M379 -197l-3 14" />
+						<path d="M196 -260l-3 14" />
+						<path d="M604 -157l-4 17" />
+						<path d="M385 409l-6 26" />
+						<path d="M207 143l-3 15" />
+						<path d="M186 -255l-5 24" />
+						<path d="M818 155l-6 29" />
+						<path d="M519 30l-3 14" />
+						<path d="M60 -385l-4 17" />
+						<path d="M480 154l-5 22" />
+						<path d="M602 372l-4 18" />
+						<path d="M22 -49l-4 16" />
+						<path d="M766 115l-3 14" />
+						<path d="M284 -65l-4 16" />
+						<path d="M67 136l-6 28" />
+						<path d="M370 -210l-5 23" />
+						<path d="M377 -181l-6 29" />
+						<path d="M389 -323l-4 16" />
+						<path d="M97 215l-6 25" />
+						<path d="M504 24l-6 27" />
+						<path d="M708 375l-6 28" />
+						<path d="M48 223l-4 20" />
+						<path d="M632 -111l-6 29" />
+						<path d="M412 -299l-4 19" />
+						<path d="M360 -254l-4 19" />
+						<path d="M703 -268l-5 24" />
+						<path d="M486 -74l-5 22" />
+						<path d="M534 -416l-4 19" />
+						<path d="M-15 243l-5 23" />
+						<path d="M103 138l-4 17" />
+						<path d="M478 385l-6 29" />
+						<path d="M518 -343l-7 30" />
+						<path d="M231 1l-5 23" />
+						<path d="M345 -186l-4 19" />
+						<path d="M621 -419l-3 15" />
+						<path d="M604 -100l-6 28" />
+						<path d="M781 161l-5 23" />
+						<path d="M498 385l-6 28" />
+						<path d="M607 212l-6 28" />
+						<path d="M381 -276l-5 22" />
+						<path d="M769 191l-6 25" />
+						<path d="M657 -72l-4 18" />
+						<path d="M423 -336l-4 18" />
+						<path d="M671 408l-4 19" />
+						<path d="M272 -40l-4 20" />
+						<path d="M569 392l-6 25" />
+						<path d="M671 215l-4 16" />
+						<path d="M58 -8l-4 19" />
+						<path d="M317 249l-6 25" />
+						<path d="M314 -242l-5 23" />
+						<path d="M3 198l-3 14" />
+						<path d="M516 352l-4 16" />
+						<path d="M800 -53l-4 17" />
+					</g></svg
+				><span class="appgpt-video-toggle"
+					><svg class="appgpt-icon" width="15" height="15" aria-hidden="true"><use href="#appgpt-icon-video" /></svg>کلیپ سینمایی شهر</span
+				>
+			</div>
+			<div class="appgpt-example-text">
+				<p>کلیپ سینمایی از خیابانی در تهران در شب بارانی، انعکاس نورهای نئون روی آسفالت، دوربین آرام جلو می‌رود</p>
+				<a
+					class="appgpt-button"
+					href="/chat?mode=video&amp;q=%DA%A9%D9%84%DB%8C%D9%BE%20%D8%B3%DB%8C%D9%86%D9%85%D8%A7%DB%8C%DB%8C%20%D8%A7%D8%B2%20%D8%AE%DB%8C%D8%A7%D8%A8%D8%A7%D9%86%DB%8C%20%D8%AF%D8%B1%20%D8%AA%D9%87%D8%B1%D8%A7%D9%86%20%D8%AF%D8%B1%20%D8%B4%D8%A8%20%D8%A8%D8%A7%D8%B1%D8%A7%D9%86%DB%8C%D8%8C%20%D8%A7%D9%86%D8%B9%DA%A9%D8%A7%D8%B3%20%D9%86%D9%88%D8%B1%D9%87%D8%A7%DB%8C%20%D9%86%D8%A6%D9%88%D9%86%20%D8%B1%D9%88%DB%8C%20%D8%A2%D8%B3%D9%81%D8%A7%D9%84%D8%AA%D8%8C%20%D8%AF%D9%88%D8%B1%D8%A8%DB%8C%D9%86%20%D8%A2%D8%B1%D8%A7%D9%85%20%D8%AC%D9%84%D9%88%20%D9%85%DB%8C%20%D8%B1%D9%88%D8%AF"
+					>همین را بساز<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+				></a>
+			</div>
+		</article>
+		<article class="appgpt-example appgpt-four-columns appgpt-video-tall">
+			<div class="appgpt-example-image">
+				<svg aria-hidden="true" class="appgpt-drawing" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice">
+					<defs>
+						<linearGradient id="kw" x1="0" y1="0" x2="1" y2="1">
+							<stop offset="0" stop-color="#fff6d8" />
+							<stop offset="1" stop-color="#ffc66e" />
+						</linearGradient>
+						<linearGradient id="kt" x1="0" y1="0" x2="0" y2="1">
+							<stop offset="0" stop-color="#b8703a" />
+							<stop offset="1" stop-color="#5c2f14" />
+						</linearGradient>
+						<linearGradient id="kc" x1="0" y1="0" x2="1" y2="0">
+							<stop offset="0" stop-color="#fff" />
+							<stop offset=".6" stop-color="#f1e9df" />
+							<stop offset="1" stop-color="#b9a490" />
+						</linearGradient>
+					</defs>
+					<rect width="360" height="640" fill="#3b2418" />
+					<path d="M34 40h230v330H34z" fill="url(#kw)" />
+					<clipPath id="kq"><path d="M34 40h230v330H34z" /></clipPath>
+					<g opacity=".5" clip-path="url(#kq)">
+						<circle cx="90" cy="300" r="62" fill="#8fb56a" />
+						<circle cx="196" cy="322" r="78" fill="#7aa55c" />
+						<circle cx="236" cy="250" r="34" fill="#a8c884" />
+					</g>
+					<path d="M34 40h230v330H34zM149 40v330M34 200h230" fill="none" stroke="#6e4328" stroke-width="12" />
+					<path d="M300 0v92" stroke="#1d110b" stroke-width="4" />
+					<path d="M268 130q4-40 32-40t32 40z" fill="#1d110b" />
+					<circle cx="300" cy="134" r="11" fill="#ffe08a" />
+					<path class="appgpt-video-ray-1" d="M60 60L240 60 420 640H130z" fill="#ffe6a8" opacity=".2" />
+					<path d="M0 420h360v220H0z" fill="url(#kt)" />
+					<g stroke="#4d260f" stroke-width="2.500" opacity=".6"><path d="M0 470h360M0 540h360M0 604h360M120 420v50M250 470v70M70 540v64" /></g>
+					<ellipse cx="178" cy="534" rx="142" ry="27" fill="#2e160a" opacity=".5" />
+					<ellipse cx="172" cy="520" rx="128" ry="25" fill="#efe6da" />
+					<ellipse cx="172" cy="515" rx="98" ry="17" fill="#d6c8b6" />
+					<path d="M248 420q56-6 52 34t-66 42" fill="none" stroke="#e5dacb" stroke-width="17" />
+					<path d="M84 396h176q0 118-60 124h-56q-60-6-60-124z" fill="url(#kc)" />
+					<ellipse cx="172" cy="396" rx="88" ry="22" fill="#fff" />
+					<ellipse cx="172" cy="398" rx="77" ry="16.500" fill="#4a2412" />
+					<path d="M172 388q-26-10-34 3 4 12 34 18 30-6 34-18-8-13-34-3z" fill="#e2b27a" />
+					<g class="appgpt-video-steam" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".62">
+						<path d="M130 368c-26-34 26-52 0-92s14-48 4-70" />
+						<path d="M174 360c-28-40 28-62 0-108s14-54 4-80" />
+						<path d="M216 368c-24-32 24-50 0-86s12-46 4-64" />
+					</g></svg
+				><span class="appgpt-video-toggle"
+					><svg class="appgpt-icon" width="15" height="15" aria-hidden="true"><use href="#appgpt-icon-video" /></svg>ریلز کافه</span
+				>
+			</div>
+			<div class="appgpt-example-text">
+				<p>ویدیوی عمودی برای ریلز از فنجان قهوه‌ی داغ روی میز چوبی کافه، بخار آرام، نور صبح از پنجره</p>
+				<a
+					class="appgpt-button"
+					href="/chat?mode=video&amp;q=%D9%88%DB%8C%D8%AF%DB%8C%D9%88%DB%8C%20%D8%B9%D9%85%D9%88%D8%AF%DB%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%B1%DB%8C%D9%84%D8%B2%20%D8%A7%D8%B2%20%D9%81%D9%86%D8%AC%D8%A7%D9%86%20%D9%82%D9%87%D9%88%D9%87%20%DB%8C%20%D8%AF%D8%A7%D8%BA%20%D8%B1%D9%88%DB%8C%20%D9%85%DB%8C%D8%B2%20%DA%86%D9%88%D8%A8%DB%8C%20%DA%A9%D8%A7%D9%81%D9%87%D8%8C%20%D8%A8%D8%AE%D8%A7%D8%B1%20%D8%A2%D8%B1%D8%A7%D9%85%D8%8C%20%D9%86%D9%88%D8%B1%20%D8%B5%D8%A8%D8%AD%20%D8%A7%D8%B2%20%D9%BE%D9%86%D8%AC%D8%B1%D9%87"
+					>همین را بساز<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+				></a>
+			</div>
+		</article>
+		<article class="appgpt-example appgpt-four-columns">
+			<div class="appgpt-example-image">
+				<svg aria-hidden="true" class="appgpt-drawing" viewBox="0 0 480 320" preserveAspectRatio="xMidYMid slice">
+					<defs>
+						<radialGradient id="rf" cx=".38" cy=".28" r=".85">
+							<stop offset="0" stop-color="#fff" />
+							<stop offset=".62" stop-color="#f1eefb" />
+							<stop offset="1" stop-color="#b9b3dc" />
+						</radialGradient>
+						<radialGradient id="rg" cx=".5" cy=".1" r="1">
+							<stop offset="0" stop-color="#b8ec6d" />
+							<stop offset="1" stop-color="#3f9d3c" />
+						</radialGradient>
+						<linearGradient id="rk" x1="0" y1="0" x2="0" y2="1">
+							<stop offset="0" stop-color="#7fd6f5" />
+							<stop offset="1" stop-color="#e8fbd0" />
+						</linearGradient>
+						<linearGradient id="rc" x1="0" y1="0" x2="1" y2="0">
+							<stop offset="0" stop-color="#ffb04d" />
+							<stop offset="1" stop-color="#f0701c" />
+						</linearGradient>
+					</defs>
+					<rect width="480" height="320" fill="url(#rk)" />
+					<circle cx="392" cy="58" r="30" fill="#fff4b8" />
+					<path d="M0 190Q110 130 230 180T480 160V320H0z" fill="#8fd07a" />
+					<g transform="translate(52 176) scale(0.95)">
+						<path d="M-7 0h14v40h-14z" fill="#7a4a24" />
+						<circle cy="-22" r="42" fill="#4fae4c" />
+						<circle cx="-26" cy="0" r="27" fill="#4fae4c" />
+						<circle cx="26" cy="0" r="27" fill="#4fae4c" />
+						<circle cx="-12" cy="-34" r="20" fill="#9ce07a" opacity=".55" />
+					</g>
+					<g transform="translate(436 176) scale(1.1)">
+						<path d="M-7 0h14v40h-14z" fill="#7a4a24" />
+						<circle cy="-22" r="42" fill="#45a24a" />
+						<circle cx="-26" cy="0" r="27" fill="#45a24a" />
+						<circle cx="26" cy="0" r="27" fill="#45a24a" />
+						<circle cx="-12" cy="-34" r="20" fill="#93d873" opacity=".55" />
+					</g>
+					<g transform="translate(130 168) scale(0.62)">
+						<path d="M-7 0h14v40h-14z" fill="#7a4a24" />
+						<circle cy="-22" r="42" fill="#6cc062" />
+						<circle cx="-26" cy="0" r="27" fill="#6cc062" />
+						<circle cx="26" cy="0" r="27" fill="#6cc062" />
+						<circle cx="-12" cy="-34" r="20" fill="#aee78f" opacity=".55" />
+					</g>
+					<g transform="translate(348 166) scale(0.58)">
+						<path d="M-7 0h14v40h-14z" fill="#7a4a24" />
+						<circle cy="-22" r="42" fill="#6cc062" />
+						<circle cx="-26" cy="0" r="27" fill="#6cc062" />
+						<circle cx="26" cy="0" r="27" fill="#6cc062" />
+						<circle cx="-12" cy="-34" r="20" fill="#aee78f" opacity=".55" />
+					</g>
+					<ellipse cx="240" cy="322" rx="330" ry="104" fill="url(#rg)" />
+					<g class="appgpt-video-cart">
+						<path d="M333 226q-4-22-16-30 14 2 20 14 0-18 8-28 4 12 0 28 8-10 20-10-14 8-18 26z" fill="#3f9d3c" />
+						<path d="M322 226q17-9 34 0 2 28-17 58-19-30-17-58z" fill="url(#rc)" />
+						<path d="M324 240h12M343 252h10M328 262h9" stroke="#c9530d" stroke-width="2.500" stroke-linecap="round" />
+					</g>
+					<ellipse class="appgpt-video-shadow" cx="206" cy="284" rx="62" ry="10" fill="#2f7d30" opacity=".5" />
+					<g class="appgpt-video-hop">
+						<g class="appgpt-video-ear-left">
+							<ellipse cx="184" cy="88" rx="15" ry="46" fill="url(#rf)" />
+							<ellipse cx="184" cy="92" rx="7" ry="33" fill="#ffb3c7" />
+						</g>
+						<g class="appgpt-video-ear-right">
+							<ellipse cx="228" cy="88" rx="15" ry="46" fill="url(#rf)" />
+							<ellipse cx="228" cy="92" rx="7" ry="33" fill="#ffb3c7" />
+						</g>
+						<circle cx="150" cy="244" r="17" fill="url(#rf)" />
+						<ellipse cx="206" cy="232" rx="54" ry="50" fill="url(#rf)" />
+						<ellipse cx="210" cy="244" rx="32" ry="32" fill="#fff" />
+						<ellipse cx="178" cy="276" rx="24" ry="11" fill="url(#rf)" />
+						<ellipse cx="234" cy="276" rx="24" ry="11" fill="url(#rf)" />
+						<ellipse cx="246" cy="222" rx="18" ry="11" fill="url(#rf)" transform="rotate(-24 246 222)" />
+						<ellipse cx="206" cy="156" rx="56" ry="50" fill="url(#rf)" />
+						<g class="appgpt-video-eye">
+							<ellipse cx="188" cy="152" rx="9" ry="12" fill="#20243a" />
+							<ellipse cx="230" cy="152" rx="9" ry="12" fill="#20243a" />
+							<circle cx="191" cy="147" r="3.500" fill="#fff" />
+							<circle cx="233" cy="147" r="3.500" fill="#fff" />
+						</g>
+						<circle cx="172" cy="172" r="10" fill="#ffb3c7" opacity=".7" />
+						<circle cx="246" cy="172" r="10" fill="#ffb3c7" opacity=".7" />
+						<path d="M204 166h12l-6 7z" fill="#ff7fa3" />
+						<path d="M210 173q-1 9-10 8M210 173q1 9 10 8" stroke="#6b6690" stroke-width="2.500" fill="none" stroke-linecap="round" />
+					</g>
+					<g fill="#fff">
+						<circle cx="60" cy="262" r="4" />
+						<circle cx="92" cy="284" r="4" />
+						<circle cx="410" cy="268" r="4" />
+						<circle cx="438" cy="292" r="4" />
+						<circle cx="286" cy="296" r="3.500" />
+					</g></svg
+				><span class="appgpt-video-toggle"
+					><svg class="appgpt-icon" width="15" height="15" aria-hidden="true"><use href="#appgpt-icon-video" /></svg>انیمیشن کودک</span
+				>
+			</div>
+			<div class="appgpt-example-text">
+				<p>انیمیشن کوتاه سه‌بعدی و شاد از خرگوش سفیدی که در جنگل هویج پیدا می‌کند، رنگ‌های روشن و حرکت نرم</p>
+				<a
+					class="appgpt-button"
+					href="/chat?mode=video&amp;q=%D8%A7%D9%86%DB%8C%D9%85%DB%8C%D8%B4%D9%86%20%DA%A9%D9%88%D8%AA%D8%A7%D9%87%20%D8%B3%D9%87%20%D8%A8%D8%B9%D8%AF%DB%8C%20%D9%88%20%D8%B4%D8%A7%D8%AF%20%D8%A7%D8%B2%20%D8%AE%D8%B1%DA%AF%D9%88%D8%B4%20%D8%B3%D9%81%DB%8C%D8%AF%DB%8C%20%DA%A9%D9%87%20%D8%AF%D8%B1%20%D8%AC%D9%86%DA%AF%D9%84%20%D9%87%D9%88%DB%8C%D8%AC%20%D9%BE%DB%8C%D8%AF%D8%A7%20%D9%85%DB%8C%20%DA%A9%D9%86%D8%AF%D8%8C%20%D8%B1%D9%86%DA%AF%20%D9%87%D8%A7%DB%8C%20%D8%B1%D9%88%D8%B4%D9%86%20%D9%88%20%D8%AD%D8%B1%DA%A9%D8%AA%20%D9%86%D8%B1%D9%85"
+					>همین را بساز<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+				></a>
+			</div>
+		</article>
+		<article class="appgpt-example appgpt-four-columns">
+			<div class="appgpt-example-image">
+				<svg aria-hidden="true" class="appgpt-drawing" viewBox="0 0 480 320" preserveAspectRatio="xMidYMid slice">
+					<defs>
+						<radialGradient id="pb" cx=".5" cy=".42" r=".75">
+							<stop offset="0" stop-color="#ffe2a0" />
+							<stop offset=".5" stop-color="#d9983c" />
+							<stop offset="1" stop-color="#5b3310" />
+						</radialGradient>
+						<linearGradient id="pg" x1="0" y1="0" x2="1" y2="0">
+							<stop offset="0" stop-color="#b86f1c" />
+							<stop offset=".18" stop-color="#ffdf9a" />
+							<stop offset=".5" stop-color="#f3b451" />
+							<stop offset=".84" stop-color="#ffe9b8" />
+							<stop offset="1" stop-color="#a45d12" />
+						</linearGradient>
+						<linearGradient id="pc" x1="0" y1="0" x2="1" y2="0">
+							<stop offset="0" stop-color="#6b4210" />
+							<stop offset=".3" stop-color="#fff0c2" />
+							<stop offset=".55" stop-color="#c58a2f" />
+							<stop offset="1" stop-color="#5a350b" />
+						</linearGradient>
+						<linearGradient id="pm" x1="0" y1="0" x2="0" y2="1">
+							<stop offset="0" stop-color="#fffaf0" />
+							<stop offset="1" stop-color="#cdbfae" />
+						</linearGradient>
+						<clipPath id="pk"><path d="M178 118h124a16 16 0 0 1 16 16v110a16 16 0 0 1-16 16H178a16 16 0 0 1-16-16V134a16 16 0 0 1 16-16z" /></clipPath>
+					</defs>
+					<rect width="480" height="320" fill="url(#pb)" />
+					<circle class="appgpt-video-planet" cx="240" cy="130" r="118" fill="#fff1c9" opacity=".32" />
+					<path d="M0 236h480v84H0z" fill="url(#pm)" />
+					<g class="appgpt-video-marble" stroke="#a99a88" fill="none" stroke-width="1.600" opacity=".75">
+						<path d="M-60 262q80-20 150 6t170-8 180 12 160-6" />
+						<path d="M-20 296q110-26 200-2t190-12 200 8" />
+						<path d="M120 236q20 26-6 42t10 42M392 236q-26 30 6 50t-12 34" />
+					</g>
+					<ellipse class="appgpt-video-pan-shadow" cx="240" cy="264" rx="104" ry="13" fill="#6d4a22" opacity=".45" />
+					<path d="M162 262h156v40H162z" fill="#e0a650" opacity=".24" />
+					<g>
+						<path d="M178 118h124a16 16 0 0 1 16 16v110a16 16 0 0 1-16 16H178a16 16 0 0 1-16-16V134a16 16 0 0 1 16-16z" fill="url(#pg)" />
+						<g clip-path="url(#pk)">
+							<path d="M162 160q40-10 78 0t78 0v104H162z" fill="#e08e23" opacity=".55" />
+							<path class="appgpt-video-glare" d="M150 100h34l-30 180h-34z" fill="#fff" opacity=".75" />
+							<path class="appgpt-video-glare appgpt-video-tone-blue" d="M150 100h12l-30 180h-12z" fill="#fff" opacity=".6" />
+						</g>
+						<path d="M216 98h48v22h-48z" fill="url(#pc)" />
+						<path d="M204 46h72a6 6 0 0 1 6 6v42a6 6 0 0 1-6 6h-72a6 6 0 0 1-6-6V52a6 6 0 0 1 6-6z" fill="url(#pc)" />
+						<path d="M204 180h72v42h-72z" fill="#fff8e6" />
+						<path d="M216 194h48M224 207h32" stroke="#8a5a1c" stroke-width="3" stroke-linecap="round" />
+					</g></svg
+				><span class="appgpt-video-toggle"
+					><svg class="appgpt-icon" width="15" height="15" aria-hidden="true"><use href="#appgpt-icon-video" /></svg>تیزر محصول</span
+				>
+			</div>
+			<div class="appgpt-example-text">
+				<p>تیزر تبلیغاتی کوتاه از یک شیشه عطر روی سنگ مرمر، نور طلایی، دوربین آرام دور محصول می‌چرخد</p>
+				<a
+					class="appgpt-button"
+					href="/chat?mode=video&amp;q=%D8%AA%DB%8C%D8%B2%D8%B1%20%D8%AA%D8%A8%D9%84%DB%8C%D8%BA%D8%A7%D8%AA%DB%8C%20%DA%A9%D9%88%D8%AA%D8%A7%D9%87%20%D8%A7%D8%B2%20%DB%8C%DA%A9%20%D8%B4%DB%8C%D8%B4%D9%87%20%D8%B9%D8%B7%D8%B1%20%D8%B1%D9%88%DB%8C%20%D8%B3%D9%86%DA%AF%20%D9%85%D8%B1%D9%85%D8%B1%D8%8C%20%D9%86%D9%88%D8%B1%20%D8%B7%D9%84%D8%A7%DB%8C%DB%8C%D8%8C%20%D8%AF%D9%88%D8%B1%D8%A8%DB%8C%D9%86%20%D8%A2%D8%B1%D8%A7%D9%85%20%D8%AF%D9%88%D8%B1%20%D9%85%D8%AD%D8%B5%D9%88%D9%84%20%D9%85%DB%8C%20%DA%86%D8%B1%D8%AE%D8%AF"
+					>همین را بساز<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+				></a>
+			</div>
+		</article>
+		<article class="appgpt-example appgpt-video-wide-example">
+			<div class="appgpt-example-image">
+				<svg aria-hidden="true" class="appgpt-drawing" viewBox="0 0 900 420" preserveAspectRatio="xMidYMid slice">
+					<defs>
+						<linearGradient id="fs" x1="0" y1="0" x2="0" y2="1">
+							<stop offset="0" stop-color="#f7d9a8" />
+							<stop offset=".5" stop-color="#dfe9df" />
+							<stop offset="1" stop-color="#a9c9c0" />
+						</linearGradient>
+						<radialGradient id="ff">
+							<stop offset="0" stop-color="#fff" stop-opacity=".95" />
+							<stop offset=".6" stop-color="#fff" stop-opacity=".6" />
+							<stop offset="1" stop-color="#fff" stop-opacity="0" />
+						</radialGradient>
+					</defs>
+					<rect width="900" height="420" fill="url(#fs)" />
+					<circle cx="640" cy="92" r="40" fill="#fff6d6" />
+					<g class="appgpt-video-layer-1">
+						<path
+							d="M-60 190 L-60 120L-26 124L8 137L42 155L76 174L110 186L144 190L178 183L212 168L246 149L280 132L314 122L348 121L382 131L416 147L450 166L484 182L518 190L552 187L586 175L620 157L654 139L688 125L722 120L756 125L790 140L824 158L858 176L892 188L926 189L960 181L960 520H-60z"
+							fill="#a3c2b9"
+						/>
+						<path
+							fill="#a3c2b9"
+							d="M-60 107l4 9h-2l3 7h-2l3 7h-15l3-7h-2l3-7h-2zM-26 112l4 8h-2l3 7h-2l3 7h-15l3-7h-2l3-7h-2zM8 128l3 7h-1l3 6h-1l3 6h-12l3-6h-1l3-6h-1zM42 137l5 11h-2l4 9h-2l4 9h-19l4-9h-2l4-9h-2zM76 166l3 6h-1l2 5h-1l2 5h-11l2-5h-1l2-5h-1zM110 172l4 9h-2l4 7h-2l4 7h-16l4-7h-2l4-7h-2zM144 171l5 11h-2l4 9h-2l4 9h-20l4-9h-2l4-9h-2zM178 175l3 7h-1l3 5h-1l3 6h-12l3-6h-1l3-5h-1zM212 153l5 9h-2l4 7h-2l4 8h-16l4-8h-2l4-7h-2zM246 133l5 9h-2l4 8h-2l4 8h-17l4-8h-2l4-8h-2zM280 124l3 6h-1l3 5h-1l3 5h-11l3-5h-1l3-5h-1zM314 109l4 8h-2l3 7h-2l3 7h-15l3-7h-2l3-7h-2zM348 104l5 10h-2l4 8h-2l4 8h-18l4-8h-2l4-8h-2zM382 117l4 9h-2l3 7h-2l3 7h-15l3-7h-2l3-7h-2zM416 130l5 10h-2l4 8h-2l4 8h-18l4-8h-2l4-8h-2zM450 157l3 7h-1l3 6h-1l3 6h-13l3-6h-1l3-6h-1zM484 171l4 7h-1l3 6h-1l3 6h-13l3-6h-1l3-6h-1zM518 181l3 7h-1l3 5h-1l3 6h-12l3-6h-1l3-5h-1zM552 173l4 9h-2l4 7h-2l4 8h-16l4-8h-2l4-7h-2zM586 156l6 11h-2l4 9h-2l4 9h-20l4-9h-2l4-9h-2zM620 142l5 9h-2l4 7h-2l4 8h-17l4-8h-2l4-7h-2zM654 121l5 10h-2l4 8h-2l4 9h-18l4-9h-2l4-8h-2zM688 112l4 8h-2l3 7h-2l3 7h-15l3-7h-2l3-7h-2zM722 103l5 10h-2l4 8h-2l4 9h-18l4-9h-2l4-8h-2zM756 117l3 7h-1l3 5h-1l3 6h-12l3-6h-1l3-5h-1zM790 128l4 8h-2l3 6h-2l3 7h-14l3-7h-2l3-6h-2zM824 142l5 10h-2l4 8h-2l4 8h-17l4-8h-2l4-8h-2zM858 159l5 10h-2l4 8h-2l4 8h-18l4-8h-2l4-8h-2zM892 175l4 8h-2l3 7h-2l3 7h-15l3-7h-2l3-7h-2zM926 181l3 7h-1l3 5h-1l3 6h-12l3-6h-1l3-5h-1zM960 170l4 8h-2l3 6h-2l3 6h-14l3-6h-2l3-6h-2z"
+						/>
+					</g>
+					<ellipse class="appgpt-video-fog-front" cx="450" cy="196" rx="640" ry="34" fill="url(#ff)" opacity="0.85" />
+					<g class="appgpt-video-layer-2">
+						<path
+							d="M-60 250 L-60 249L-24 241L13 227L49 210L86 197L122 190L159 192L195 203L231 218L268 234L304 246L341 250L377 245L414 233L450 217L486 202L523 192L559 190L596 197L632 211L669 227L705 241L741 249L778 248L814 239L851 224L887 208L924 195L960 190L960 520H-60z"
+							fill="#6d9c8e"
+						/>
+						<path
+							fill="#6d9c8e"
+							d="M-60 224l7 13h-3l5 11h-3l5 11h-24l5-11h-3l5-11h-3zM-24 214l7 14h-3l6 11h-3l6 12h-25l6-12h-3l6-11h-3zM13 187l9 19h-4l8 15h-4l8 16h-34l8-16h-4l8-15h-4zM49 186l7 13h-3l5 10h-3l5 11h-24l5-11h-3l5-10h-3zM86 156l10 20h-4l8 16h-4l8 17h-35l8-17h-4l8-16h-4zM122 149l10 20h-4l8 16h-4l8 17h-35l8-17h-4l8-16h-4zM159 171l6 12h-2l5 9h-2l5 10h-21l5-10h-2l5-9h-2zM195 174l7 15h-3l6 12h-3l6 13h-27l6-13h-3l6-12h-3zM231 186l8 16h-3l6 13h-3l6 14h-29l6-14h-3l6-13h-3zM268 213l6 11h-2l5 9h-2l5 10h-21l5-10h-2l5-9h-2zM304 216l8 15h-3l6 12h-3l6 13h-27l6-13h-3l6-12h-3zM341 208l10 20h-4l8 16h-4l8 17h-36l8-17h-4l8-16h-4zM377 223l6 12h-2l5 10h-2l5 10h-22l5-10h-2l5-10h-2zM414 199l8 17h-3l7 14h-3l7 14h-30l7-14h-3l7-14h-3zM450 194l6 12h-2l5 10h-2l5 11h-22l5-11h-2l5-10h-2zM486 168l8 17h-3l7 13h-3l7 14h-30l7-14h-3l7-13h-3zM523 151l10 20h-4l8 16h-4l8 17h-36l8-17h-4l8-16h-4zM559 166l7 13h-3l5 11h-3l5 11h-24l5-11h-3l5-11h-3zM596 177l6 11h-2l5 9h-2l5 10h-20l5-10h-2l5-9h-2zM632 189l6 12h-2l5 10h-2l5 10h-22l5-10h-2l5-10h-2zM669 194l8 16h-3l7 13h-3l7 14h-29l7-14h-3l7-13h-3zM705 221l6 11h-2l5 9h-2l5 10h-20l5-10h-2l5-9h-2zM741 227l6 12h-2l5 10h-2l5 10h-22l5-10h-2l5-10h-2zM778 216l8 16h-3l6 13h-3l6 14h-29l6-14h-3l6-13h-3zM814 197l10 20h-4l8 16h-4l8 17h-36l8-17h-4l8-16h-4zM851 194l8 15h-3l6 12h-3l6 13h-27l6-13h-3l6-12h-3zM887 179l8 15h-3l6 12h-3l6 13h-27l6-13h-3l6-12h-3zM924 160l9 17h-3l7 14h-3l7 15h-31l7-15h-3l7-14h-3zM960 168l6 12h-2l5 10h-2l5 10h-22l5-10h-2l5-10h-2z"
+						/>
+					</g>
+					<ellipse class="appgpt-video-fog-back" cx="450" cy="262" rx="640" ry="36" fill="url(#ff)" opacity="0.8" />
+					<g class="appgpt-video-layer-3">
+						<path
+							d="M-60 325 L-60 325L-14 323L33 313L79 297L125 281L172 269L218 265L265 269L311 281L357 297L404 313L450 323L496 325L543 318L589 304L635 288L682 274L728 266L775 267L821 276L867 291L914 307L960 319L960 520H-60z"
+							fill="#3f7565"
+						/>
+						<path
+							fill="#3f7565"
+							d="M-60 261l14 29h-6l11 23h-6l11 24h-51l11-24h-6l11-23h-6zM-14 276l11 22h-4l9 17h-4l9 19h-39l9-19h-4l9-17h-4zM33 248l14 29h-6l12 23h-6l12 25h-52l12-25h-6l12-23h-6zM79 219l17 35h-7l14 28h-7l14 29h-62l14-29h-7l14-28h-7zM125 239l10 20h-4l8 16h-4l8 17h-36l8-17h-4l8-16h-4zM172 207l14 28h-6l11 22h-6l11 24h-51l11-24h-6l11-22h-6zM218 201l14 29h-6l12 23h-6l12 25h-52l12-25h-6l12-23h-6zM265 224l11 21h-4l9 17h-4l9 18h-39l9-18h-4l9-17h-4zM311 231l12 23h-5l9 19h-5l9 20h-42l9-20h-5l9-19h-5zM357 217l18 35h-7l14 28h-7l14 30h-63l14-30h-7l14-28h-7zM404 232l18 35h-7l14 28h-7l14 30h-64l14-30h-7l14-28h-7zM450 278l11 21h-4l8 17h-4l8 18h-38l8-18h-4l8-17h-4zM496 256l15 31h-6l12 24h-6l12 26h-55l12-26h-6l12-24h-6zM543 239l17 35h-7l14 28h-7l14 29h-62l14-29h-7l14-28h-7zM589 255l11 23h-5l9 18h-5l9 19h-41l9-19h-5l9-18h-5zM635 223l15 29h-6l12 23h-6l12 25h-52l12-25h-6l12-23h-6zM682 232l10 20h-4l8 16h-4l8 17h-36l8-17h-4l8-16h-4zM728 211l13 25h-5l10 20h-5l10 21h-45l10-21h-5l10-20h-5zM775 199l15 30h-6l12 24h-6l12 26h-54l12-26h-6l12-24h-6zM821 212l14 29h-6l11 23h-6l11 24h-52l11-24h-6l11-23h-6zM867 219l16 32h-6l13 25h-6l13 27h-57l13-27h-6l13-25h-6zM914 264l10 20h-4l8 16h-4l8 17h-37l8-17h-4l8-16h-4zM960 266l12 25h-5l10 20h-5l10 21h-44l10-21h-5l10-20h-5z"
+						/>
+					</g>
+					<ellipse class="appgpt-video-fog-front" cx="450" cy="338" rx="640" ry="36" fill="url(#ff)" opacity="0.7" />
+					<g class="appgpt-video-layer-4">
+						<path
+							d="M-60 420 L-60 415L8 402L76 386L144 371L212 362L280 361L348 368L416 382L484 398L552 412L620 419L688 418L756 408L824 393L892 377L960 365L960 520H-60z"
+							fill="#1f5043"
+						/>
+						<path
+							fill="#1f5043"
+							d="M-60 281l28 57h-11l23 45h-11l23 48h-102l23-48h-11l23-45h-11zM8 288l24 49h-10l19 39h-10l19 41h-88l19-41h-10l19-39h-10zM76 282l23 45h-9l18 36h-9l18 38h-81l18-38h-9l18-36h-9zM144 270l22 44h-9l17 35h-9l17 37h-79l17-37h-9l17-35h-9zM212 220l30 60h-12l24 48h-12l24 51h-108l24-51h-12l24-48h-12zM280 247l24 48h-10l19 39h-10l19 41h-87l19-41h-10l19-39h-10zM348 294l16 33h-7l13 26h-7l13 28h-59l13-28h-7l13-26h-7zM416 253l27 55h-11l22 44h-11l22 47h-99l22-47h-11l22-44h-11zM484 302l21 42h-8l17 33h-8l17 35h-75l17-35h-8l17-33h-8zM552 309l22 45h-9l18 36h-9l18 38h-80l18-38h-9l18-36h-9zM620 331l19 38h-8l15 31h-8l15 33h-69l15-33h-8l15-31h-8zM688 314l22 45h-9l18 36h-9l18 38h-81l18-38h-9l18-36h-9zM756 313l21 42h-8l17 33h-8l17 35h-75l17-35h-8l17-33h-8zM824 314l17 35h-7l14 28h-7l14 30h-63l14-30h-7l14-28h-7zM892 260l25 50h-10l20 40h-10l20 43h-90l20-43h-10l20-40h-10zM960 284l18 35h-7l14 28h-7l14 30h-64l14-30h-7l14-28h-7z"
+						/>
+					</g></svg
+				><span class="appgpt-video-toggle"
+					><svg class="appgpt-icon" width="15" height="15" aria-hidden="true"><use href="#appgpt-icon-video" /></svg>طبیعت ایران</span
+				>
+			</div>
+			<div class="appgpt-example-text">
+				<p>نمای هوایی از جنگل‌های ابری شمال ایران در صبح مه‌آلود، دوربین آرام از روی درختان عبور می‌کند</p>
+				<a
+					class="appgpt-button"
+					href="/chat?mode=video&amp;q=%D9%86%D9%85%D8%A7%DB%8C%20%D9%87%D9%88%D8%A7%DB%8C%DB%8C%20%D8%A7%D8%B2%20%D8%AC%D9%86%DA%AF%D9%84%20%D9%87%D8%A7%DB%8C%20%D8%A7%D8%A8%D8%B1%DB%8C%20%D8%B4%D9%85%D8%A7%D9%84%20%D8%A7%DB%8C%D8%B1%D8%A7%D9%86%20%D8%AF%D8%B1%20%D8%B5%D8%A8%D8%AD%20%D9%85%D9%87%20%D8%A2%D9%84%D9%88%D8%AF%D8%8C%20%D8%AF%D9%88%D8%B1%D8%A8%DB%8C%D9%86%20%D8%A2%D8%B1%D8%A7%D9%85%20%D8%A7%D8%B2%20%D8%B1%D9%88%DB%8C%20%D8%AF%D8%B1%D8%AE%D8%AA%D8%A7%D9%86%20%D8%B9%D8%A8%D9%88%D8%B1%20%D9%85%DB%8C%20%DA%A9%D9%86%D8%AF"
+					>همین را بساز<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+				></a>
+			</div>
+		</article>
+		<article class="appgpt-example appgpt-four-columns">
+			<div class="appgpt-example-image">
+				<span class="appgpt-video-live"><img src="%img%/hair.webp" alt="پرتره‌ای که با هوش مصنوعی متحرک می‌شود" width="542" height="733" decoding="async" loading="lazy" /></span
+				><span class="appgpt-video-still-photo" aria-hidden="true"><img src="%img%/hair.webp" alt width="542" height="733" decoding="async" loading="lazy" /></span
+				><span class="appgpt-video-toggle"
+					><svg class="appgpt-icon" width="15" height="15" aria-hidden="true"><use href="#appgpt-icon-video" /></svg>عکس متحرک</span
+				>
+			</div>
+			<div class="appgpt-example-text">
+				<small>اول عکس را پیوست کنید</small>
+				<p>این عکس را متحرک کن؛ لبخند ملایم، پلک زدن و حرکت آرام مو در باد</p>
+				<a
+					class="appgpt-button"
+					href="/chat?mode=video&amp;q=%D8%A7%DB%8C%D9%86%20%D8%B9%DA%A9%D8%B3%20%D8%B1%D8%A7%20%D9%85%D8%AA%D8%AD%D8%B1%DA%A9%20%DA%A9%D9%86%D8%9B%20%D9%84%D8%A8%D8%AE%D9%86%D8%AF%20%D9%85%D9%84%D8%A7%DB%8C%D9%85%D8%8C%20%D9%BE%D9%84%DA%A9%20%D8%B2%D8%AF%D9%86%20%D9%88%20%D8%AD%D8%B1%DA%A9%D8%AA%20%D8%A2%D8%B1%D8%A7%D9%85%20%D9%85%D9%88%20%D8%AF%D8%B1%20%D8%A8%D8%A7%D8%AF"
+					>همین را بساز<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+				></a>
+			</div>
+		</article>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-band appgpt-muted-band">
+	<div class="appgpt-wrap">
+		<div class="appgpt-section-head">
+			<h2>ابزارهای ساخت ویدیو با هوش مصنوعی</h2>
+			<p class="appgpt-muted">انیمیشن، کلیپ، ریلز، تیزر و متحرک سازی عکس. بعضی کارت‌ها راهنمای کامل دارند و بقیه درخواست آماده را در اپ باز می‌کنند.</p>
+			<div class="appgpt-tabs" role="group" aria-label="دسته‌ها">
+				<button type="button" aria-pressed="true" data-set="filter:0">همه</button><button type="button" aria-pressed="false" data-set="filter:1">ساخت ویدیو از متن</button
+				><button type="button" aria-pressed="false" data-set="filter:2">ویدیو از روی عکس</button
+				><button type="button" aria-pressed="false" data-set="filter:3">برای شبکه‌های اجتماعی و کسب‌وکار</button>
+			</div>
+		</div>
+		<div class="appgpt-groups" data-filters>
+			<section class="appgpt-group appgpt-video-tone-pink" data-filter="0">
+				<span class="appgpt-group-visual" aria-hidden="true"
+					><span class="appgpt-video-typing"><i></i><i></i><i></i></span><span class="appgpt-video-scene"><b></b></span
+				></span>
+				<h3>ساخت ویدیو از متن</h3>
+				<p>یک جمله‌ی فارسی بنویسید و ویدیوی کوتاه بگیرید؛ حرکت دوربین را هم خودتان تعیین می‌کنید.</p>
+				<div>
+					<a href="/ai-animation/"
+						><span><strong>ساخت انیمیشن با هوش مصنوعی</strong>انیمیشن کوتاه کارتونی از یک جمله.</span
+						><em
+							>راهنما<svg class="appgpt-icon" width="15" height="15" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></em></a
+					><a href="/chat?mode=video&amp;q=%D8%B3%D8%A7%D8%AE%D8%AA%20%DA%A9%D9%84%DB%8C%D9%BE%20%D8%A8%D8%A7%20%D9%87%D9%88%D8%B4%20%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C"
+						><span><strong>ساخت کلیپ با هوش مصنوعی</strong>کلیپ کوتاه برای استوری و ریلز.</span
+						><em
+							>بساز<svg class="appgpt-icon" width="15" height="15" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></em></a
+					><a href="/chat?mode=video&amp;q=%D8%B3%D8%A7%D8%AE%D8%AA%20%D9%81%DB%8C%D9%84%D9%85%20%D8%A8%D8%A7%20%D9%87%D9%88%D8%B4%20%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C"
+						><span><strong>ساخت فیلم با هوش مصنوعی</strong>صحنه‌ی فیلم کوتاه با نمایی که خودتان می‌گویید.</span
+						><em
+							>بساز<svg class="appgpt-icon" width="15" height="15" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></em
+					></a>
+				</div>
+			</section>
+			<section class="appgpt-group appgpt-video-tone-blue" data-filter="1">
+				<span class="appgpt-group-visual" aria-hidden="true"
+					><span class="appgpt-video-polaroid"><img src="%img%/wed-2.webp" alt width="731" height="733" decoding="async" loading="lazy" /></span
+					><span class="appgpt-video-polaroid appgpt-video-polaroid-2"><img src="%img%/benz.webp" alt width="284" height="378" decoding="async" loading="lazy" /></span
+				></span>
+				<h3>ویدیو از روی عکس</h3>
+				<p>عکس را پیوست کنید و بگویید کجایش تکان بخورد.</p>
+				<div>
+					<a href="/animate-photo/"
+						><span><strong>متحرک سازی عکس</strong>لبخند، پلک و موهایی که در باد تکان می‌خورند.</span
+						><em
+							>راهنما<svg class="appgpt-icon" width="15" height="15" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></em></a
+					><a href="/chat?mode=video&amp;q=%D8%B3%D8%A7%D8%AE%D8%AA%20%D9%88%DB%8C%D8%AF%DB%8C%D9%88%20%D8%A8%D8%A7%20%D8%B9%DA%A9%D8%B3"
+						><span><strong>ساخت ویدیو با عکس</strong>عکس محصول یا منظره‌تان ویدیو می‌شود.</span
+						><em
+							>بساز<svg class="appgpt-icon" width="15" height="15" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></em></a
+					><a href="/chat?mode=video&amp;q=%D8%B2%D9%86%D8%AF%D9%87%20%DA%A9%D8%B1%D8%AF%D9%86%20%D8%B9%DA%A9%D8%B3%20%D9%82%D8%AF%DB%8C%D9%85%DB%8C"
+						><span><strong>زنده کردن عکس قدیمی</strong>عکس یادگاری خانواده را متحرک کنید.</span
+						><em
+							>بساز<svg class="appgpt-icon" width="15" height="15" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></em
+					></a>
+				</div>
+			</section>
+			<section class="appgpt-group appgpt-video-tone-yellow" data-filter="2">
+				<span class="appgpt-group-visual" aria-hidden="true"
+					><span class="appgpt-video-phone-photo"><img src="%img%/street-2.webp" alt width="300" height="400" decoding="async" loading="lazy" /></span
+					><span class="appgpt-video-phone-photo appgpt-video-polaroid-2"><img src="%img%/birthday.webp" alt width="284" height="379" decoding="async" loading="lazy" /></span
+					><span class="appgpt-video-phone-photo appgpt-video-polaroid-3"><img src="%img%/cafe.webp" alt width="284" height="378" decoding="async" loading="lazy" /></span
+				></span>
+				<h3>برای شبکه‌های اجتماعی و کسب‌وکار</h3>
+				<p>ریلز عمودی، تیزر محصول و تبریکی که خودتان ساخته‌اید.</p>
+				<div>
+					<a href="/chat?mode=video&amp;q=%D8%B3%D8%A7%D8%AE%D8%AA%20%D8%B1%DB%8C%D9%84%D8%B2%20%D8%A8%D8%A7%20%D9%87%D9%88%D8%B4%20%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C"
+						><span><strong>ساخت ریلز با هوش مصنوعی</strong>ویدیوی عمودی کوتاه برای اینستاگرام.</span
+						><em
+							>بساز<svg class="appgpt-icon" width="15" height="15" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></em></a
+					><a
+						href="/chat?mode=video&amp;q=%D8%B3%D8%A7%D8%AE%D8%AA%20%D9%88%DB%8C%D8%AF%DB%8C%D9%88%20%D8%AA%D8%A8%D9%84%DB%8C%D8%BA%D8%A7%D8%AA%DB%8C%20%D8%A8%D8%A7%20%D9%87%D9%88%D8%B4%20%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C"
+						><span><strong>ساخت ویدیو تبلیغاتی با هوش مصنوعی</strong>تیزر کوتاه برای محصول یا مغازه‌تان.</span
+						><em
+							>بساز<svg class="appgpt-icon" width="15" height="15" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></em></a
+					><a
+						href="/chat?mode=video&amp;q=%D9%88%DB%8C%D8%AF%DB%8C%D9%88%20%D8%AA%D8%A8%D8%B1%DB%8C%DA%A9%20%D8%A8%D8%A7%20%D9%87%D9%88%D8%B4%20%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C"
+						><span><strong>ویدیو تبریک با هوش مصنوعی</strong>تبریک تولد، یلدا و نوروز.</span
+						><em
+							>بساز<svg class="appgpt-icon" width="15" height="15" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></em
+					></a>
+				</div>
+			</section>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-band">
+	<div class="appgpt-wrap appgpt-steps">
+		<div>
+			<h2>چطور با هوش مصنوعی ویدیو بسازیم؟</h2>
+			<ol>
+				<li>
+					<button type="button" aria-pressed="true" data-set="step:0">
+						<b>۱</b>
+						<h3>صحنه را توصیف کنید</h3>
+						<span class="appgpt-muted">چه کسی، کجا و در چه حالی؟ مثلاً «قایقی روی دریای آرام هنگام غروب». اگر عکسش را دارید، پیوست کنید.</span>
+					</button>
+				</li>
+				<li>
+					<button type="button" aria-pressed="false" data-set="step:1">
+						<b>۲</b>
+						<h3>حرکت را بگویید</h3>
+						<span class="appgpt-muted">بگویید دوربین جلو برود، دور سوژه بچرخد یا سر جایش بماند. چیزی که در صحنه تکان می‌خورد را هم بنویسید.</span>
+					</button>
+				</li>
+				<li>
+					<button type="button" aria-pressed="false" data-set="step:2">
+						<b>۳</b>
+						<h3>سبک و قاب را انتخاب کنید</h3>
+						<span class="appgpt-muted">سبک را بنویسید؛ سینمایی، انیمیشن، مستند یا تبلیغاتی. قاب برای ریلز و استوری عمودی است و برای یوتیوب افقی.</span>
+					</button>
+				</li>
+				<li>
+					<button type="button" aria-pressed="false" data-set="step:3">
+						<b>۴</b>
+						<h3>ببینید و دقیق‌ترش کنید</h3>
+						<span class="appgpt-muted">ویدیو در «ساخته‌های من» می‌ماند. هر جایش را نپسندیدید در همان گفتگو بگویید تا نسخه‌ی بعدی را بسازد.</span>
+					</button>
+				</li>
+			</ol>
+		</div>
+		<div class="appgpt-preview" aria-hidden="true">
+			<div class="is-on" data-show="step:0">
+				<span class="appgpt-user-bubble">زنی با چتر شفاف زیر باران، نمای آهسته</span
+				><span class="appgpt-video-attached"
+					><img src="%img%/rain.webp" alt width="448" height="733" decoding="async" loading="lazy" /><small
+						><svg class="appgpt-icon" width="15" height="15" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>عکس پیوست شد</small
+					></span
+				>
+			</div>
+			<div data-show="step:1">
+				<span class="appgpt-video-move appgpt-video-move-0"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-forward" /></svg>جلو برود</span
+				><span class="appgpt-video-move appgpt-video-move-1"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-orbit" /></svg>دور سوژه بچرخد</span
+				><span class="appgpt-video-move appgpt-video-move-2"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-lock" /></svg>ثابت بماند</span
+				>
+			</div>
+			<div data-show="step:2">
+				<span class="appgpt-video-ratio"
+					><i><img src="%img%/rain.webp" alt width="448" height="733" decoding="async" loading="lazy" /></i></span
+				><span class="appgpt-video-chorus"><b>سینمایی</b><b>انیمیشن</b><b>مستند</b><b>تبلیغاتی</b></span>
+			</div>
+			<div data-show="step:3">
+				<span class="appgpt-video-outcome"
+					><img src="%img%/rain.webp" alt width="448" height="733" decoding="async" loading="lazy" /><span class="appgpt-video-rainfall" aria-hidden="true"></span
+					><small
+						><svg class="appgpt-icon" width="15" height="15" aria-hidden="true"><use href="#appgpt-icon-library" /></svg>ساخته‌های من</small
+					></span
+				><span class="appgpt-user-bubble">باران را تندتر کن و دوربین را نزدیک‌تر ببر</span>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-band appgpt-video-pack-pink">
+	<div class="appgpt-wrap appgpt-video-facts">
+		<div>
+			<h2>ساخت ویدیو با هوش مصنوعی فارسی</h2>
+			<p>
+				بیشتر سایت‌های خارجی درخواست انگلیسی می‌خواهند و اشتراک دلاری می‌فروشند، تازه فیلترشکن هم باید روشن باشد. اینجا فارسی می‌نویسید و پول هر ویدیو را جدا و ریالی می‌دهید. آهنگ
+				و کاورش را هم در همین اپ می‌سازید.
+			</p>
+			<ul class="appgpt-pills">
+				<li>درخواست فارسی</li>
+				<li>ویدیو از متن و عکس</li>
+				<li>عمودی و افقی</li>
+				<li>پرداخت ریالی</li>
+			</ul>
+		</div>
+		<ul class="appgpt-video-step-list">
+			<li>
+				<b><span>۱</span> جمله</b><span>برای اولین ویدیو کافی است</span>
+			</li>
+			<li>
+				<b><span>۹</span> کاربرد</b><span>از انیمیشن تا تیزر</span>
+			</li>
+			<li>
+				<b><span>۰</span> فیلترشکن</b><span>با اینترنت معمولی</span>
+			</li>
+		</ul>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap">
+	<div class="appgpt-lead-block">
+		<h2>هوش مصنوعی ساخت ویدیو چطور کار می‌کند؟</h2>
+		<div>
+			<p>
+				هوش مصنوعی ساخت ویدیو با تعداد زیادی فیلم و تصویر آموزش دیده و از روی آن‌ها یاد گرفته چیزها چطور حرکت می‌کنند. می‌داند آب موج برمی‌دارد و وقتی دوربین می‌چرخد نور هم عوض
+				می‌شود. صحنه را که توصیف می‌کنید، از روی همین الگوها فریم‌ها را پشت هم می‌سازد تا حرکت پیوسته دیده شود.
+			</p>
+		</div>
+	</div>
+	<div class="appgpt-video-frames" aria-hidden="true">
+		<span style="--order: 0"><img src="%img%/lake.webp" alt class="appgpt-video-frames-photo" width="800" height="534" decoding="async" loading="lazy" /><small>۱</small></span
+		><span style="--order: 1"><img src="%img%/lake.webp" alt class="appgpt-video-frames-photo-2" width="800" height="534" decoding="async" loading="lazy" /><small>۲</small></span
+		><span style="--order: 2"><img src="%img%/lake.webp" alt class="appgpt-video-frames-photo-3" width="800" height="534" decoding="async" loading="lazy" /><small>۳</small></span
+		><span style="--order: 3"><img src="%img%/lake.webp" alt class="appgpt-video-frames-photo-4" width="800" height="534" decoding="async" loading="lazy" /><small>۴</small></span
+		><span style="--order: 4"><img src="%img%/lake.webp" alt class="appgpt-video-frames-photo-5" width="800" height="534" decoding="async" loading="lazy" /><small>۵</small></span
+		><span style="--order: 5"><img src="%img%/lake.webp" alt class="appgpt-video-frames-photo-6" width="800" height="534" decoding="async" loading="lazy" /><small>۶</small></span
+		><span style="--order: 6"><img src="%img%/lake.webp" alt class="appgpt-video-frames-photo-7" width="800" height="534" decoding="async" loading="lazy" /><small>۷</small></span
+		><span style="--order: 7"><img src="%img%/lake.webp" alt class="appgpt-video-frames-photo-8" width="800" height="534" decoding="async" loading="lazy" /><small>۸</small></span
+		><i class="appgpt-video-playhead"></i>
+	</div>
+	<p class="appgpt-video-long-text">
+		هر ویدیو فقط چند ثانیه است. اگر کار بلندتری می‌خواهید، چند صحنه‌ی کوتاه بسازید و در یک ویرایشگر ساده پشت هم بچینید. خیلی از ریلزها هم همین طور ساخته می‌شوند.
+	</p>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-wrap appgpt-video-pair">
+	<article class="appgpt-video-way appgpt-video-text-card">
+		<div class="appgpt-video-screen" aria-hidden="true">
+			<span class="appgpt-video-words"><b style="--order: 0">فضانورد</b><b style="--order: 1">روی ماه</b><b style="--order: 2">نور سرد</b><b style="--order: 3">دوربین آرام</b></span
+			><img src="%img%/moon.webp" alt width="732" height="733" decoding="async" loading="lazy" />
+		</div>
+		<h2>ساخت ویدیو از متن</h2>
+		<p>
+			هر چیزی را که نگویید، هوش مصنوعی خودش حدس می‌زند. پس اگر مکان، نور یا حرکت دوربین برایتان مهم است، بنویسیدش. می‌خواهید اول قاب شروع را ببینید؟ تصویرش را با
+			<a href="/ai-image/">ساخت عکس با هوش مصنوعی</a> بسازید و بعد همان عکس را متحرک کنید.
+		</p>
+	</article>
+	<article class="appgpt-video-way appgpt-video-portrait">
+		<div class="appgpt-video-screen" aria-hidden="true">
+			<span class="appgpt-video-before-photo"><img src="%img%/benz.webp" alt width="284" height="378" decoding="async" loading="lazy" /></span
+			><span class="appgpt-video-wave"
+				><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></span
+			><span class="appgpt-video-after"
+				><img src="%img%/benz.webp" alt width="284" height="378" decoding="async" loading="lazy" /><em
+					><svg class="appgpt-icon" width="15" height="15" aria-hidden="true"><use href="#appgpt-icon-play" /></svg>۰:۰۸</em
+				></span
+			>
+		</div>
+		<h2>ساخت ویدیو با عکس</h2>
+		<p>
+			عکس خودتان، عکس قدیمی خانواده یا عکس محصول را پیوست کنید و بگویید چه چیزی تکان بخورد. برای چهره، یک لبخند ملایم یا پلک زدن کافی است. برای محصول بگویید دوربین دورش بچرخد.
+			پرامپت‌های آماده را در <a href="/animate-photo/">متحرک سازی عکس با هوش مصنوعی</a> گذاشته‌ایم.
+		</p>
+	</article>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap">
+	<h2 class="appgpt-video-spaced">با هوش مصنوعی چه ویدیویی بسازیم؟</h2>
+	<div class="appgpt-video-six-reasons">
+		<article>
+			<span class="appgpt-video-shot appgpt-video-view-1"
+				><img src="%img%/toon-2.webp" alt width="534" height="733" decoding="async" loading="lazy" /><i class="appgpt-video-play" aria-hidden="true"></i
+			></span>
+			<div>
+				<h3>ساخت انیمیشن با هوش مصنوعی</h3>
+				<p>
+					قصه‌ی کودک، داستان کوتاه یا تبلیغ را کارتونی، سه‌بعدی یا عروسکی بسازید. بگویید شخصیت چه شکلی است و چه اتفاقی برایش می‌افتد. نمونه‌ها در
+					<a href="/ai-animation/">ساخت انیمیشن با هوش مصنوعی</a> است.
+				</p>
+			</div>
+		</article>
+		<article>
+			<span class="appgpt-video-shot appgpt-video-view-2"
+				><img src="%img%/metro-2.webp" alt width="284" height="379" decoding="async" loading="lazy" /><i class="appgpt-video-play" aria-hidden="true"></i
+			></span>
+			<div>
+				<h3>ساخت کلیپ با هوش مصنوعی برای استوری</h3>
+				<p>چند ثانیه از شهر، سفر یا حال یک روز بارانی، که رویش متن بنویسید و استوری کنید. موسیقی‌اش را هم با <a href="/ai-music/">ساخت آهنگ با هوش مصنوعی</a> بسازید.</p>
+			</div>
+		</article>
+		<article>
+			<span class="appgpt-video-shot appgpt-video-view-3"
+				><img src="%img%/swing.webp" alt width="284" height="379" decoding="async" loading="lazy" /><i class="appgpt-video-play" aria-hidden="true"></i
+			></span>
+			<div>
+				<h3>ساخت ریلز با هوش مصنوعی</h3>
+				<p>در درخواست بنویسید «ویدیوی عمودی برای ریلز». برای چند ثانیه، یک حرکت ساده بس است؛ بخاری که از قهوه بلند می‌شود یا کتابی که ورق می‌خورد.</p>
+			</div>
+		</article>
+		<article>
+			<span class="appgpt-video-shot appgpt-video-view-4"
+				><img src="%img%/moto-2.webp" alt width="300" height="400" decoding="async" loading="lazy" /><i class="appgpt-video-play" aria-hidden="true"></i
+			></span>
+			<div>
+				<h3>ساخت ویدیو تبلیغاتی با هوش مصنوعی</h3>
+				<p>
+					عکس محصول را بدهید و بگویید دوربین دورش بچرخد یا نور آرام رویش بیفتد. برای معرفی کافه و فروش ویژه هم جواب می‌دهد. اگر برندتان هنوز لوگو ندارد، از
+					<a href="/ai-logo/">ساخت لوگو با هوش مصنوعی</a> شروع کنید.
+				</p>
+			</div>
+		</article>
+		<article>
+			<span class="appgpt-video-shot appgpt-video-view-5"
+				><img src="%img%/horse.webp" alt width="284" height="378" decoding="async" loading="lazy" /><i class="appgpt-video-play" aria-hidden="true"></i
+			></span>
+			<div>
+				<h3>ساخت فیلم با هوش مصنوعی</h3>
+				<p>
+					داستان را به چند صحنه بشکنید و هر کدام را جدا بسازید. با نمای باز شروع کنید و برای لحظه‌های احساسی نزدیک شوید. توصیف شخصیت را در همه‌ی صحنه‌ها عین هم بنویسید تا قیافه‌اش
+					عوض نشود.
+				</p>
+			</div>
+		</article>
+		<article>
+			<span class="appgpt-video-shot appgpt-video-view-6"
+				><img src="%img%/yalda.webp" alt width="800" height="584" decoding="async" loading="lazy" /><i class="appgpt-video-play" aria-hidden="true"></i
+			></span>
+			<div>
+				<h3>ویدیو تبریک تولد، یلدا و نوروز</h3>
+				<p>
+					شمع و کیک برای تولد، انار برای یلدا، سفره‌ی هفت‌سین برای نوروز. ویدیو را بسازید و در پیام‌رسان بفرستید. ایده‌های یلدایی در
+					<a href="/yalda/">عکس شب یلدا با هوش مصنوعی</a> هست.
+				</p>
+			</div>
+		</article>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-band appgpt-muted-band">
+	<div class="appgpt-wrap">
+		<div class="appgpt-lead-block appgpt-video-lead-block">
+			<h2>نوشتن پرامپت برای ساخت ویدیو</h2>
+			<p>
+				در پرامپت ویدیو شش چیز را بنویسید؛ سوژه، مکان، حرکت، حرکت دوربین، نور و قاب. لازم نیست جمله‌ها ادبی باشند. در جدول ببینید همان درخواست با چند کلمه‌ی بیشتر چقدر روشن‌تر
+				می‌شود.
+			</p>
+		</div>
+		<table class="appgpt-table">
+			<caption class="appgpt-visually-hidden">
+				درخواست کلی در برابر درخواست دقیق
+			</caption>
+			<thead>
+				<tr>
+					<th scope="col">هدف</th>
+					<th scope="col">درخواست کلی</th>
+					<th scope="col" class="appgpt-ours">درخواست دقیق</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th scope="row">طبیعت</th>
+					<td data-label="درخواست کلی">ویدیو از جنگل</td>
+					<td data-label="درخواست دقیق" class="appgpt-ours">نمای هوایی از جنگل ابری شمال در صبح مه‌آلود، دوربین آرام از روی درختان عبور می‌کند</td>
+				</tr>
+				<tr>
+					<th scope="row">محصول</th>
+					<td data-label="درخواست کلی">تبلیغ عطر</td>
+					<td data-label="درخواست دقیق" class="appgpt-ours">شیشه عطر روی سنگ مرمر، نور طلایی، دوربین آرام دور محصول می‌چرخد، قاب عمودی</td>
+				</tr>
+				<tr>
+					<th scope="row">انیمیشن</th>
+					<td data-label="درخواست کلی">کارتون خرگوش</td>
+					<td data-label="درخواست دقیق" class="appgpt-ours">انیمیشن سه‌بعدی شاد از خرگوش سفیدی که در جنگل هویج پیدا می‌کند، رنگ‌های روشن</td>
+				</tr>
+				<tr>
+					<th scope="row">شهر</th>
+					<td data-label="درخواست کلی">ویدیو از تهران</td>
+					<td data-label="درخواست دقیق" class="appgpt-ours">خیابان ولیعصر در شب بارانی، انعکاس نور مغازه‌ها روی آسفالت، دوربین آرام جلو می‌رود</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-band appgpt-dark-band">
+	<div class="appgpt-wrap appgpt-before-after">
+		<div class="appgpt-example-stage" aria-hidden="true">
+			<div class="appgpt-video-camera-shot appgpt-video-example-0 is-on" data-show="example:0">
+				<span><img src="%img%/lake.webp" alt width="800" height="534" decoding="async" loading="lazy" /></span>
+			</div>
+			<div class="appgpt-video-camera-shot appgpt-video-example-1" data-show="example:1">
+				<span
+					><svg aria-hidden="true" class="appgpt-drawing" viewBox="0 0 480 320" preserveAspectRatio="xMidYMid slice">
+						<defs>
+							<radialGradient id="pb" cx=".5" cy=".42" r=".75">
+								<stop offset="0" stop-color="#ffe2a0" />
+								<stop offset=".5" stop-color="#d9983c" />
+								<stop offset="1" stop-color="#5b3310" />
+							</radialGradient>
+							<linearGradient id="pg" x1="0" y1="0" x2="1" y2="0">
+								<stop offset="0" stop-color="#b86f1c" />
+								<stop offset=".18" stop-color="#ffdf9a" />
+								<stop offset=".5" stop-color="#f3b451" />
+								<stop offset=".84" stop-color="#ffe9b8" />
+								<stop offset="1" stop-color="#a45d12" />
+							</linearGradient>
+							<linearGradient id="pc" x1="0" y1="0" x2="1" y2="0">
+								<stop offset="0" stop-color="#6b4210" />
+								<stop offset=".3" stop-color="#fff0c2" />
+								<stop offset=".55" stop-color="#c58a2f" />
+								<stop offset="1" stop-color="#5a350b" />
+							</linearGradient>
+							<linearGradient id="pm" x1="0" y1="0" x2="0" y2="1">
+								<stop offset="0" stop-color="#fffaf0" />
+								<stop offset="1" stop-color="#cdbfae" />
+							</linearGradient>
+							<clipPath id="pk"><path d="M178 118h124a16 16 0 0 1 16 16v110a16 16 0 0 1-16 16H178a16 16 0 0 1-16-16V134a16 16 0 0 1 16-16z" /></clipPath>
+						</defs>
+						<rect width="480" height="320" fill="url(#pb)" />
+						<circle class="appgpt-video-planet" cx="240" cy="130" r="118" fill="#fff1c9" opacity=".32" />
+						<path d="M0 236h480v84H0z" fill="url(#pm)" />
+						<g class="appgpt-video-marble" stroke="#a99a88" fill="none" stroke-width="1.600" opacity=".75">
+							<path d="M-60 262q80-20 150 6t170-8 180 12 160-6" />
+							<path d="M-20 296q110-26 200-2t190-12 200 8" />
+							<path d="M120 236q20 26-6 42t10 42M392 236q-26 30 6 50t-12 34" />
+						</g>
+						<ellipse class="appgpt-video-pan-shadow" cx="240" cy="264" rx="104" ry="13" fill="#6d4a22" opacity=".45" />
+						<path d="M162 262h156v40H162z" fill="#e0a650" opacity=".24" />
+						<g>
+							<path d="M178 118h124a16 16 0 0 1 16 16v110a16 16 0 0 1-16 16H178a16 16 0 0 1-16-16V134a16 16 0 0 1 16-16z" fill="url(#pg)" />
+							<g clip-path="url(#pk)">
+								<path d="M162 160q40-10 78 0t78 0v104H162z" fill="#e08e23" opacity=".55" />
+								<path class="appgpt-video-glare" d="M150 100h34l-30 180h-34z" fill="#fff" opacity=".75" />
+								<path class="appgpt-video-glare appgpt-video-tone-blue" d="M150 100h12l-30 180h-12z" fill="#fff" opacity=".6" />
+							</g>
+							<path d="M216 98h48v22h-48z" fill="url(#pc)" />
+							<path d="M204 46h72a6 6 0 0 1 6 6v42a6 6 0 0 1-6 6h-72a6 6 0 0 1-6-6V52a6 6 0 0 1 6-6z" fill="url(#pc)" />
+							<path d="M204 180h72v42h-72z" fill="#fff8e6" />
+							<path d="M216 194h48M224 207h32" stroke="#8a5a1c" stroke-width="3" stroke-linecap="round" />
+						</g></svg
+				></span>
+			</div>
+			<div class="appgpt-video-camera-shot appgpt-video-example-2" data-show="example:2">
+				<span
+					><svg aria-hidden="true" class="appgpt-drawing" viewBox="0 0 900 420" preserveAspectRatio="xMidYMid slice">
+						<defs>
+							<linearGradient id="fs" x1="0" y1="0" x2="0" y2="1">
+								<stop offset="0" stop-color="#f7d9a8" />
+								<stop offset=".5" stop-color="#dfe9df" />
+								<stop offset="1" stop-color="#a9c9c0" />
+							</linearGradient>
+							<radialGradient id="ff">
+								<stop offset="0" stop-color="#fff" stop-opacity=".95" />
+								<stop offset=".6" stop-color="#fff" stop-opacity=".6" />
+								<stop offset="1" stop-color="#fff" stop-opacity="0" />
+							</radialGradient>
+						</defs>
+						<rect width="900" height="420" fill="url(#fs)" />
+						<circle cx="640" cy="92" r="40" fill="#fff6d6" />
+						<g class="appgpt-video-layer-1">
+							<path
+								d="M-60 190 L-60 120L-26 124L8 137L42 155L76 174L110 186L144 190L178 183L212 168L246 149L280 132L314 122L348 121L382 131L416 147L450 166L484 182L518 190L552 187L586 175L620 157L654 139L688 125L722 120L756 125L790 140L824 158L858 176L892 188L926 189L960 181L960 520H-60z"
+								fill="#a3c2b9"
+							/>
+							<path
+								fill="#a3c2b9"
+								d="M-60 107l4 9h-2l3 7h-2l3 7h-15l3-7h-2l3-7h-2zM-26 112l4 8h-2l3 7h-2l3 7h-15l3-7h-2l3-7h-2zM8 128l3 7h-1l3 6h-1l3 6h-12l3-6h-1l3-6h-1zM42 137l5 11h-2l4 9h-2l4 9h-19l4-9h-2l4-9h-2zM76 166l3 6h-1l2 5h-1l2 5h-11l2-5h-1l2-5h-1zM110 172l4 9h-2l4 7h-2l4 7h-16l4-7h-2l4-7h-2zM144 171l5 11h-2l4 9h-2l4 9h-20l4-9h-2l4-9h-2zM178 175l3 7h-1l3 5h-1l3 6h-12l3-6h-1l3-5h-1zM212 153l5 9h-2l4 7h-2l4 8h-16l4-8h-2l4-7h-2zM246 133l5 9h-2l4 8h-2l4 8h-17l4-8h-2l4-8h-2zM280 124l3 6h-1l3 5h-1l3 5h-11l3-5h-1l3-5h-1zM314 109l4 8h-2l3 7h-2l3 7h-15l3-7h-2l3-7h-2zM348 104l5 10h-2l4 8h-2l4 8h-18l4-8h-2l4-8h-2zM382 117l4 9h-2l3 7h-2l3 7h-15l3-7h-2l3-7h-2zM416 130l5 10h-2l4 8h-2l4 8h-18l4-8h-2l4-8h-2zM450 157l3 7h-1l3 6h-1l3 6h-13l3-6h-1l3-6h-1zM484 171l4 7h-1l3 6h-1l3 6h-13l3-6h-1l3-6h-1zM518 181l3 7h-1l3 5h-1l3 6h-12l3-6h-1l3-5h-1zM552 173l4 9h-2l4 7h-2l4 8h-16l4-8h-2l4-7h-2zM586 156l6 11h-2l4 9h-2l4 9h-20l4-9h-2l4-9h-2zM620 142l5 9h-2l4 7h-2l4 8h-17l4-8h-2l4-7h-2zM654 121l5 10h-2l4 8h-2l4 9h-18l4-9h-2l4-8h-2zM688 112l4 8h-2l3 7h-2l3 7h-15l3-7h-2l3-7h-2zM722 103l5 10h-2l4 8h-2l4 9h-18l4-9h-2l4-8h-2zM756 117l3 7h-1l3 5h-1l3 6h-12l3-6h-1l3-5h-1zM790 128l4 8h-2l3 6h-2l3 7h-14l3-7h-2l3-6h-2zM824 142l5 10h-2l4 8h-2l4 8h-17l4-8h-2l4-8h-2zM858 159l5 10h-2l4 8h-2l4 8h-18l4-8h-2l4-8h-2zM892 175l4 8h-2l3 7h-2l3 7h-15l3-7h-2l3-7h-2zM926 181l3 7h-1l3 5h-1l3 6h-12l3-6h-1l3-5h-1zM960 170l4 8h-2l3 6h-2l3 6h-14l3-6h-2l3-6h-2z"
+							/>
+						</g>
+						<ellipse class="appgpt-video-fog-front" cx="450" cy="196" rx="640" ry="34" fill="url(#ff)" opacity="0.85" />
+						<g class="appgpt-video-layer-2">
+							<path
+								d="M-60 250 L-60 249L-24 241L13 227L49 210L86 197L122 190L159 192L195 203L231 218L268 234L304 246L341 250L377 245L414 233L450 217L486 202L523 192L559 190L596 197L632 211L669 227L705 241L741 249L778 248L814 239L851 224L887 208L924 195L960 190L960 520H-60z"
+								fill="#6d9c8e"
+							/>
+							<path
+								fill="#6d9c8e"
+								d="M-60 224l7 13h-3l5 11h-3l5 11h-24l5-11h-3l5-11h-3zM-24 214l7 14h-3l6 11h-3l6 12h-25l6-12h-3l6-11h-3zM13 187l9 19h-4l8 15h-4l8 16h-34l8-16h-4l8-15h-4zM49 186l7 13h-3l5 10h-3l5 11h-24l5-11h-3l5-10h-3zM86 156l10 20h-4l8 16h-4l8 17h-35l8-17h-4l8-16h-4zM122 149l10 20h-4l8 16h-4l8 17h-35l8-17h-4l8-16h-4zM159 171l6 12h-2l5 9h-2l5 10h-21l5-10h-2l5-9h-2zM195 174l7 15h-3l6 12h-3l6 13h-27l6-13h-3l6-12h-3zM231 186l8 16h-3l6 13h-3l6 14h-29l6-14h-3l6-13h-3zM268 213l6 11h-2l5 9h-2l5 10h-21l5-10h-2l5-9h-2zM304 216l8 15h-3l6 12h-3l6 13h-27l6-13h-3l6-12h-3zM341 208l10 20h-4l8 16h-4l8 17h-36l8-17h-4l8-16h-4zM377 223l6 12h-2l5 10h-2l5 10h-22l5-10h-2l5-10h-2zM414 199l8 17h-3l7 14h-3l7 14h-30l7-14h-3l7-14h-3zM450 194l6 12h-2l5 10h-2l5 11h-22l5-11h-2l5-10h-2zM486 168l8 17h-3l7 13h-3l7 14h-30l7-14h-3l7-13h-3zM523 151l10 20h-4l8 16h-4l8 17h-36l8-17h-4l8-16h-4zM559 166l7 13h-3l5 11h-3l5 11h-24l5-11h-3l5-11h-3zM596 177l6 11h-2l5 9h-2l5 10h-20l5-10h-2l5-9h-2zM632 189l6 12h-2l5 10h-2l5 10h-22l5-10h-2l5-10h-2zM669 194l8 16h-3l7 13h-3l7 14h-29l7-14h-3l7-13h-3zM705 221l6 11h-2l5 9h-2l5 10h-20l5-10h-2l5-9h-2zM741 227l6 12h-2l5 10h-2l5 10h-22l5-10h-2l5-10h-2zM778 216l8 16h-3l6 13h-3l6 14h-29l6-14h-3l6-13h-3zM814 197l10 20h-4l8 16h-4l8 17h-36l8-17h-4l8-16h-4zM851 194l8 15h-3l6 12h-3l6 13h-27l6-13h-3l6-12h-3zM887 179l8 15h-3l6 12h-3l6 13h-27l6-13h-3l6-12h-3zM924 160l9 17h-3l7 14h-3l7 15h-31l7-15h-3l7-14h-3zM960 168l6 12h-2l5 10h-2l5 10h-22l5-10h-2l5-10h-2z"
+							/>
+						</g>
+						<ellipse class="appgpt-video-fog-back" cx="450" cy="262" rx="640" ry="36" fill="url(#ff)" opacity="0.8" />
+						<g class="appgpt-video-layer-3">
+							<path
+								d="M-60 325 L-60 325L-14 323L33 313L79 297L125 281L172 269L218 265L265 269L311 281L357 297L404 313L450 323L496 325L543 318L589 304L635 288L682 274L728 266L775 267L821 276L867 291L914 307L960 319L960 520H-60z"
+								fill="#3f7565"
+							/>
+							<path
+								fill="#3f7565"
+								d="M-60 261l14 29h-6l11 23h-6l11 24h-51l11-24h-6l11-23h-6zM-14 276l11 22h-4l9 17h-4l9 19h-39l9-19h-4l9-17h-4zM33 248l14 29h-6l12 23h-6l12 25h-52l12-25h-6l12-23h-6zM79 219l17 35h-7l14 28h-7l14 29h-62l14-29h-7l14-28h-7zM125 239l10 20h-4l8 16h-4l8 17h-36l8-17h-4l8-16h-4zM172 207l14 28h-6l11 22h-6l11 24h-51l11-24h-6l11-22h-6zM218 201l14 29h-6l12 23h-6l12 25h-52l12-25h-6l12-23h-6zM265 224l11 21h-4l9 17h-4l9 18h-39l9-18h-4l9-17h-4zM311 231l12 23h-5l9 19h-5l9 20h-42l9-20h-5l9-19h-5zM357 217l18 35h-7l14 28h-7l14 30h-63l14-30h-7l14-28h-7zM404 232l18 35h-7l14 28h-7l14 30h-64l14-30h-7l14-28h-7zM450 278l11 21h-4l8 17h-4l8 18h-38l8-18h-4l8-17h-4zM496 256l15 31h-6l12 24h-6l12 26h-55l12-26h-6l12-24h-6zM543 239l17 35h-7l14 28h-7l14 29h-62l14-29h-7l14-28h-7zM589 255l11 23h-5l9 18h-5l9 19h-41l9-19h-5l9-18h-5zM635 223l15 29h-6l12 23h-6l12 25h-52l12-25h-6l12-23h-6zM682 232l10 20h-4l8 16h-4l8 17h-36l8-17h-4l8-16h-4zM728 211l13 25h-5l10 20h-5l10 21h-45l10-21h-5l10-20h-5zM775 199l15 30h-6l12 24h-6l12 26h-54l12-26h-6l12-24h-6zM821 212l14 29h-6l11 23h-6l11 24h-52l11-24h-6l11-23h-6zM867 219l16 32h-6l13 25h-6l13 27h-57l13-27h-6l13-25h-6zM914 264l10 20h-4l8 16h-4l8 17h-37l8-17h-4l8-16h-4zM960 266l12 25h-5l10 20h-5l10 21h-44l10-21h-5l10-20h-5z"
+							/>
+						</g>
+						<ellipse class="appgpt-video-fog-front" cx="450" cy="338" rx="640" ry="36" fill="url(#ff)" opacity="0.7" />
+						<g class="appgpt-video-layer-4">
+							<path
+								d="M-60 420 L-60 415L8 402L76 386L144 371L212 362L280 361L348 368L416 382L484 398L552 412L620 419L688 418L756 408L824 393L892 377L960 365L960 520H-60z"
+								fill="#1f5043"
+							/>
+							<path
+								fill="#1f5043"
+								d="M-60 281l28 57h-11l23 45h-11l23 48h-102l23-48h-11l23-45h-11zM8 288l24 49h-10l19 39h-10l19 41h-88l19-41h-10l19-39h-10zM76 282l23 45h-9l18 36h-9l18 38h-81l18-38h-9l18-36h-9zM144 270l22 44h-9l17 35h-9l17 37h-79l17-37h-9l17-35h-9zM212 220l30 60h-12l24 48h-12l24 51h-108l24-51h-12l24-48h-12zM280 247l24 48h-10l19 39h-10l19 41h-87l19-41h-10l19-39h-10zM348 294l16 33h-7l13 26h-7l13 28h-59l13-28h-7l13-26h-7zM416 253l27 55h-11l22 44h-11l22 47h-99l22-47h-11l22-44h-11zM484 302l21 42h-8l17 33h-8l17 35h-75l17-35h-8l17-33h-8zM552 309l22 45h-9l18 36h-9l18 38h-80l18-38h-9l18-36h-9zM620 331l19 38h-8l15 31h-8l15 33h-69l15-33h-8l15-31h-8zM688 314l22 45h-9l18 36h-9l18 38h-81l18-38h-9l18-36h-9zM756 313l21 42h-8l17 33h-8l17 35h-75l17-35h-8l17-33h-8zM824 314l17 35h-7l14 28h-7l14 30h-63l14-30h-7l14-28h-7zM892 260l25 50h-10l20 40h-10l20 43h-90l20-43h-10l20-40h-10zM960 284l18 35h-7l14 28h-7l14 30h-64l14-30h-7l14-28h-7z"
+							/>
+						</g></svg
+				></span>
+			</div>
+			<div class="appgpt-video-camera-shot appgpt-example-3" data-show="example:3">
+				<span><img src="%img%/rain.webp" alt width="448" height="733" decoding="async" loading="lazy" /></span>
+			</div>
+			<div class="appgpt-video-camera-shot appgpt-video-example-4" data-show="example:4">
+				<span><img src="%img%/yalda.webp" alt width="800" height="584" decoding="async" loading="lazy" /></span>
+			</div>
+			<span class="appgpt-video-corners"></span><span class="appgpt-video-recording"><i></i>REC</span
+			><span class="appgpt-video-label" data-captions="دوربین جلو می‌رود|چرخش دور سوژه|نمای هوایی|نمای نزدیک|دوربین ثابت">دوربین جلو می‌رود</span>
+		</div>
+		<div>
+			<h3>اصطلاح‌های حرکت دوربین که بهتر است بدانید</h3>
+			<table class="appgpt-compare-table">
+				<caption class="appgpt-visually-hidden">
+					حرکت دوربین در پرامپت ویدیو
+				</caption>
+				<thead>
+					<tr>
+						<th scope="col">حرکت</th>
+						<th scope="col">یعنی</th>
+						<th scope="col">مناسب برای</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr class="is-on" data-show="example:0">
+						<th scope="row"><button type="button" aria-pressed="true" data-set="example:0">دوربین جلو می‌رود</button></th>
+						<td data-label="یعنی">نزدیک شدن آرام به سوژه</td>
+						<td data-label="مناسب برای">شروع داستان و حس کشش</td>
+					</tr>
+					<tr data-show="example:1">
+						<th scope="row"><button type="button" aria-pressed="false" data-set="example:1">چرخش دور سوژه</button></th>
+						<td data-label="یعنی">دوربین دور محصول یا آدم می‌چرخد</td>
+						<td data-label="مناسب برای">تیزر محصول</td>
+					</tr>
+					<tr data-show="example:2">
+						<th scope="row"><button type="button" aria-pressed="false" data-set="example:2">نمای هوایی</button></th>
+						<td data-label="یعنی">دید از بالا مثل پهپاد</td>
+						<td data-label="مناسب برای">طبیعت و شهر</td>
+					</tr>
+					<tr data-show="example:3">
+						<th scope="row"><button type="button" aria-pressed="false" data-set="example:3">نمای نزدیک</button></th>
+						<td data-label="یعنی">صورت یا جزئیات در قاب</td>
+						<td data-label="مناسب برای">احساس و جزئیات محصول</td>
+					</tr>
+					<tr data-show="example:4">
+						<th scope="row"><button type="button" aria-pressed="false" data-set="example:4">دوربین ثابت</button></th>
+						<td data-label="یعنی">فقط سوژه حرکت می‌کند</td>
+						<td data-label="مناسب برای">عکس متحرک و تبریک</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-download-band appgpt-band">
+	<div class="appgpt-wrap">
+		<div class="appgpt-download-text">
+			<h2>ساخت ویدیو با هوش مصنوعی با گوشی</h2>
+			<p>
+				برای ساخت ویدیو با گوشی، اپ جی‌پی‌تی را روی اندروید نصب کنید یا در آیفون به صفحه‌ی اصلی اضافه کنید؛ راهنمای هر دو در <a href="/download/">دانلود هوش مصنوعی فارسی</a> است.
+				بعد عکس را از گالری پیوست کنید، ویدیو را بسازید و از همان‌جا استوری کنید.
+			</p>
+			<div class="appgpt-stores">
+				<a href="https://cafebazaar.ir/app/chat.appgpt"
+					><svg class="appgpt-icon" width="30" height="32" aria-hidden="true"><use href="#appgpt-icon-bazaar" /></svg><span><small>دریافت از</small><b>کافه‌بازار</b></span></a
+				><a href="/download/"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-android" /></svg><span><small>دانلود مستقیم</small><b>اندروید</b></span></a
+				><a href="/download/"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-apple" /></svg><span><small>نسخه‌ی وب‌اپ</small><b>آیفون</b></span></a
+				>
+			</div>
+		</div>
+		<div class="appgpt-phone-pair" aria-hidden="true">
+			<div><img src="%img%/app-home-2.webp" alt width="360" height="800" decoding="async" loading="lazy" /></div>
+			<div><img src="%img%/app-templates-2.webp" alt width="360" height="800" decoding="async" loading="lazy" /></div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap appgpt-video-comparison">
+	<h2 class="appgpt-video-spaced">سایت ساخت ویدیو با هوش مصنوعی یا اپ خارجی؟</h2>
+	<table class="appgpt-table">
+		<caption class="appgpt-visually-hidden">
+			اپ جی‌پی‌تی در برابر سایت‌های خارجی ساخت ویدیو
+		</caption>
+		<thead>
+			<tr>
+				<th scope="col">معیار</th>
+				<th scope="col" class="appgpt-ours">اپ جی‌پی‌تی</th>
+				<th scope="col">سایت‌های خارجی</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<th scope="row">زبان درخواست</th>
+				<td data-label="اپ جی پی تی" class="appgpt-ours">فارسی</td>
+				<td data-label="سایت های خارجی">معمولاً انگلیسی</td>
+			</tr>
+			<tr>
+				<th scope="row">ثبت‌نام</th>
+				<td data-label="اپ جی پی تی" class="appgpt-ours">شماره‌ی موبایل ایرانی</td>
+				<td data-label="سایت های خارجی">ایمیل و گاهی شماره‌ی خارجی</td>
+			</tr>
+			<tr>
+				<th scope="row">پرداخت</th>
+				<td data-label="اپ جی پی تی" class="appgpt-ours">ریالی، برای هر ویدیو</td>
+				<td data-label="سایت های خارجی">ارزی و معمولاً اشتراک ماهانه</td>
+			</tr>
+			<tr>
+				<th scope="row">فیلترشکن</th>
+				<td data-label="اپ جی پی تی" class="appgpt-ours">لازم نیست</td>
+				<td data-label="سایت های خارجی">معمولاً لازم است</td>
+			</tr>
+			<tr>
+				<th scope="row">ساخت ناموفق</th>
+				<td data-label="اپ جی پی تی" class="appgpt-ours">اعتبار برمی‌گردد</td>
+				<td data-label="سایت های خارجی">وابسته به سرویس</td>
+			</tr>
+			<tr>
+				<th scope="row">کارهای دیگر</th>
+				<td data-label="اپ جی پی تی" class="appgpt-ours">عکس، آهنگ و چت در همان اپ</td>
+				<td data-label="سایت های خارجی">فقط ویدیو</td>
+			</tr>
+		</tbody>
+	</table>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-wrap appgpt-video-pair appgpt-video-quiet">
+	<article>
+		<h2>ساخت ویدیو با هوش مصنوعی رایگان است؟</h2>
+		<p>
+			ساخت ویدیو رایگان نیست، ولی گفتگو رایگان است. یعنی سناریو و متن تبلیغ را بدون هزینه می‌نویسید و فقط برای خود ویدیو اعتبار می‌دهید. قیمتش پیش از ساخت زیر کادر درخواست نوشته
+			شده و اشتراک ماهانه‌ی اجباری هم ندارد. اگر ساخت به‌خاطر خطای سیستم نیمه کاره ماند، اعتبارش برمی‌گردد.
+		</p>
+	</article>
+	<article>
+		<h2>حق استفاده و صحنه‌های مجاز</h2>
+		<p>
+			طبق قوانین اپ جی‌پی‌تی ویدیویی که می‌سازید مال خودتان است و استفاده‌ی تجاری هم مجاز است. فقط از آدم‌های واقعی بدون رضایتشان ویدیوی جعلی نسازید و برای عکس دیگران اول اجازه
+			بگیرید. بقیه‌ی کارهایی که با اپ می‌شود کرد در <a href="/tools/">ابزارهای هوش مصنوعی</a> است.
+		</p>
+	</article>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-wrap">
+	<div class="appgpt-author">
+		<span aria-hidden="true"
+			><svg class="appgpt-icon" width="30" height="30" aria-hidden="true"><use href="#appgpt-icon-logo" /></svg
+		></span>
+		<p><strong>تیم محتوای اپ جی‌پی‌تی · راهنمای ساخت ویدیو</strong>این راهنما را تیم اپ جی‌پی‌تی نوشته است، از روی کاری که هر روز با همین ابزار می‌کند.</p>
+		<p class="appgpt-muted">به‌روزرسانی ۱۷ آذر ۱۴۰۵</p>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-finale appgpt-band">
+	<div class="appgpt-wrap">
+		<h2>اولین ویدیویتان را بسازید</h2>
+		<p>یک جمله بنویسید یا یک عکس بدهید. اگر ساخته نشد، اعتبارش برمی‌گردد.</p>
+		<a class="appgpt-button appgpt-light" href="/chat">شروع ساختن</a>
+	</div>
+	<div class="appgpt-photo-fan" aria-hidden="true">
+		<img src="%img%/horse.webp" alt style="--angle: -28" class="appgpt-video-photo-fan-photo" width="284" height="378" decoding="async" loading="lazy" /><img
+			src="%img%/swing.webp"
+			alt
+			style="--angle: 28"
+			class="appgpt-video-photo-fan-photo-2"
+			width="284"
+			height="379"
+			decoding="async"
+			loading="lazy"
+		/><img src="%img%/rain.webp" alt style="--angle: -14" class="appgpt-video-photo-fan-photo-3" width="448" height="733" decoding="async" loading="lazy" /><img
+			src="%img%/sunset.webp"
+			alt
+			style="--angle: 14"
+			class="appgpt-video-photo-fan-photo-4"
+			width="284"
+			height="379"
+			decoding="async"
+			loading="lazy"
+		/><img src="%img%/toon-2.webp" alt style="--angle: 0" class="appgpt-video-photo-fan-photo-5" width="534" height="733" decoding="async" loading="lazy" />
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap appgpt-faq">
+	<h2>سؤال‌های رایج درباره‌ی ساخت ویدیو با هوش مصنوعی</h2>
+	<div>
+		<details open>
+			<summary>
+				<span>ساخت ویدیو با هوش مصنوعی رایگان است؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>
+				گفتگو و نوشتن سناریو رایگان است، ولی خود ویدیو با اعتبار ساخته می‌شود. قیمت هر ویدیو را پیش از ساخت زیر کادر درخواست می‌بینید. اشتراک ماهانه‌ی اجباری هم ندارد و بسته را به
+				اندازه‌ی تعداد ویدیوهایتان می‌خرید.
+			</p>
+		</details>
+		<details>
+			<summary>
+				<span>بهترین هوش مصنوعی ساخت ویدیو کدام است؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>بستگی به کار دارد، چون هر موتور در چیزی بهتر است. در اپ جی‌پی‌تی لازم نیست این را بدانید؛ موتور مناسب درخواستتان خودکار انتخاب می‌شود.</p>
+		</details>
+		<details>
+			<summary>
+				<span>ویدیوی ساخته‌شده چند ثانیه است؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>چند ثانیه؛ به اندازه‌ی یک ریلز کوتاه، استوری یا تیزر. برای ویدیوی بلندتر چند صحنه بسازید و کنار هم بگذارید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>می‌توانم از روی عکس خودم ویدیو بسازم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>بله. عکس را پیوست کنید و بگویید چه چیزی حرکت کند. راهنمای کاملش در صفحه‌ی متحرک سازی عکس است.</p>
+		</details>
+		<details>
+			<summary>
+				<span>ویدیو با هوش مصنوعی روی گوشی ساخته می‌شود؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>بله. در اندروید اپ را نصب کنید و در آیفون وب‌اپ را به صفحه‌ی اصلی اضافه کنید. عکس را هم مستقیم از گالری پیوست می‌کنید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>درخواست را باید انگلیسی بنویسم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>نه. فارسی ساده بنویسید، همان‌طور که صحنه را برای دوستتان تعریف می‌کنید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>ویدیوی عمودی برای ریلز می‌سازد؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>بله. در درخواست بنویسید «عمودی برای ریلز». برای یوتیوب هم بنویسید «افقی».</p>
+		</details>
+		<details>
+			<summary>
+				<span>می‌توانم برای ویدیو آهنگ هم بسازم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>بله. در همان اپ با ساخت آهنگ با هوش مصنوعی موسیقی ویدیو را بسازید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>ویدیوی ساخته‌شده مال من است؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>بله، استفاده‌ی تجاری هم مجاز است. مسئولیت انتشارش با شماست و نباید بدون رضایت آدم‌های واقعی از آن‌ها ویدیوی جعلی بسازید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>اگر ویدیو خوب نشد چه کنم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>
+				در همان گفتگو بگویید کجایش عوض شود؛ حرکت دوربین، نور یا سوژه. یادتان باشد هر نسخه‌ی تازه اعتبار جدا می‌خواهد و اعتبار فقط وقتی برمی‌گردد که ساخت به‌خاطر خطای سیستم ناموفق
+				باشد.
+			</p>
+		</details>
+		<details>
+			<summary>
+				<span>برای ساخت ویدیو فیلترشکن لازم است؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>نه. با اینترنت معمولی باز می‌شود و پرداختش ریالی است.</p>
+		</details>
+		<details>
+			<summary>
+				<span>ساخت انیمیشن هم ممکن است؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>بله. در درخواست بنویسید کارتونی، سه‌بعدی یا عروسکی. ایده‌ها در صفحه‌ی ساخت انیمیشن با هوش مصنوعی است.</p>
+		</details>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="appgpt-sticky" data-sticky>
+	<div class="appgpt-sticky-row">
+		<a class="appgpt-button appgpt-make-button" href="/chat?mode=video">ویدیو بساز</a>
+		<div class="appgpt-download appgpt-download-small" role="group" aria-label="دانلود اپ" data-download>
+			<button type="button" class="appgpt-download-toggle" aria-expanded="false" aria-label="دانلود اپ از بازار، مایکت یا مستقیم" data-toggle="download">
+				<span class="appgpt-download-icon"
+					><i class="appgpt-arrow-icon" data-motion="nudge"
+						><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-download" /></svg></i
+					><i class="appgpt-close-icon"
+						><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-close" /></svg></i></span
+				><span class="appgpt-download-label"><b>دانلود اپ</b><small>از بازار، مایکت یا مستقیم</small></span>
+			</button>
+			<div class="appgpt-download-stores">
+				<a href="https://cafebazaar.ir/app/chat.appgpt"
+					><svg class="appgpt-icon" width="30" height="32" aria-hidden="true"><use href="#appgpt-icon-bazaar" /></svg><b>بازار</b></a
+				><a href="https://myket.ir/app/chat.appgpt"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-myket" /></svg><b>مایکت</b></a
+				><a href="/download/"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-android" /></svg><b>مستقیم</b></a
+				>
+			</div>
+		</div>
+	</div>
 </div>
-<!-- /wp:group -->
-<!-- wp:list {"className":"agi-checks"} -->
-<ul class="wp-block-list agi-checks">
-<!-- wp:list-item -->
-<li>گفتگو رایگان</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>ضمانت بازگشت وجه</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>بسته‌ی دلخواه</li>
-<!-- /wp:list-item -->
-</ul>
-<!-- /wp:list -->
-<!-- /wp:appgpt/page-hero -->
-<!-- wp:appgpt/art {"variant":"demo","items":[{"label":"","from":"#fed7aa","to":"#9a3412","ratio":"4 / 3","prompt":"غروب آفتاب روی دریاچه، نور طلایی، حرکت آرام دوربین","image":"/api/public/template-gallery/pb-ghrwb-aaftab-dryachh-rwh-pt30fl/cover?format=webp","effect":"motion"},{"label":"","from":"#c7d2fe","to":"#312e81","ratio":"4 / 3","prompt":"زنی با چتر شفاف زیر باران، نمای آهسته","image":"/api/public/template-gallery/pb-in-rain-with-umbrella-162e97/cover?format=webp","effect":"motion"},{"label":"","from":"#fbcfe8","to":"#831843","ratio":"4 / 3","prompt":"فضانوردی روی ماه با تلسکوپ، زمین در پس‌زمینه","image":"/api/public/template-gallery/pb-beyond-the-stars-ba2504/cover?format=webp","effect":"motion"},{"label":"","from":"#fde68a","to":"#b3122e","ratio":"4 / 3","prompt":"ویدیوی تبریک یلدا، خانواده کنار کرسی","image":"/api/public/template-gallery/tpl-image-mxk7lb44/cover?format=webp","effect":"motion"}]} /-->
-</div>
-<!-- /wp:group -->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section -->
-<!-- wp:group {"className":"agi-trio","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-trio">
-<!-- wp:appgpt/tool-card {"title":"گفتگو رایگان","description":"چت با هوش مصنوعی رایگان است؛ فقط برای ساخت ویدیو اعتبار می‌خرید.","icon":"message-square","href":"/chat"} /-->
-<!-- wp:appgpt/tool-card {"title":"ضمانت بازگشت وجه","description":"اگر ساخت ناموفق باشد، اعتبارش برمی‌گردد.","icon":"check","href":"/money-back"} /-->
-<!-- wp:appgpt/tool-card {"title":"بسته‌ی دلخواه","description":"به اندازه‌ی نیازتان بخرید، نه بیشتر.","icon":"plus","href":"/chat/pricing"} /-->
-</div>
-<!-- /wp:group -->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section {"anchor":"examples"} -->
-<!-- wp:group {"className":"agi-head","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-head">
-<!-- wp:heading -->
-<h2 class="wp-block-heading">نمونه ویدیوهایی که می‌توانید بسازید</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>روی «همین را بساز» بزنید تا همان درخواست در اپ باز شود.</p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-<!-- wp:appgpt/music-demo {"variant":"styles","mode":"video","items":[{"label":"کلیپ سینمایی شهر","prompt":"کلیپ سینمایی از خیابانی در تهران در شب بارانی، انعکاس نورهای نئون روی آسفالت، دوربین آرام جلو می‌رود","icon":"video","from":"#1e3a8a","to":"#0f172a"},{"label":"انیمیشن کودک","prompt":"انیمیشن کوتاه سه‌بعدی و شاد از خرگوش سفیدی که در جنگل هویج پیدا می‌کند، رنگ‌های روشن و حرکت نرم","icon":"sparkles","from":"#16a34a","to":"#065f46"},{"label":"تیزر محصول","prompt":"تیزر تبلیغاتی کوتاه از یک شیشه عطر روی سنگ مرمر، نور طلایی، دوربین آرام دور محصول می‌چرخد","icon":"gift","from":"#a16207","to":"#451a03"},{"label":"ریلز کافه","prompt":"ویدیوی عمودی برای ریلز از فنجان قهوه‌ی داغ روی میز چوبی کافه، بخار آرام، نور صبح از پنجره","icon":"smartphone","from":"#b45309","to":"#7c2d12"},{"label":"طبیعت ایران","prompt":"نمای هوایی از جنگل‌های ابری شمال ایران در صبح مه‌آلود، دوربین آرام از روی درختان عبور می‌کند","icon":"image","from":"#15803d","to":"#14532d"},{"label":"عکس متحرک","prompt":"این عکس را متحرک کن؛ لبخند ملایم، پلک زدن و حرکت آرام مو در باد","icon":"heart","from":"#be185d","to":"#4c0519","note":"اول عکس را پیوست کنید"}]} /-->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section {"anchor":"video-tools"} -->
-<!-- wp:group {"className":"agi-head","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-head">
-<!-- wp:heading -->
-<h2 class="wp-block-heading">ابزارهای ساخت ویدیو با هوش مصنوعی</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>از انیمیشن و کلیپ تا متحرک سازی عکس، ریلز و تیزر تبلیغاتی، همه در یک اپ. روی هر کارت بزنید تا راهنمای کامل را بخوانید یا همان درخواست آماده در اپ باز شود.</p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-<!-- wp:shortcode -->
-[appgpt_catalog set="video"]
-<!-- /wp:shortcode -->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">چطور با هوش مصنوعی ویدیو بسازیم؟</h2>
-<!-- /wp:heading -->
-<!-- wp:appgpt/step-list {"steps":[{"title":"صحنه را توصیف کنید","text":"بنویسید چه کسی یا چه چیزی، کجا و در چه حالی است؛ مثلاً «قایقی روی دریای آرام هنگام غروب». اگر عکس دارید، پیوستش کنید."},{"title":"حرکت را بگویید","text":"دوربین جلو برود، دور سوژه بچرخد یا ثابت بماند؟ چه چیزی در صحنه تکان بخورد؟"},{"title":"سبک و قاب را انتخاب کنید","text":"سینمایی، انیمیشن، مستند یا تبلیغاتی؛ عمودی برای ریلز و استوری یا افقی برای یوتیوب."},{"title":"ببینید و دقیق‌ترش کنید","text":"ویدیو در «ساخته‌های من» می‌ماند. اگر چیزی باب میلتان نبود، در همان گفتگو بگویید چه عوض شود."}]} /-->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section -->
-<!-- wp:group {"className":"agi-dark","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-dark">
-<!-- wp:group {"className":"agi-dark-copy","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-dark-copy">
-<!-- wp:heading -->
-<h2 class="wp-block-heading">ساخت ویدیو با هوش مصنوعی فارسی</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>سایت‌های خارجی ساخت ویدیو درخواست انگلیسی، اشتراک دلاری و فیلترشکن می‌خواهند. در اپ جی‌پی‌تی صحنه را به فارسی می‌نویسید، برای هر ویدیو جداگانه و ریالی پرداخت می‌کنید و همان‌جا برای ویدیو آهنگ و کاور هم می‌سازید.</p>
-<!-- /wp:paragraph -->
-<!-- wp:list {"className":"agi-pills"} -->
-<ul class="wp-block-list agi-pills">
-<!-- wp:list-item -->
-<li>درخواست فارسی</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>ویدیو از متن و عکس</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>عمودی و افقی</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>پرداخت ریالی</li>
-<!-- /wp:list-item -->
-</ul>
-<!-- /wp:list -->
-</div>
-<!-- /wp:group -->
-<!-- wp:list {"className":"agd-stats"} -->
-<ul class="wp-block-list agd-stats">
-<!-- wp:list-item -->
-<li><strong>۱ جمله</strong>برای اولین ویدیو کافی است</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li><strong>۹ کاربرد</strong>از انیمیشن تا تیزر</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li><strong>۰ فیلترشکن</strong>با اینترنت معمولی</li>
-<!-- /wp:list-item -->
-</ul>
-<!-- /wp:list -->
-</div>
-<!-- /wp:group -->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section {"width":"prose"} -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">هوش مصنوعی ساخت ویدیو چطور کار می‌کند؟</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>هوش مصنوعی ساخت ویدیو با حجم بزرگی از فیلم و تصویر آموزش دیده و یاد گرفته است چیزها در دنیای واقعی چطور حرکت می‌کنند؛ آب موج برمی‌دارد، مو در باد تکان می‌خورد و نور با حرکت دوربین عوض می‌شود. وقتی صحنه را توصیف می‌کنید، اول تصویر صحنه را می‌سازد و بعد فریم‌به‌فریم حرکت را به آن اضافه می‌کند تا یک ویدیوی کوتاه و پیوسته تحویل بگیرید.</p>
-<!-- /wp:paragraph -->
-<!-- wp:paragraph -->
-<p>ویدیوهای هوش مصنوعی کوتاه و چندثانیه‌ای هستند. برای ویدیوی بلندتر، چند صحنه‌ی کوتاه پشت هم بسازید و در یک ویرایشگر ساده کنار هم بگذارید؛ همان کاری که سازنده‌های ریلز هر روز انجام می‌دهند.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">ساخت ویدیو از متن</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>کافی است صحنه را بنویسید. هرچه سوژه، مکان، نور و حرکت دوربین را دقیق‌تر بگویید، ویدیو به تصویر ذهنتان نزدیک‌تر می‌شود. اگر اول می‌خواهید فریم شروع را ببینید، با [appgpt_anchor path="/ai-image" text="ساخت عکس با هوش مصنوعی"] تصویر صحنه را بسازید و بعد همان را متحرک کنید.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">ساخت ویدیو با عکس</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>عکس خودتان، عکس قدیمی خانوادگی یا عکس محصول را پیوست کنید و بگویید چه چیزی حرکت کند؛ لبخند، پلک، حرکت مو یا چرخش دوربین دور محصول. راهنمای کامل و پرامپت‌های آماده در [appgpt_anchor path="/animate-photo" text="متحرک سازی عکس با هوش مصنوعی"] است.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">با هوش مصنوعی چه ویدیویی بسازیم؟</h2>
-<!-- /wp:heading -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">ساخت انیمیشن با هوش مصنوعی</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>انیمیشن کارتونی، سه‌بعدی یا عروسکی برای کودک، داستان کوتاه یا تبلیغ. شخصیت، سبک و اتفاق صحنه را بنویسید. ایده‌ها و نمونه‌ها در [appgpt_anchor path="/ai-animation" text="ساخت انیمیشن با هوش مصنوعی"] آمده است.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">ساخت کلیپ با هوش مصنوعی برای استوری</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>کلیپ‌های کوتاه سینمایی از شهر، طبیعت، سفر یا حس‌وحال یک روز؛ مناسب استوری و پس‌زمینه‌ی متن. با یک موسیقی از [appgpt_anchor path="/ai-music" text="ساخت آهنگ با هوش مصنوعی"] کلیپ کامل می‌شود.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">ساخت ریلز با هوش مصنوعی</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>در درخواست بنویسید «ویدیوی عمودی برای ریلز». صحنه‌های کوتاه و پرحرکت، مثل بخار قهوه یا ورق خوردن کتاب، در ریلز بیشتر دیده می‌شوند.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">ساخت ویدیو تبلیغاتی با هوش مصنوعی</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>تیزر محصول، معرفی کافه یا آگهی فروش ویژه. عکس محصول را بدهید و بگویید دوربین دور آن بچرخد یا نور روی آن بتابد. برای برند تازه، اول با [appgpt_anchor path="/ai-logo" text="ساخت لوگو با هوش مصنوعی"] لوگو بسازید.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">ساخت فیلم با هوش مصنوعی</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>برای فیلم کوتاه، داستان را به چند صحنه تقسیم کنید و هر صحنه را جدا بسازید؛ نمای باز برای شروع، نمای نزدیک برای احساس و نمای متحرک برای اوج. شخصیت را در همه‌ی صحنه‌ها با همان توصیف بنویسید تا یکدست بماند.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">ویدیو تبریک تولد، یلدا و نوروز</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>ویدیوی کوتاه با شمع، کیک، انار یا سفره‌ی هفت‌سین برای فرستادن در پیام‌رسان. برای ایده‌های یلدایی، صفحه‌ی [appgpt_anchor path="/yalda" text="عکس شب یلدا با هوش مصنوعی"] را ببینید.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">نوشتن پرامپت برای ساخت ویدیو</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>پرامپت خوب ویدیو شش چیز را می‌گوید: سوژه، مکان، حرکت، حرکت دوربین، نور و قاب. جدول زیر فرق درخواست کلی و دقیق را نشان می‌دهد.</p>
-<!-- /wp:paragraph -->
-<!-- wp:appgpt/comparison-table {"caption":"درخواست کلی در برابر درخواست دقیق","corner":"هدف","columns":["درخواست کلی","درخواست دقیق"],"rows":[{"label":"طبیعت","values":["ویدیو از جنگل","نمای هوایی از جنگل ابری شمال در صبح مه‌آلود، دوربین آرام از روی درختان عبور می‌کند"]},{"label":"محصول","values":["تبلیغ عطر","شیشه عطر روی سنگ مرمر، نور طلایی، دوربین آرام دور محصول می‌چرخد، قاب عمودی"]},{"label":"انیمیشن","values":["کارتون خرگوش","انیمیشن سه‌بعدی شاد از خرگوش سفیدی که در جنگل هویج پیدا می‌کند، رنگ‌های روشن"]},{"label":"شهر","values":["ویدیو از تهران","خیابان ولیعصر در شب بارانی، انعکاس نور مغازه‌ها روی آسفالت، دوربین آرام جلو می‌رود"]}]} /-->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">اصطلاح‌های حرکت دوربین که بهتر است بدانید</h3>
-<!-- /wp:heading -->
-<!-- wp:appgpt/comparison-table {"caption":"حرکت دوربین در پرامپت ویدیو","corner":"حرکت","columns":["یعنی","مناسب برای"],"rows":[{"label":"دوربین جلو می‌رود","values":["نزدیک شدن آرام به سوژه","شروع داستان و حس کشش"]},{"label":"چرخش دور سوژه","values":["دوربین دور محصول یا آدم می‌چرخد","تیزر محصول"]},{"label":"نمای هوایی","values":["دید از بالا مثل پهپاد","طبیعت و شهر"]},{"label":"نمای نزدیک","values":["صورت یا جزئیات در قاب","احساس و جزئیات محصول"]},{"label":"دوربین ثابت","values":["فقط سوژه حرکت می‌کند","عکس متحرک و تبریک"]}]} /-->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">ساخت ویدیو با هوش مصنوعی با گوشی</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>برای ساخت ویدیو با گوشی برنامه‌ی جدا لازم نیست. اپ جی‌پی‌تی روی اندروید نصب می‌شود و در آیفون به صفحه‌ی اصلی اضافه می‌شود؛ راهنما در [appgpt_anchor path="/download" text="دانلود هوش مصنوعی فارسی"] است. عکس را مستقیم از گالری پیوست کنید، ویدیو بسازید و همان‌جا در استوری یا پیام‌رسان بفرستید.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">سایت ساخت ویدیو با هوش مصنوعی یا اپ خارجی؟</h2>
-<!-- /wp:heading -->
-<!-- wp:appgpt/comparison-table {"caption":"اپ جی‌پی‌تی در برابر سایت‌های خارجی ساخت ویدیو","corner":"معیار","columns":["اپ جی‌پی‌تی","سایت‌های خارجی"],"rows":[{"label":"زبان درخواست","values":["فارسی","معمولاً انگلیسی"]},{"label":"ثبت‌نام","values":["شماره‌ی موبایل ایرانی","ایمیل و گاهی شماره‌ی خارجی"]},{"label":"پرداخت","values":["ریالی، برای هر ویدیو","ارزی و معمولاً اشتراک ماهانه"]},{"label":"فیلترشکن","values":["لازم نیست","معمولاً لازم است"]},{"label":"ساخت ناموفق","values":["اعتبار برمی‌گردد","وابسته به سرویس"]},{"label":"کارهای دیگر","values":["عکس، آهنگ و چت در همان اپ","فقط ویدیو"]}]} /-->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">ساخت ویدیو با هوش مصنوعی رایگان است؟</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>گفتگو با هوش مصنوعی در اپ جی‌پی‌تی رایگان است و می‌توانید سناریو، متن تبلیغ و ایده‌ی صحنه را رایگان بنویسید. ساخت خود ویدیو با اعتبار انجام می‌شود؛ اشتراک ماهانه لازم نیست و فقط برای ویدیوهایی که می‌سازید می‌پردازید. اگر ساخت به‌خاطر خطای سیستم ناموفق باشد، اعتبارش برمی‌گردد.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">حق استفاده و صحنه‌های مجاز</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>طبق [appgpt_anchor path="/terms" text="قوانین و مقررات"]، ویدیویی که می‌سازید مال خودتان است و استفاده‌ی تجاری هم مجاز است. ساخت ویدیوی جعلی از آدم‌های واقعی بدون رضایت خودشان مجاز نیست؛ برای عکس دیگران، اول از خودشان اجازه بگیرید. فهرست همه‌ی کارها در [appgpt_anchor path="/tools" text="ابزارهای هوش مصنوعی"] است.</p>
-<!-- /wp:paragraph -->
-<!-- wp:appgpt/author-box {"name":"تیم محتوای اپ جی‌پی‌تی","role":"راهنمای ساخت ویدیو","bio":"این راهنما را تیم اپ جی‌پی‌تی بر اساس کار روزانه با همین ابزار نوشته است.","updated":"2026-12-08"} /-->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/cta-banner {"title":"اولین ویدیویتان را بسازید","text":"صحنه را بنویسید یا عکس بدهید؛ ویدیوی کوتاه چند لحظه بعد آماده است.","href":"/chat?mode=video"} /-->
-<!-- wp:appgpt/section {"width":"prose","anchor":"faq"} -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">سؤال‌های رایج درباره‌ی ساخت ویدیو با هوش مصنوعی</h2>
-<!-- /wp:heading -->
-<!-- wp:appgpt/faq {"items":[{"q":"ساخت ویدیو با هوش مصنوعی رایگان است؟","a":"چت و نوشتن سناریو رایگان است. ساخت ویدیو با اعتبار انجام می‌شود و بسته را به اندازه‌ی تعداد ویدیوهایتان می‌سازید؛ اشتراک ماهانه لازم نیست."},{"q":"بهترین هوش مصنوعی ساخت ویدیو کدام است؟","a":"هر موتور در کاری قوی‌تر است. در اپ جی‌پی‌تی لازم نیست مدل انتخاب کنید؛ بهترین موتور برای درخواستتان خودکار انتخاب می‌شود."},{"q":"ویدیوی ساخته‌شده چند ثانیه است؟","a":"ویدیوها کوتاه و چندثانیه‌ای هستند؛ مناسب ریلز، استوری و تیزر. برای ویدیوی بلندتر چند صحنه بسازید و کنار هم بگذارید."},{"q":"می‌توانم از روی عکس خودم ویدیو بسازم؟","a":"بله. عکس را پیوست کنید و بگویید چه چیزی حرکت کند. راهنمای کامل در صفحه‌ی متحرک سازی عکس است."},{"q":"ویدیو با هوش مصنوعی روی گوشی ساخته می‌شود؟","a":"بله. اپ اندروید را نصب کنید یا در آیفون وب‌اپ را به صفحه‌ی اصلی اضافه کنید؛ عکس را از گالری پیوست کنید و ویدیو بسازید."},{"q":"درخواست را باید انگلیسی بنویسم؟","a":"نه. صحنه را به فارسی ساده بنویسید؛ لازم نیست اصطلاح انگلیسی بلد باشید."},{"q":"ویدیوی عمودی برای ریلز می‌سازد؟","a":"بله. در درخواست بنویسید «عمودی برای ریلز» یا «افقی برای یوتیوب»."},{"q":"می‌توانم برای ویدیو آهنگ هم بسازم؟","a":"بله. در همان اپ با ساخت آهنگ با هوش مصنوعی موسیقی هم‌اندازه‌ی ویدیو بسازید."},{"q":"ویدیوی ساخته‌شده مال من است؟","a":"بله. استفاده‌ی تجاری هم مجاز است. مسئولیت انتشار با شماست و ساخت ویدیوی جعلی از آدم‌های واقعی بدون رضایتشان مجاز نیست."},{"q":"اگر ویدیو خوب نشد چه کنم؟","a":"در همان گفتگو بگویید چه چیزی عوض شود؛ حرکت دوربین، نور یا سوژه. اگر ساخت به‌خاطر خطای سیستم ناموفق باشد، اعتبارش برمی‌گردد."},{"q":"برای ساخت ویدیو فیلترشکن لازم است؟","a":"نه. اپ جی‌پی‌تی با اینترنت معمولی کار می‌کند و پرداخت آن ریالی است."},{"q":"ساخت انیمیشن هم ممکن است؟","a":"بله. سبک کارتونی، سه‌بعدی یا عروسکی را در درخواست بنویسید؛ ایده‌ها در صفحه‌ی ساخت انیمیشن با هوش مصنوعی آمده است."}]} /-->
-<!-- /wp:appgpt/section -->
+<!-- /wp:html -->

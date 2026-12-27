@@ -15,8 +15,6 @@
 		transform 0.2s ease-out;
 }
 
-/* The theme redefines --accent as its brand blue, so hover keeps to the
-   plugin's neutral surface. */
 a.ag-tool:hover,
 .ag-tool:hover {
 	background: var(--card);

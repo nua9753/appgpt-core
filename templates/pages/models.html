@@ -1,19 +1,387 @@
-<!-- wp:appgpt/breadcrumb /-->
-<!-- wp:appgpt/page-hero {"title":"مدل‌های هوش مصنوعی","lead":"مدل‌ها برای کارهای متفاوتی مثل گفتگو، تصویر، ویدیو و صدا به‌کار می‌روند. این دسته‌بندی کمک می‌کند کاربرد هر گروه را بشناسید.","theme":"dark","chips":[]} -->
+<!-- wp:html -->
+<nav class="appgpt-breadcrumb appgpt-wrap" aria-label="مسیر صفحه">
+	<a href="/"
+		><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-home" /></svg>اپ جی‌پی‌تی</a
+	><span aria-hidden="true">‹</span><b>مدل‌ها</b>
+</nav>
+<!-- /wp:html -->
 
-<!-- /wp:appgpt/page-hero -->
-<!-- wp:appgpt/section -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">مدل‌ها بر اساس نوع خروجی</h2>
-<!-- /wp:heading -->
-<!-- wp:shortcode -->
-[appgpt_catalog]
-<!-- /wp:shortcode -->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section {"width":"prose"} -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">پرسش‌های پرتکرار</h2>
-<!-- /wp:heading -->
-<!-- wp:appgpt/faq {"items":[{"q":"آیا برای شروع لازم است نام یک مدل را بدانم؟","a":"نه. کافی است بگویید چه خروجی‌ای می‌خواهید. انتخاب مدل در اپ به‌صورت خودکار انجام می‌شود."},{"q":"مدل متن چه فرقی با مدل تصویر دارد؟","a":"مدل متن برای گفتگو، نوشتن و بازنویسی به‌کار می‌رود. مدل تصویر توضیح شما را به یک تصویر تبدیل می‌کند یا برای ویرایش تصویر به‌کار می‌رود."},{"q":"برای کار چندمرحله‌ای چه چیزی را در درخواست بنویسم؟","a":"خروجی هر مرحله را جدا توضیح دهید. مثلاً اول متن سناریو را بخواهید و سپس برای تبدیل آن به تصویر یا ویدیو درخواست جدا بدهید."},{"q":"اگر بار دوم پاسخ متفاوت باشد چه؟","a":"خروجی‌ها ممکن است متفاوت باشند. جزئیات مهم را روشن‌تر بنویسید و پیش از انتشار نتیجه را مرور کنید."},{"q":"هزینه را از کجا ببینم؟","a":"برای دیدن تعرفه‌ی نوع خروجی به \u003ca href=\"/pricing\"\u003eخرید اشتراک هوش مصنوعی\u003c/a\u003e بروید."}]} /-->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/cta-banner {"title":"با نوع خروجی شروع کنید","text":"بگویید به متن، عکس، ویدیو یا آهنگ نیاز دارید.","href":"/chat"} /-->
+<!-- wp:html -->
+<section class="appgpt-band appgpt-model-hero appgpt-modelha-band">
+	<div class="appgpt-wrap appgpt-model-hub">
+		<div>
+			<h1>مدل‌های هوش مصنوعی</h1>
+			<p class="appgpt-lead">برای هر کار یک گروه مدل هست: گفتگو، تصویر، ویدیو و صدا. اینجا می‌بینید هر گروه به چه دردی می‌خورد و هر کدام چقدر هزینه دارد.</p>
+		</div>
+		<div class="appgpt-model-picker">
+			<p class="appgpt-model-question appgpt-model-picker-question">کدام مدل برای کار من خوب است؟</p>
+			<div class="appgpt-model-picker-tasks" role="group" aria-label="کار من">
+				<button type="button" aria-pressed="true" data-set="job:0">گفتگوی روزمره</button><button type="button" aria-pressed="false" data-set="job:1">نوشتن متن فارسی</button
+				><button type="button" aria-pressed="false" data-set="job:2">کدنویسی</button><button type="button" aria-pressed="false" data-set="job:3">مسئله سخت</button
+				><button type="button" aria-pressed="false" data-set="job:4">عکس</button><button type="button" aria-pressed="false" data-set="job:5">ویدیو</button
+				><button type="button" aria-pressed="false" data-set="job:6">آهنگ</button>
+			</div>
+			<div class="appgpt-model-reply">
+				<span class="appgpt-avatar appgpt-model-large" aria-hidden="true"
+					><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-logo" /></svg
+				></span>
+				<div class="appgpt-model-bubble" aria-live="polite">
+					<strong class="appgpt-model-pick-name"
+						><bdi
+							><span data-only="job:0">AppGPT 1.1</span><span data-only="job:1" hidden>Claude Sonnet 5.5</span><span data-only="job:2" hidden>DeepSeek V4 Pro 0423</span
+							><span data-only="job:3" hidden>GPT-6 Astra</span><span data-only="job:4" hidden>GPT Image 2.5 Flare</span><span data-only="job:5" hidden>Veo 3.1 Fast</span
+							><span data-only="job:6" hidden>Lyria 3 Pro Preview</span></bdi
+						></strong
+					>
+					<p>
+						<span data-only="job:0">خودش مدل مناسب را انتخاب می‌کند و در سهمیه رایگان هزینه ندارد.</span
+						><span data-only="job:1" hidden>برای نوشتن و بازنویسی؛ اگر جواب کوتاه می‌خواهید، Haiku ارزان‌تر است.</span
+						><span data-only="job:2" hidden>متن بلند و کد، با کمترین هزینه در فهرست چت.</span
+						><span data-only="job:3" hidden>گران‌ترین مدل چت این صفحه؛ برای وقتی که مدل‌های دیگر جواب نداده‌اند.</span
+						><span data-only="job:4" hidden>مدل پیش‌فرض عکس در اپ. عکس اول هر کاربر رایگان است.</span><span data-only="job:5" hidden>مدل پیش‌فرض ویدیو در اپ، همراه صدا.</span
+						><span data-only="job:6" hidden>آهنگ کامل. برای کلیپ کوتاه، Lyria 3 Clip ارزان‌تر است.</span>
+					</p>
+					<div class="appgpt-model-pick-price">
+						<span
+							><span data-only="job:1" hidden>هر پیام حدود</span><span data-only="job:2" hidden>هر پیام حدود</span><span data-only="job:3" hidden>هر پیام حدود</span
+							><span data-only="job:4" hidden>هر عکس حدود</span><span data-only="job:5" hidden>هر ویدیوی ۸ ثانیه‌ای</span><span data-only="job:6" hidden>هر آهنگ</span>
+							<b
+								><span data-only="job:0">رایگان در سهمیه</span><span data-only="job:1" hidden>۹٬۸۱۸ تومان</span><span data-only="job:2" hidden>۴۸۴ تومان</span
+								><span data-only="job:3" hidden>۴۹٬۰۸۸ تومان</span><span data-only="job:4" hidden>{{prices.image}} تومان</span
+								><span data-only="job:5" hidden>{{prices.video}} تومان</span><span data-only="job:6" hidden>{{prices.song}} تومان</span></b
+							></span
+						><a class="appgpt-button appgpt-light" href="/chat">امتحان در چت ←</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap">
+	<div class="appgpt-section-head">
+		<h2>مدل‌ها بر اساس نوع خروجی</h2>
+		<div class="appgpt-tabs" role="group" aria-label="نوع خروجی">
+			<button type="button" aria-pressed="true" data-set="kind:0">همه</button><button type="button" aria-pressed="false" data-set="kind:1">متن و چت</button
+			><button type="button" aria-pressed="false" data-set="kind:2">عکس</button><button type="button" aria-pressed="false" data-set="kind:3">ویدیو</button
+			><button type="button" aria-pressed="false" data-set="kind:4">صدا و موسیقی</button>
+		</div>
+	</div>
+	<div class="appgpt-model-grid">
+		<article class="appgpt-model-maker" style="--title-tone: var(--green); --title-ink: #fff" data-kind="1">
+			<header>
+				<span class="appgpt-model-logo appgpt-model-logo-real" aria-hidden="true"
+					><svg class="appgpt-icon" width="30" height="30" aria-hidden="true"><use href="#appgpt-icon-openai" /></svg
+				></span>
+				<div>
+					<h3><bdi>ChatGPT</bdi> <small>چت جی‌پی‌تی</small></h3>
+					<p><bdi>OpenAI</bdi></p>
+				</div>
+			</header>
+			<p>از جواب سریع و کم هزینه تا سخت‌ترین مسئله‌ها</p>
+			<ul>
+				<li><bdi>GPT-6 Luna</bdi><b>۴۹۲</b></li>
+				<li><bdi>GPT-6 Sol</bdi><b>۹٬۸۱۸</b></li>
+				<li><bdi>GPT-6 Astra</bdi><b>۴۹٬۰۸۸</b></li>
+			</ul>
+			<small class="appgpt-model-unit">قیمت هر پیام به تومان</small><a class="appgpt-button appgpt-outline" href="/chat">صفحه <bdi>ChatGPT</bdi></a>
+		</article>
+		<article class="appgpt-model-maker" style="--title-tone: var(--yellow); --title-ink: #14161c" data-kind="1">
+			<header>
+				<span class="appgpt-model-logo appgpt-model-logo-real" aria-hidden="true"
+					><svg class="appgpt-icon" width="30" height="30" aria-hidden="true"><use href="#appgpt-icon-claude" /></svg
+				></span>
+				<div>
+					<h3><bdi>Claude</bdi> <small>کلود</small></h3>
+					<p><bdi>Anthropic</bdi></p>
+				</div>
+			</header>
+			<p>نوشتن، کدنویسی و کار سنگین و دقیق</p>
+			<ul>
+				<li><bdi>Claude Haiku 5.5</bdi><b>۴۹۲</b></li>
+				<li><bdi>Claude Sonnet 5.5</bdi><b>۹٬۸۱۸</b></li>
+				<li><bdi>Claude Opus 5.5</bdi><b>۱۹٬۶۳۵</b></li>
+			</ul>
+			<small class="appgpt-model-unit">قیمت هر پیام به تومان</small><a class="appgpt-button appgpt-outline" href="/chat">صفحه <bdi>Claude</bdi></a>
+		</article>
+		<article class="appgpt-model-maker" style="--title-tone: var(--blue); --title-ink: #fff" data-kind="1">
+			<header>
+				<span class="appgpt-model-logo appgpt-model-logo-real" aria-hidden="true"
+					><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" class="appgpt-modelha-logo-icon">
+						<path
+							d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z"
+							fill="#3186FF"
+						/>
+						<path
+							d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z"
+							fill="url(#lobe-icons-gemini-0-_R_0_-3)"
+						/>
+						<path
+							d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z"
+							fill="url(#lobe-icons-gemini-1-_R_0_-3)"
+						/>
+						<path
+							d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z"
+							fill="url(#lobe-icons-gemini-2-_R_0_-3)"
+						/>
+						<defs>
+							<linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-0-_R_0_-3" x1="7" x2="11" y1="15.5" y2="12">
+								<stop stop-color="#08B962" />
+								<stop offset="1" stop-color="#08B962" stop-opacity="0" />
+							</linearGradient>
+							<linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-1-_R_0_-3" x1="8" x2="11.5" y1="5.5" y2="11">
+								<stop stop-color="#F94543" />
+								<stop offset="1" stop-color="#F94543" stop-opacity="0" />
+							</linearGradient>
+							<linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-2-_R_0_-3" x1="3.5" x2="17.5" y1="13.5" y2="12">
+								<stop stop-color="#FABC12" />
+								<stop offset=".46" stop-color="#FABC12" stop-opacity="0" />
+							</linearGradient>
+						</defs>
+						<metadata>
+							<c2pa:manifest
+								>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTozNTA2ZGE1Ny1iYzEyLTQwZTYtYTBlNS02OGMyOWFjMzBjMWYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaJsehkzMq2ElqQQnPYjka0sAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo3MDk3YjdlMy04ZjRlLTRiOTAtYTM3OC05Mjc2ZWMxNmE4ZGRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoWm5hRb8FLJZ1IkankU8HVQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggo3a6YG1wBbwgpB6wi0/U5H0c6Avbl0io4Nz0sticNSukZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaCxLyTyuZKMlIt3uhTnhseIAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYII6XVDTNM8yNotB1WmHlrHfj4QlcNnHa7aLX8GnlqoiJZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQtNZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjM1MDZkYTU3LWJjMTItNDBlNi1hMGU1LTY4YzI5YWMzMGMxZi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjVmZGFmYjU3LWZmZjUtNDEyOS05OTIxLTQ5ZjI5MjkwOTI1OHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCjdrpgbXAFvCCkHrCLT9TkfRzoC9uXSKjg3PSy2Jw1K6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggGxzusF4SGeEKBzsexzmw7j2o9cwe76kzCBbmvNUqXXqiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggb6Wy44/XqFeMT8JzkTeyCN0BVtsP5tgWXP9Gov+ebXx0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQPsS0LsDHS/Kn6Mbxf0GisJJhzRgneTkxv81N4Tc3rFxZzkX2c492VudOmIa//yZvd9mdHiL2RpscTOb/pdtCZQ=</c2pa:manifest
+							>
+						</metadata>
+					</svg></span
+				>
+				<div>
+					<h3><bdi>Gemini</bdi> <small>جمینای</small></h3>
+					<p><bdi>Google</bdi></p>
+				</div>
+			</header>
+			<p>جواب سریع، تحلیل و پژوهش</p>
+			<ul>
+				<li><bdi>Gemini 3.8 Flash</bdi><b>۴٬۰۵۲</b></li>
+				<li><bdi>Gemini 4 Argon</bdi><b>۹٬۸۱۸</b></li>
+			</ul>
+			<small class="appgpt-model-unit">قیمت هر پیام به تومان</small><a class="appgpt-button appgpt-outline" href="/chat">صفحه <bdi>Gemini</bdi></a>
+		</article>
+		<article class="appgpt-model-maker" style="--title-tone: #101218; --title-ink: #fff" data-kind="1">
+			<header>
+				<span class="appgpt-model-logo appgpt-model-logo-real" aria-hidden="true"
+					><svg class="appgpt-icon" width="30" height="30" aria-hidden="true"><use href="#appgpt-icon-deepseek" /></svg
+				></span>
+				<div>
+					<h3><bdi>DeepSeek</bdi> <small>دیپ سیک</small></h3>
+					<p><bdi>DeepSeek</bdi></p>
+				</div>
+			</header>
+			<p>متن بلند و کد، با کمترین هزینه این فهرست</p>
+			<ul>
+				<li><bdi>DeepSeek V4 Pro 0423</bdi><b>۴۸۴</b></li>
+			</ul>
+			<small class="appgpt-model-unit">قیمت هر پیام به تومان</small><a class="appgpt-button appgpt-outline" href="/chat">صفحه <bdi>DeepSeek</bdi></a>
+		</article>
+		<article class="appgpt-model-maker" style="--title-tone: var(--red); --title-ink: #14161c" data-kind="1">
+			<header>
+				<span class="appgpt-model-logo appgpt-model-logo-real" aria-hidden="true"
+					><svg class="appgpt-icon" width="30" height="30" aria-hidden="true"><use href="#appgpt-icon-grok" /></svg
+				></span>
+				<div>
+					<h3><bdi>Grok</bdi> <small>گراک</small></h3>
+					<p><bdi>xAI</bdi></p>
+				</div>
+			</header>
+			<p>گفتگوی عمومی</p>
+			<ul>
+				<li><bdi>Grok 4.7</bdi><b>۶٬۳۵۳</b></li>
+			</ul>
+			<small class="appgpt-model-unit">قیمت هر پیام به تومان</small><a class="appgpt-button appgpt-outline" href="/chat">صفحه <bdi>Grok</bdi></a>
+		</article>
+		<article class="appgpt-model-maker" style="--title-tone: var(--red); --title-ink: #14161c" data-kind="2">
+			<header>
+				<span class="appgpt-model-logo appgpt-model-logo-real" aria-hidden="true"
+					><svg class="appgpt-icon" width="30" height="30" aria-hidden="true"><use href="#appgpt-icon-openai" /></svg
+				></span>
+				<div>
+					<h3><bdi>GPT Image</bdi></h3>
+					<p><bdi>OpenAI</bdi></p>
+				</div>
+			</header>
+			<p>مدل پیش‌فرض عکس در اپ</p>
+			<ul>
+				<li><bdi>GPT Image 2.5 Flare</bdi><b>{{prices.image}}</b></li>
+				<li><bdi>GPT Image 2.5 Sunburst</bdi><b>۱۳٬۹۹۱</b></li>
+			</ul>
+			<small class="appgpt-model-unit">قیمت هر عکس به تومان</small><a class="appgpt-button appgpt-outline" href="/chat">صفحه <bdi>GPT Image</bdi></a>
+		</article>
+		<article class="appgpt-model-maker" style="--title-tone: #101218; --title-ink: #fff" data-kind="2">
+			<header>
+				<span class="appgpt-model-logo appgpt-model-logo-real" aria-hidden="true"
+					><svg class="appgpt-icon" width="30" height="30" aria-hidden="true"><use href="#appgpt-icon-flux" /></svg
+				></span>
+				<div>
+					<h3><bdi>FLUX</bdi> <small>فلاکس</small></h3>
+					<p><bdi>Black Forest Labs</bdi></p>
+				</div>
+			</header>
+			<p>از طرح اولیه سریع تا نسخه کامل</p>
+			<ul>
+				<li><bdi>FLUX 3 Image Klein</bdi><b>۶٬۹۳۰</b></li>
+				<li><bdi>FLUX 3 Image</bdi><b>۳۶٬۹۶۰</b></li>
+			</ul>
+			<small class="appgpt-model-unit">قیمت هر عکس به تومان</small><a class="appgpt-button appgpt-outline" href="/chat">صفحه <bdi>FLUX</bdi></a>
+		</article>
+		<article class="appgpt-model-maker" style="--title-tone: var(--blue); --title-ink: #fff" data-kind="2">
+			<header>
+				<span class="appgpt-model-logo appgpt-model-logo-real" aria-hidden="true"
+					><svg class="appgpt-icon" width="30" height="30" aria-hidden="true"><use href="#appgpt-icon-seed" /></svg
+				></span>
+				<div>
+					<h3><bdi>Seedream</bdi></h3>
+					<p><bdi>ByteDance</bdi></p>
+				</div>
+			</header>
+			<p>عکس با جزئیات بیشتر</p>
+			<ul>
+				<li><bdi>Seedream 5.0 Flash</bdi><b>۱۳٬۸۶۰</b></li>
+				<li><bdi>Seedream 5.0 Pro</bdi><b>۳۴٬۶۵۰</b></li>
+			</ul>
+			<small class="appgpt-model-unit">قیمت هر عکس به تومان</small><a class="appgpt-button appgpt-outline" href="/chat">صفحه <bdi>Seedream</bdi></a>
+		</article>
+		<article class="appgpt-model-maker" style="--title-tone: var(--blue); --title-ink: #fff" data-kind="3">
+			<header>
+				<span class="appgpt-model-logo appgpt-model-logo-real" aria-hidden="true"
+					><svg class="appgpt-icon" width="30" height="30" aria-hidden="true"><use href="#appgpt-icon-google" /></svg
+				></span>
+				<div>
+					<h3><bdi>Veo</bdi> <small>وئو</small></h3>
+					<p><bdi>Google</bdi></p>
+				</div>
+			</header>
+			<p>مدل پیش‌فرض ویدیو در اپ، همراه صدا</p>
+			<ul>
+				<li><bdi>Veo 3.1 Lite</bdi><b>۲۳۱٬۰۰۰</b></li>
+				<li><bdi>Veo 3.1 Fast</bdi><b>{{prices.video}}</b></li>
+				<li><bdi>Veo 3.1</bdi><b>۱٬۸۴۸٬۰۰۰</b></li>
+			</ul>
+			<small class="appgpt-model-unit">قیمت هر ویدیوی ۸ ثانیه‌ای به تومان</small><a class="appgpt-button appgpt-outline" href="/chat">صفحه <bdi>Veo</bdi></a>
+		</article>
+		<article class="appgpt-model-maker" style="--title-tone: var(--green); --title-ink: #fff" data-kind="3">
+			<header>
+				<span class="appgpt-model-logo appgpt-model-logo-real" aria-hidden="true"
+					><svg class="appgpt-icon" width="30" height="30" aria-hidden="true"><use href="#appgpt-icon-seed" /></svg
+				></span>
+				<div>
+					<h3><bdi>Seedance</bdi></h3>
+					<p><bdi>ByteDance</bdi></p>
+				</div>
+			</header>
+			<p>نسخه سریع و نسخه کامل</p>
+			<ul>
+				<li><bdi>Seedance 2.0 Fast</bdi><b>۴۱۹٬۱۲۷</b></li>
+				<li><bdi>Seedance 2.5</bdi><b>۱٬۰۶۷٬۷۷۵</b></li>
+			</ul>
+			<small class="appgpt-model-unit">قیمت هر ویدیوی ۸ ثانیه‌ای به تومان</small><a class="appgpt-button appgpt-outline" href="/chat">صفحه <bdi>Seedance</bdi></a>
+		</article>
+		<article class="appgpt-model-maker" style="--title-tone: var(--red); --title-ink: #14161c" data-kind="3">
+			<header>
+				<span class="appgpt-model-logo appgpt-model-logo-real" aria-hidden="true"
+					><svg class="appgpt-icon" width="30" height="30" aria-hidden="true"><use href="#appgpt-icon-runway" /></svg
+				></span>
+				<div>
+					<h3><bdi>Runway</bdi> <small>ران وی</small></h3>
+					<p><bdi>Runway</bdi></p>
+				</div>
+			</header>
+			<p>ویدیوی کوتاه</p>
+			<ul>
+				<li><bdi>Gen-4.5</bdi><b>۵۵۴٬۴۰۰</b></li>
+			</ul>
+			<small class="appgpt-model-unit">قیمت هر ویدیوی ۸ ثانیه‌ای به تومان</small><a class="appgpt-button appgpt-outline" href="/chat">صفحه <bdi>Runway</bdi></a>
+		</article>
+		<article class="appgpt-model-maker" style="--title-tone: var(--yellow); --title-ink: #14161c" data-kind="4">
+			<header>
+				<span class="appgpt-model-logo appgpt-model-logo-real" aria-hidden="true"
+					><svg class="appgpt-icon" width="30" height="30" aria-hidden="true"><use href="#appgpt-icon-google" /></svg
+				></span>
+				<div>
+					<h3><bdi>Lyria</bdi> <small>لیریا</small></h3>
+					<p><bdi>Google</bdi></p>
+				</div>
+			</header>
+			<p>کلیپ کوتاه یا آهنگ کامل</p>
+			<ul>
+				<li><bdi>Lyria 3 Clip Preview</bdi><b>۲۳٬۱۰۰</b></li>
+				<li><bdi>Lyria 3 Pro Preview</bdi><b>{{prices.song}}</b></li>
+			</ul>
+			<small class="appgpt-model-unit">قیمت هر آهنگ به تومان</small><a class="appgpt-button appgpt-outline" href="/chat">صفحه <bdi>Lyria</bdi></a>
+		</article>
+	</div>
+	<p class="appgpt-muted appgpt-model-note">
+		قیمت‌ها از خود اپ خوانده شده است. قیمت چت برای پاسخ ۵۰۰ کلمه‌ای است. مدل‌های بیشتر در <a href="/chat/models">فهرست مدل‌های اپ</a> هست.
+	</p>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-finale appgpt-band">
+	<div class="appgpt-wrap">
+		<h2>با نوع خروجی شروع کنید</h2>
+		<p>بگویید به متن، عکس، ویدیو یا آهنگ نیاز دارید.</p>
+		<a class="appgpt-button appgpt-light" href="/chat">شروع گفتگو</a>
+	</div>
+	<div class="appgpt-photo-fan" aria-hidden="true">
+		<img style="--angle: -28" src="%img%/retro.webp" alt class="appgpt-modelha-photo-fan-photo" width="682" height="377" decoding="async" loading="lazy" /><img
+			style="--angle: 28"
+			src="%img%/ppt.webp"
+			alt
+			class="appgpt-modelha-photo-fan-photo-2"
+			width="580"
+			height="385"
+			decoding="async"
+			loading="lazy"
+		/><img style="--angle: -14" src="%img%/imgtools.webp" alt class="appgpt-modelha-photo-fan-photo-3" width="800" height="532" decoding="async" loading="lazy" /><img
+			style="--angle: 14"
+			src="%img%/trans.webp"
+			alt
+			class="appgpt-modelha-photo-fan-photo-4"
+			width="800"
+			height="532"
+			decoding="async"
+			loading="lazy"
+		/><img style="--angle: 0" src="%img%/gym.webp" alt class="appgpt-modelha-photo-fan-photo-5" width="800" height="449" decoding="async" loading="lazy" />
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap appgpt-faq">
+	<h2>پرسش‌های پرتکرار</h2>
+	<div>
+		<details open>
+			<summary>
+				<span>آیا برای شروع لازم است نام یک مدل را بدانم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>نه. بگویید چه می‌خواهید؛ در حالت خودکار، اپ خودش مدل را انتخاب می‌کند.</p>
+		</details>
+		<details>
+			<summary>
+				<span>مدل متن چه فرقی با مدل تصویر دارد؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>مدل متن با شما گفتگو می‌کند، می‌نویسد و بازنویسی می‌کند. مدل تصویر از روی توضیح شما عکس می‌سازد یا عکس خودتان را ویرایش می‌کند.</p>
+		</details>
+		<details>
+			<summary>
+				<span>برای کار چندمرحله‌ای چه چیزی را در درخواست بنویسم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>هر مرحله را جدا بخواهید. مثلا اول متن سناریو را بگیرید، بعد از روی همان متن درخواست تصویر یا ویدیو بدهید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>اگر بار دوم پاسخ متفاوت باشد چه؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>با یک درخواست یکسان هم ممکن است هر بار نتیجه فرق کند. جزئیاتی را که نباید عوض شود روشن بنویسید و پیش از انتشار، خروجی را یک بار نگاه کنید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>هزینه را از کجا ببینم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>قیمت هر نوع خروجی در صفحه‌ی <a href="/pricing/">خرید اشتراک هوش مصنوعی</a> نوشته شده است.</p>
+		</details>
+	</div>
+</section>
+<!-- /wp:html -->

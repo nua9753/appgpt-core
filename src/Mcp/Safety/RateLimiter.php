@@ -1,8 +1,4 @@
 <?php
-/** Per-credential fixed-window request limits.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Mcp\Safety;
 

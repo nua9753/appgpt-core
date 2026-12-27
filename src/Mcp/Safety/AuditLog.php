@@ -1,8 +1,4 @@
 <?php
-/** Private audit records for MCP tool calls.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Mcp\Safety;
 
@@ -24,11 +20,6 @@ final class AuditLog {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $identity Active credential.
-	 * @param array<string, mixed> $args Tool input.
-	 * @param array<string, mixed> $result Tool results.
-	 */
 	public function record( array $identity, string $tool, array $args, array $result, float $start ): void {
 		$reason = sanitize_text_field( is_string( $args['reason'] ?? null ) ? $args['reason'] : '' );
 		$reason = (string) preg_replace( '/agp_(?:live|at|rt)_[a-f0-9]{64}|c_[a-f0-9]{64}|\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i', '[redacted]', $reason );
@@ -61,7 +52,6 @@ final class AuditLog {
 		);
 	}
 
-	/** @return list<array<string, mixed>> */
 	public function rows( int $page = 1, int $user = 0, string $search = '', string $after = '' ): array {
 		$args = array(
 			'post_type'      => self::TYPE,
@@ -114,7 +104,6 @@ final class AuditLog {
 				);
 				$removed = 0;
 				foreach ( $ids as $id ) {
-					// Retention applies exclusively to internal audit records.
 					$removed += wp_delete_post( (int) $id ) ? 1 : 0;
 				}
 			} while ( $removed );

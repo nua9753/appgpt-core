@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/block.json",
+  "apiVersion": 3,
+  "name": "appgpt/app-intro",
+  "title": "معرفی اپ جی‌پی‌تی",
+  "description": "معرفی کامل اپ برای برگه‌های کمپین: چهار کار اصلی، شرایط استفاده و راه شروع.",
+  "category": "appgpt",
+  "textdomain": "appgpt-core",
+  "supports": {
+    "html": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "",
+      "description": "عنوان بخش (H2)"
+    },
+    "text": {
+      "type": "string",
+      "default": "",
+      "format": "multiline",
+      "description": "متن معرفی"
+    },
+    "back": {
+      "type": "string",
+      "default": "",
+      "description": "متن دکمه‌ی برگشت به گردونه؛ خالی یعنی بدون دکمه"
+    }
+  }
+}

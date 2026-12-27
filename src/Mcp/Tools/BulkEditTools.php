@@ -1,8 +1,4 @@
 <?php
-/** Preview and apply bounded literal replacements.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Mcp\Tools;
 
@@ -40,11 +36,6 @@ final class BulkEditTools {
 		$registry->add( 'search_replace_apply', 'اجرای جایگزینی گروهی', 'publish', fn ( array $args, array $identity ) => $this->run( $args, $identity, true ), $fields, $required, true, true );
 	}
 
-	/**
-	 * @param array<string, mixed> $args Replacement and cursor.
-	 * @param array<string, mixed> $identity Active credential.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	private function run( array $args, array $identity, bool $write ): array|WP_Error {
 		$page = (int) ( $args['cursor'] ?? 1 );
 		// phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_posts_per_page -- Fixed upper bound for a single bulk edit.

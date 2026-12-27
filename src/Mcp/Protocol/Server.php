@@ -1,8 +1,4 @@
 <?php
-/** JSON-RPC dispatch for supported MCP transports.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Mcp\Protocol;
 
@@ -19,7 +15,6 @@ final class Server {
 
 	public function __construct( private Registry $tools, private SiteTools $site ) {}
 
-	/** @param array<string, mixed> $identity Active credential. */
 	public function handle( WP_REST_Request $request, array $identity ): WP_REST_Response {
 		$message = json_decode( $request->get_body(), false, 64 );
 		if ( JSON_ERROR_NONE !== json_last_error() ) {
@@ -67,7 +62,6 @@ final class Server {
 		return is_string( $id ) || is_int( $id ) || is_float( $id ) ? $id : null;
 	}
 
-	/** @return array<string, mixed> */
 	private function error( string|int|float|null $id, int $code, string $message, mixed $data = null ): array {
 		$error = array(
 			'code'    => $code,
@@ -83,15 +77,10 @@ final class Server {
 		);
 	}
 
-	/** @return array<string, mixed> */
 	private function version_error( string|int|float|null $id ): array {
 		return $this->error( $id, -32602, 'نسخهٔ پروتکل پشتیبانی نمی‌شود.', array( 'supported' => array( self::LEGACY, self::CURRENT ) ) );
 	}
 
-	/**
-	 * @param array<string, mixed> $identity Active credential.
-	 * @return array<string, mixed>|null
-	 */
 	private function dispatch( mixed $message, WP_REST_Request $request, string $version, array $identity ): ?array {
 		$status  = 200;
 		$headers = array();

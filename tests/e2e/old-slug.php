@@ -1,9 +1,4 @@
 <?php
-/**
- * Renames a published post and verifies the previous slug is retained by WordPress.
- *
- * @package AppGPT\Core
- */
 
 if ( ! defined( 'APPGPT_TEST_ENVIRONMENT' ) || ! APPGPT_TEST_ENVIRONMENT || 'local' !== wp_get_environment_type() ) {
 	WP_CLI::error( 'Use a disposable local WordPress installation.' );

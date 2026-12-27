@@ -1,9 +1,4 @@
 <?php
-/**
- * Renders the AppGPT tool-card block.
- *
- * @package AppGPT\Core
- */
 
 use AppGPT\Core\Blocks\View;
 

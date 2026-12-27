@@ -1,22 +1,13 @@
 <?php
-/**
- * Brand, pricing, and policy settings.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Settings;
 
+use AppGPT\Core\Pages\Wheel;
 use WP_Error;
 
 final class Settings {
-	public const GROUPS = array( 'pricing', 'brand', 'policy', 'trend', 'announce' );
+	public const GROUPS = array( 'pricing', 'prices', 'brand', 'policy', 'trend', 'announce', 'wheel', 'magazine' );
 
-	/**
-	 * Return the editable field definitions.
-	 *
-	 * @return array<string, array{label: string, type: string, default: bool|int|string}>
-	 */
 	public function fields( string $group ): array {
 		$fields = array();
 		foreach ( $this->definitions( $group ) as $key => list( $label, $type, $default ) ) {
@@ -25,17 +16,12 @@ final class Settings {
 		return $fields;
 	}
 
-	/** @return array<string, bool|int|string> */
 	public function get( string $group ): array {
 		$defaults = array_map( static fn ( array $field ): bool|int|string => $field['default'], $this->fields( $group ) );
 		$stored   = get_option( 'appgpt_core_' . $group, array() );
 		return is_array( $stored ) ? array_replace( $defaults, array_intersect_key( $stored, $defaults ) ) : $defaults;
 	}
 
-	/**
-	 * @param array<string, mixed> $input Submitted field values.
-	 * @return array<string, bool|int|string>|WP_Error
-	 */
 	public function save( string $group, array $input ): array|WP_Error {
 		$fields = $this->fields( $group );
 		if ( ! $fields || array_diff_key( $input, $fields ) ) {
@@ -69,6 +55,15 @@ final class Settings {
 		if ( 'announce' === $group && '' !== $values['start'] && '' !== $values['end'] && $values['start'] > $values['end'] ) {
 			return new WP_Error( 'appgpt_range', 'تاریخ پایان باید بعد از شروع باشد.', array( 'status' => 400 ) );
 		}
+		if ( 'wheel' === $group && true === $values['enabled'] ) {
+			$ready = 0;
+			for ( $slot = 1; $slot <= Wheel::SLOTS; $slot++ ) {
+				$ready += '' !== $values[ "p{$slot}_name" ] && '' !== $values[ "p{$slot}_code" ] && Wheel::BLANK !== $values[ "p{$slot}_icon" ] && $values[ "p{$slot}_chance" ] > 0 ? 1 : 0;
+			}
+			if ( $ready < 1 ) {
+				return new WP_Error( 'appgpt_wheel', 'برای روشن کردن گردونه، دست‌کم یک جایزه باید نام، کد و شانس داشته باشد.', array( 'status' => 400 ) );
+			}
+		}
 		$option = 'appgpt_core_' . $group;
 		if ( ! update_option( $option, $values, false ) && $values !== $this->get( $group ) ) {
 			return new WP_Error( 'appgpt_settings_write', 'ذخیره‌ی تنظیمات انجام نشد.', array( 'status' => 500 ) );
@@ -90,7 +85,6 @@ final class Settings {
 			}
 			$digits = preg_split( '//u', '۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩', -1, PREG_SPLIT_NO_EMPTY );
 			$text   = is_array( $digits ) ? strtr( $text, array_combine( $digits, str_split( '01234567890123456789' ) ) ) : $text;
-			// Keep numeric options in a range that is safe for storage and calculation.
 			if ( ! preg_match( '/^\d{1,9}$/D', $text ) ) {
 				return null;
 			}
@@ -98,7 +92,7 @@ final class Settings {
 			return ( 'percent' === $type && $value > 100 ) || ( 'positive' === $type && 0 === $value ) ? null : $value;
 		}
 		if ( '' === $text ) {
-			return in_array( $type, array( 'tone', 'where' ), true ) ? null : '';
+			return in_array( $type, array( 'tone', 'where', 'prize' ), true ) ? null : '';
 		}
 		switch ( $type ) {
 			case 'url':
@@ -125,6 +119,8 @@ final class Settings {
 				return in_array( $text, array( 'ink', 'red', 'teal', 'yellow' ), true ) ? $text : null;
 			case 'where':
 				return in_array( $text, array( 'all', 'landings', 'blog' ), true ) ? $text : null;
+			case 'prize':
+				return in_array( $text, Wheel::ICONS, true ) ? $text : null;
 			case 'enamad':
 				return Enamad::sanitize( $text );
 			default:
@@ -132,7 +128,6 @@ final class Settings {
 		}
 	}
 
-	/** @return array<string, array{string, string, bool|int|string}> */
 	private function definitions( string $group ): array {
 		if ( 'pricing' === $group ) {
 			$fields = array();
@@ -164,6 +159,21 @@ final class Settings {
 			$fields['checkout_bundle'] = array( 'الگوی نشانی پرداخت بسته‌ی آماده', 'path', '' );
 			$fields['payment_abroad']  = array( 'پاسخ پرداخت از خارج ایران', 'textarea', '' );
 			return $fields;
+		}
+		if ( 'prices' === $group ) {
+			return array(
+				'message' => array( 'هر پیام (تومان)', 'positive', 608 ),
+				'image'   => array( 'هر عکس (تومان)', 'positive', 10307 ),
+				'video'   => array( 'هر ویدیوی ۸ ثانیه‌ای (تومان)', 'positive', 462000 ),
+				'song'    => array( 'هر آهنگ (تومان)', 'positive', 46200 ),
+				'podcast' => array( 'هر دقیقه پادکست (تومان)', 'positive', 2426 ),
+			);
+		}
+		if ( 'magazine' === $group ) {
+			return array(
+				'enabled'   => array( 'طرح تازه‌ی بلاگ و اخبار روشن باشد', 'switch', false ),
+				'questions' => array( 'سؤال‌های آماده‌ی پایان مقاله (هر سؤال یک خط)', 'textarea', "این مطلب را ساده‌تر توضیح بده.\nیک نمونه‌ی واقعی و قدم به قدم بگو.\nاز کجا شروع کنم؟" ),
+			);
 		}
 		if ( 'brand' === $group ) {
 			return array(
@@ -220,7 +230,6 @@ final class Settings {
 			);
 		}
 		if ( 'trend' === $group ) {
-			// The seasonal box on /ai-image. Defaults reproduce the approved Yalda design.
 			return array(
 				'enabled'    => array( 'نمایش باکس ترند', 'switch', true ),
 				'chip'       => array( 'برچسب ترند در بالای صفحه', 'text', 'عکس یلدایی' ),
@@ -258,6 +267,33 @@ final class Settings {
 				'timer'   => array( 'نمایش روزهای باقی‌مانده تا پایان', 'switch', false ),
 				'where'   => array( 'کجا نشان داده شود', 'where', 'all' ),
 			);
+		}
+		if ( 'wheel' === $group ) {
+			$fields = array(
+				'enabled' => array( 'گردونه روشن', 'switch', false ),
+				'end'     => array( 'پایان کمپین', 'date', '' ),
+				'days'    => array( 'هر نفر بعد از چند روز دوباره بچرخاند', 'positive', 30 ),
+				'retry'   => array( 'بعد از پوچ، چند روز بعد دوباره بچرخاند', 'positive', 1 ),
+				'href'    => array( 'لینک دکمه‌ی «استفاده از جایزه»', 'link', '/chat/pricing' ),
+				'howto'   => array( 'راهنمای استفاده از کد', 'textarea', 'کد را در صفحه شارژ کیف پول، بخش «کد تخفیف دارید؟» بزنید.' ),
+				'rules'   => array( 'قانون‌ها', 'textarea', '' ),
+			);
+			foreach ( array(
+				array( '1 عکس', 'photo', 40 ),
+				array( 'شارژ کیف پول', 'wallet', 8 ),
+				array( '5 عکس', 'photos', 10 ),
+				array( '20 عکس', 'album', 2 ),
+				array( 'پوچ', 'none', 40 ),
+				array( '', 'photo', 0 ),
+			) as $index => list( $name, $icon, $chance ) ) {
+				$slot                        = $index + 1;
+				$fields[ "p{$slot}_name" ]   = array( "نام جایزه‌ی $slot", 'text', $name );
+				$fields[ "p{$slot}_icon" ]   = array( "شکل جایزه‌ی $slot", 'prize', $icon );
+				$fields[ "p{$slot}_code" ]   = array( "کد تخفیف جایزه‌ی $slot", 'text', '' );
+				$fields[ "p{$slot}_chance" ] = array( "شانس جایزه‌ی $slot", 'number', $chance );
+				$fields[ "p{$slot}_limit" ]  = array( "سقف جایزه‌ی $slot", 'optional-number', '' );
+			}
+			return $fields;
 		}
 		return array();
 	}

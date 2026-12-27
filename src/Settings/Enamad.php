@@ -1,9 +1,4 @@
 <?php
-/**
- * Sanitizes the limited HTML supported by the e-namad setting.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Settings;
 
@@ -47,7 +42,6 @@ final class Enamad {
 			if ( ! is_array( $url ) || 'https' !== strtolower( $url['scheme'] ?? '' ) || 'trustseal.enamad.ir' !== strtolower( $url['host'] ?? '' ) || isset( $url['user'] ) || isset( $url['pass'] ) || ( isset( $url['port'] ) && 443 !== $url['port'] ) ) {
 				continue;
 			}
-			// Rebuild the element with an empty body and just the validated external source.
 			$script  = trim( wp_get_script_tag( array( 'src' => esc_url_raw( $src, array( 'https' ) ) ) ) );
 			$result .= wp_kses( $script, array( 'script' => array( 'src' => true ) ), array( 'https' ) );
 		}

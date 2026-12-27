@@ -1,0 +1,445 @@
+<!-- wp:html -->
+<nav class="appgpt-breadcrumb appgpt-wrap" aria-label="مسیر صفحه">
+	<a href="/"
+		><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-home" /></svg>اپ جی‌پی‌تی</a
+	><span aria-hidden="true">‹</span><a href="/ai-assistants/">دستیارها</a><span aria-hidden="true">‹</span><b>سامانه ثنا</b>
+</nav>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-sana-band appgpt-dastyar-tone appgpt-dastyar-tone-yellow appgpt-sana-hero">
+	<div class="appgpt-wrap appgpt-sana-hero-grid">
+		<div class="appgpt-sana-hero-text">
+			<svg aria-hidden="true" class="appgpt-dastyar-empty appgpt-dastyar-mini appgpt-sana-empty" width="92" height="92" viewBox="0 0 96 96">
+				<path d="M16 6h42l18 18v66H16z" fill="var(--accent)" />
+				<path d="M58 6l18 18H58z" fill="var(--swatch-third)" />
+				<path d="M27 36h30M27 48h38M27 60h20" stroke="var(--panel)" stroke-width="5" stroke-linecap="round" fill="none" />
+				<circle cx="68" cy="70" r="18" fill="var(--swatch-second)" />
+				<path d="M60 70l6 6 11-12" stroke="var(--swatch-fourth,#14161c)" stroke-width="5" stroke-linecap="round" fill="none" />
+			</svg>
+			<h1>سامانه ثنا؛ ثبت نام، مشاهده ابلاغیه و مهلت‌ها</h1>
+			<p class="appgpt-sana-lead">متن ابلاغیه را بنویسید تا به زبان ساده بگوید چه شده و چقدر وقت دارید. رمز ثنا را هیچ‌وقت ننویسید.</p>
+			<form class="appgpt-dastyar-ask-box" action="/chat">
+				<label
+					><span class="appgpt-visually-hidden">سوال شما از دستیار ثنا و ابلاغیه</span
+					><input type="text" autocomplete="off" placeholder="مثلا: نوشته اخطار رفع نقص، یعنی چه؟" name="q" /></label
+				><button type="submit" class="appgpt-dastyar-ask-send" aria-label="ارسال">
+					<svg class="appgpt-icon" width="20" height="20" aria-hidden="true"><use href="#appgpt-icon-send" /></svg>
+				</button>
+			</form>
+			<div class="appgpt-dastyar-hero-download" data-sentinel>
+				<div class="appgpt-download" role="group" aria-label="دانلود اپ" data-download>
+					<button type="button" class="appgpt-download-toggle" aria-expanded="false" aria-label="دانلود اپ از بازار، مایکت یا مستقیم" data-toggle="download">
+						<span class="appgpt-download-icon"
+							><i class="appgpt-arrow-icon" data-motion="nudge"
+								><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-download" /></svg></i
+							><i class="appgpt-dastyar-ask-box"
+								><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-close" /></svg></i></span
+						><span class="appgpt-download-label"><b>دانلود اپ</b><small>از بازار، مایکت یا مستقیم</small></span>
+					</button>
+					<div class="appgpt-download-stores">
+						<a href="https://cafebazaar.ir/app/chat.appgpt"
+							><svg class="appgpt-icon" width="30" height="32" aria-hidden="true"><use href="#appgpt-icon-bazaar" /></svg><b>بازار</b></a
+						><a href="https://myket.ir/app/chat.appgpt"
+							><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-myket" /></svg><b>مایکت</b></a
+						><a href="/download/"
+							><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-android" /></svg><b>مستقیم</b></a
+						>
+					</div>
+				</div>
+			</div>
+			<div class="appgpt-dastyar-quick-questions" role="group" aria-label="سوال‌های آماده">
+				<button type="button" class="appgpt-dastyar-quick-question" aria-pressed="true" data-set="question:0">ابلاغیه را چطور ببینم؟</button
+				><button type="button" class="appgpt-dastyar-quick-question" aria-pressed="false" data-set="question:1">رمز ثنا را فراموش کرده‌ام</button
+				><button type="button" class="appgpt-dastyar-quick-question" aria-pressed="false" data-set="question:2">مهلت از کی شروع می‌شود؟</button
+				><button type="button" class="appgpt-dastyar-quick-question" aria-pressed="false" data-set="question:3">ثبت‌نام ثنا آنلاین می‌شود؟</button>
+			</div>
+		</div>
+		<div class="appgpt-dastyar-window" aria-live="polite">
+			<span class="appgpt-dastyar-window-head"
+				><svg aria-hidden="true" class="appgpt-dastyar-empty appgpt-sana-empty" width="54" height="54" viewBox="0 0 96 96">
+					<path d="M16 6h42l18 18v66H16z" fill="var(--accent)" />
+					<path d="M58 6l18 18H58z" fill="var(--swatch-third)" />
+					<path d="M27 36h30M27 48h38M27 60h20" stroke="var(--panel)" stroke-width="5" stroke-linecap="round" fill="none" />
+					<circle cx="68" cy="70" r="18" fill="var(--swatch-second)" />
+					<path d="M60 70l6 6 11-12" stroke="var(--swatch-fourth,#14161c)" stroke-width="5" stroke-linecap="round" fill="none" /></svg
+				><b>دستیار ثنا و ابلاغیه</b></span
+			>
+			<div class="appgpt-dastyar-window-answer" data-only="question:0">
+				<p class="appgpt-dastyar-answer-question">ابلاغیه را چطور ببینم؟</p>
+				<div class="appgpt-wide-tile">
+					<b class="appgpt-dastyar-window-figure"><bdi class="appgpt-dastyar-code">eblagh.adliran.ir</bdi></b
+					>با کد ملی و رمز ثنا وارد شوید. ابلاغیه‌های جدید همان بالا هستند. فقط شماره کد ملی برای دیدنش کافی نیست.
+				</div>
+				<a class="appgpt-sana-sources" href="https://eblagh.adliran.ir"
+					><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-link" /></svg>سامانه ابلاغ الکترونیک</a
+				>
+			</div>
+			<div class="appgpt-dastyar-window-answer" data-only="question:1" hidden>
+				<p class="appgpt-dastyar-answer-question">رمز ثنا را فراموش کرده‌ام</p>
+				<div class="appgpt-wide-tile">
+					<b class="appgpt-dastyar-window-figure">لازم نیست دوباره ثبت‌نام کنید</b>در adliran.ir گزینه فراموشی رمز را بزنید، هویت را تایید کنید و رمز تازه بگیرید. اگر موبایلتان عوض
+					شده، به دفتر خدمات قضایی بروید.
+				</div>
+				<a class="appgpt-sana-sources" href="https://adliran.ir"
+					><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-link" /></svg>درگاه عدل ایران</a
+				>
+			</div>
+			<div class="appgpt-dastyar-window-answer" data-only="question:2" hidden>
+				<p class="appgpt-dastyar-answer-question">مهلت از کی شروع می‌شود؟</p>
+				<div class="appgpt-wide-tile">
+					<b class="appgpt-dastyar-window-figure">از روزی که به حساب می‌رسد</b>ملاک، رسیدن ابلاغیه به حساب ثنای شماست، نه روزی که بازش می‌کنید. پس دیر دیدن، مهلت را بیشتر نمی‌کند.
+				</div>
+				<a class="appgpt-sana-sources" href="https://adliran.ir"
+					><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-link" /></svg>ماده ۱۳ آیین‌نامه ابلاغ الکترونیک</a
+				>
+			</div>
+			<div class="appgpt-dastyar-window-answer" data-only="question:3" hidden>
+				<p class="appgpt-dastyar-answer-question">ثبت‌نام ثنا آنلاین می‌شود؟</p>
+				<div class="appgpt-wide-tile">
+					<b class="appgpt-dastyar-window-figure">بله، با احراز هویت</b>کد ملی، تاریخ تولد، سریال شناسنامه و موبایل به نام خودتان لازم است. اگر آنلاین تایید نشد، حضوری در دفتر
+					خدمات قضایی انجام می‌شود.
+				</div>
+				<a class="appgpt-sana-sources" href="https://sana.adliran.ir"
+					><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-link" /></svg>ثبت‌نام ثنا</a
+				>
+			</div>
+			<small class="appgpt-sana-checklist"
+				><svg class="appgpt-icon" width="15" height="15" aria-hidden="true"><use href="#appgpt-icon-calendar" /></svg>آخرین بررسی دانش ۳ دی ۱۴۰۵</small
+			>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap appgpt-dastyar-deadline">
+	<div>
+		<h2>ابلاغیه ثنا آمده؛ چند روز وقت دارم؟</h2>
+		<p class="appgpt-sana-lead appgpt-muted appgpt-sana-lead-text">نوع ابلاغیه بالای همان برگه نوشته شده است.</p>
+		<span class="appgpt-dastyar-calculator-label">چه چیزی ابلاغ شده؟</span>
+		<div class="appgpt-dastyar-segments" role="group" aria-label="نوع ابلاغیه">
+			<button type="button" aria-pressed="true" data-set="notice:0">رای بدوی</button><button type="button" aria-pressed="false" data-set="notice:1">رای غیابی</button
+			><button type="button" aria-pressed="false" data-set="notice:2">اخطار رفع نقص</button><button type="button" aria-pressed="false" data-set="notice:3">قرار دادسرا</button
+			><button type="button" aria-pressed="false" data-set="notice:4">اجراییه</button>
+		</div>
+		<div class="appgpt-sana-deadline-box">
+			<span class="appgpt-dastyar-calculator-label">چند روز پیش به حسابتان رسید؟</span
+			><span class="appgpt-dastyar-stepper"
+				><button type="button" aria-label="یک روز کمتر" data-count="days:-1:0:30">
+					<svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-minus" /></svg></button
+				><b><span data-amount="days" data-value="3">۳</span></b
+				><button type="button" aria-label="یک روز بیشتر" data-count="days:1:0:30">
+					<svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg></button
+			></span>
+		</div>
+	</div>
+	<div class="appgpt-dastyar-envelope">
+		<div class="appgpt-dastyar-letter" aria-live="polite">
+			<span><span data-out="act"></span> را تا این روز انجام دهید</span><b><span data-out="day"></span></b>
+			<p><span data-out="left"></span></p>
+			<div class="appgpt-dastyar-letter-days" aria-hidden="true" data-days><i></i></div>
+			<small><span data-out="law"></span></small>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<p class="appgpt-note appgpt-wrap appgpt-sana-note">
+	طبق ماده ۴۴۵ آیین دادرسی مدنی، روز ابلاغ و روز اقدام جزو مهلت نیست. اینجا برای احتیاط یک روز زودتر نشان می‌دهیم. کسی که خارج از کشور است مهلت بیشتری دارد. اگر در برگه شما مهلت
+	دیگری نوشته شده، همان درست است.
+</p>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap">
+	<h2>ورود به سامانه ثنا؛ هر کار، نشانی خودش</h2>
+	<p class="appgpt-sana-lead appgpt-muted appgpt-sana-lead-text-2">بیشتر سردرگمی‌ها از این است که ثبت‌نام و دیدن ابلاغیه دو نشانی جدا دارند.</p>
+	<ul class="appgpt-dastyar-addresses">
+		<li>
+			<a href="https://sana.adliran.ir"
+				><bdi class="appgpt-dastyar-code">sana.adliran.ir</bdi><span>ساختن حساب ثنا</span
+				><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+			></a>
+		</li>
+		<li>
+			<a href="https://eblagh.adliran.ir"
+				><bdi class="appgpt-dastyar-code">eblagh.adliran.ir</bdi><span>مشاهده ابلاغیه</span
+				><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+			></a>
+		</li>
+		<li>
+			<a href="https://adliran.ir"
+				><bdi class="appgpt-dastyar-code">adliran.ir</bdi><span>فراموشی رمز و بقیه خدمات عدل ایران</span
+				><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+			></a>
+		</li>
+	</ul>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-sana-band appgpt-muted-band">
+	<div class="appgpt-section appgpt-wrap appgpt-dastyar-two-sides">
+		<div>
+			<h2>ثبت‌نام ثنا، آنلاین یا حضوری</h2>
+			<p class="appgpt-sana-lead appgpt-muted appgpt-sana-lead-text-3">
+				حساب ثنا یک بار ساخته می‌شود و برای همه پرونده‌هاست. اگر راه آنلاین جواب نداد، کارت ملی را بردارید و به نزدیک‌ترین دفتر خدمات الکترونیک قضایی بروید.
+			</p>
+			<a class="appgpt-sana-button" href="https://sana.adliran.ir"
+				>باز کردن ثبت‌نام ثنا<svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+			></a>
+		</div>
+		<ol class="appgpt-sana-blur-grid">
+			<li>
+				<h3>وارد sana.adliran.ir شوید</h3>
+				<p>ثبت‌نام شخص حقیقی را انتخاب کنید.</p>
+			</li>
+			<li>
+				<h3>مشخصات را بنویسید</h3>
+				<p>کد ملی، تاریخ تولد، سریال شناسنامه، نشانی و موبایلی که به نام خودتان است.</p>
+			</li>
+			<li>
+				<h3>هویتتان را تایید کنید</h3>
+				<p>هزینه احراز هویت فقط در درگاه رسمی پرداخت می‌شود. مبلغ را خود سامانه نشان می‌دهد.</p>
+			</li>
+			<li>
+				<h3>رمز را بگیرید و عوض کنید</h3>
+				<p>رمز موقت پیامک می‌شود. رمز شخصی را به هیچ‌کس، حتی وکیل یا دستیار، ندهید.</p>
+			</li>
+		</ol>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-sana-band appgpt-dastyar-tone appgpt-dastyar-tone-black">
+	<div class="appgpt-section appgpt-wrap appgpt-dastyar-two-sides-even">
+		<div>
+			<h2>پیامک ابلاغیه واقعی است یا جعلی؟</h2>
+			<p class="appgpt-sana-lead appgpt-sana-lead-text-4">
+				پیامک فقط خبر می‌دهد. لازم نیست روی لینکش بزنید؛ خودتان نشانی eblagh.adliran.ir را بنویسید. اگر آن‌جا چیزی نبود، پیامک جعلی است. نیامدن پیامک هم به معنی نداشتن ابلاغیه
+				نیست.
+			</p>
+		</div>
+		<ul class="appgpt-dastyar-fakes">
+			<li>لینکی که به adliran.ir ختم نمی‌شود</li>
+			<li>فایل نصبی یا درخواست نصب برنامه</li>
+			<li>پرداخت چند هزار تومان برای دیدن شکایت</li>
+			<li>خواستن رمز ثنا، رمز دوم یا کد پیامکی</li>
+		</ul>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-download-band appgpt-sana-band">
+	<div class="appgpt-wrap">
+		<div class="appgpt-download-text">
+			<h2>ابلاغیه که آمد، معنی اش را همان‌جا بپرسید</h2>
+			<p>پیامک ابلاغیه روی گوشی می‌آید؛ دستیار هم روی همان گوشی باشد. راهنمای نصب در <a href="/download/">دانلود هوش مصنوعی فارسی</a> است.</p>
+			<div class="appgpt-sana-stores">
+				<a href="https://cafebazaar.ir/app/chat.appgpt"
+					><svg class="appgpt-icon" width="30" height="32" aria-hidden="true"><use href="#appgpt-icon-bazaar" /></svg><span><small>دریافت از</small><b>کافه‌بازار</b></span></a
+				><a href="/download/"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-android" /></svg><span><small>دانلود مستقیم</small><b>اندروید</b></span></a
+				><a href="/download/"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-apple" /></svg><span><small>نسخه‌ی وب‌اپ</small><b>آیفون</b></span></a
+				>
+			</div>
+		</div>
+		<div class="appgpt-sana-phone-pair" aria-hidden="true">
+			<div><img src="%img%/app-home.webp" alt loading="lazy" width="360" height="800" decoding="async" /></div>
+			<div><img src="%img%/app-templates.webp" alt loading="lazy" width="360" height="800" decoding="async" /></div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap appgpt-faq">
+	<h2>سوال‌های رایج درباره ثنا و ابلاغیه</h2>
+	<div>
+		<details open>
+			<summary>
+				<h3>ثنا و عدل ایران چه فرقی دارند؟</h3>
+				<svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>عدل ایران درگاه همه خدمات قضایی است. ثنا حساب کاربری شما در آن است و ابلاغیه‌ها به همین حساب می‌آید.</p>
+		</details>
+		<details>
+			<summary>
+				<h3>اگر ابلاغیه را باز نکنم چه می‌شود؟</h3>
+				<svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>مهلت با رسیدن ابلاغیه به حساب شروع می‌شود. باز نکردن آن جلوی گذشتن مهلت را نمی‌گیرد.</p>
+		</details>
+		<details>
+			<summary>
+				<h3>با کد ملی می‌شود ابلاغیه را دید؟</h3>
+				<svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>نه، به‌تنهایی کافی نیست. رمز ثنا هم لازم است.</p>
+		</details>
+		<details>
+			<summary>
+				<h3>شماره موبایلم عوض شده؛ چه کنم؟</h3>
+				<svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>شماره تازه باید به نام خودتان باشد. اگر با شماره قبلی نمی‌توانید وارد شوید، تغییر آن حضوری در دفتر خدمات قضایی انجام می‌شود.</p>
+		</details>
+		<details>
+			<summary>
+				<h3>ثنا برای چه کسی لازم است؟</h3>
+				<svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>برای هر کس که شکایت یا دادخواست می‌دهد یا طرف پرونده است. خیلی‌ها از قبل ثبت‌نام می‌کنند تا ابلاغیه را از دست ندهند.</p>
+		</details>
+		<details>
+			<summary>
+				<h3>مهلتم گذشته؛ هنوز راهی هست؟</h3>
+				<svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>گاهی، اگر عذر موجهی مثل بیماری سخت داشته باشید. این را همان روز با وکیل یا مشاوره رایگان ۱۲۹ در میان بگذارید.</p>
+		</details>
+		<details>
+			<summary>
+				<h3>دستیار پرونده من را می‌بیند؟</h3>
+				<svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>نه. به قوه قضاییه وصل نیست. متن ابلاغیه را بدون نام و کد ملی بنویسید تا به زبان ساده توضیحش بدهد.</p>
+		</details>
+		<details>
+			<summary>
+				<h3>جواب دستیار جای وکیل را می‌گیرد؟</h3>
+				<svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>نه. برای فهمیدن متن و قدم بعدی خوب است. برای دفاع و لایحه مهم با وکیل حرف بزنید.</p>
+		</details>
+		<details>
+			<summary>
+				<h3>پرسیدن از دستیار ثنا پولی است؟</h3>
+				<svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>نه، تا ۲۰ پیام در هر ۵ ساعت رایگان است.</p>
+		</details>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap">
+	<h2 class="appgpt-sana-heading">اگر پرونده درباره این‌هاست</h2>
+	<div class="appgpt-dastyar-related">
+		<a href="/chat"
+			><span class="appgpt-dastyar-small-icon appgpt-dastyar-tone appgpt-dastyar-tone-green"
+				><svg aria-hidden="true" class="appgpt-dastyar-empty appgpt-sana-empty" width="52" height="52" viewBox="0 0 96 96">
+					<path d="M48 12L88 44H8z" fill="var(--swatch-second)" />
+					<path d="M16 48h18v36H16z" fill="var(--accent)" />
+					<path d="M38 48h10v36H38z" fill="var(--accent)" opacity=".72" />
+					<path d="M52 48h28v36H52z" fill="var(--accent)" />
+					<path d="M60 62h12v22H60z" fill="var(--swatch-third)" /></svg></span
+			><span
+				><h3>ارث و میراث</h3>
+				گواهی انحصار وراثت و سهم‌ها</span
+			></a
+		><a href="/chat/assistants"
+			><span class="appgpt-dastyar-small-icon appgpt-dastyar-tone appgpt-dastyar-tone-black"
+				><svg aria-hidden="true" class="appgpt-dastyar-empty appgpt-sana-empty" width="52" height="52" viewBox="0 0 96 96">
+					<path d="M48 6l36 12v26c0 24-15 38-36 46C27 82 12 68 12 44V18z" fill="var(--accent)" />
+					<path d="M34 34h28l6 15v17h-8v-6H36v6h-8V49z" fill="var(--swatch-second)" />
+					<circle cx="37" cy="54" r="3.500" fill="var(--swatch-third)" />
+					<circle cx="59" cy="54" r="3.500" fill="var(--swatch-third)" /></svg></span
+			><span
+				><h3>خسارت و بیمه خودرو</h3>
+				خسارت و دیه بعد از تصادف</span
+			></a
+		><a href="/bazneshastegi/"
+			><span class="appgpt-dastyar-small-icon appgpt-dastyar-tone appgpt-dastyar-tone-blue"
+				><svg aria-hidden="true" class="appgpt-dastyar-empty appgpt-sana-empty" width="52" height="52" viewBox="0 0 96 96">
+					<path d="M18 6h60v10H18zM18 80h60v10H18z" fill="var(--accent)" />
+					<path d="M25 18h46c0 18-15 22-15 30s15 12 15 30H25c0-18 15-22 15-30S25 36 25 18z" fill="var(--accent)" opacity=".34" />
+					<path d="M34 32h28c-4 6-10 9-12 16h-4c-2-7-8-10-12-16zM30 78c2-10 12-12 18-16 6 4 16 6 18 16z" fill="var(--swatch-second)" /></svg></span
+			><span
+				><h3>بازنشستگی و بیمه</h3>
+				اختلاف سابقه بیمه با کارفرما</span
+			></a
+		>
+	</div>
+	<div class="appgpt-dastyar-official">
+		<a href="https://adliran.ir"
+			><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-link" /></svg>درگاه عدل ایران</a
+		><a href="https://eblagh.adliran.ir"
+			><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-link" /></svg>ابلاغ الکترونیک</a
+		><a href="https://sana.adliran.ir"
+			><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-link" /></svg>ثبت‌نام ثنا</a
+		>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap appgpt-dastyar-buy">
+	<div>
+		<h2>فهمیدن ابلاغیه رایگان است؛ پرونده طولانی شد، به اندازه بخرید</h2>
+		<p class="appgpt-sana-lead appgpt-muted appgpt-sana-lead-text-3">
+			یک ابلاغیه معمولا با چند پیام روشن می‌شود. اگر لایحه یا دادخواست می‌نویسید، حساب را به اندازه همان کار شارژ کنید.
+		</p>
+		<strong class="appgpt-dastyar-slogan">بدون اشتراک اجباری</strong>
+	</div>
+	<div class="appgpt-dastyar-buy-box">
+		<div class="appgpt-dastyar-buy-free"><b>رایگان</b><span>۲۰ پیام در هر ۵ ساعت، به اضافه یک عکس رایگان برای هر کاربر</span></div>
+		<div class="appgpt-dastyar-buy-pack">
+			<div class="appgpt-dastyar-segments" role="group" aria-label="چند پیام بیشتر">
+				<button type="button" aria-pressed="true" data-set="pack:0">۵۰ پیام بیشتر</button><button type="button" aria-pressed="false" data-set="pack:1">۱۰۰ پیام</button
+				><button type="button" aria-pressed="false" data-set="pack:2">۳۰۰ پیام</button>
+			</div>
+			<p class="appgpt-dastyar-buy-sum" aria-live="polite">
+				<b
+					><span data-only="pack:0">{{total message*50}}</span><span data-only="pack:1" hidden>{{total message*100}}</span
+					><span data-only="pack:2" hidden>{{total message*300}}</span></b
+				>
+				تومان
+			</p>
+			<small>هر پیام {{prices.message}} تومان. موجودی حساب برای عکس، ویدیو و آهنگ هم خرج می‌شود.</small>
+		</div>
+		<div class="appgpt-dastyar-buy-need">
+			<a class="appgpt-sana-button" href="/pricing/"
+				>حساب بر اساس نیاز<svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+			><a class="appgpt-dastyar-buy-link" href="/pricing/">دیدن پلن‌های زرنگ، زبل و زیرک</a>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="appgpt-sana-box"></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="appgpt-sana-sticky" data-sticky>
+	<div class="appgpt-sticky-row">
+		<a class="appgpt-sana-button appgpt-make-button" href="/chat?mode=chat">ابلاغیه‌ام را بپرسم</a>
+		<div class="appgpt-download appgpt-download-small" role="group" aria-label="دانلود اپ" data-download>
+			<button type="button" class="appgpt-download-toggle" aria-expanded="false" aria-label="دانلود اپ از بازار، مایکت یا مستقیم" data-toggle="download">
+				<span class="appgpt-download-icon"
+					><i class="appgpt-arrow-icon" data-motion="nudge"
+						><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-download" /></svg></i
+					><i class="appgpt-dastyar-ask-box"
+						><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-close" /></svg></i></span
+				><span class="appgpt-download-label"><b>دانلود اپ</b><small>از بازار، مایکت یا مستقیم</small></span>
+			</button>
+			<div class="appgpt-download-stores">
+				<a href="https://cafebazaar.ir/app/chat.appgpt"
+					><svg class="appgpt-icon" width="30" height="32" aria-hidden="true"><use href="#appgpt-icon-bazaar" /></svg><b>بازار</b></a
+				><a href="https://myket.ir/app/chat.appgpt"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-myket" /></svg><b>مایکت</b></a
+				><a href="/download/"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-android" /></svg><b>مستقیم</b></a
+				>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /wp:html -->

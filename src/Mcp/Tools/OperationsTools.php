@@ -1,8 +1,4 @@
 <?php
-/** Site maintenance through bounded WordPress APIs.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Mcp\Tools;
 
@@ -116,7 +112,6 @@ final class OperationsTools {
 		return new WP_Error( 'forbidden', 'مجوز انجام این عملیات وجود ندارد.' );
 	}
 
-	/** @return array<string, mixed>|WP_Error */
 	public function cache_status(): array|WP_Error {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return $this->forbidden();
@@ -140,10 +135,6 @@ final class OperationsTools {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $args Optional public WordPress URL.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function perf_audit( array $args ): array|WP_Error {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return $this->forbidden();
@@ -187,7 +178,6 @@ final class OperationsTools {
 		return $details;
 	}
 
-	/** @return list<array{handle:string,bytes:?int}> */
 	private function page_assets( string $html, string $url ): array {
 		if ( '' === $html || ! class_exists( \DOMDocument::class ) ) {
 			return array();
@@ -243,7 +233,6 @@ final class OperationsTools {
 		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->options} WHERE option_name LIKE %s AND CAST(option_value AS UNSIGNED) < %d", $prefix, time() ) );
 	}
 
-	/** @return array<string, mixed>|WP_Error */
 	public function cron_list(): array|WP_Error {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return $this->forbidden();
@@ -264,10 +253,6 @@ final class OperationsTools {
 		return array( 'items' => array_slice( $rows, 0, 100 ) );
 	}
 
-	/**
-	 * @param array<string, mixed> $args Filters.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function comments_list( array $args ): array|WP_Error {
 		if ( ! current_user_can( 'moderate_comments' ) ) {
 			return $this->forbidden();
@@ -303,15 +288,10 @@ final class OperationsTools {
 		);
 	}
 
-	/** @return array<string, mixed> */
 	public function comments_settings(): array {
 		return array( 'settings' => $this->options( self::DISCUSSION ) );
 	}
 
-	/**
-	 * @param list<string> $names Allowed names.
-	 * @return array<string, mixed>
-	 */
 	private function options( array $names ): array {
 		$result = array();
 		foreach ( $names as $name ) {
@@ -320,10 +300,6 @@ final class OperationsTools {
 		return $result;
 	}
 
-	/**
-	 * @param array<string, mixed> $args Requested name.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function option_get( array $args ): array|WP_Error {
 		$name = $args['name'];
 		if ( in_array( $name, self::OPTIONS, true ) ) {
@@ -345,7 +321,6 @@ final class OperationsTools {
 		return new WP_Error( 'forbidden_option', 'خواندن این گزینه مجاز نیست.' );
 	}
 
-	/** @return array<string, mixed> */
 	public function plugins_list(): array {
 		require_once ABSPATH . 'wp-admin/includes/plugin.php';
 		$update = get_site_transient( 'update_plugins' );
@@ -362,13 +337,11 @@ final class OperationsTools {
 		return array( 'items' => $result );
 	}
 
-	/** @return array<string, mixed> */
 	public function updates(): array {
 		require_once ABSPATH . 'wp-admin/includes/update.php';
 		return array( 'counts' => wp_get_update_data()['counts'] );
 	}
 
-	/** @return array<string, mixed>|WP_Error */
 	public function snippets(): array|WP_Error {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return $this->forbidden();
@@ -391,10 +364,6 @@ final class OperationsTools {
 		return array( 'items' => $items );
 	}
 
-	/**
-	 * @param array<string, mixed> $args Pagination.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function users( array $args ): array|WP_Error {
 		if ( ! current_user_can( 'list_users' ) ) {
 			return $this->forbidden();
@@ -422,11 +391,6 @@ final class OperationsTools {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $args Tool input.
-	 * @param array<string, mixed> $identity Active credential.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	private function mutate( string $name, array $args, array $identity ): array|WP_Error {
 		$cap = 'comments_moderate' === $name ? 'moderate_comments' : ( 'plugin_toggle' === $name ? 'activate_plugins' : 'manage_options' );
 		if ( ! current_user_can( $cap ) ) {
@@ -449,10 +413,6 @@ final class OperationsTools {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $args Tool input.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	private function plan( string $name, array $args ): array|WP_Error {
 		switch ( $name ) {
 			case 'cache_purge':
@@ -547,7 +507,6 @@ final class OperationsTools {
 		return $this->forbidden();
 	}
 
-	/** @return array<string, mixed> */
 	private function cleanup_plan( int $keep ): array {
 		$drafts    = get_posts(
 			array(
@@ -587,11 +546,6 @@ final class OperationsTools {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $args Tool input.
-	 * @param array<string, mixed> $plan Confirmed state.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	private function apply( string $name, array $args, array $plan ): array|WP_Error {
 		switch ( $name ) {
 			case 'cache_purge':
@@ -696,7 +650,6 @@ final class OperationsTools {
 		}
 	}
 
-	/** @param list<mixed> $args Arguments supported by the installed cache plugin. */
 	private function purge_callback( string $callback, array $args ): void {
 		if ( is_callable( $callback ) ) {
 			$callback( ...$args );

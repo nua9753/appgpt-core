@@ -1,0 +1,951 @@
+<!-- wp:html -->
+<nav class="appgpt-breadcrumb appgpt-wrap" aria-label="مسیر صفحه">
+	<a href="/"
+		><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-home" /></svg>اپ جی‌پی‌تی</a
+	><span aria-hidden="true">‹</span><b>سوال از هوش مصنوعی</b>
+</nav>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-band appgpt-hero">
+	<div class="appgpt-wrap appgpt-hero-grid">
+		<div class="appgpt-hero-text">
+			<ul class="appgpt-pills">
+				<li>آنلاین و فارسی</li>
+				<li>گفتگو رایگان</li>
+				<li>با عکس و فایل</li>
+				<li>جستجو در وب</li>
+			</ul>
+			<h1>سوال از هوش مصنوعی</h1>
+			<p class="appgpt-rotating">
+				<span class="appgpt-visually-hidden">بپرسید درباره‌ی درس و تکلیف، نامه‌ی اداری، تصمیم‌های روزمره، فایل و قرارداد، کارهای اداری</span
+				><span aria-hidden="true"
+					>بپرسید درباره‌ی
+					<b class="appgpt-rotating-words"
+						><i class="is-on" data-show="sample:0">درس و تکلیف</i><i data-show="sample:1">نامه‌ی اداری</i><i data-show="sample:2">تصمیم‌های روزمره</i
+						><i data-show="sample:3">فایل و قرارداد</i><i data-show="sample:4">کارهای اداری</i></b
+					></span
+				>
+			</p>
+			<p class="appgpt-lead">سؤالتان را همین‌جا بنویسید و جواب فارسی بگیرید. عکس مسئله یا فایل PDF را هم می‌توانید پیوست کنید و آن‌قدر بپرسید تا موضوع برایتان روشن شود.</p>
+			<div class="appgpt-composer" role="group" aria-label="شروع ساخت با هوش مصنوعی">
+				<div class="appgpt-composer-head">
+					<div class="appgpt-modes" role="group" aria-label="نوع ساخت">
+						<a href="/chat?mode=auto" aria-label="خودکار" title="خودکار"
+							><i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-spark" /></svg></i></a
+						><button type="button" aria-pressed="true" aria-label="گفتگو">
+							<i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-chat" /></svg></i
+							><span>گفتگو</span></button
+						><a href="/chat?mode=image" aria-label="تصویر" title="تصویر"
+							><i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-image" /></svg></i></a
+						><a href="/chat?mode=video" aria-label="ویدئو" title="ویدئو"
+							><i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-video" /></svg></i></a
+						><a href="/chat?mode=music" aria-label="موسیقی" title="موسیقی"
+							><i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-music" /></svg></i
+						></a>
+					</div>
+					<span class="appgpt-composer-hint">رایگان، نوشتن، ترجمه، تحلیل فایل</span>
+				</div>
+				<div class="appgpt-prompt-field">
+					<textarea aria-label="دستور خود را بنویسید" data-prompt></textarea
+					><span
+						class="appgpt-typed-text"
+						aria-hidden="true"
+						data-typed='["مساحت مثلثی با قاعده‌ی ۸ و ارتفاع ۵ چقدر می‌شود؟ مرحله به مرحله بگو","یک درخواست مرخصی سه روزه‌ی رسمی و کوتاه برای مدیرم بنویس","برای پیاده‌روی روزانه صبح بهتر است یا عصر؟ در جدول مقایسه کن","این قرارداد را بخوان و سه نکته‌ای را که باید حواسم باشد بگو","برای تمدید گذرنامه چه مدارکی لازم است؟ در وب جستجو کن و منبع بده"]'
+						>مساحت مثلثی با قاعده‌ی ۸ و ارتفاع ۵ چقدر می‌شود؟ مرحله به مرحله بگو</span
+					>
+				</div>
+				<div class="appgpt-composer-foot">
+					<a class="appgpt-attach" href="/chat" aria-label="افزودن عکس یا فایل"
+						><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg></a
+					><button type="button" class="appgpt-improve" aria-pressed="false" data-toggle="improve"><i></i>بهبوددهنده‌ی پرامپت</button
+					><span class="appgpt-chips"
+						><span class="appgpt-chip"
+							><bdi>AppGPT 1.1</bdi><svg class="appgpt-icon" width="14" height="14" aria-hidden="true"><use href="#appgpt-icon-chevron" /></svg></span
+						><span class="appgpt-chip"
+							><bdi>جستجو در وب</bdi><svg class="appgpt-icon" width="14" height="14" aria-hidden="true"><use href="#appgpt-icon-chevron" /></svg></span></span
+					><span class="appgpt-cost">گفتگو رایگان</span
+					><a
+						class="appgpt-send is-ready"
+						href="/chat?mode=chat&q=%D9%85%D8%B3%D8%A7%D8%AD%D8%AA%20%D9%85%D8%AB%D9%84%D8%AB%DB%8C%20%D8%A8%D8%A7%20%D9%82%D8%A7%D8%B9%D8%AF%D9%87%20%DB%8C%20%DB%B8%20%D9%88%20%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9%20%DB%B5%20%DA%86%D9%82%D8%AF%D8%B1%20%D9%85%DB%8C%20%D8%B4%D9%88%D8%AF%D8%9F%20%D9%85%D8%B1%D8%AD%D9%84%D9%87%20%D8%A8%D9%87%20%D9%85%D8%B1%D8%AD%D9%84%D9%87%20%D8%A8%DA%AF%D9%88"
+						aria-label="ارسال"
+						data-send="chat"
+						><svg class="appgpt-icon" width="20" height="20" aria-hidden="true"><use href="#appgpt-icon-send" /></svg
+					></a>
+				</div>
+			</div>
+			<div data-sentinel>
+				<div class="appgpt-download" role="group" aria-label="دانلود اپ" data-download>
+					<button type="button" class="appgpt-download-toggle" aria-expanded="false" aria-label="دانلود اپ از بازار، مایکت یا مستقیم" data-toggle="download">
+						<span class="appgpt-download-icon"
+							><i class="appgpt-arrow-icon" data-motion="nudge"
+								><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-download" /></svg></i
+							><i class="appgpt-close-icon"
+								><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-close" /></svg></i></span
+						><span class="appgpt-download-label"><b>دانلود اپ</b><small>از بازار، مایکت یا مستقیم</small></span>
+					</button>
+					<div class="appgpt-download-stores">
+						<a href="https://cafebazaar.ir/app/chat.appgpt"
+							><svg class="appgpt-icon" width="30" height="32" aria-hidden="true"><use href="#appgpt-icon-bazaar" /></svg><b>بازار</b></a
+						><a href="https://myket.ir/app/chat.appgpt"
+							><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-myket" /></svg><b>مایکت</b></a
+						><a href="/download/"
+							><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-android" /></svg><b>مستقیم</b></a
+						>
+					</div>
+				</div>
+			</div>
+			<ul class="appgpt-ticks">
+				<li>
+					<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-check" /></svg>۲۰ پیام رایگان در هر ۵ ساعت
+				</li>
+				<li>
+					<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-check" /></svg>بدون فیلترشکن
+				</li>
+				<li>
+					<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-check" /></svg>ادامه‌ی گفتگو روی گوشی و کامپیوتر
+				</li>
+			</ul>
+		</div>
+		<div class="appgpt-porsesh-question-stage">
+			<div class="appgpt-stage-slide is-on" data-show="sample:0">
+				<div class="appgpt-porsesh-answers">
+					<p class="appgpt-porsesh-question">مساحت مثلث با قاعده‌ی ۸ و ارتفاع ۵؟</p>
+					<div class="appgpt-porsesh-answer">
+						<span class="appgpt-porsesh-speaker"
+							><svg class="appgpt-icon" width="20" height="20" aria-hidden="true"><use href="#appgpt-icon-logo" /></svg>اپ جی‌پی‌تی<em>درس</em></span
+						><svg viewBox="0 0 240 110" aria-hidden="true" class="appgpt-porsesh-triangle">
+							<path d="M20 92H220L92 14Z" fill="#bfe8d6" stroke="#0b7d55" stroke-width="4" stroke-linejoin="round" />
+							<path d="M92 14V92" stroke="#14161c" stroke-width="3" stroke-dasharray="7 6" />
+							<text x="110" y="68" text-anchor="middle" font-size="19" font-weight="800" fill="#14161c">۵</text>
+							<text x="120" y="109" text-anchor="middle" font-size="19" font-weight="800" fill="#14161c">۸</text>
+						</svg>
+						<ol>
+							<li>قاعده را در ارتفاع ضرب کنید. <bdi dir="ltr">۸ × ۵ = ۴۰</bdi></li>
+							<li>حاصل را نصف کنید. <bdi dir="ltr">۴۰ ÷ ۲ = ۲۰</bdi></li>
+						</ol>
+						<p class="appgpt-porsesh-outcome">مساحت ۲۰ واحد مربع است</p>
+					</div>
+				</div>
+			</div>
+			<div class="appgpt-stage-slide" data-show="sample:1">
+				<div class="appgpt-porsesh-answers">
+					<p class="appgpt-porsesh-question">یک درخواست مرخصی رسمی و کوتاه بنویس</p>
+					<div class="appgpt-porsesh-answer">
+						<span class="appgpt-porsesh-speaker"
+							><svg class="appgpt-icon" width="20" height="20" aria-hidden="true"><use href="#appgpt-icon-logo" /></svg>اپ جی‌پی‌تی<em>نامه</em></span
+						>
+						<div class="appgpt-porsesh-letter">
+							<p>با سلام و احترام</p>
+							<p>خواهشمند است با مرخصی اینجانب از تاریخ [شروع] تا [پایان] به مدت سه روز موافقت فرمایید. کارهای جاری به [نام همکار] سپرده شده است.</p>
+							<p>با تشکر، [نام شما]</p>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="appgpt-stage-slide" data-show="sample:2">
+				<div class="appgpt-porsesh-answers">
+					<p class="appgpt-porsesh-question">پیاده‌روی صبح بهتر است یا عصر؟</p>
+					<div class="appgpt-porsesh-answer">
+						<span class="appgpt-porsesh-speaker"
+							><svg class="appgpt-icon" width="20" height="20" aria-hidden="true"><use href="#appgpt-icon-logo" /></svg>اپ جی‌پی‌تی<em>مقایسه</em></span
+						>
+						<table class="appgpt-porsesh-meta-table">
+							<thead>
+								<tr>
+									<th>معیار</th>
+									<th>صبح</th>
+									<th>عصر</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>نظم روزانه</td>
+									<td>راحت‌تر</td>
+									<td>به برنامه‌ی روز بستگی دارد</td>
+								</tr>
+								<tr>
+									<td>گرمی بدن</td>
+									<td>گرم کردن بیشتر</td>
+									<td>بدن آماده‌تر</td>
+								</tr>
+								<tr>
+									<td>هوای تابستان</td>
+									<td>خنک‌تر</td>
+									<td>بعد از غروب</td>
+								</tr>
+							</tbody>
+						</table>
+						<p class="appgpt-porsesh-outcome">زمانی را انتخاب کنید که هر روز بتوانید تکرارش کنید</p>
+					</div>
+				</div>
+			</div>
+			<div class="appgpt-stage-slide" data-show="sample:3">
+				<div class="appgpt-porsesh-answers">
+					<p class="appgpt-porsesh-question">
+						<span class="appgpt-porsesh-file"
+							><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-file" /></svg><b>قرارداد.pdf</b><small>نمونه</small></span
+						>سه نکته‌ی مهم این قرارداد را بگو
+					</p>
+					<div class="appgpt-porsesh-answer">
+						<span class="appgpt-porsesh-speaker"
+							><svg class="appgpt-icon" width="20" height="20" aria-hidden="true"><use href="#appgpt-icon-logo" /></svg>اپ جی‌پی‌تی<em>فایل</em></span
+						>
+						<ul>
+							<li>زمان تحویل و جریمه‌ی دیرکرد را کنار هم بخوانید.</li>
+							<li>شرط فسخ یک‌طرفه را پیدا کنید.</li>
+							<li>امضا و تاریخ هر صفحه را بررسی کنید.</li>
+						</ul>
+						<p class="appgpt-porsesh-outcome">پیش از امضا با وکیل مشورت کنید</p>
+					</div>
+				</div>
+			</div>
+			<div class="appgpt-stage-slide" data-show="sample:4">
+				<div class="appgpt-porsesh-answers">
+					<p class="appgpt-porsesh-question">برای تمدید گذرنامه چه مدارکی لازم است؟</p>
+					<div class="appgpt-porsesh-answer">
+						<span class="appgpt-porsesh-speaker"
+							><svg class="appgpt-icon" width="20" height="20" aria-hidden="true"><use href="#appgpt-icon-logo" /></svg>اپ جی‌پی‌تی<em>جستجو در وب</em></span
+						>
+						<p>فهرست مدارک و هزینه ممکن است تغییر کند. از صفحه‌ی رسمی همین‌ها را بررسی کنید.</p>
+						<ul>
+							<li>گذرنامه‌ی قبلی و کارت ملی</li>
+							<li>عکس طبق شرایط اعلام‌شده</li>
+							<li>رسید پرداخت هزینه</li>
+						</ul>
+						<span class="appgpt-porsesh-sources"
+							><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-search" /></svg><b>منبع ۱</b><b>منبع ۲</b></span
+						>
+					</div>
+				</div>
+			</div>
+			<div class="appgpt-prompt-bar">
+				<button type="button" aria-label="پخش یا توقف حرکت" data-toggle="motion">
+					<svg
+						aria-hidden="true"
+						width="18"
+						height="18"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.8"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						class="appgpt-while-moving appgpt-porsesh-prompt-bar-icon"
+					>
+						<path d="M8 5v14M16 5v14" /></svg
+					><svg
+						aria-hidden="true"
+						width="18"
+						height="18"
+						viewBox="0 0 24 24"
+						fill="currentColor"
+						stroke="currentColor"
+						stroke-width="1.8"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						class="appgpt-while-paused appgpt-porsesh-prompt-bar-icon"
+					>
+						<path d="M8 5l11 7-11 7z" /></svg
+					>پخش حرکت
+				</button>
+			</div>
+		</div>
+	</div>
+	<div class="appgpt-sample-strip appgpt-porsesh-question-tabs">
+		<div class="appgpt-wrap" role="group" aria-label="نمونه‌ی سؤال‌ها">
+			<button type="button" class="appgpt-porsesh-question-tab is-on" aria-pressed="true" data-show="sample:0" data-set="sample:0">
+				<svg class="appgpt-icon" width="20" height="20" aria-hidden="true"><use href="#appgpt-icon-book" /></svg>درس</button
+			><button type="button" class="appgpt-porsesh-question-tab" aria-pressed="false" data-show="sample:1" data-set="sample:1">
+				<svg class="appgpt-icon" width="20" height="20" aria-hidden="true"><use href="#appgpt-icon-edit" /></svg>نامه‌ی اداری</button
+			><button type="button" class="appgpt-porsesh-question-tab" aria-pressed="false" data-show="sample:2" data-set="sample:2">
+				<svg class="appgpt-icon" width="20" height="20" aria-hidden="true"><use href="#appgpt-icon-compass" /></svg>مقایسه</button
+			><button type="button" class="appgpt-porsesh-question-tab" aria-pressed="false" data-show="sample:3" data-set="sample:3">
+				<svg class="appgpt-icon" width="20" height="20" aria-hidden="true"><use href="#appgpt-icon-file" /></svg>فایل PDF</button
+			><button type="button" class="appgpt-porsesh-question-tab" aria-pressed="false" data-show="sample:4" data-set="sample:4">
+				<svg class="appgpt-icon" width="20" height="20" aria-hidden="true"><use href="#appgpt-icon-search" /></svg>جستجو در وب
+			</button>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-wrap appgpt-benefits" aria-label="خیال راحت">
+	<a href="/pricing/"
+		><span class="appgpt-icon-tile"
+			><svg class="appgpt-icon" width="21" height="21" aria-hidden="true"><use href="#appgpt-icon-chat" /></svg></span
+		><span><strong>گفتگو رایگان</strong>با مدل AppGPT 1.1 هر ۵ ساعت ۲۰ پیام رایگان دارید.</span
+		><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+	><a href="/chat?mode=chat"
+		><span class="appgpt-icon-tile"
+			><svg class="appgpt-icon" width="21" height="21" aria-hidden="true"><use href="#appgpt-icon-search" /></svg></span
+		><span><strong>جواب با منبع</strong>جستجو در وب را روشن کنید تا جواب از صفحه‌های تازه بیاید.</span
+		><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+	><a href="/pricing/"
+		><span class="appgpt-icon-tile"
+			><svg class="appgpt-icon" width="21" height="21" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg></span
+		><span><strong>بدون اشتراک اجباری</strong>برای سؤال روزمره نیازی به خرید نیست.</span
+		><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+	></a>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap">
+	<div class="appgpt-section-head">
+		<h2>از هوش مصنوعی چه بپرسیم؟</h2>
+		<p class="appgpt-muted">سؤالی را که به کارتان نزدیک است بزنید تا در اپ باز شود. پیش از ارسال هر جایش را خواستید عوض کنید.</p>
+		<div class="appgpt-tabs appgpt-muted-tile" role="group" aria-label="دسته‌ها">
+			<button type="button" aria-pressed="true" data-set="filter:0">همه</button><button type="button" aria-pressed="false" data-set="filter:1">سؤال درسی</button
+			><button type="button" aria-pressed="false" data-set="filter:2">کار و اداره</button><button type="button" aria-pressed="false" data-set="filter:3">زندگی روزمره</button
+			><button type="button" aria-pressed="false" data-set="filter:4">یادگیری و کنجکاوی</button>
+		</div>
+	</div>
+	<div class="appgpt-groups" data-filters>
+		<section class="appgpt-group appgpt-tone-pink" data-filter="0">
+			<span class="appgpt-group-visual" aria-hidden="true"
+				><span class="appgpt-porsesh-chat-mock"><i class="appgpt-porsesh-ask">مشتق یعنی چه؟</i><i class="appgpt-button">سرعت لحظه‌ای ماشین را تصور کن</i></span></span
+			>
+			<h3>سؤال درسی</h3>
+			<p>از دبستان تا دانشگاه</p>
+			<div>
+				<a
+					href="/chat?mode=chat&amp;q=%D8%A7%DB%8C%D9%86%20%D9%85%D8%B3%D8%A6%D9%84%D9%87%20%D8%B1%D8%A7%20%D9%85%D8%B1%D8%AD%D9%84%D9%87%20%D8%A8%D9%87%20%D9%85%D8%B1%D8%AD%D9%84%D9%87%20%D8%AD%D9%84%20%DA%A9%D9%86%20%D9%88%20%D8%A8%DA%AF%D9%88%20%DA%86%D8%B1%D8%A7%20%D9%87%D8%B1%20%D9%85%D8%B1%D8%AD%D9%84%D9%87%20%D9%84%D8%A7%D8%B2%D9%85%20%D8%A7%D8%B3%D8%AA"
+					><span><strong>حل قدم‌به‌قدم</strong>عکس مسئله هم می‌پذیرد</span><em>بپرس</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a
+					href="/chat?mode=chat&amp;q=%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%AF%D9%88%D9%85%20%D9%86%DB%8C%D9%88%D8%AA%D9%86%20%D8%B1%D8%A7%20%D8%A8%D8%A7%20%DB%8C%DA%A9%20%D9%85%D8%AB%D8%A7%D9%84%20%D8%B3%D8%A7%D8%AF%D9%87%20%D8%A8%D8%B1%D8%A7%DB%8C%20%DA%A9%D9%84%D8%A7%D8%B3%20%D9%86%D9%87%D9%85%20%D8%AA%D9%88%D8%B6%DB%8C%D8%AD%20%D8%A8%D8%AF%D9%87"
+					><span><strong>توضیح ساده</strong>با مثال روزمره</span><em>بپرس</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a
+					href="/chat?mode=chat&amp;q=%D8%A7%D8%B2%20%D9%81%D8%B5%D9%84%20%D9%85%D8%B4%D8%AA%D9%82%20%D9%BE%D9%86%D8%AC%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%AA%D8%B3%D8%AA%DB%8C%20%D8%A8%D9%BE%D8%B1%D8%B3%20%D9%88%20%D8%A8%D8%B9%D8%AF%20%D8%A7%D8%B2%20%D9%87%D8%B1%20%D8%AC%D9%88%D8%A7%D8%A8%20%D8%A8%DA%AF%D9%88%20%D8%AF%D8%B1%D8%B3%D8%AA%20%D8%A8%D9%88%D8%AF%20%DB%8C%D8%A7%20%D9%86%D9%87"
+					><span><strong>آزمون از خودم</strong>پنج سؤال تمرینی</span><em>بپرس</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a
+					href="/chat?mode=chat&amp;q=%D8%A7%DB%8C%D9%86%20%D8%AC%D8%B2%D9%88%D9%87%20%D8%B1%D8%A7%20%D8%AF%D8%B1%20%D8%AF%D9%87%20%D9%86%DA%A9%D8%AA%D9%87%20%DB%8C%20%DA%A9%D9%88%D8%AA%D8%A7%D9%87%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D9%85%D8%B1%D9%88%D8%B1%20%D8%B4%D8%A8%20%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%20%D8%AE%D9%84%D8%A7%D8%B5%D9%87%20%DA%A9%D9%86"
+					><span><strong>خلاصه‌ی درس</strong>برای شب امتحان</span><em>بپرس</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+				></a>
+			</div>
+		</section>
+		<section class="appgpt-group appgpt-tone-blue" data-filter="1">
+			<span class="appgpt-group-visual" aria-hidden="true"
+				><span class="appgpt-porsesh-chat-mock"><i class="appgpt-porsesh-ask">ایمیل را مؤدبانه کن</i><i class="appgpt-button">با سلام، ممنون از پیگیری شما</i></span></span
+			>
+			<h3>کار و اداره</h3>
+			<p>نامه، گزارش و رزومه</p>
+			<div>
+				<a
+					href="/chat?mode=chat&amp;q=%DB%8C%DA%A9%20%D9%86%D8%A7%D9%85%D9%87%20%DB%8C%20%D8%B1%D8%B3%D9%85%DB%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D8%A7%D9%81%D8%B2%D8%A7%DB%8C%D8%B4%20%D8%B3%D9%82%D9%81%20%D9%87%D9%85%DA%A9%D8%A7%D8%B1%DB%8C%20%D8%A8%D9%86%D9%88%DB%8C%D8%B3"
+					><span><strong>نامه‌ی اداری</strong>رسمی و کوتاه</span><em>بپرس</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a
+					href="/chat?mode=chat&amp;q=%D8%A8%D9%87%20%D8%A7%DB%8C%D9%86%20%D8%A7%DB%8C%D9%85%DB%8C%D9%84%20%D8%AC%D9%88%D8%A7%D8%A8%20%D9%85%D8%AD%D8%AA%D8%B1%D9%85%D8%A7%D9%86%D9%87%20%D8%A7%DB%8C%20%D8%A8%D8%AF%D9%87%20%D9%88%20%D8%A8%DA%AF%D9%88%20%D8%AA%D8%AD%D9%88%DB%8C%D9%84%20%D8%AF%D9%88%20%D8%B1%D9%88%D8%B2%20%D8%B9%D9%82%D8%A8%20%D9%85%DB%8C%20%D8%A7%D9%81%D8%AA%D8%AF"
+					><span><strong>جواب ایمیل</strong>مؤدب و روشن</span><em>بپرس</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a
+					href="/chat?mode=chat&amp;q=%D8%A8%D8%B1%D8%A7%DB%8C%20%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87%20%DB%8C%20%DA%A9%D8%A7%D8%B1%D8%B4%D9%86%D8%A7%D8%B3%20%D9%81%D8%B1%D9%88%D8%B4%20%D8%AF%D9%87%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B1%D8%A7%DB%8C%D8%AC%20%D8%A8%D9%BE%D8%B1%D8%B3%20%D9%88%20%D8%AC%D9%88%D8%A7%D8%A8%20%D9%85%D9%86%20%D8%B1%D8%A7%20%D9%86%D9%82%D8%AF%20%DA%A9%D9%86"
+					><span><strong>آمادگی مصاحبه</strong>سؤال و جواب نمونه</span><em>بپرس</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a
+					href="/chat?mode=chat&amp;q=%D9%81%D8%B1%D9%85%D9%88%D9%84%DB%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%A7%DA%A9%D8%B3%D9%84%20%D8%A8%D9%86%D9%88%DB%8C%D8%B3%20%DA%A9%D9%87%20%D8%AC%D9%85%D8%B9%20%D9%81%D8%B1%D9%88%D8%B4%20%D9%87%D8%B1%20%D9%85%D8%A7%D9%87%20%D8%B1%D8%A7%20%D8%A7%D8%B2%20%D8%B3%D8%AA%D9%88%D9%86%20%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE%20%D8%AD%D8%B3%D8%A7%D8%A8%20%DA%A9%D9%86%D8%AF"
+					><span><strong>فرمول اکسل</strong>با توضیح</span><em>بپرس</em><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+				></a>
+			</div>
+		</section>
+		<section class="appgpt-group appgpt-tone-green" data-filter="2">
+			<span class="appgpt-group-visual" aria-hidden="true"
+				><span class="appgpt-porsesh-chat-mock"><i class="appgpt-porsesh-ask">با مرغ و سیب‌زمینی؟</i><i class="appgpt-button">خوراک مرغ، ۴۰ دقیقه</i></span></span
+			>
+			<h3>زندگی روزمره</h3>
+			<p>خانه، سفر و خرید</p>
+			<div>
+				<a
+					href="/chat?mode=chat&amp;q=%D8%A8%D8%A7%20%D9%85%D8%B1%D8%BA%D8%8C%20%D8%B3%DB%8C%D8%A8%20%D8%B2%D9%85%DB%8C%D9%86%DB%8C%20%D9%88%20%D8%B1%D8%A8%20%DA%86%D9%87%20%D8%BA%D8%B0%D8%A7%DB%8C%DB%8C%20%D8%AF%D8%B1%20%DB%B4%DB%B0%20%D8%AF%D9%82%DB%8C%D9%82%D9%87%20%D8%A8%D9%BE%D8%B2%D9%85%D8%9F"
+					><span><strong>غذا با مواد موجود</strong>با زمان پخت</span><em>بپرس</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a
+					href="/chat?mode=chat&amp;q=%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%B3%D9%81%D8%B1%20%D8%B3%D9%87%20%D8%B1%D9%88%D8%B2%D9%87%20%DB%8C%20%D8%AE%D8%A7%D9%86%D9%88%D8%A7%D8%AF%DA%AF%DB%8C%20%D8%A8%D9%87%20%D8%A7%D8%B5%D9%81%D9%87%D8%A7%D9%86%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D9%87%20%D8%A8%DA%86%DB%8C%D9%86%D8%8C%20%D8%A8%D8%AF%D9%88%D9%86%20%D8%B9%D8%AC%D9%84%D9%87"
+					><span><strong>برنامه‌ی سفر</strong>روز به‌روز</span><em>بپرس</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a
+					href="/chat?mode=chat&amp;q=%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%AE%D8%B1%DB%8C%D8%AF%20%D8%AC%D8%A7%D8%B1%D9%88%D8%A8%D8%B1%D9%82%DB%8C%20%D8%A8%D9%87%20%DA%86%D9%87%20%D9%85%D8%B9%DB%8C%D8%A7%D8%B1%D9%87%D8%A7%DB%8C%DB%8C%20%D9%86%DA%AF%D8%A7%D9%87%20%DA%A9%D9%86%D9%85%D8%9F%20%D8%AF%D8%B1%20%D8%AC%D8%AF%D9%88%D9%84%20%D8%A8%D9%86%D9%88%DB%8C%D8%B3"
+					><span><strong>مقایسه پیش از خرید</strong>معیار به معیار</span><em>بپرس</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a
+					href="/chat?mode=chat&amp;q=%DB%8C%DA%A9%20%D9%85%D8%AA%D9%86%20%D8%AA%D8%A8%D8%B1%DB%8C%DA%A9%20%D8%AA%D9%88%D9%84%D8%AF%20%D8%B5%D9%85%DB%8C%D9%85%DB%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%AE%D9%88%D8%A7%D9%87%D8%B1%D9%85%20%D8%A8%D9%86%D9%88%DB%8C%D8%B3"
+					><span><strong>متن تبریک</strong>صمیمی و کوتاه</span><em>بپرس</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+				></a>
+			</div>
+		</section>
+		<section class="appgpt-group appgpt-tone-sand" data-filter="3">
+			<span class="appgpt-group-visual" aria-hidden="true"
+				><span class="appgpt-porsesh-chat-mock"><i class="appgpt-porsesh-ask">چرا آسمان آبی است؟</i><i class="appgpt-button">نور آبی بیشتر پخش می‌شود</i></span></span
+			>
+			<h3>یادگیری و کنجکاوی</h3>
+			<p>از زبان تا برنامه‌نویسی</p>
+			<div>
+				<a
+					href="/chat?mode=chat&amp;q=%D9%86%D9%82%D8%B4%20%D9%81%D8%B1%D9%88%D8%B4%D9%86%D8%AF%D9%87%20%DB%8C%20%D9%81%D8%B1%D9%88%D8%B4%DA%AF%D8%A7%D9%87%20%D8%B1%D8%A7%20%D8%A8%D8%A7%D8%B2%DB%8C%20%DA%A9%D9%86%20%D9%88%20%D8%A8%D9%87%20%D8%A7%D9%86%DA%AF%D9%84%DB%8C%D8%B3%DB%8C%20%D8%A8%D8%A7%20%D9%85%D9%86%20%D8%AD%D8%B1%D9%81%20%D8%A8%D8%B2%D9%86%D8%8C%20%D8%BA%D9%84%D8%B7%20%D9%87%D8%A7%DB%8C%D9%85%20%D8%B1%D8%A7%20%D8%A7%D8%B5%D9%84%D8%A7%D8%AD%20%DA%A9%D9%86"
+					><span><strong>تمرین زبان</strong>مکالمه‌ی نقش آفرینی</span><em>بپرس</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a
+					href="/chat?mode=chat&amp;q=%D8%A7%DB%8C%D9%86%20%D8%AE%D8%B7%D8%A7%DB%8C%20%D9%BE%D8%A7%DB%8C%D8%AA%D9%88%D9%86%20%DB%8C%D8%B9%D9%86%DB%8C%20%DA%86%D9%87%20%D9%88%20%DA%86%D8%B7%D9%88%D8%B1%20%D8%A8%D8%B1%D8%B7%D8%B1%D9%81%D8%B4%20%DA%A9%D9%86%D9%85%D8%9F"
+					><span><strong>رفع خطای کد</strong>با دلیل</span><em>بپرس</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a
+					href="/chat?mode=chat&amp;q=%DA%86%D8%B1%D8%A7%20%D8%A2%D8%B3%D9%85%D8%A7%D9%86%20%D8%A2%D8%A8%DB%8C%20%D8%A7%D8%B3%D8%AA%D8%9F%20%D8%AF%D8%B1%20%D8%B3%D9%87%20%D8%AC%D9%85%D9%84%D9%87%20%DB%8C%20%D8%B3%D8%A7%D8%AF%D9%87%20%D8%A8%DA%AF%D9%88"
+					><span><strong>چرا آسمان آبی است؟</strong>جواب کوتاه و دقیق</span><em>بپرس</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a
+					href="/chat?mode=chat&amp;q=%D9%85%D9%86%20%C2%AB%D8%B3%D9%85%D9%81%D9%88%D9%86%DB%8C%20%D9%85%D8%B1%D8%AF%DA%AF%D8%A7%D9%86%C2%BB%20%D8%B1%D8%A7%20%D8%AF%D9%88%D8%B3%D8%AA%20%D8%AF%D8%A7%D8%B4%D8%AA%D9%85%D8%8C%20%D8%B3%D9%87%20%DA%A9%D8%AA%D8%A7%D8%A8%20%D9%86%D8%B2%D8%AF%DB%8C%DA%A9%20%D8%A8%D9%87%20%D8%A2%D9%86%20%D9%BE%DB%8C%D8%B4%D9%86%D9%87%D8%A7%D8%AF%20%D8%A8%D8%AF%D9%87"
+					><span><strong>کتاب بعدی</strong>بر اساس سلیقه</span><em>بپرس</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+				></a>
+			</div>
+		</section>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-band appgpt-muted-band">
+	<div class="appgpt-wrap appgpt-steps">
+		<div>
+			<h2>سوال از هوش مصنوعی آنلاین در سه قدم</h2>
+			<ol>
+				<li>
+					<button type="button" aria-pressed="true" data-set="step:0">
+						<b>۱</b>
+						<h3>سؤال را کامل بنویسید</h3>
+						<span class="appgpt-muted">به فارسی ساده بنویسید چه می‌خواهید و جواب به چه کارتان می‌آید.</span>
+					</button>
+				</li>
+				<li>
+					<button type="button" aria-pressed="false" data-set="step:1">
+						<b>۲</b>
+						<h3>عکس یا فایل را پیوست کنید</h3>
+						<span class="appgpt-muted">عکس مسئله، PDF، ورد، اکسل یا متن را با دکمه‌ی به‌علاوه اضافه کنید.</span>
+					</button>
+				</li>
+				<li>
+					<button type="button" aria-pressed="false" data-set="step:2">
+						<b>۳</b>
+						<h3>جواب را پیگیری کنید</h3>
+						<span class="appgpt-muted">بنویسید «ساده‌تر بگو»، «مثال بزن» یا «این قسمت را باز کن». گفتگو در حساب شما می‌ماند.</span>
+					</button>
+				</li>
+			</ol>
+		</div>
+		<div class="appgpt-preview" aria-hidden="true">
+			<div class="is-on" data-show="step:0"><span class="appgpt-user-bubble">درخواست مرخصی، رسمی، حداکثر پنج خط</span></div>
+			<div data-show="step:1">
+				<span class="appgpt-porsesh-files"
+					><span class="appgpt-porsesh-file"
+						><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-file" /></svg><b>جزوه‌ی فصل ۲.pdf</b><small>PDF</small></span
+					><span class="appgpt-porsesh-file"
+						><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-file" /></svg><b>فروش مهر.xlsx</b><small>اکسل</small></span
+					><span class="appgpt-porsesh-file"
+						><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-file" /></svg><b>عکس مسئله.jpg</b><small>عکس</small></span
+					></span
+				>
+			</div>
+			<div data-show="step:2"><span class="appgpt-user-bubble">ساده‌تر بگو</span><span class="appgpt-user-bubble">یک مثال هم بزن</span></div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section">
+	<div class="appgpt-band appgpt-dark-band appgpt-section">
+		<div class="appgpt-wrap">
+			<div class="appgpt-lead-block">
+				<h2>سؤال خوب، جواب بهتر</h2>
+				<div class="appgpt-split">
+					<p>هوش مصنوعی فقط چیزی را می‌داند که برایش نوشته‌اید. پس بگویید در چه موقعیتی هستید، جواب را برای چه می‌خواهید و چه شکلی باشد. روی هر ردیف بزنید تا فرقش را ببینید.</p>
+				</div>
+			</div>
+			<div class="appgpt-before-after">
+				<div class="appgpt-example-stage" aria-hidden="true">
+					<div class="appgpt-example-slide is-on" data-show="example:0">
+						<div class="appgpt-porsesh-answers">
+							<p class="appgpt-porsesh-question">مشتق را با سرعت ماشین توضیح بده</p>
+							<div class="appgpt-porsesh-answer">
+								<span class="appgpt-porsesh-speaker"
+									><svg class="appgpt-icon" width="20" height="20" aria-hidden="true"><use href="#appgpt-icon-logo" /></svg>اپ جی‌پی‌تی<em>درس</em></span
+								>
+								<p>کیلومترشمار سرعت همین لحظه را نشان می‌دهد. مشتق هم همین کار را با یک نمودار می‌کند و می‌گوید در هر نقطه با چه سرعتی تغییر می‌کند.</p>
+							</div>
+						</div>
+					</div>
+					<div class="appgpt-example-slide" data-show="example:1">
+						<div class="appgpt-porsesh-answers">
+							<p class="appgpt-porsesh-question">یک درخواست مرخصی رسمی و کوتاه بنویس</p>
+							<div class="appgpt-porsesh-answer">
+								<span class="appgpt-porsesh-speaker"
+									><svg class="appgpt-icon" width="20" height="20" aria-hidden="true"><use href="#appgpt-icon-logo" /></svg>اپ جی‌پی‌تی<em>نامه</em></span
+								>
+								<div class="appgpt-porsesh-letter">
+									<p>با سلام و احترام</p>
+									<p>خواهشمند است با مرخصی اینجانب از تاریخ [شروع] تا [پایان] به مدت سه روز موافقت فرمایید. کارهای جاری به [نام همکار] سپرده شده است.</p>
+									<p>با تشکر، [نام شما]</p>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="appgpt-example-slide" data-show="example:2">
+						<div class="appgpt-porsesh-answers">
+							<p class="appgpt-porsesh-question">معیارهای خرید گوشی را به ترتیب بگو</p>
+							<div class="appgpt-porsesh-answer">
+								<span class="appgpt-porsesh-speaker"
+									><svg class="appgpt-icon" width="20" height="20" aria-hidden="true"><use href="#appgpt-icon-logo" /></svg>اپ جی‌پی‌تی<em>خرید</em></span
+								>
+								<ol>
+									<li>کیفیت دوربین در نور کم</li>
+									<li>عمر باتری</li>
+									<li>سال‌های پشتیبانی نرم‌افزار</li>
+									<li>گارانتی و تعمیر</li>
+								</ol>
+							</div>
+						</div>
+					</div>
+					<div class="appgpt-example-slide" data-show="example:3">
+						<div class="appgpt-porsesh-answers">
+							<p class="appgpt-porsesh-question">دو روز، یک بچه‌ی پنج ساله، هوای خنک</p>
+							<div class="appgpt-porsesh-answer">
+								<span class="appgpt-porsesh-speaker"
+									><svg class="appgpt-icon" width="20" height="20" aria-hidden="true"><use href="#appgpt-icon-logo" /></svg>اپ جی‌پی‌تی<em>سفر</em></span
+								>
+								<p>مقصد نزدیک با راه کوتاه، اقامت نزدیک طبیعت و یک برنامه‌ی سبک برای هر نیم روز انتخاب کنید.</p>
+								<p class="appgpt-porsesh-outcome">شهر مبدأ را بگویید تا سه مقصد پیشنهاد شود</p>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div>
+					<table class="appgpt-compare-table appgpt-example-3">
+						<caption class="appgpt-visually-hidden">
+							سؤال مبهم در برابر سؤال روشن
+						</caption>
+						<thead>
+							<tr>
+								<th scope="col">موضوع</th>
+								<th scope="col">سؤال مبهم</th>
+								<th scope="col">سؤال روشن</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr class="is-on" data-show="example:0">
+								<th scope="row"><button type="button" aria-pressed="true" data-set="example:0">درس</button></th>
+								<td data-label="سؤال مبهم">مشتق یعنی چه؟</td>
+								<td data-label="سؤال روشن">مشتق را برای دانش‌آموز یازدهم با مثال سرعت ماشین توضیح بده</td>
+							</tr>
+							<tr data-show="example:1">
+								<th scope="row"><button type="button" aria-pressed="false" data-set="example:1">نامه</button></th>
+								<td data-label="سؤال مبهم">یک نامه بنویس</td>
+								<td data-label="سؤال روشن">درخواست مرخصی سه روزه به مدیر، رسمی، حداکثر پنج خط</td>
+							</tr>
+							<tr data-show="example:2">
+								<th scope="row"><button type="button" aria-pressed="false" data-set="example:2">خرید</button></th>
+								<td data-label="سؤال مبهم">کدام گوشی خوب است؟</td>
+								<td data-label="سؤال روشن">بودجه‌ام محدود است و دوربین برایم مهم است؛ معیارهای انتخاب را به ترتیب بگو</td>
+							</tr>
+							<tr data-show="example:3">
+								<th scope="row"><button type="button" aria-pressed="false" data-set="example:3">سفر</button></th>
+								<td data-label="سؤال مبهم">کجا بروم؟</td>
+								<td data-label="سؤال روشن">دو روز، با یک بچه‌ی پنج ساله، هوای خنک؛ سه مقصد با دلیل</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap">
+	<div class="appgpt-section-head"><h2>هوش مصنوعی سوال و جواب، فراتر از متن</h2></div>
+	<div class="appgpt-use-grid appgpt-four-cards">
+		<article class="appgpt-use-card">
+			<div class="appgpt-use-visual" aria-hidden="true">
+				<span class="appgpt-porsesh-stack appgpt-porsesh-stack-label"
+					><svg viewBox="0 0 240 110" aria-hidden="true" class="appgpt-porsesh-triangle">
+						<path d="M20 92H220L92 14Z" fill="#bfe8d6" stroke="#0b7d55" stroke-width="4" stroke-linejoin="round" />
+						<path d="M92 14V92" stroke="#14161c" stroke-width="3" stroke-dasharray="7 6" />
+						<text x="110" y="68" text-anchor="middle" font-size="19" font-weight="800" fill="#14161c">۵</text>
+						<text x="120" y="109" text-anchor="middle" font-size="19" font-weight="800" fill="#14161c">۸</text>
+					</svg></span
+				>
+			</div>
+			<div class="appgpt-rich-text">
+				<h3>عکس سؤال را بفرستید</h3>
+				<p>از صفحه‌ی کتاب، قبض یا برچسب دارو عکس واضح بگیرید و سؤال خود را کنارش بنویسید.</p>
+			</div>
+		</article>
+		<article class="appgpt-use-card">
+			<div class="appgpt-use-visual" aria-hidden="true">
+				<span class="appgpt-porsesh-stack appgpt-porsesh-stack-label-2"
+					><span class="appgpt-porsesh-file"
+						><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-file" /></svg><b>گزارش.pdf</b><small>۲۴ صفحه</small></span
+					><span class="appgpt-porsesh-file"
+						><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-file" /></svg><b>فروش.xlsx</b><small>اکسل</small></span
+					></span
+				>
+			</div>
+			<div class="appgpt-rich-text">
+				<h3>درباره‌ی فایل بپرسید</h3>
+				<p>فایل PDF، ورد، اکسل و CSV را پیوست کنید. بپرسید خلاصه‌اش چیست یا عددی را در کجای آن پیدا می‌کنید.</p>
+			</div>
+		</article>
+		<article class="appgpt-use-card">
+			<div class="appgpt-use-visual" aria-hidden="true">
+				<span class="appgpt-porsesh-stack appgpt-porsesh-stack-label-3"
+					><span class="appgpt-porsesh-search-bar"
+						><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-search" /></svg><b>جستجو در وب</b></span
+					></span
+				>
+			</div>
+			<div class="appgpt-rich-text">
+				<h3>جستجو در وب</h3>
+				<p>برای قیمت، قانون، خبر و هر چیزی که تازه عوض شده روشنش کنید و خود منبع را هم باز کنید.</p>
+			</div>
+		</article>
+		<article class="appgpt-use-card">
+			<div class="appgpt-use-visual" aria-hidden="true">
+				<span class="appgpt-porsesh-stack appgpt-porsesh-stack-label-4"
+					><span class="appgpt-porsesh-thinking"><i data-motion="tw"></i><i data-motion="tw"></i><i data-motion="tw"></i><b>فکر عمیق</b></span></span
+				>
+			</div>
+			<div class="appgpt-rich-text">
+				<h3>فکر عمیق</h3>
+				<p>برای مسئله‌ی چندمرحله‌ای یا تصمیم سخت سراغ این بروید. جواب کمی دیرتر می‌آید، چون مرحله‌های بیشتری را می‌سنجد.</p>
+			</div>
+		</article>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-band appgpt-hero-band">
+	<div class="appgpt-wrap appgpt-two-columns">
+		<div>
+			<h2>سوال از هوش مصنوعی رایگان است؟</h2>
+			<p>
+				بله. با مدل AppGPT 1.1 هر پنج ساعت ۲۰ پیام رایگان دارید و یک عکس هم رایگان می‌سازید. مدل‌های دیگر، عکس‌های بعدی، ویدیو و آهنگ از کیف پولتان کم می‌شوند و قیمت هر کدام را پیش
+				از ارسال می‌بینید. جزئیات در <a href="/pricing/">قیمت‌ها</a> است.
+			</p>
+			<ul class="appgpt-pills">
+				<li>AppGPT 1.1 رایگان</li>
+				<li>بدون اشتراک اجباری</li>
+				<li>پرداخت ریالی</li>
+			</ul>
+			<ul class="appgpt-stats">
+				<li><strong>۲۰ پیام</strong>رایگان در هر ۵ ساعت</li>
+				<li><strong>۱ عکس</strong>رایگان برای هر کاربر</li>
+			</ul>
+		</div>
+		<div class="appgpt-big-visual" aria-hidden="true">
+			<div class="appgpt-porsesh-ten-grid">
+				<i data-motion="tw"></i><i data-motion="tw"></i><i data-motion="tw"></i><i data-motion="tw"></i><i data-motion="tw"></i><i data-motion="tw"></i><i data-motion="tw"></i
+				><i data-motion="tw"></i><i data-motion="tw"></i><i data-motion="tw"></i><i data-motion="tw"></i><i data-motion="tw"></i><i data-motion="tw"></i><i data-motion="tw"></i
+				><i data-motion="tw"></i><i data-motion="tw"></i><i data-motion="tw"></i><i data-motion="tw"></i><i data-motion="tw"></i><i data-motion="tw"></i><b>۲۰ پیام رایگان</b>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-band appgpt-muted-band">
+	<div class="appgpt-wrap">
+		<div class="appgpt-lead-block">
+			<h2>به جواب هوش مصنوعی اعتماد کنیم؟</h2>
+			<div class="appgpt-split">
+				<p>برای توضیح، ایده و نوشتن بله، ولی نه برای همه‌چیز. هوش مصنوعی گاهی با اطمینان اشتباه می‌گوید، مخصوصاً در عدد، تاریخ، نقل قول و خبر تازه.</p>
+				<ul class="appgpt-checklist">
+					<li>
+						<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-check" /></svg
+						><span>برای موضوع مهم، منبع بخواهید و خود منبع را باز کنید.</span>
+					</li>
+					<li>
+						<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-check" /></svg><span>محاسبه را یک بار با عددهای خودتان امتحان کنید.</span>
+					</li>
+					<li>
+						<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-check" /></svg
+						><span>درباره‌ی دارو، بیماری و دعوای حقوقی، جواب را جای پزشک و وکیل نگذارید.</span>
+					</li>
+					<li>
+						<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-check" /></svg><span>رمز، شماره‌ی کارت و کد ملی را در سؤال ننویسید.</span>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap">
+	<div class="appgpt-section-head">
+		<h2>چت عمومی، جستجوی گوگل یا دستیار تخصصی؟</h2>
+		<div class="appgpt-muted"><p>برای بعضی سؤال‌ها گوگل زودتر جواب می‌دهد و برای بعضی دستیار تخصصی. جدول می‌گوید کدام را کجا بپرسید.</p></div>
+	</div>
+	<table class="appgpt-table">
+		<caption class="appgpt-visually-hidden">
+			کدام راه برای کدام سؤال
+		</caption>
+		<thead>
+			<tr>
+				<th scope="col">نوع سؤال</th>
+				<th scope="col" class="appgpt-ours">گفتگو در اپ جی‌پی‌تی</th>
+				<th scope="col">جستجوی گوگل</th>
+				<th scope="col">دستیار تخصصی اپ</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<th scope="row">توضیح و یادگیری</th>
+				<td data-label="گفتگو در اپ جی پی تی" class="appgpt-ours">بهترین انتخاب</td>
+				<td data-label="جستجوی گوگل">چند صفحه را باید بخوانید</td>
+				<td data-label="دستیار تخصصی اپ">در موضوع خودش</td>
+			</tr>
+			<tr>
+				<th scope="row">خبر و قیمت امروز</th>
+				<td data-label="گفتگو در اپ جی پی تی" class="appgpt-ours">با جستجو در وب</td>
+				<td data-label="جستجوی گوگل">بهترین انتخاب</td>
+				<td data-label="دستیار تخصصی اپ">مناسب نیست</td>
+			</tr>
+			<tr>
+				<th scope="row">احکام، ارث و کنکور</th>
+				<td data-label="گفتگو در اپ جی پی تی" class="appgpt-ours">جواب کلی</td>
+				<td data-label="جستجوی گوگل">پراکنده</td>
+				<td data-label="دستیار تخصصی اپ">بهترین انتخاب، با منبع همان حوزه</td>
+			</tr>
+			<tr>
+				<th scope="row">نوشتن نامه و متن</th>
+				<td data-label="گفتگو در اپ جی پی تی" class="appgpt-ours">بهترین انتخاب</td>
+				<td data-label="جستجوی گوگل">فقط نمونه‌ی آماده</td>
+				<td data-label="دستیار تخصصی اپ">مناسب نیست</td>
+			</tr>
+			<tr>
+				<th scope="row">پرسش درباره‌ی فایل شما</th>
+				<td data-label="گفتگو در اپ جی پی تی" class="appgpt-ours">بهترین انتخاب</td>
+				<td data-label="جستجوی گوگل">ممکن نیست</td>
+				<td data-label="دستیار تخصصی اپ">بسته به دستیار</td>
+			</tr>
+		</tbody>
+	</table>
+	<div class="appgpt-story"></div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-download-band appgpt-band">
+	<div class="appgpt-wrap">
+		<div class="appgpt-download-text">
+			<h2>سؤال را از گوشی بپرسید</h2>
+			<p>
+				با اپ اندروید، گفتگو همیشه دم دست است و سؤال نیمه کاره‌ی کامپیوتر را روی گوشی ادامه می‌دهید. برای آیفون وب‌اپ را به صفحه‌ی اصلی اضافه کنید. راهنما در
+				<a href="/download/">دانلود هوش مصنوعی فارسی</a> است.
+			</p>
+			<div class="appgpt-stores">
+				<a href="https://cafebazaar.ir/app/chat.appgpt"
+					><svg class="appgpt-icon" width="30" height="32" aria-hidden="true"><use href="#appgpt-icon-bazaar" /></svg><span><small>دریافت از</small><b>کافه‌بازار</b></span></a
+				><a href="/download/"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-android" /></svg><span><small>دانلود مستقیم</small><b>اندروید</b></span></a
+				><a href="/download/"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-apple" /></svg><span><small>نسخه‌ی وب‌اپ</small><b>آیفون</b></span></a
+				>
+			</div>
+		</div>
+		<div class="appgpt-phone-pair" aria-hidden="true">
+			<div><img src="%img%/app-templates.webp" alt width="360" height="800" decoding="async" loading="lazy" /></div>
+			<div><img src="%img%/app-home.webp" alt width="360" height="800" decoding="async" loading="lazy" /></div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap">
+	<div class="appgpt-lead-block">
+		<h2>هوش مصنوعی چطور به سؤال جواب می‌دهد؟</h2>
+		<div class="appgpt-split">
+			<p>
+				مدل زبانی از متن‌های خیلی زیادی یاد گرفته که کدام کلمه‌ها و ایده‌ها کنار هم می‌آیند. جواب شما را هم کلمه به کلمه می‌سازد و از جایی کپی نمی‌کند، برای همین اگر یک سؤال را دو
+				بار بپرسید ممکن است جمله‌ها فرق کند. وقتی جستجو در وب روشن باشد، پیش از جواب‌دادن صفحه‌های تازه را هم می‌خواند.
+			</p>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap appgpt-intro appgpt-intro-compact">
+	<article>
+		<h2>چه چیزهایی را از هوش مصنوعی نپرسیم؟</h2>
+		<p>
+			اطلاعات خصوصی خودتان و دیگران را در سؤال نیاورید. درخواست آسیب زدن، تقلب یا ساخت مدرک جعلی هم جواب نمی‌گیرد. مرزها در <a href="/terms/">قوانین و مقررات</a> و شیوه‌ی نگهداری
+			گفتگوها در <a href="/privacy/">حریم خصوصی</a> نوشته شده است.
+		</p>
+	</article>
+	<article>
+		<h2>وقتی جواب را باید دید یا شنید</h2>
+		<p>
+			بعضی جواب‌ها را باید دید. با <a href="/ai-image/">ساخت عکس با هوش مصنوعی</a> از آن تصویر بسازید و با <a href="/ai-photo-editor/">ادیت عکس با هوش مصنوعی</a> عکس خودتان را عوض
+			کنید. شعرتان را هم می‌شود با <a href="/ai-music/">ساخت آهنگ با هوش مصنوعی</a> شنید.
+		</p>
+	</article>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-wrap">
+	<div class="appgpt-author">
+		<span aria-hidden="true"
+			><svg class="appgpt-icon" width="30" height="30" aria-hidden="true"><use href="#appgpt-icon-logo" /></svg
+		></span>
+		<p><strong>تیم محتوای اپ جی‌پی‌تی · راهنمای پرسیدن از هوش مصنوعی</strong>این راهنما را تیم اپ جی‌پی‌تی بر اساس کار با همین اپ نوشته است.</p>
+		<p class="appgpt-muted">به‌روزرسانی ۳ دی ۱۴۰۵</p>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-finale appgpt-band">
+	<div class="appgpt-wrap">
+		<h2>سؤالی که در ذهنتان است را بپرسید</h2>
+		<p>به فارسی بنویسید؛ لازم نیست جمله‌تان مرتب باشد.</p>
+		<a class="appgpt-button appgpt-light" href="/chat">پرسیدن اولین سؤال</a>
+	</div>
+	<div class="appgpt-photo-fan" aria-hidden="true">
+		<span class="appgpt-fan-card appgpt-porsesh-fan-card" style="--angle: -28"
+			><span class="appgpt-porsesh-frame-card appgpt-porsesh-frame-card-label"
+				><svg class="appgpt-icon" width="54" height="54" aria-hidden="true"><use href="#appgpt-icon-book" /></svg><b>درس</b></span
+			></span
+		><span class="appgpt-fan-card appgpt-porsesh-fan-card-2" style="--angle: 28"
+			><span class="appgpt-porsesh-frame-card appgpt-porsesh-frame-card-label-2"
+				><svg class="appgpt-icon" width="54" height="54" aria-hidden="true"><use href="#appgpt-icon-expand" /></svg><b>سفر</b></span
+			></span
+		><span class="appgpt-fan-card appgpt-porsesh-fan-card-3" style="--angle: -14"
+			><span class="appgpt-porsesh-frame-card appgpt-porsesh-frame-card-label-2"
+				><svg class="appgpt-icon" width="54" height="54" aria-hidden="true"><use href="#appgpt-icon-edit" /></svg><b>نامه</b></span
+			></span
+		><span class="appgpt-fan-card appgpt-porsesh-fan-card-4" style="--angle: 14"
+			><span class="appgpt-porsesh-frame-card appgpt-porsesh-frame-card-label"
+				><svg class="appgpt-icon" width="54" height="54" aria-hidden="true"><use href="#appgpt-icon-file" /></svg><b>فایل</b></span
+			></span
+		><span class="appgpt-fan-card appgpt-porsesh-fan-card-5" style="--angle: 0"
+			><span class="appgpt-porsesh-frame-card appgpt-porsesh-frame-card-label-3"
+				><svg class="appgpt-icon" width="54" height="54" aria-hidden="true"><use href="#appgpt-icon-chat" /></svg><b>سؤال شما</b></span
+			></span
+		>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap appgpt-faq">
+	<h2>سؤال‌های رایج درباره‌ی پرسیدن از هوش مصنوعی</h2>
+	<div>
+		<details open>
+			<summary>
+				<span>از کجا می‌توانم از هوش مصنوعی سؤال بپرسم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>از کادر بالای همین صفحه، سایت اپ جی‌پی‌تی یا اپ اندروید. سؤال را به فارسی بنویسید و دکمه‌ی ارسال را بزنید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>سوال از هوش مصنوعی به زبان فارسی جواب درست می‌دهد؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>بله، سؤال فارسی جواب فارسی می‌گیرد. برای اصطلاح‌های تخصصی، معادل انگلیسی را هم داخل پرانتز بنویسید تا منظورتان روشن‌تر شود.</p>
+		</details>
+		<details>
+			<summary>
+				<span>می‌توانم عکس سؤال ریاضی را بفرستم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>بله. عکس باید صاف، روشن و بدون سایه باشد. اگر چند سؤال در عکس هست، شماره‌ی سؤال خودتان را بنویسید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>چند سؤال رایگان می‌توانم بپرسم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>۲۰ پیام در هر پنج ساعت با مدل AppGPT 1.1. بعد از آن می‌توانید صبر کنید یا از کیف پول استفاده کنید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>جواب هوش مصنوعی همیشه درست است؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>نه. ممکن است در عدد، تاریخ یا خبر تازه اشتباه کند. برای موضوع مهم جستجو در وب را روشن کنید و منبع را ببینید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>فرق هوش مصنوعی با جستجوی گوگل چیست؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>گوگل فهرستی از صفحه‌ها می‌دهد و خواندن آن‌ها با شماست. هوش مصنوعی یک جواب مرتب می‌نویسد و می‌توانید همان‌جا سؤال بعدی را بپرسید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>معلم می‌فهمد جواب تکلیف را هوش مصنوعی نوشته است؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>ممکن است بفهمد و کپی کردن کمکی به یادگیری هم نمی‌کند. بهتر است راه‌حل را مرحله به مرحله بخواهید و بعد جواب را با زبان خودتان بنویسید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>برای سؤال شرعی یا حقوقی چه کنم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>از دستیار تخصصی همان موضوع در اپ بپرسید، چون جوابش بر پایه‌ی متن مرجع همان حوزه است. برای تصمیم نهایی به کارشناس همان حوزه مراجعه کنید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>اگر سؤالم خیلی طولانی باشد چه؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>متن را در یک فایل ورد یا PDF پیوست کنید و در پیام فقط خواسته‌ی خودتان را بنویسید. برای موضوع‌های جدا هم گفتگوی جدا باز کنید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>پدر و مادرم با کامپیوتر راحت نیستند، می‌توانند استفاده کنند؟</span
+				><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>بله. اپ را روی گوشی‌شان نصب کنید و یاد بدهید سؤال را مثل پیام معمولی بنویسند. نیازی به دستور خاص نیست.</p>
+		</details>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="appgpt-sticky" data-sticky>
+	<div class="appgpt-sticky-row">
+		<a class="appgpt-button appgpt-make-button" href="/chat?mode=chat">سؤالم را بپرسم</a>
+		<div class="appgpt-download appgpt-download-small" role="group" aria-label="دانلود اپ" data-download>
+			<button type="button" class="appgpt-download-toggle" aria-expanded="false" aria-label="دانلود اپ از بازار، مایکت یا مستقیم" data-toggle="download">
+				<span class="appgpt-download-icon"
+					><i class="appgpt-arrow-icon" data-motion="nudge"
+						><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-download" /></svg></i
+					><i class="appgpt-close-icon"
+						><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-close" /></svg></i></span
+				><span class="appgpt-download-label"><b>دانلود اپ</b><small>از بازار، مایکت یا مستقیم</small></span>
+			</button>
+			<div class="appgpt-download-stores">
+				<a href="https://cafebazaar.ir/app/chat.appgpt"
+					><svg class="appgpt-icon" width="30" height="32" aria-hidden="true"><use href="#appgpt-icon-bazaar" /></svg><b>بازار</b></a
+				><a href="https://myket.ir/app/chat.appgpt"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-myket" /></svg><b>مایکت</b></a
+				><a href="/download/"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-android" /></svg><b>مستقیم</b></a
+				>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /wp:html -->

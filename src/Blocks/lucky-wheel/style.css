@@ -1,0 +1,666 @@
+@font-face {
+	font-family: Estedad;
+	font-weight: 400 900;
+	font-display: swap;
+	src: url(../../../assets/fonts/Estedad.woff2) format("woff2");
+	unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+2010-2011, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+@font-face {
+	font-family: Estedad;
+	font-weight: 400 900;
+	font-display: swap;
+	src: url(../../../assets/fonts/Estedad-Latin.woff2) format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+02BB-02BC, U+02C6, U+02DA, U+2000-200B, U+200F, U+2012-206F, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
+
+.appgpt-gardoone {
+	--appgpt-gardoone-blue: #8fb4ff;
+	--appgpt-gardoone-deep: color-mix(in srgb, #8fb4ff 93%, #14161c);
+	--appgpt-gardoone-night: #14161c;
+	--appgpt-gardoone-tint: #f3f4f6;
+	--appgpt-gardoone-yellow: #ffb82e;
+	--appgpt-gardoone-ink: #14161c;
+	position: relative;
+	color: var(--foreground, #14161c);
+	font-family: Estedad, Vazirmatn, sans-serif;
+	font-size: 17px;
+	line-height: 1.8;
+	text-align: start;
+	direction: rtl;
+}
+
+.appgpt-gardoone * {
+	box-sizing: border-box;
+}
+
+.appgpt-managed #main > .appgpt-gardoone {
+	max-width: none;
+	margin: 0;
+	padding: 0 clamp(8px, 1.5vw, 20px) 40px;
+}
+
+#main .appgpt-gardoone :is(h1, h2, p, ol, ul, li) {
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	color: inherit;
+	font-family: inherit;
+	letter-spacing: 0;
+	text-align: inherit;
+}
+
+#main .appgpt-gardoone :is(button, a) {
+	font-family: inherit;
+	letter-spacing: 0;
+	cursor: pointer;
+}
+
+.appgpt-gardoone :is(button, a, summary):focus-visible {
+	outline: 3px solid var(--appgpt-gardoone-ink);
+	outline-offset: 3px;
+}
+
+.appgpt-gardoone-panel {
+	overflow: clip;
+	border-radius: clamp(28px, 3.4vw, 46px);
+	background: var(--appgpt-gardoone-blue);
+	color: var(--appgpt-gardoone-ink);
+}
+
+.appgpt-gardoone-stage {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+	align-items: center;
+	gap: clamp(28px, 5vw, 80px);
+	max-width: 1228px;
+	margin-inline: auto;
+	padding: 48px 24px 36px;
+}
+
+.appgpt-gardoone-pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+#main .appgpt-gardoone .appgpt-gardoone-pills li {
+	padding: 3px 14px;
+	border: 1.5px solid currentcolor;
+	border-radius: 99px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+#main .appgpt-gardoone .appgpt-gardoone-pills li:first-child {
+	border-color: var(--appgpt-gardoone-ink);
+	background: var(--appgpt-gardoone-ink);
+	color: #fff;
+}
+
+#main .appgpt-gardoone h1 {
+	margin-top: 14px;
+	font-size: clamp(36px, 4.5vw, 62px);
+	font-weight: 900;
+	line-height: 1.35;
+}
+
+.appgpt-gardoone h1 span {
+	display: inline-block;
+}
+
+#main .appgpt-gardoone .appgpt-gardoone-lead {
+	max-width: 44ch;
+	margin-top: 8px;
+	font-size: 17.5px;
+	text-wrap: balance;
+}
+
+#main .appgpt-gardoone .appgpt-gardoone-go {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 210px;
+	min-height: 62px;
+	margin-top: 24px;
+	padding: 6px 34px;
+	border: 0;
+	border-radius: 99px;
+	background: var(--appgpt-gardoone-ink);
+	color: #fff;
+	font-size: 21px;
+	font-weight: 800;
+	text-decoration: none;
+	transition: transform 0.15s;
+}
+
+#main .appgpt-gardoone .appgpt-gardoone-go:hover {
+	transform: translateY(-2px);
+}
+
+#main .appgpt-gardoone .appgpt-gardoone-go:active,
+#main .appgpt-gardoone .appgpt-gardoone-go[aria-disabled="true"] {
+	transform: scale(0.97);
+}
+
+#main .appgpt-gardoone .appgpt-gardoone-status {
+	min-height: 1.8em;
+	margin-top: 8px;
+	font-size: 15px;
+	font-weight: 500;
+}
+
+.appgpt-gardoone-wheel {
+	position: relative;
+	width: 100%;
+	max-width: 480px;
+	aspect-ratio: 1;
+	margin-inline: auto;
+	touch-action: pan-y;
+	user-select: none;
+}
+
+.appgpt-gardoone-disc {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	box-shadow: 0 30px 60px -20px rgba(20, 22, 28, 0.55);
+	cursor: grab;
+}
+
+.appgpt-gardoone-disc:active {
+	cursor: grabbing;
+}
+
+.appgpt-gardoone-turn {
+	will-change: transform;
+}
+
+.appgpt-gardoone-rim {
+	fill: url(#appgpt-gardoone-gold);
+	stroke: #fff3cf;
+	stroke-width: 4;
+}
+
+.appgpt-gardoone-edge {
+	fill: var(--appgpt-gardoone-night);
+}
+
+.appgpt-gardoone-shade {
+	fill: url(#appgpt-gardoone-shade);
+	pointer-events: none;
+}
+
+.appgpt-gardoone-peg {
+	fill: var(--appgpt-gardoone-yellow);
+	stroke: var(--appgpt-gardoone-night);
+	stroke-width: 5;
+}
+
+.appgpt-gardoone-bulbs circle {
+	fill: #fff;
+	animation: appgpt-gardoone-bulb 1.6s steps(1) infinite;
+}
+
+.appgpt-gardoone-bulbs circle:nth-child(2n) {
+	animation-delay: -0.8s;
+}
+
+.appgpt-gardoone.is-spinning .appgpt-gardoone-bulbs circle {
+	animation-duration: 0.36s;
+}
+
+.appgpt-gardoone.is-spinning .appgpt-gardoone-bulbs circle:nth-child(2n) {
+	animation-delay: -0.18s;
+}
+
+@keyframes appgpt-gardoone-bulb {
+
+	50% {
+		fill: #d98200;
+	}
+}
+
+.appgpt-gardoone .is-white .is-part-slice {
+	fill: #fff;
+}
+
+.appgpt-gardoone .is-sky .is-part-slice {
+	fill: #8fb4ff;
+}
+
+.appgpt-gardoone .is-gold .is-part-slice {
+	fill: #ffd05e;
+}
+
+.appgpt-gardoone .is-navy .is-part-slice {
+	fill: var(--appgpt-gardoone-night);
+}
+
+.appgpt-gardoone-turn text {
+	fill: var(--appgpt-gardoone-ink);
+	font-family: Estedad, Vazirmatn, sans-serif;
+	font-weight: 800;
+	text-anchor: middle;
+	direction: rtl;
+}
+
+.appgpt-gardoone-turn .is-navy text {
+	fill: #fff;
+}
+
+.appgpt-gardoone svg .is-part-frame {
+	fill: #fff;
+	filter: drop-shadow(0 2px 3px rgba(20, 22, 28, 0.3));
+}
+
+.appgpt-gardoone svg .is-part-gold {
+	fill: var(--appgpt-gardoone-yellow);
+}
+
+.appgpt-gardoone svg .is-part-tint {
+	fill: var(--appgpt-gardoone-blue);
+}
+
+.appgpt-gardoone svg .is-part-ink {
+	fill: var(--appgpt-gardoone-ink);
+}
+
+.appgpt-gardoone svg .is-part-star {
+	fill: #8a90a0;
+	stroke: #8a90a0;
+	stroke-width: 16;
+	stroke-linejoin: round;
+}
+
+.appgpt-gardoone svg .is-part-line {
+	fill: none;
+	stroke: var(--appgpt-gardoone-ink);
+	stroke-width: 7;
+	stroke-linecap: round;
+}
+
+.appgpt-gardoone-hub {
+	position: absolute;
+	inset: 38%;
+	width: 24%;
+	height: 24%;
+	overflow: visible;
+	cursor: pointer;
+}
+
+.appgpt-gardoone-hub-ring {
+	fill: var(--appgpt-gardoone-ink);
+	stroke: #fff;
+	stroke-width: 14;
+}
+
+.appgpt-gardoone-star > path:first-child {
+	fill: var(--appgpt-gardoone-yellow);
+	stroke: var(--appgpt-gardoone-yellow);
+	stroke-width: 16;
+	stroke-linejoin: round;
+}
+
+.appgpt-gardoone-star {
+	transition: transform 0.5s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+.appgpt-gardoone-eyes {
+	transition: transform 0.12s linear;
+}
+
+.appgpt-gardoone-open {
+	fill: var(--appgpt-gardoone-ink);
+	transform-origin: 0 -8px;
+	transition: transform 0.09s;
+}
+
+.appgpt-gardoone.is-blink .appgpt-gardoone-open {
+	transform: scaleY(0.1);
+}
+
+.appgpt-gardoone :is(.appgpt-gardoone-dizzy, .appgpt-gardoone-joy, .appgpt-gardoone-smile, .appgpt-gardoone-sad) {
+	fill: none;
+	stroke: var(--appgpt-gardoone-ink);
+	stroke-width: 6;
+	stroke-linecap: round;
+}
+
+.appgpt-gardoone-wow {
+	fill: var(--appgpt-gardoone-ink);
+}
+
+.appgpt-gardoone :is(.appgpt-gardoone-dizzy, .appgpt-gardoone-joy, .appgpt-gardoone-wow, .appgpt-gardoone-sad),
+.appgpt-gardoone.is-spinning :is(.appgpt-gardoone-open, .appgpt-gardoone-smile),
+.appgpt-gardoone.is-won .appgpt-gardoone-open,
+.appgpt-gardoone.is-lost .appgpt-gardoone-smile {
+	display: none;
+}
+
+.appgpt-gardoone.is-spinning :is(.appgpt-gardoone-dizzy, .appgpt-gardoone-wow),
+.appgpt-gardoone.is-won .appgpt-gardoone-joy,
+.appgpt-gardoone.is-lost .appgpt-gardoone-sad {
+	display: inline;
+}
+
+.appgpt-gardoone.is-spinning .appgpt-gardoone-star {
+	animation: appgpt-gardoone-shake 0.24s linear infinite;
+}
+
+.appgpt-gardoone.is-won .appgpt-gardoone-star {
+	transform: scale(1.1) rotate(8deg);
+}
+
+@keyframes appgpt-gardoone-shake {
+
+	0%,
+	100% {
+		transform: rotate(-5deg);
+	}
+
+	50% {
+		transform: rotate(5deg);
+	}
+}
+
+.appgpt-gardoone-pin {
+	position: absolute;
+	top: -6%;
+	left: 44.4%;
+	width: 11.2%;
+	overflow: visible;
+	transform-origin: 50% 25%;
+	filter: drop-shadow(0 4px 6px rgba(20, 22, 28, 0.35));
+	pointer-events: none;
+}
+
+.appgpt-gardoone-pin path {
+	fill: #fff;
+	stroke: var(--appgpt-gardoone-night);
+	stroke-width: 5;
+	stroke-linejoin: round;
+}
+
+#main .appgpt-gardoone .appgpt-gardoone-sound {
+	position: absolute;
+	inset-block-end: -4px;
+	inset-inline-start: -4px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 46px;
+	height: 46px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--appgpt-gardoone-ink);
+}
+
+.appgpt-gardoone-sound svg,
+.appgpt-gardoone-close svg {
+	width: 24px;
+	fill: none;
+	stroke: currentcolor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.appgpt-gardoone-sound .off,
+.appgpt-gardoone-sound[aria-pressed="false"] .on {
+	display: none;
+}
+
+.appgpt-gardoone-sound[aria-pressed="false"] .off {
+	display: inline;
+}
+
+#main .appgpt-gardoone .appgpt-gardoone-how {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 4px clamp(20px, 5vw, 72px);
+	padding: 14px 24px;
+	background: var(--appgpt-gardoone-deep);
+	font-size: 15.5px;
+	font-weight: 600;
+}
+
+.appgpt-gardoone-how li {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+}
+
+.appgpt-gardoone-how b {
+	color: var(--appgpt-gardoone-ink);
+	font-size: 24px;
+	font-weight: 800;
+	line-height: 1.5;
+}
+
+.appgpt-gardoone-rules {
+	max-width: 1228px;
+	margin: 14px auto 0;
+	padding-inline: 24px;
+	font-size: 15px;
+}
+
+.appgpt-gardoone-rules summary {
+	display: inline-block;
+	min-height: 44px;
+	padding-block: 8px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.appgpt-gardoone-rules ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 28px;
+}
+
+.appgpt-gardoone-win {
+	width: min(400px, calc(100vw - 32px));
+	max-height: calc(100dvh - 24px);
+	margin: auto;
+	padding: 26px 24px 24px;
+	overflow: auto;
+	border: 0;
+	border-radius: 30px;
+	background: #fff;
+	color: var(--appgpt-gardoone-ink);
+	text-align: center;
+}
+
+.appgpt-gardoone-win[open] {
+	animation: appgpt-gardoone-pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.appgpt-gardoone-win::backdrop {
+	background: rgba(20, 22, 28, 0.6);
+}
+
+@keyframes appgpt-gardoone-pop {
+
+	from {
+		opacity: 0;
+		transform: translateY(40px) scale(0.86);
+	}
+}
+
+#main .appgpt-gardoone .appgpt-gardoone-close {
+	position: absolute;
+	inset-block-start: 12px;
+	inset-inline-end: 12px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+}
+
+.appgpt-gardoone-gift svg {
+	width: 168px;
+	height: 158px;
+}
+
+#main .appgpt-gardoone .appgpt-gardoone-win h2 {
+	outline: 0;
+	font-size: 34px;
+	font-weight: 800;
+	line-height: 1.5;
+}
+
+.appgpt-gardoone-win p {
+	font-size: 15.5px;
+	text-wrap: balance;
+}
+
+.appgpt-gardoone.is-lost .appgpt-gardoone-won,
+.appgpt-gardoone:not(.is-lost) .appgpt-gardoone-lost {
+	display: none;
+}
+
+.appgpt-gardoone-code {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-block: 12px;
+	padding: 7px;
+	border-radius: 18px;
+	background: var(--appgpt-gardoone-tint);
+}
+
+.appgpt-gardoone-code bdi {
+	flex: 1;
+	font-size: 21px;
+	font-weight: 800;
+	letter-spacing: 0.04em;
+	overflow-wrap: anywhere;
+	user-select: all;
+}
+
+#main .appgpt-gardoone .appgpt-gardoone-code button {
+	flex: none;
+	min-width: 98px;
+	min-height: 48px;
+	padding: 4px 16px;
+	border: 0;
+	border-radius: 13px;
+	background: #fff;
+	color: var(--appgpt-gardoone-ink);
+	font-size: 16px;
+	font-weight: 700;
+}
+
+#main .appgpt-gardoone .appgpt-gardoone-use {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 58px;
+	margin-top: 16px;
+	border-radius: 99px;
+	background: var(--appgpt-gardoone-ink);
+	color: #fff;
+	font-size: 18px;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.appgpt-gardoone-confetti {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+
+@media (max-width: 860px) {
+
+	.appgpt-gardoone-stage {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+		padding: 22px 18px 16px;
+		text-align: center;
+	}
+
+	.appgpt-gardoone-copy {
+		display: contents;
+	}
+
+	#main .appgpt-gardoone .appgpt-gardoone-pills {
+		justify-content: center;
+		order: 1;
+	}
+
+	#main .appgpt-gardoone .appgpt-gardoone-pills li {
+		padding-block: 1px;
+		font-size: 13px;
+	}
+
+	#main .appgpt-gardoone h1 {
+		order: 2;
+		margin-top: 8px;
+		font-size: clamp(29px, 8.4vw, 44px);
+	}
+
+	#main .appgpt-gardoone .appgpt-gardoone-lead {
+		order: 3;
+		margin: 2px auto 0;
+		font-size: 15px;
+	}
+
+	.appgpt-gardoone-wheel {
+		order: 4;
+		width: min(100%, 48svh);
+		min-width: min(100%, 280px);
+		margin-top: 28px;
+	}
+
+	#main .appgpt-gardoone .appgpt-gardoone-go {
+		order: 5;
+		position: relative;
+		justify-self: center;
+		width: min(100%, 420px);
+		min-height: 58px;
+		margin-top: 18px;
+	}
+
+	#main .appgpt-gardoone .appgpt-gardoone-status {
+		order: 6;
+		min-height: 0;
+		margin-top: 6px;
+		font-size: 14px;
+	}
+
+	#main .appgpt-gardoone .appgpt-gardoone-status:empty {
+		display: none;
+	}
+
+	#main .appgpt-gardoone .appgpt-gardoone-how {
+		justify-content: space-between;
+		gap: 4px 8px;
+		padding: 10px 18px;
+		font-size: 13px;
+	}
+
+	.appgpt-gardoone-how li {
+		gap: 5px;
+	}
+
+	.appgpt-gardoone-how b {
+		font-size: 18px;
+	}
+
+	.appgpt-gardoone-rules {
+		padding-inline: 14px;
+	}
+}

@@ -1,16 +1,8 @@
 <?php
-/**
- * Persists WordPress metadata for either SEO provider.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Seo;
 
 abstract class PostMetaAdapter implements Adapter {
-	/**
-	 * @param array<string, string|list<string>> $meta Rank Math metadata.
-	 */
 	public function write( int $id, array $meta ): bool {
 		foreach ( $meta as $key => $value ) {
 			if ( '' === $value ) {

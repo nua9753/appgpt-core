@@ -1,8 +1,4 @@
 <?php
-/** Local syntax validation of staged source files.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Mcp\Safety;
 

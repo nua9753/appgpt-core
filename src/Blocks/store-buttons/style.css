@@ -96,7 +96,6 @@ a.ag-store:focus-visible {
 	}
 }
 
-/* Buy button under the store buttons: same width, solid white. */
 .ag-stores + .ag-btn {
 	display: flex;
 	justify-content: center;

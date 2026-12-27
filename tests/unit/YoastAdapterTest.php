@@ -1,9 +1,4 @@
 <?php
-/**
- * Tests the metadata written for Yoast SEO Free.
- *
- * @package AppGPT\Core
- */
 
 use AppGPT\Core\Seo\YoastAdapter;
 use PHPUnit\Framework\TestCase;

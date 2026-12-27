@@ -1,8 +1,4 @@
 <?php
-/** OAuth metadata discovery rewrites.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Mcp\Http;
 

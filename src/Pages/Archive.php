@@ -1,9 +1,4 @@
 <?php
-/**
- * WordPress article and archive rendering.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Pages;
 
@@ -28,7 +23,6 @@ final class Archive {
 		add_filter( 'template_include', array( $this, 'news_template' ), 20 );
 	}
 
-	/** Single news items (the theme's `agm_news` type) use the theme's article template, like blog posts. */
 	public function news_template( string $template ): string {
 		if ( is_singular( 'agm_news' ) ) {
 			$article = locate_template( array( 'single.php' ) );
@@ -60,9 +54,6 @@ final class Archive {
 		}
 	}
 
-	/** @param array<string, mixed> $query WordPress request.
-	 * @return array<string, mixed>
-	 */
 	public function pagination( array $query ): array {
 		global $wp;
 		if ( preg_match( '#^(blog|news)/page/([1-9][0-9]*)/?$#D', (string) $wp->request, $parts ) ) {
@@ -132,7 +123,6 @@ final class Archive {
 		return new WP_Query( $args );
 	}
 
-	/** @param list<WP_Post|int> $posts Published posts. */
 	private function cards( array $posts, string $type, bool $featured = false ): string {
 		$cards = '';
 		foreach ( $posts as $item ) {
@@ -295,9 +285,6 @@ final class Archive {
 			) . '</article>';
 	}
 
-	/** @param array<string, mixed> $graph Rank Math graph.
-	 * @return array<string, mixed>
-	 */
 	public function schema( array $graph ): array {
 		$type = $this->archive_key();
 		$post = get_queried_object();

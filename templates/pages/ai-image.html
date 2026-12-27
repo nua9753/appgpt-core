@@ -1,270 +1,1177 @@
-<!-- wp:appgpt/breadcrumb /-->
-<!-- wp:appgpt/section {"width":"full","background":"dark"} -->
-<!-- wp:group {"className":"agi-hero","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-hero">
-<!-- wp:appgpt/page-hero {"title":"ساخت عکس با هوش مصنوعی","lead":"بنویسید چه عکسی می‌خواهید یا عکس خودتان را بدهید. مدل انتخاب نمی‌کنید؛ اپ جی‌پی‌تی برای هر درخواست بهترین خروجی ممکن را می‌سازد. بدون فیلترشکن، با پرداخت ریالی.","theme":"dark","align":"start","chips":["{{trend.chip}}","متن فارسی","بدون فیلترشکن","بیش از ۱٬۵۰۰ قالب آماده"]} -->
-<!-- wp:appgpt/rotating-words {"prefix":"عکس","words":["پروفایل حرفه‌ای","عروسی رؤیایی","انیمه‌ای از خودت","یلدایی","تبلیغاتی محصول"]} /-->
-<!-- wp:appgpt/art {"variant":"strip","items":[{"from":"#e7b9a9","to":"#a8636b","ratio":"3 / 4","image":"/api/public/template-gallery/tpl-image-mw5ch84s/cover?format=webp"},{"from":"#c9d6e3","to":"#6f87a3","ratio":"1 / 1","image":"/api/public/template-gallery/tpl-image-mxllw9nj/cover?format=webp"},{"from":"#dfe6cf","to":"#8aa279","ratio":"3 / 4","image":"/api/public/template-gallery/tpl-image-mw5byyzj/cover?format=webp"},{"from":"#fbe3b2","to":"#8fc1c9","ratio":"4 / 5","image":"/api/public/template-gallery/tpl-image-mw5bw0va/cover?format=webp"},{"from":"#f2c48d","to":"#b3122e","ratio":"4 / 5","image":"/api/public/template-gallery/tpl-image-mw5bx53y/cover?format=webp"},{"from":"#d9d6cf","to":"#6d6a75","ratio":"1 / 1","image":"/api/public/template-gallery/tpl-image-mx0g129l/cover?format=webp"},{"from":"#f1e2cf","to":"#c79b78","ratio":"3 / 4","image":"/api/public/template-gallery/pb-arwsy-rmantyk-dr-fdhay-baz-hngam-ghrwb-qsfm0x/cover?format=webp"},{"from":"#e3d3ef","to":"#9b7bb8","ratio":"1 / 1","image":"/api/public/template-gallery/pb-artistic-pregnacy-d971b5/cover?format=webp"},{"from":"#cfe0d6","to":"#5f8573","ratio":"3 / 4","image":"/api/public/template-gallery/tpl-image-mw5bwbbi/cover?format=webp"},{"from":"#f7d6c8","to":"#d2816b","ratio":"4 / 5","image":"/api/public/template-gallery/tpl-image-mw5cq4oy/cover?format=webp"},{"from":"#d4e6f7","to":"#5d8fc9","ratio":"1 / 1","image":"/api/public/template-gallery/tpl-image-mw5bxhyh/cover?format=webp"},{"from":"#e8d6ad","to":"#9a7b45","ratio":"3 / 4","image":"/api/public/template-gallery/pb-prampt-aks-dhh-60-2dr3wt/cover?format=webp"}]} /-->
-<!-- wp:group {"className":"agi-try","layout":{"type":"default"},"anchor":"appgpt-try"} -->
-<div id="appgpt-try" class="wp-block-group agi-try">
-<!-- wp:appgpt/try-box {"mode":"image","prompt":"پرتره‌ی سینمایی یک دختر با شال قرمز کنار پنجره، نور گرم غروب، پس‌زمینه‌ی محو","cta":"بساز"} /-->
+<!-- wp:html -->
+<nav class="appgpt-breadcrumb appgpt-wrap" aria-label="مسیر صفحه">
+	<a href="/"
+		><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-home" /></svg>اپ جی‌پی‌تی</a
+	><span aria-hidden="true">‹</span><b>ساخت عکس با هوش مصنوعی</b>
+</nav>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-band appgpt-hero">
+	<div class="appgpt-wrap appgpt-hero-grid">
+		<div class="appgpt-hero-text">
+			<ul class="appgpt-pills">
+				<li>متن فارسی</li>
+				<li>بدون فیلترشکن</li>
+				<li>بیش از ۱٬۵۰۰ قالب آماده</li>
+			</ul>
+			<h1>ساخت عکس با هوش مصنوعی</h1>
+			<p class="appgpt-rotating">
+				<span class="appgpt-visually-hidden">عکس پروفایل حرفه‌ای، عروسی رؤیایی، انیمه‌ای از خودت، یلدایی، تبلیغاتی محصول</span
+				><span aria-hidden="true"
+					>عکس
+					<b class="appgpt-rotating-words"
+						><i class="is-on" data-show="sample:0">پروفایل حرفه‌ای</i><i data-show="sample:1">عروسی رؤیایی</i><i data-show="sample:2">انیمه‌ای از خودت</i
+						><i data-show="sample:3">یلدایی</i><i data-show="sample:4">تبلیغاتی محصول</i></b
+					></span
+				>
+			</p>
+			<p class="appgpt-lead">بنویسید چه عکسی می‌خواهید یا عکس خودتان را بدهید؛ مدلش را اپ جی‌پی‌تی انتخاب می‌کند. عکس اولتان رایگان است، فیلترشکن نمی‌خواهد و پرداختش ریالی است.</p>
+			<div class="appgpt-composer" role="group" aria-label="شروع ساخت با هوش مصنوعی">
+				<div class="appgpt-composer-head">
+					<div class="appgpt-modes" role="group" aria-label="نوع ساخت">
+						<a href="/chat?mode=auto" aria-label="خودکار" title="خودکار"
+							><i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-spark" /></svg></i></a
+						><a href="/chat?mode=chat" aria-label="گفتگو" title="گفتگو"
+							><i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-chat" /></svg></i></a
+						><button type="button" aria-pressed="true" aria-label="تصویر">
+							<i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-image" /></svg></i
+							><span>تصویر</span></button
+						><a href="/chat?mode=video" aria-label="ویدئو" title="ویدئو"
+							><i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-video" /></svg></i></a
+						><a href="/chat?mode=music" aria-label="موسیقی" title="موسیقی"
+							><i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-music" /></svg></i
+						></a>
+					</div>
+					<span class="appgpt-composer-hint">از متن یا از روی عکس خودت</span>
+				</div>
+				<div class="appgpt-prompt-field">
+					<textarea aria-label="دستور خود را بنویسید" data-prompt></textarea
+					><span
+						class="appgpt-typed-text"
+						aria-hidden="true"
+						data-typed='["عکس پروفایل حرفه‌ای من با پیراهن سفید، نور گرم و زمینه‌ی تیره","عکس عروسی زیر طاق گل، غروب آفتاب و نور طلایی","من به سبک انیمه‌ی جیبلی، کنار موتور در دشت سبز","کودک با لباس قرمز کنار انار و فانوس، فضای یلدایی","عکس تبلیغاتی بطری آب روی سنگ خیس، غروب دریا"]'
+						>عکس پروفایل حرفه‌ای من با پیراهن سفید، نور گرم و زمینه‌ی تیره</span
+					>
+				</div>
+				<div class="appgpt-composer-foot">
+					<a class="appgpt-attach" href="/chat" aria-label="افزودن عکس یا فایل"
+						><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg></a
+					><button type="button" class="appgpt-improve" aria-pressed="false" data-toggle="improve"><i></i>بهبوددهنده‌ی پرامپت</button
+					><span class="appgpt-chips"
+						><span class="appgpt-chip"
+							><bdi>GPT Image 2.5 Flare</bdi><svg class="appgpt-icon" width="14" height="14" aria-hidden="true"><use href="#appgpt-icon-chevron" /></svg></span
+						><span class="appgpt-chip"
+							><bdi>3:4</bdi><svg class="appgpt-icon" width="14" height="14" aria-hidden="true"><use href="#appgpt-icon-chevron" /></svg></span></span
+					><span class="appgpt-cost">حدود {{prices.image}} تومان</span
+					><a
+						class="appgpt-send is-ready"
+						href="/chat?mode=image&q=%D8%B9%DA%A9%D8%B3%20%D9%BE%D8%B1%D9%88%D9%81%D8%A7%DB%8C%D9%84%20%D8%AD%D8%B1%D9%81%D9%87%20%D8%A7%DB%8C%20%D9%85%D9%86%20%D8%A8%D8%A7%20%D9%BE%DB%8C%D8%B1%D8%A7%D9%87%D9%86%20%D8%B3%D9%81%DB%8C%D8%AF%D8%8C%20%D9%86%D9%88%D8%B1%20%DA%AF%D8%B1%D9%85%20%D9%88%20%D8%B2%D9%85%DB%8C%D9%86%D9%87%20%DB%8C%20%D8%AA%DB%8C%D8%B1%D9%87"
+						aria-label="ارسال"
+						data-send="image"
+						><svg class="appgpt-icon" width="20" height="20" aria-hidden="true"><use href="#appgpt-icon-send" /></svg
+					></a>
+				</div>
+			</div>
+			<div data-sentinel>
+				<div class="appgpt-download" role="group" aria-label="دانلود اپ" data-download>
+					<button type="button" class="appgpt-download-toggle" aria-expanded="false" aria-label="دانلود اپ از بازار، مایکت یا مستقیم" data-toggle="download">
+						<span class="appgpt-download-icon"
+							><i class="appgpt-arrow-icon" data-motion="nudge"
+								><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-download" /></svg></i
+							><i class="appgpt-close-icon"
+								><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-close" /></svg></i></span
+						><span class="appgpt-download-label"><b>دانلود اپ</b><small>از بازار، مایکت یا مستقیم</small></span>
+					</button>
+					<div class="appgpt-download-stores">
+						<a href="https://cafebazaar.ir/app/chat.appgpt"
+							><svg class="appgpt-icon" width="30" height="32" aria-hidden="true"><use href="#appgpt-icon-bazaar" /></svg><b>بازار</b></a
+						><a href="https://myket.ir/app/chat.appgpt"
+							><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-myket" /></svg><b>مایکت</b></a
+						><a href="/download/"
+							><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-android" /></svg><b>مستقیم</b></a
+						>
+					</div>
+				</div>
+			</div>
+			<ul class="appgpt-ticks">
+				<li>
+					<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-check" /></svg>گفتگو رایگان
+				</li>
+				<li>
+					<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-check" /></svg>ضمانت بازگشت وجه
+				</li>
+				<li>
+					<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-check" /></svg>بسته‌ی دلخواه
+				</li>
+			</ul>
+		</div>
+		<div class="appgpt-stage">
+			<div class="appgpt-wall" aria-hidden="true">
+				<div class="appgpt-track" data-motion="column-up">
+					<span class="appgpt-wide-tile appgpt-aks-wide-tile"><img src="%img%/double.webp" alt width="527" height="686" decoding="async" /><b>پرتره‌ی دابل اکسپوژر</b></span
+					><span class="appgpt-wide-tile appgpt-aks-wide-tile-2"><img src="%img%/profile.webp" alt width="507" height="686" decoding="async" /><b>عکس پروفایل لینکدین</b></span
+					><span class="appgpt-wide-tile appgpt-aks-wide-tile"><img src="%img%/wed.webp" alt width="731" height="733" decoding="async" /><b>عروس در باغ</b></span
+					><span class="appgpt-wide-tile appgpt-aks-wide-tile-3"><img src="%img%/ghibli.webp" alt width="549" height="686" decoding="async" /><b>انیمه‌ی جیبلی</b></span
+					><span class="appgpt-wide-tile appgpt-aks-wide-tile"><img src="%img%/double.webp" alt width="527" height="686" decoding="async" /><b>پرتره‌ی دابل اکسپوژر</b></span
+					><span class="appgpt-wide-tile appgpt-aks-wide-tile-2"><img src="%img%/profile.webp" alt width="507" height="686" decoding="async" /><b>عکس پروفایل لینکدین</b></span
+					><span class="appgpt-wide-tile appgpt-aks-wide-tile"><img src="%img%/wed.webp" alt width="731" height="733" decoding="async" /><b>عروس در باغ</b></span
+					><span class="appgpt-wide-tile appgpt-aks-wide-tile-3"><img src="%img%/ghibli.webp" alt width="549" height="686" decoding="async" /><b>انیمه‌ی جیبلی</b></span>
+				</div>
+				<div class="appgpt-track" data-motion="column-down">
+					<span class="appgpt-wide-tile appgpt-aks-wide-tile-3"><img src="%img%/kid.webp" alt width="683" height="686" decoding="async" /><b>کودک یلدایی</b></span
+					><span class="appgpt-wide-tile appgpt-aks-wide-tile-2"><img src="%img%/oil.webp" alt width="477" height="686" decoding="async" /><b>نقاشی رنگ روغن</b></span
+					><span class="appgpt-wide-tile appgpt-aks-wide-tile"><img src="%img%/preg.webp" alt width="683" height="686" decoding="async" /><b>بارداری در آتلیه</b></span
+					><span class="appgpt-wide-tile appgpt-aks-wide-tile-2"><img src="%img%/caric.webp" alt width="466" height="686" decoding="async" /><b>کاریکاتور</b></span
+					><span class="appgpt-wide-tile appgpt-aks-wide-tile-3"><img src="%img%/kid.webp" alt width="683" height="686" decoding="async" /><b>کودک یلدایی</b></span
+					><span class="appgpt-wide-tile appgpt-aks-wide-tile-2"><img src="%img%/oil.webp" alt width="477" height="686" decoding="async" /><b>نقاشی رنگ روغن</b></span
+					><span class="appgpt-wide-tile appgpt-aks-wide-tile"><img src="%img%/preg.webp" alt width="683" height="686" decoding="async" /><b>بارداری در آتلیه</b></span
+					><span class="appgpt-wide-tile appgpt-aks-wide-tile-2"><img src="%img%/caric.webp" alt width="466" height="686" decoding="async" /><b>کاریکاتور</b></span>
+				</div>
+				<div class="appgpt-track" data-motion="column-up">
+					<span class="appgpt-wide-tile appgpt-aks-wide-tile"><img src="%img%/street.webp" alt width="453" height="686" decoding="async" /><b>پرتره‌ی خیابانی</b></span
+					><span class="appgpt-wide-tile appgpt-aks-wide-tile-3"><img src="%img%/mother.webp" alt width="417" height="626" decoding="async" /><b>روز مادر</b></span
+					><span class="appgpt-wide-tile appgpt-aks-wide-tile-2"><img src="%img%/avatar3d.webp" alt width="549" height="686" decoding="async" /><b>آواتار سه‌بعدی</b></span
+					><span class="appgpt-wide-tile appgpt-aks-wide-tile"><img src="%img%/girl60.webp" alt width="518" height="686" decoding="async" /><b>عکس دهه ۶۰</b></span
+					><span class="appgpt-wide-tile appgpt-aks-wide-tile"><img src="%img%/street.webp" alt width="453" height="686" decoding="async" /><b>پرتره‌ی خیابانی</b></span
+					><span class="appgpt-wide-tile appgpt-aks-wide-tile-3"><img src="%img%/mother.webp" alt width="417" height="626" decoding="async" /><b>روز مادر</b></span
+					><span class="appgpt-wide-tile appgpt-aks-wide-tile-2"><img src="%img%/avatar3d.webp" alt width="549" height="686" decoding="async" /><b>آواتار سه‌بعدی</b></span
+					><span class="appgpt-wide-tile appgpt-aks-wide-tile"><img src="%img%/girl60.webp" alt width="518" height="686" decoding="async" /><b>عکس دهه ۶۰</b></span>
+				</div>
+			</div>
+			<div class="appgpt-prompt-bar">
+				<button type="button" aria-label="پخش یا توقف حرکت" data-toggle="motion">
+					<svg
+						aria-hidden="true"
+						width="18"
+						height="18"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.8"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						class="appgpt-while-moving appgpt-aks-prompt-bar-icon"
+					>
+						<path d="M8 5v14M16 5v14" /></svg
+					><svg
+						aria-hidden="true"
+						width="18"
+						height="18"
+						viewBox="0 0 24 24"
+						fill="currentColor"
+						stroke="currentColor"
+						stroke-width="1.8"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						class="appgpt-while-paused appgpt-aks-prompt-bar-icon"
+					>
+						<path d="M8 5l11 7-11 7z" /></svg
+					>پخش حرکت
+				</button>
+			</div>
+		</div>
+	</div>
+	<div class="appgpt-sample-strip">
+		<div class="appgpt-wrap" role="group" aria-label="نمونه‌های آماده">
+			<button
+				type="button"
+				class="appgpt-sample appgpt-sample-1 is-on"
+				aria-pressed="true"
+				aria-label="نمونه ۱: عکس پروفایل حرفه‌ای من با پیراهن سفید، نور گرم و زمینه‌ی تیره"
+				data-show="sample:0"
+				data-set="sample:0"
+			>
+				<img src="%img%/profile.webp" alt width="507" height="686" decoding="async" /><span class="appgpt-sample-name">پروفایل حرفه‌ای</span></button
+			><button
+				type="button"
+				class="appgpt-sample appgpt-sample-2"
+				aria-pressed="false"
+				aria-label="نمونه ۲: عکس عروسی زیر طاق گل، غروب آفتاب و نور طلایی"
+				data-show="sample:1"
+				data-set="sample:1"
+			>
+				<img src="%img%/wed.webp" alt width="731" height="733" decoding="async" /><span class="appgpt-sample-name">عروسی رؤیایی</span></button
+			><button
+				type="button"
+				class="appgpt-sample appgpt-sample-3"
+				aria-pressed="false"
+				aria-label="نمونه ۳، انیمه‌ای از خودت: من به سبک انیمه‌ی جیبلی، کنار موتور در دشت سبز"
+				data-show="sample:2"
+				data-set="sample:2"
+			>
+				<img src="%img%/ghibli.webp" alt width="549" height="686" decoding="async" /><span class="appgpt-sample-name">انیمه‌ای از خودت</span></button
+			><button
+				type="button"
+				class="appgpt-sample appgpt-sample-4"
+				aria-pressed="false"
+				aria-label="نمونه ۴: کودک با لباس قرمز کنار انار و فانوس، فضای یلدایی"
+				data-show="sample:3"
+				data-set="sample:3"
+			>
+				<img src="%img%/kid.webp" alt width="683" height="686" decoding="async" /><span class="appgpt-sample-name">یلدایی</span></button
+			><button
+				type="button"
+				class="appgpt-sample appgpt-sample-5"
+				aria-pressed="false"
+				aria-label="نمونه ۵: عکس تبلیغاتی بطری آب روی سنگ خیس، غروب دریا"
+				data-show="sample:4"
+				data-set="sample:4"
+			>
+				<img src="%img%/bottle.webp" alt width="454" height="686" decoding="async" /><span class="appgpt-sample-name">تبلیغاتی محصول</span>
+			</button>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-wrap appgpt-benefits" aria-label="خیال راحت">
+	<a href="/chat"
+		><span class="appgpt-icon-tile"
+			><svg class="appgpt-icon" width="21" height="21" aria-hidden="true"><use href="#appgpt-icon-chat" /></svg></span
+		><span><strong>گفتگو رایگان</strong>چت تا سقف سهمیه رایگان است و عکس اولتان هم پولی نمی‌خواهد.</span
+		><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+	><a href="/money-back/"
+		><span class="appgpt-icon-tile"
+			><svg class="appgpt-icon" width="21" height="21" aria-hidden="true"><use href="#appgpt-icon-refund" /></svg></span
+		><span><strong>ضمانت بازگشت وجه</strong>اگر عکسی ساخته نشد، اعتبارش برمی‌گردد. شرط‌هایش را در صفحه‌ی ضمانت نوشته‌ایم.</span
+		><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+	><a href="/chat/pricing"
+		><span class="appgpt-icon-tile"
+			><svg class="appgpt-icon" width="21" height="21" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg></span
+		><span><strong>بسته‌ی دلخواه</strong>هر قدر عکس لازم دارید، همان قدر بخرید.</span
+		><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+	></a>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap">
+	<div class="appgpt-section-head">
+		<h2>نمونه‌های ساخته‌شده با اپ جی‌پی‌تی</h2>
+		<p class="appgpt-muted appgpt-aks-links"><a href="/chat/styles">همه‌ی {{brand.template_count}} قالب</a><a href="https://promptbama.com/">قدرت گرفته از پرامپت‌باما</a></p>
+	</div>
+	<div class="appgpt-example-grid">
+		<article class="appgpt-example appgpt-item-1">
+			<div class="appgpt-example-image"><img src="%img%/double.webp" alt="پرتره با دابل اکسپوژر" width="527" height="686" decoding="async" loading="lazy" /></div>
+			<div class="appgpt-example-text">
+				<strong>پرتره با دابل اکسپوژر</strong>
+				<p>پرتره‌ی زنانه با افکت دابل اکسپوژر، نور نرم</p>
+				<div>
+					<a
+						class="appgpt-button"
+						href="/chat?mode=image&amp;q=%D9%BE%D8%B1%D8%AA%D8%B1%D9%87%20%DB%8C%20%D8%B2%D9%86%D8%A7%D9%86%D9%87%20%D8%A8%D8%A7%20%D8%A7%D9%81%DA%A9%D8%AA%20%D8%AF%D8%A7%D8%A8%D9%84%20%D8%A7%DA%A9%D8%B3%D9%BE%D9%88%DA%98%D8%B1%D8%8C%20%D9%86%D9%88%D8%B1%20%D9%86%D8%B1%D9%85"
+						>همین را بساز</a
+					><button type="button" class="appgpt-button appgpt-outline" data-copy="پرتره‌ی زنانه با افکت دابل اکسپوژر، نور نرم">
+						<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-copy" /></svg><span aria-live="polite">کپی پرامپت</span>
+					</button>
+				</div>
+			</div>
+		</article>
+		<article class="appgpt-example appgpt-item-2">
+			<div class="appgpt-example-image"><img src="%img%/linkedin.webp" alt="عکس پروفایل لینکدین" width="549" height="686" decoding="async" loading="lazy" /></div>
+			<div class="appgpt-example-text">
+				<strong>عکس پروفایل لینکدین</strong>
+				<p>عکس پرسنلی حرفه‌ای با کت سرمه‌ای و پس‌زمینه‌ی طوسی</p>
+				<div>
+					<a
+						class="appgpt-button"
+						href="/chat?mode=image&amp;q=%D8%B9%DA%A9%D8%B3%20%D9%BE%D8%B1%D8%B3%D9%86%D9%84%DB%8C%20%D8%AD%D8%B1%D9%81%D9%87%20%D8%A7%DB%8C%20%D8%A8%D8%A7%20%DA%A9%D8%AA%20%D8%B3%D8%B1%D9%85%D9%87%20%D8%A7%DB%8C%20%D9%88%20%D9%BE%D8%B3%20%D8%B2%D9%85%DB%8C%D9%86%D9%87%20%DB%8C%20%D8%B7%D9%88%D8%B3%DB%8C"
+						>همین را بساز</a
+					><button type="button" class="appgpt-button appgpt-outline" data-copy="عکس پرسنلی حرفه‌ای با کت سرمه‌ای و پس زمینه‌ی طوسی">
+						<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-copy" /></svg><span aria-live="polite">کپی پرامپت</span>
+					</button>
+				</div>
+			</div>
+		</article>
+		<article class="appgpt-example appgpt-item-3">
+			<div class="appgpt-example-image"><img src="%img%/kid.webp" alt="عکس یلدایی" width="683" height="686" decoding="async" loading="lazy" /></div>
+			<div class="appgpt-example-text">
+				<strong>عکس یلدایی</strong>
+				<p>کودک با لباس قرمز کنار انار و فانوس، فضای یلدایی</p>
+				<div>
+					<a
+						class="appgpt-button"
+						href="/chat?mode=image&amp;q=%DA%A9%D9%88%D8%AF%DA%A9%20%D8%A8%D8%A7%20%D9%84%D8%A8%D8%A7%D8%B3%20%D9%82%D8%B1%D9%85%D8%B2%20%DA%A9%D9%86%D8%A7%D8%B1%20%D8%A7%D9%86%D8%A7%D8%B1%20%D9%88%20%D9%81%D8%A7%D9%86%D9%88%D8%B3%D8%8C%20%D9%81%D8%B6%D8%A7%DB%8C%20%DB%8C%D9%84%D8%AF%D8%A7%DB%8C%DB%8C"
+						>همین را بساز</a
+					><button type="button" class="appgpt-button appgpt-outline" data-copy="کودک با لباس قرمز کنار انار و فانوس، فضای یلدایی">
+						<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-copy" /></svg><span aria-live="polite">کپی پرامپت</span>
+					</button>
+				</div>
+			</div>
+		</article>
+		<article class="appgpt-example appgpt-item-4">
+			<div class="appgpt-example-image"><img src="%img%/street.webp" alt="پرتره‌ی خیابانی" width="453" height="686" decoding="async" loading="lazy" /></div>
+			<div class="appgpt-example-text">
+				<strong>پرتره‌ی خیابانی</strong>
+				<p>پرتره‌ی خیابانی میان جمعیت محو، عمق میدان کم</p>
+				<div>
+					<a
+						class="appgpt-button"
+						href="/chat?mode=image&amp;q=%D9%BE%D8%B1%D8%AA%D8%B1%D9%87%20%DB%8C%20%D8%AE%DB%8C%D8%A7%D8%A8%D8%A7%D9%86%DB%8C%20%D9%85%DB%8C%D8%A7%D9%86%20%D8%AC%D9%85%D8%B9%DB%8C%D8%AA%20%D9%85%D8%AD%D9%88%D8%8C%20%D8%B9%D9%85%D9%82%20%D9%85%DB%8C%D8%AF%D8%A7%D9%86%20%DA%A9%D9%85"
+						>همین را بساز</a
+					><button type="button" class="appgpt-button appgpt-outline" data-copy="پرتره‌ی خیابانی میان جمعیت محو، عمق میدان کم">
+						<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-copy" /></svg><span aria-live="polite">کپی پرامپت</span>
+					</button>
+				</div>
+			</div>
+		</article>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-band appgpt-muted-band appgpt-stacked">
+	<div class="appgpt-wrap">
+		<div class="appgpt-section-head">
+			<h2>قالب‌های آماده‌ی ساخت عکس</h2>
+			<p class="appgpt-muted">قالبی را که دوست دارید بردارید و عکس خودتان را بدهید. پرامپتش از قبل نوشته شده است.</p>
+		</div>
+		<ul class="appgpt-aks-categories">
+			<li><a href="/chat/styles?q=%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86%D9%87">کودکانه</a></li>
+			<li><a href="/chat/styles?q=%D8%B3%DB%8C%D9%86%D9%85%D8%A7%DB%8C%DB%8C">سینمایی</a></li>
+			<li><a href="/chat/styles?q=%D9%88%DB%8C%D8%B1%D8%A7%DB%8C%D8%B4%20%D8%B9%DA%A9%D8%B3">ویرایش عکس</a></li>
+			<li><a href="/chat/styles?q=%D8%B3%D9%87%20%D8%A8%D8%B9%D8%AF%DB%8C%20%D9%88%20%DA%A9%D8%A7%D8%B1%D8%AA%D9%88%D9%86%DB%8C">سه‌بعدی و کارتونی</a></li>
+			<li><a href="/chat/styles?q=%D9%85%D8%AF%20%D9%88%20%D9%84%D8%A8%D8%A7%D8%B3">مد و لباس</a></li>
+			<li><a href="/chat/styles?q=%D8%B2%D9%88%D8%AC%20%D9%88%20%D8%AE%D8%A7%D9%86%D9%88%D8%A7%D8%AF%D9%87">زوج و خانواده</a></li>
+			<li><a href="/chat/styles?q=%D8%A7%D8%B3%D8%AA%D8%AA%DB%8C%DA%A9">استتیک</a></li>
+			<li><a href="/chat/styles?q=%D9%85%D8%AD%D8%B5%D9%88%D9%84%20%D9%88%20%D8%AA%D8%A8%D9%84%DB%8C%D8%BA%D8%A7%D8%AA">محصول و تبلیغات</a></li>
+			<li><a href="/chat/styles?q=%D9%81%D8%A7%D9%86%D8%AA%D8%B2%DB%8C">فانتزی</a></li>
+			<li><a href="/chat/styles?q=%D8%B3%DB%8C%D8%A7%D9%87%20%D9%88%20%D8%B3%D9%81%DB%8C%D8%AF">سیاه و سفید</a></li>
+			<li><a href="/chat/styles?q=%D8%B1%D8%B3%D9%85%DB%8C%20%D9%88%20%DA%A9%D8%A7%D8%B1%DB%8C">رسمی و کاری</a></li>
+			<li><a href="/chat/styles?q=%D8%AC%D8%B4%D9%86%20%D9%88%20%D8%AA%D9%88%D9%84%D8%AF">جشن و تولد</a></li>
+		</ul>
+	</div>
+	<div class="appgpt-marquee">
+		<div class="appgpt-aks-ticker">
+			<div class="appgpt-marquee-group">
+				<a class="appgpt-template" href="/chat?tpl=tpl-image-mw5c7y7n"
+					><span class="appgpt-template-image"><img src="%img%/scrap.webp" alt="کلاژ اسکرپ‌بوک از شما" width="511" height="686" decoding="async" loading="lazy" /></span
+					><b>کلاژ اسکرپ‌بوک از شما</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5c8iq8"
+					><span class="appgpt-template-image"
+						><img src="%img%/friends.webp" alt="عکس استودیویی دوستان دهه‌ی هشتاد" width="300" height="400" decoding="async" loading="lazy" /></span
+					><b>عکس استودیویی دوستان دهه‌ی هشتاد</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5cxpn8"
+					><span class="appgpt-template-image"><img src="%img%/insta.webp" alt="بیرون آمدن از قاب اینستاگرام" width="300" height="400" decoding="async" loading="lazy" /></span
+					><b>بیرون آمدن از قاب اینستاگرام</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mvmdf12x"
+					><span class="appgpt-template-image"
+						><img src="%img%/metro.webp" alt="کارت پروفایل اینستاگرام" width="284" height="379" decoding="async" loading="lazy" /><span
+							class="appgpt-aks-image-chips"
+							aria-hidden="true"
+							><i></i><b></b><b></b><em></em></span></span
+					><b>کارت پروفایل اینستاگرام</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5c9ayy"
+					><span class="appgpt-template-image"><img src="%img%/amber.webp" alt="پرتره‌ی استودیویی با نور کهربایی" width="531" height="686" decoding="async" loading="lazy" /></span
+					><b>پرتره‌ی استودیویی با نور کهربایی</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5bw299"
+					><span class="appgpt-template-image"><img src="%img%/couple.webp" alt="پرتره‌ی عاشقانه‌ی دونفره" width="551" height="686" decoding="async" loading="lazy" /></span
+					><b>پرتره‌ی عاشقانه‌ی دونفره</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5c3mvk"
+					><span class="appgpt-template-image"><img src="%img%/bw.webp" alt="پرتره‌ی سیاه و سفید زوج" width="300" height="400" decoding="async" loading="lazy" /></span
+					><b>پرتره‌ی سیاه و سفید زوج</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5bvym1"
+					><span class="appgpt-template-image"><img src="%img%/moto.webp" alt="موتورسوار در جنگل" width="300" height="400" decoding="async" loading="lazy" /></span
+					><b>موتورسوار در جنگل</b></a
+				>
+			</div>
+			<div class="appgpt-marquee-group" aria-hidden="true">
+				<a class="appgpt-template" href="/chat?tpl=tpl-image-mw5c7y7n" tabindex="-1"
+					><span class="appgpt-template-image"><img src="%img%/scrap.webp" alt width="511" height="686" decoding="async" loading="lazy" /></span><b>کلاژ اسکرپ‌بوک از شما</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5c8iq8" tabindex="-1"
+					><span class="appgpt-template-image"><img src="%img%/friends.webp" alt width="300" height="400" decoding="async" loading="lazy" /></span
+					><b>عکس استودیویی دوستان دهه‌ی هشتاد</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5cxpn8" tabindex="-1"
+					><span class="appgpt-template-image"><img src="%img%/insta.webp" alt width="300" height="400" decoding="async" loading="lazy" /></span
+					><b>بیرون آمدن از قاب اینستاگرام</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mvmdf12x" tabindex="-1"
+					><span class="appgpt-template-image"
+						><img src="%img%/metro.webp" alt width="284" height="379" decoding="async" loading="lazy" /><span class="appgpt-aks-image-chips" aria-hidden="true"
+							><i></i><b></b><b></b><em></em></span></span
+					><b>کارت پروفایل اینستاگرام</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5c9ayy" tabindex="-1"
+					><span class="appgpt-template-image"><img src="%img%/amber.webp" alt width="531" height="686" decoding="async" loading="lazy" /></span
+					><b>پرتره‌ی استودیویی با نور کهربایی</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5bw299" tabindex="-1"
+					><span class="appgpt-template-image"><img src="%img%/couple.webp" alt width="551" height="686" decoding="async" loading="lazy" /></span><b>پرتره‌ی عاشقانه‌ی دونفره</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5c3mvk" tabindex="-1"
+					><span class="appgpt-template-image"><img src="%img%/bw.webp" alt width="300" height="400" decoding="async" loading="lazy" /></span><b>پرتره‌ی سیاه و سفید زوج</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5bvym1" tabindex="-1"
+					><span class="appgpt-template-image"><img src="%img%/moto.webp" alt width="300" height="400" decoding="async" loading="lazy" /></span><b>موتورسوار در جنگل</b></a
+				>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-download-band appgpt-band">
+	<div class="appgpt-wrap">
+		<div class="appgpt-download-text">
+			<h2>اپ را نصب کنید یا بسته بخرید</h2>
+			<p>
+				اگر می‌خواهید روی گوشی عکس بسازید، اپ اندروید را از کافه‌بازار یا مستقیم بگیرید. اگر اهل نصب نیستید، <a href="/chat/pricing">بسته‌ی دلخواه‌تان را بخرید</a> و در مرورگر
+				ادامه بدهید.
+			</p>
+			<div class="appgpt-stores">
+				<a href="https://cafebazaar.ir/app/chat.appgpt"
+					><svg class="appgpt-icon" width="30" height="32" aria-hidden="true"><use href="#appgpt-icon-bazaar" /></svg><span><small>دریافت از</small><b>کافه‌بازار</b></span></a
+				><a href="/download/"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-android" /></svg><span><small>دانلود مستقیم</small><b>اندروید</b></span></a
+				><a href="/download/"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-apple" /></svg><span><small>نسخه‌ی وب‌اپ</small><b>آیفون</b></span></a
+				>
+			</div>
+		</div>
+		<div class="appgpt-phone-pair" aria-hidden="true">
+			<div><img src="%img%/app-templates.webp" alt width="360" height="800" decoding="async" loading="lazy" /></div>
+			<div><img src="%img%/app-home.webp" alt width="360" height="800" decoding="async" loading="lazy" /></div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-band">
+	<div class="appgpt-wrap appgpt-steps">
+		<div>
+			<h2>چطور با هوش مصنوعی عکس بسازیم؟</h2>
+			<ol>
+				<li>
+					<button type="button" aria-pressed="true" data-set="step:0">
+						<b>۱</b>
+						<h3>بنویسید یا قالب بردارید</h3>
+						<span class="appgpt-muted">بگویید چه عکسی می‌خواهید. اگر چیزی به ذهنتان نمی‌رسد، از قالب‌های آماده شروع کنید.</span>
+					</button>
+				</li>
+				<li>
+					<button type="button" aria-pressed="false" data-set="step:1">
+						<b>۲</b>
+						<h3>عکس خودتان را بدهید</h3>
+						<span class="appgpt-muted">برای قالب‌های چهره عکسی بدهید که صورتتان در آن واضح باشد تا چهره حفظ شود.</span>
+					</button>
+				</li>
+				<li>
+					<button type="button" aria-pressed="false" data-set="step:2">
+						<b>۳</b>
+						<h3>نتیجه را بگیرید</h3>
+						<span class="appgpt-muted">دانلودش کنید، نسخه‌ی دیگری بخواهید یا همان عکس را ویرایش کنید.</span>
+					</button>
+				</li>
+			</ol>
+		</div>
+		<div class="appgpt-preview" aria-hidden="true">
+			<div class="is-on" data-show="step:0">
+				<span class="appgpt-user-bubble">پرتره‌ی من با نور گرم پشت سر و زمینه‌ی تیره</span
+				><span class="appgpt-aks-pack-trio"
+					><img src="%img%/profile.webp" alt width="507" height="686" decoding="async" loading="lazy" /><img
+						src="%img%/amber.webp"
+						alt
+						width="531"
+						height="686"
+						decoding="async"
+						loading="lazy" /><img src="%img%/oil.webp" alt width="477" height="686" decoding="async" loading="lazy"
+				/></span>
+			</div>
+			<div data-show="step:1">
+				<span class="appgpt-aks-scanner"><img src="%img%/brianne.webp" alt class="appgpt-aks-unedited" width="506" height="686" decoding="async" loading="lazy" /><i></i></span>
+			</div>
+			<div data-show="step:2">
+				<span class="appgpt-result"><img src="%img%/brianne.webp" alt width="506" height="686" decoding="async" loading="lazy" /></span
+				><span class="appgpt-prompt-actions"
+					><b
+						><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-save" /></svg>دانلود</b
+					><b
+						><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-redo" /></svg>نسخه‌ی دیگر</b
+					><b
+						><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-edit" /></svg>ویرایش</b
+					></span
+				>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-band appgpt-aks-pack-pink">
+	<div class="appgpt-wrap appgpt-two-columns">
+		<div>
+			<h2>لازم نیست مدل انتخاب کنید</h2>
+			<p>
+				لازم نیست بدانید پشت صحنه کدام مدل کار می‌کند. می‌گویید چه عکسی می‌خواهید و اپ جی‌پی‌تی مدل مناسب همان کار را برمی‌دارد. اگر عکس خودتان را داده باشید چهره‌تان را نگه
+				می‌دارد، و اگر فقط نوشته باشید صحنه را از صفر می‌سازد.
+			</p>
+			<ul class="appgpt-pills">
+				<li>کیفیت 2K</li>
+				<li>ابعاد دلخواه</li>
+				<li>حفظ چهره با عکس خودتان</li>
+			</ul>
+		</div>
+		<div class="appgpt-compare" data-compare-stage>
+			<img src="%img%/brianne.webp" alt="بعد از ساخت" width="506" height="686" decoding="async" loading="lazy" /><span class="appgpt-before"
+				><img src="%img%/brianne.webp" alt="عکس شما" class="appgpt-aks-unedited" width="506" height="686" decoding="async" loading="lazy" /></span
+			><span class="appgpt-compare-handle" aria-hidden="true"
+				><i
+					><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+					><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></i></span
+			><small class="appgpt-tag-before">عکس شما</small><small class="appgpt-tag-after">بعد از ساخت</small
+			><input type="range" min="0" max="100" value="50" aria-label="مقایسه عکس شما و عکس بعد از ساخت" data-compare />
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap">
+	<div class="appgpt-section-head">
+		<h2>با هوش مصنوعی چه عکسی بسازید؟</h2>
+		<p class="appgpt-muted">۳۰ ابزار عکس</p>
+		<div class="appgpt-tabs appgpt-muted-tile" role="group" aria-label="دسته‌ها">
+			<button type="button" aria-pressed="true" data-set="filter:0">همه</button><button type="button" aria-pressed="false" data-set="filter:1">ساختن از متن و قالب</button
+			><button type="button" aria-pressed="false" data-set="filter:2">چهره و پرتره</button><button type="button" aria-pressed="false" data-set="filter:3">ادیت و کیفیت عکس</button
+			><button type="button" aria-pressed="false" data-set="filter:4">تبدیل سبک</button>
+		</div>
+	</div>
+	<div class="appgpt-groups" data-filters>
+		<section class="appgpt-group appgpt-aks-tone-pink" data-filter="0">
+			<span class="appgpt-group-visual appgpt-aks-view-1" aria-hidden="true"
+				><span class="appgpt-aks-polaroid"><img src="%img%/wed.webp" alt width="731" height="733" decoding="async" loading="lazy" /></span
+				><span class="appgpt-aks-polaroid appgpt-aks-polaroid-2"><img src="%img%/preg.webp" alt width="683" height="686" decoding="async" loading="lazy" /></span
+				><span class="appgpt-aks-polaroid appgpt-aks-polaroid-3"><img src="%img%/oil.webp" alt width="477" height="686" decoding="async" loading="lazy" /></span
+			></span>
+			<h3>ساختن از متن و قالب</h3>
+			<div>
+				<a href="/chat?mode=image&amp;q=%D8%B9%DA%A9%D8%B3%20%D8%B9%D8%B1%D9%88%D8%B3%DB%8C%20%D8%A8%D8%A7%20%D9%87%D9%88%D8%B4%20%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C"
+					><span><strong>عکس عروسی با هوش مصنوعی</strong>عروس و داماد در استودیو و فضای باز</span
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/chat?mode=image&amp;q=%D8%B9%DA%A9%D8%B3%20%D8%A8%D8%A7%D8%B1%D8%AF%D8%A7%D8%B1%DB%8C%20%D8%A8%D8%A7%20%D9%87%D9%88%D8%B4%20%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C"
+					><span><strong>عکس بارداری با هوش مصنوعی</strong>تم‌های آتلیه‌ای بارداری</span
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/chat?mode=image&amp;q=%D8%B9%DA%A9%D8%B3%20%DA%A9%D9%88%D8%AF%DA%A9%DB%8C%20%D8%A8%D8%A7%20%D9%87%D9%88%D8%B4%20%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C"
+					><span><strong>عکس کودکی با هوش مصنوعی</strong>خودتان در کودکی</span
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/chat?mode=image&amp;q=%D9%86%D9%82%D8%A7%D8%B4%DB%8C%20%D8%A8%D8%A7%20%D9%87%D9%88%D8%B4%20%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C"
+					><span><strong>نقاشی با هوش مصنوعی</strong>رنگ روغن، آبرنگ و طراحی</span
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/chat?mode=image&amp;q=%D8%B3%D8%A7%D8%AE%D8%AA%20%D8%A7%DB%8C%D9%85%D9%88%D8%AC%DB%8C"
+					><span><strong>ساخت ایموجی</strong>ایموجی و استیکر از چهره</span
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/chat?mode=image&amp;q=%D9%BE%D8%B1%D8%A7%D9%85%D9%BE%D8%AA%20%D8%B3%D8%A7%D8%B2%20%D8%B9%DA%A9%D8%B3"
+					><span><strong>پرامپت‌ساز عکس</strong>از یک جمله‌ی فارسی پرامپت کامل</span
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/chat?mode=image&amp;q=%D8%B9%DA%A9%D8%B3%20%D8%A8%D9%87%20%D9%BE%D8%B1%D8%A7%D9%85%D9%BE%D8%AA"
+					><span><strong>عکس به پرامپت</strong>پرامپت هر عکسی را دربیاورید</span
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+				></a>
+			</div>
+		</section>
+		<section class="appgpt-group appgpt-aks-tone-blue" data-filter="1">
+			<span class="appgpt-group-visual appgpt-aks-view-2" aria-hidden="true"
+				><span class="appgpt-aks-frame-card"><img src="%img%/profile.webp" alt width="507" height="686" decoding="async" loading="lazy" /></span
+				><span class="appgpt-aks-frame-card"><img src="%img%/girl60.webp" alt width="518" height="686" decoding="async" loading="lazy" /></span
+				><span class="appgpt-aks-frame-card"><img src="%img%/amber.webp" alt width="531" height="686" decoding="async" loading="lazy" /></span
+				><span class="appgpt-aks-frame-card"><img src="%img%/brianne.webp" alt width="506" height="686" decoding="async" loading="lazy" /></span><i class="appgpt-aks-focus"></i
+			></span>
+			<h3>چهره و پرتره</h3>
+			<div>
+				<a href="/chat?mode=image&amp;q=%D8%B9%DA%A9%D8%B3%20%D9%BE%D8%B1%D9%88%D9%81%D8%A7%DB%8C%D9%84%20%D8%A8%D8%A7%20%D9%87%D9%88%D8%B4%20%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C"
+					><span><strong>عکس پروفایل با هوش مصنوعی</strong>اینستاگرام، لینکدین و تلگرام</span
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/chat?mode=image&amp;q=%D8%B9%DA%A9%D8%B3%20%D9%BE%D8%B1%D8%B3%D9%86%D9%84%DB%8C%20%D8%A8%D8%A7%20%D9%87%D9%88%D8%B4%20%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C"
+					><span><strong>عکس پرسنلی با هوش مصنوعی</strong>پرسنلی ۳×۴ از عکس معمولی</span
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/chat?mode=image&amp;q=%D9%87%D9%88%D8%B4%20%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C%20%DA%86%D9%87%D8%B1%D9%87"
+					><span><strong>هوش مصنوعی چهره</strong>تغییر چهره و حالت</span
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/chat?mode=image&amp;q=%D8%B3%D8%A7%D8%AE%D8%AA%20%D8%A2%D9%88%D8%A7%D8%AA%D8%A7%D8%B1%20%D9%88%20%DA%A9%D8%A7%D8%B1%D8%A7%DA%A9%D8%AA%D8%B1"
+					><span><strong>ساخت آواتار و کاراکتر</strong>آواتار برای پروفایل و بازی</span
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/chat?mode=image&amp;q=%DA%86%D9%87%D8%B1%D9%87%20%DB%8C%20%D8%A8%DA%86%D9%87%20%DB%8C%20%D8%A2%DB%8C%D9%86%D8%AF%D9%87"
+					><span><strong>چهره‌ی بچه‌ی آینده</strong>از عکس دو نفر</span
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/chat?mode=image&amp;q=%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%20%D9%85%D8%AF%D9%84%20%D9%85%D9%88"
+					><span><strong>امتحان مدل مو</strong>مدل و رنگ موی جدید</span
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/chat?mode=image&amp;q=%D9%81%DB%8C%D9%84%D8%AA%D8%B1%20%D8%B1%DB%8C%D8%B4"
+					><span><strong>فیلتر ریش</strong>با ریش و بی‌ریش</span><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/chat?mode=image&amp;q=%D9%BE%DB%8C%D8%B1%20%DA%A9%D8%B1%D8%AF%D9%86%20%DA%86%D9%87%D8%B1%D9%87"
+					><span><strong>پیر کردن چهره</strong>خودتان در سال‌های بعد</span
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/chat?mode=image&amp;q=%D8%B4%D8%A8%DB%8C%D9%87%20%D8%B3%D8%A7%D8%B2%DB%8C%20%D8%B9%D9%85%D9%84%20%D8%A8%DB%8C%D9%86%DB%8C"
+					><span><strong>شبیه‌سازی عمل بینی</strong>فقط شبیه‌سازی عکس</span
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/chat?mode=image&amp;q=%D8%B9%DA%A9%D8%B3%20%D8%A8%D8%AF%D9%86%D8%B3%D8%A7%D8%B2%DB%8C%20%D8%A8%D8%A7%20%D9%87%D9%88%D8%B4%20%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C"
+					><span><strong>عکس بدنسازی با هوش مصنوعی</strong>فرم بدن ورزشی در عکس</span
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+				></a>
+			</div>
+		</section>
+		<section class="appgpt-group appgpt-aks-tone-yellow" data-filter="2">
+			<span class="appgpt-group-visual appgpt-aks-view-3" aria-hidden="true"
+				><span class="appgpt-wipe"
+					><img src="%img%/girl60.webp" alt class="appgpt-faded" width="518" height="686" decoding="async" loading="lazy" /><span class="appgpt-wipe-top"
+						><img src="%img%/girl60.webp" alt width="518" height="686" decoding="async" loading="lazy" /></span></span
+			></span>
+			<h3>ادیت و کیفیت عکس</h3>
+			<div>
+				<a href="/chat?mode=image&amp;q=%D8%A7%D8%AF%DB%8C%D8%AA%20%D8%B9%DA%A9%D8%B3%20%D8%A8%D8%A7%20%D9%87%D9%88%D8%B4%20%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C"
+					><span><strong>ادیت عکس با هوش مصنوعی</strong>ویرایش با یک جمله</span
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/photo-enhancer/"
+					><span><strong>بالا بردن کیفیت عکس</strong>وضوح و جزئیات بیشتر</span
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/chat?mode=image&amp;q=%D8%AD%D8%B0%D9%81%20%D9%BE%D8%B3%20%D8%B2%D9%85%DB%8C%D9%86%D9%87%20%DB%8C%20%D8%B9%DA%A9%D8%B3"
+					><span><strong>حذف پس‌زمینه‌ی عکس</strong>پس‌زمینه‌ی شفاف در یک لحظه</span
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/chat?mode=image&amp;q=%D8%AA%D8%BA%DB%8C%DB%8C%D8%B1%20%D9%BE%D8%B3%20%D8%B2%D9%85%DB%8C%D9%86%D9%87%20%DB%8C%20%D8%B9%DA%A9%D8%B3"
+					><span><strong>تغییر پس‌زمینه‌ی عکس</strong>هر صحنه‌ای پشت سوژه</span
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/chat?mode=image&amp;q=%D8%AD%D8%B0%D9%81%20%D8%A7%D8%B4%DB%8C%D8%A7%20%D8%A7%D8%B2%20%D8%B9%DA%A9%D8%B3"
+					><span><strong>حذف اشیا از عکس</strong>آدم و شیء اضافه را پاک کنید</span
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a
+					href="/chat?mode=image&amp;q=%D8%AA%D8%B1%D9%85%DB%8C%D9%85%20%D9%88%20%D8%B1%D9%86%DA%AF%DB%8C%20%DA%A9%D8%B1%D8%AF%D9%86%20%D8%B9%DA%A9%D8%B3%20%D9%82%D8%AF%DB%8C%D9%85%DB%8C"
+					><span><strong>ترمیم و رنگی کردن عکس قدیمی</strong>عکس‌های قدیمی خانوادگی</span
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/chat?mode=image&amp;q=%D8%B1%D9%86%DA%AF%DB%8C%20%DA%A9%D8%B1%D8%AF%D9%86%20%D8%B9%DA%A9%D8%B3%20%D8%B3%DB%8C%D8%A7%D9%87%20%D9%88%20%D8%B3%D9%81%DB%8C%D8%AF"
+					><span><strong>رنگی کردن عکس سیاه و سفید</strong>رنگ طبیعی برای عکس قدیمی</span
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/chat?mode=image&amp;q=%DA%AF%D8%B3%D8%AA%D8%B1%D8%B4%20%D8%B9%DA%A9%D8%B3"
+					><span><strong>گسترش عکس</strong>کادر بزرگ‌تر از عکس اصلی</span
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/chat?mode=image&amp;q=%D8%AA%D8%B1%DA%A9%DB%8C%D8%A8%20%D8%B9%DA%A9%D8%B3%20%D9%88%20%D8%B9%DA%A9%D8%B3%20%D8%AF%D9%88%D9%86%D9%81%D8%B1%D9%87"
+					><span><strong>ترکیب عکس و عکس دونفره</strong>دو عکس در یک قاب</span
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+				></a>
+			</div>
+		</section>
+		<section class="appgpt-group appgpt-aks-tone-green" data-filter="3">
+			<span class="appgpt-group-visual appgpt-aks-view-4" aria-hidden="true"
+				><span class="appgpt-aks-accents"
+					><span><img src="%img%/ghibli.webp" alt width="549" height="686" decoding="async" loading="lazy" /></span
+					><span><img src="%img%/caric.webp" alt width="466" height="686" decoding="async" loading="lazy" /></span
+					><span><img src="%img%/avatar3d.webp" alt width="549" height="686" decoding="async" loading="lazy" /></span
+					><span><img src="%img%/sketch.webp" alt width="456" height="686" decoding="async" loading="lazy" /></span></span
+			></span>
+			<h3>تبدیل سبک</h3>
+			<div>
+				<a href="/photo-to-anime/"
+					><span><strong>تبدیل عکس به انیمه و جیبلی</strong>سبک جیبلی و انیمه‌ی ژاپنی</span
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/chat?mode=image&amp;q=%D8%AA%D8%A8%D8%AF%DB%8C%D9%84%20%D8%B9%DA%A9%D8%B3%20%D8%A8%D9%87%20%DA%A9%D8%A7%D8%B1%D8%AA%D9%88%D9%86"
+					><span><strong>تبدیل عکس به کارتون</strong>کارتونی و سه‌بعدی</span
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/chat?mode=image&amp;q=%D8%AA%D8%A8%D8%AF%DB%8C%D9%84%20%D8%B9%DA%A9%D8%B3%20%D8%A8%D9%87%20%DA%A9%D8%A7%D8%B1%DB%8C%DA%A9%D8%A7%D8%AA%D9%88%D8%B1"
+					><span><strong>تبدیل عکس به کاریکاتور</strong>کاریکاتور از عکس چهره</span
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/chat?mode=image&amp;q=%D8%AA%D8%A8%D8%AF%DB%8C%D9%84%20%D8%B9%DA%A9%D8%B3%20%D8%A8%D9%87%20%D9%86%D9%82%D8%A7%D8%B4%DB%8C"
+					><span><strong>تبدیل عکس به نقاشی</strong>طراحی مدادی و رنگی</span
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/ai-logo/"
+					><span><strong>ساخت لوگو با هوش مصنوعی</strong>لوگو و نماد برند در چند طرح</span
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/animate-photo/"
+					><span><strong>متحرک سازی عکس</strong>از عکس ثابت ویدیوی کوتاه</span
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+				></a>
+			</div>
+		</section>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-band appgpt-muted-band">
+	<div class="appgpt-wrap">
+		<div class="appgpt-lead-block">
+			<h2>هوش مصنوعی عکس ساز چطور کار می‌کند؟</h2>
+			<div class="appgpt-split">
+				<p>
+					شما توضیح می‌دهید و هوش مصنوعی عکس را از صفر می‌سازد. مثلاً اگر فقط بنویسید «دختری کنار پنجره»، لباس و نور و زاویه‌ی دوربین را خودش حدس می‌زند. همان‌ها را که بگویید، عکس
+					به چیزی که در ذهنتان است نزدیک‌تر می‌شود. عکس خودتان را که پیوست کنید، چهره می‌ماند و صحنه و سبک عوض می‌شود.
+				</p>
+				<p>
+					هوش مصنوعی عکس ساز در اپ جی‌پی‌تی موتور تصویر را برای هر درخواست جدا انتخاب می‌کند. وقتی عکس چهره می‌دهید، سراغ موتوری می‌رود که شباهت را بهتر نگه می‌دارد. وقتی فقط متن
+					می‌نویسید، موتوری را برمی‌دارد که صحنه را با جزئیات بیشتری می‌کشد. برای همین لازم نیست اسم هیچ مدلی را بلد باشید.
+				</p>
+			</div>
+		</div>
+		<div class="appgpt-aks-mosaic" aria-hidden="true">
+			<span style="--order: 0"><img src="%img%/mos0.webp" alt width="480" height="640" decoding="async" loading="lazy" /><small>۱</small></span
+			><span style="--order: 1"><img src="%img%/mos1.webp" alt width="480" height="640" decoding="async" loading="lazy" /><small>۲</small></span
+			><span style="--order: 2"><img src="%img%/mos2.webp" alt width="480" height="640" decoding="async" loading="lazy" /><small>۳</small></span
+			><span style="--order: 3"><img src="%img%/ghibli.webp" alt width="549" height="686" decoding="async" loading="lazy" /><small>۴</small></span>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap">
+	<div class="appgpt-lead-block appgpt-aks-lead-block">
+		<h2>هوش مصنوعی ساخت عکس از روی متن یا عکس خودتان</h2>
+		<p>
+			شروع کار با هوش مصنوعی ساخت عکس دو راه دارد. یا فقط توضیح می‌نویسید و عکس از صفر ساخته می‌شود، یا عکس خودتان را پیوست می‌کنید تا چهره‌تان در صحنه‌ی تازه بماند. اگر قرار است
+			خودتان در عکس باشید، راه دوم را بروید. فرق این دو راه ساختن عکس با هوش مصنوعی در جدول آمده است.
+		</p>
+	</div>
+	<table class="appgpt-table">
+		<caption class="appgpt-visually-hidden">
+			ساخت از متن در برابر ساخت از روی عکس خودتان
+		</caption>
+		<thead>
+			<tr>
+				<th scope="col">معیار</th>
+				<th scope="col">ساخت از متن</th>
+				<th scope="col" class="appgpt-ours">ساخت از روی عکس خودتان</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<th scope="row">چه چیزی می‌دهید</th>
+				<td data-label="ساخت از متن">یک یا چند جمله‌ی فارسی</td>
+				<td data-label="ساخت از روی عکس خودتان" class="appgpt-ours">یک عکس واضح از چهره و چند کلمه توضیح</td>
+			</tr>
+			<tr>
+				<th scope="row">چهره در عکس</th>
+				<td data-label="ساخت از متن">چهره‌ای تازه و خیالی</td>
+				<td data-label="ساخت از روی عکس خودتان" class="appgpt-ours">چهره‌ی خود شما</td>
+			</tr>
+			<tr>
+				<th scope="row">مناسب برای</th>
+				<td data-label="ساخت از متن">پوستر، تصویر محصول، صحنه‌ی فانتزی</td>
+				<td data-label="ساخت از روی عکس خودتان" class="appgpt-ours">عکس پروفایل، عکس عروسی، عکس یلدایی، انیمه</td>
+			</tr>
+			<tr>
+				<th scope="row">شروع سریع</th>
+				<td data-label="ساخت از متن">پرامپت‌ساز عکس</td>
+				<td data-label="ساخت از روی عکس خودتان" class="appgpt-ours">قالب‌های آماده</td>
+			</tr>
+		</tbody>
+	</table>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-wrap">
+	<div class="appgpt-panel">
+		<div>
+			<h2>هوش مصنوعی تصویر ساز و تبدیل متن به عکس</h2>
+			<p>
+				اسم دیگر همین ابزار عکس ساز، هوش مصنوعی تصویر ساز است و کارش تبدیل متن به عکس است. صحنه را با کلمه توصیف می‌کنید و تصویر از روی همان توصیف ساخته می‌شود. با ساخت تصویر با
+				هوش مصنوعی می‌توانید کاور پست، تصویر شاخص مقاله، ایده‌ی دکوراسیون و تصویر قصه‌ی کودک هم دربیاورید.
+			</p>
+			<p>
+				اگر عکسی دارید و فقط می‌خواهید بخشی از آن عوض شود، سراغ ادیت عکس با هوش مصنوعی بروید، چون به بقیه‌ی عکس دست نمی‌زند.
+				<a href="https://www.eweek.com/news/8-best-chatgpt-image-prompts/" target="_blank" rel="noopener">نویسنده‌ی سایت eWeek</a> هم همین را تجربه کرده بود و هر بار که کل عکس را
+				از نو می‌ساخت، چیزهایی عوض می‌شد که نمی‌خواست. برای طرحی که نوشته‌ی فارسی دارد، ساخت پوستر و بنر بهتر جواب می‌دهد. پیش از انتشار حروفش را یک بار بخوانید، چون مدل‌ها گاهی
+				فارسی را غلط می‌نویسند.
+			</p>
+		</div>
+		<div class="appgpt-panel-visual" aria-hidden="true">
+			<img src="%img%/toon.webp" alt width="534" height="733" decoding="async" loading="lazy" /><span class="appgpt-aks-words"
+				><b style="--order: 0">زوج سه‌بعدی</b><b style="--order: 1">کلبه‌ی چوبی</b><b style="--order: 2">شب و آتش</b><b style="--order: 3">کتاب کودک</b></span
+			>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section">
+	<div class="appgpt-band appgpt-dark-band appgpt-section">
+		<div class="appgpt-wrap">
+			<div class="appgpt-lead-block">
+				<h2>ساخت عکس با پرامپت فارسی</h2>
+				<p>
+					انگلیسی نوشتن لازم نیست. جمله‌ی کوتاه فارسی‌تان را که بنویسید، «بهبوددهنده‌ی پرامپت» در اپ آن را کامل می‌کند. اگر حوصله‌ی نوشتن ندارید، یکی از
+					<a href="/chat/styles">قالب‌های آماده</a> را بردارید و فقط عکس خودتان را بدهید.
+				</p>
+			</div>
+			<div class="appgpt-before-after">
+				<div class="appgpt-example-stage" aria-hidden="true">
+					<div class="appgpt-picture" data-follow="example" data-frame="0">
+						<svg class="appgpt-aks-cafe" viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+							<defs>
+								<linearGradient id="wl" x1="0" y1="0" x2="0" y2="1">
+									<stop offset="0" stop-color="#8a5a40" />
+									<stop offset="1" stop-color="#5b3626" />
+								</linearGradient>
+								<linearGradient id="su" x1="0" y1="0" x2="0" y2="1">
+									<stop offset="0" stop-color="#ff9d5c" />
+									<stop offset="1" stop-color="#ffd98a" />
+								</linearGradient>
+								<linearGradient id="ry" x1="0" y1="0" x2="1" y2=".5">
+									<stop offset="0" stop-color="#ffd27a" stop-opacity=".85" />
+									<stop offset="1" stop-color="#ffd27a" stop-opacity="0" />
+								</linearGradient>
+								<radialGradient id="vg" cx=".5" cy=".42" r=".75">
+									<stop offset=".45" stop-color="#2a0d02" stop-opacity="0" />
+									<stop offset="1" stop-color="#2a0d02" stop-opacity=".78" />
+								</radialGradient>
+							</defs>
+							<rect width="400" height="520" fill="#dfe2e8" />
+							<g class="appgpt-aks-zoom">
+								<g class="appgpt-aks-backdrop">
+									<g class="appgpt-aks-lyric appgpt-aks-layer-2">
+										<rect width="400" height="520" fill="url(#wl)" />
+										<rect y="400" width="400" height="120" fill="#3f2418" />
+										<rect x="250" y="112" width="130" height="7" rx="3" fill="#3b2116" />
+										<rect x="250" y="176" width="130" height="7" rx="3" fill="#3b2116" />
+										<rect x="262" y="97" width="17" height="15" rx="4" fill="#f0e3cf" />
+										<rect x="286" y="97" width="17" height="15" rx="4" fill="#c98a4a" />
+										<rect x="312" y="97" width="17" height="15" rx="4" fill="#f0e3cf" />
+										<rect x="342" y="97" width="17" height="15" rx="4" fill="#6d8f86" />
+										<rect x="268" y="161" width="17" height="15" rx="4" fill="#6d8f86" />
+										<rect x="296" y="161" width="17" height="15" rx="4" fill="#f0e3cf" />
+										<rect x="330" y="161" width="17" height="15" rx="4" fill="#c98a4a" />
+										<path d="M222 0V62" stroke="#2b1810" stroke-width="3" />
+										<path d="M196 88a26 26 0 0 1 52 0z" fill="#2f6f62" />
+										<circle cx="222" cy="91" r="8" fill="#ffe3a1" />
+										<rect x="290" y="212" width="82" height="58" rx="5" fill="#2c1a12" />
+										<path d="M304 232h54M312 246h38" stroke="#e8cfae" stroke-width="4" stroke-linecap="round" />
+									</g>
+									<g class="appgpt-aks-lyric appgpt-aks-layer-1">
+										<rect x="10" y="60" width="158" height="226" rx="6" fill="#f3efe8" />
+										<rect x="20" y="70" width="138" height="206" fill="#b9cbe0" />
+										<rect class="appgpt-aks-lyric appgpt-aks-layer-3" x="20" y="70" width="138" height="206" fill="url(#su)" />
+										<path d="M20 190l34-46 24 26 30-44 50 58v92H20z" fill="#a7b2c6" />
+										<path d="M54 144l-9 13 10-4 8 6zM108 126l-10 15 11-4 9 8z" fill="#fff" />
+										<rect x="20" y="236" width="24" height="40" fill="#8d95a8" />
+										<rect x="48" y="214" width="22" height="62" fill="#7c859a" />
+										<rect x="74" y="244" width="30" height="32" fill="#98a0b2" />
+										<rect x="108" y="224" width="20" height="52" fill="#7c859a" />
+										<rect x="132" y="248" width="24" height="28" fill="#8d95a8" />
+										<path d="M89 70v206M20 170h138" stroke="#f3efe8" stroke-width="7" />
+										<rect x="2" y="284" width="174" height="12" rx="4" fill="#e6dfd3" />
+									</g>
+								</g>
+								<g class="appgpt-aks-lyric appgpt-aks-layer-3"><path class="appgpt-aks-ray" d="M20 70L158 70 400 330 400 520 190 520z" fill="url(#ry)" /></g>
+								<g>
+									<path d="M118 520c0-92 30-138 92-138s92 46 92 138z" fill="#9aa1ae" />
+									<g class="appgpt-aks-lyric appgpt-aks-layer-1">
+										<path d="M106 520c0-98 34-144 104-144s104 46 104 144z" fill="#b08a5e" />
+										<path d="M210 402l-46 118h92z" fill="#f2e7d4" />
+										<path d="M176 384c-20 40-26 90-22 136h20l36-104zM244 384c20 40 26 90 22 136h-20l-36-104z" fill="#8f6c46" />
+										<circle cx="188" cy="488" r="5" fill="#5b4228" />
+										<path d="M128 520c0-30 4-52 12-70M292 520c0-30-4-52-12-70" stroke="#8f6c46" stroke-width="4" fill="none" stroke-linecap="round" />
+									</g>
+									<path d="M210 172c-58 0-84 42-82 96 2 44-8 84-22 112 34 26 70 34 104 34s70-8 104-34c-14-28-24-68-22-112 2-54-24-96-82-96z" fill="#c8322f" />
+									<path d="M182 346h56v30c0 16-56 16-56 0z" fill="#d99a76" />
+									<path d="M210 204c-40 0-55 30-53 68 2 46 26 86 53 86s51-40 53-86c2-38-13-68-53-68z" fill="#efb896" />
+									<path d="M154 270c-4-46 18-74 56-74s60 28 56 74c-8-30-20-46-44-54-22 14-54 22-68 54z" fill="#2f1b16" />
+									<path d="M174 262q12-8 24-1M222 261q12-7 24 1" stroke="#2f1b16" stroke-width="4.500" fill="none" stroke-linecap="round" />
+									<g class="appgpt-aks-eyes">
+										<ellipse cx="187" cy="277" rx="6.500" ry="7.500" fill="#2a1712" />
+										<ellipse cx="233" cy="277" rx="6.500" ry="7.500" fill="#2a1712" />
+										<circle cx="189" cy="274" r="2" fill="#fff" />
+										<circle cx="235" cy="274" r="2" fill="#fff" />
+									</g>
+									<path d="M210 282q-6 16 2 20" stroke="#cf8a68" stroke-width="3.500" fill="none" stroke-linecap="round" />
+									<path d="M194 321q16 13 32 0-16-6-32 0z" fill="#b8453f" />
+									<ellipse cx="174" cy="304" rx="11" ry="7" fill="#e88d74" opacity=".55" />
+									<ellipse cx="246" cy="304" rx="11" ry="7" fill="#e88d74" opacity=".55" />
+									<path d="M128 340c24 44 58 58 96 54 34-4 62-18 78-46 8 18 14 30 12 34-30 34-70 44-110 42-40-2-74-16-98-44 8-12 16-26 22-40z" fill="#dc4540" />
+									<path d="M238 398c14 34 16 74 10 122h44c4-52-4-98-20-136z" fill="#b52a28" />
+									<path d="M152 372c22 22 48 28 74 26" stroke="#a82524" stroke-width="4" fill="none" stroke-linecap="round" />
+									<path
+										class="appgpt-aks-lyric appgpt-aks-layer-3"
+										d="M157 272c-2-38 13-68 53-68-30 12-42 38-40 74 1 34 12 62 26 78-22-8-37-44-39-84z"
+										fill="#ffcf7d"
+										opacity=".6"
+									/>
+								</g>
+								<g class="appgpt-aks-lyric appgpt-aks-layer-2">
+									<ellipse cx="60" cy="504" rx="92" ry="22" fill="#2b170e" />
+									<path d="M34 462h48v18a18 18 0 0 1-18 18H52a18 18 0 0 1-18-18z" fill="#f4ead9" />
+									<path d="M82 468c14-3 14 18-2 17" stroke="#f4ead9" stroke-width="5" fill="none" />
+									<path
+										class="appgpt-aks-steam-line"
+										d="M50 452c-6-10 6-14 0-26M66 452c-6-10 6-14 0-26"
+										stroke="#fff"
+										stroke-width="4"
+										fill="none"
+										stroke-linecap="round"
+										opacity=".6"
+									/>
+								</g>
+							</g>
+							<g class="appgpt-aks-lyric appgpt-aks-layer-5">
+								<rect width="400" height="520" fill="#ff8a2a" opacity=".16" />
+								<rect width="400" height="520" fill="url(#vg)" />
+							</g>
+						</svg>
+					</div>
+					<span class="appgpt-aks-label" data-captions="سوژه|حالت و لباس|مکان|نور|زاویه‌ی دوربین|سبک|نسبت تصویر">سوژه</span>
+				</div>
+				<div>
+					<p class="appgpt-aks-polaroid-2">پرامپتی که به نتیجه‌ی دقیق‌تر می‌رسد معمولاً این بخش‌ها را دارد:</p>
+					<table class="appgpt-compare-table">
+						<caption class="appgpt-visually-hidden">
+							بخش‌های یک پرامپت خوب برای ساخت عکس
+						</caption>
+						<thead>
+							<tr>
+								<th scope="col">بخش پرامپت</th>
+								<th scope="col">نمونه</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr class="is-on" data-show="example:0">
+								<th scope="row"><button type="button" aria-pressed="true" data-set="example:0">سوژه</button></th>
+								<td>دختری با شال قرمز</td>
+							</tr>
+							<tr data-show="example:1">
+								<th scope="row"><button type="button" aria-pressed="false" data-set="example:1">حالت و لباس</button></th>
+								<td>ایستاده کنار پنجره، با پالتوی پشمی</td>
+							</tr>
+							<tr data-show="example:2">
+								<th scope="row"><button type="button" aria-pressed="false" data-set="example:2">مکان</button></th>
+								<td>کافه‌ای قدیمی در تهران</td>
+							</tr>
+							<tr data-show="example:3">
+								<th scope="row"><button type="button" aria-pressed="false" data-set="example:3">نور</button></th>
+								<td>نور گرم غروب از پنجره</td>
+							</tr>
+							<tr data-show="example:4">
+								<th scope="row"><button type="button" aria-pressed="false" data-set="example:4">زاویه‌ی دوربین</button></th>
+								<td>نمای نزدیک از روبه‌رو، پس‌زمینه‌ی محو</td>
+							</tr>
+							<tr data-show="example:5">
+								<th scope="row"><button type="button" aria-pressed="false" data-set="example:5">سبک</button></th>
+								<td>عکس سینمایی با رنگ‌های گرم</td>
+							</tr>
+							<tr data-show="example:6">
+								<th scope="row"><button type="button" aria-pressed="false" data-set="example:6">نسبت تصویر</button></th>
+								<td>عمودی برای استوری، مربع برای پروفایل</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+			<p class="appgpt-aks-polaroid-3">
+				اگر چهره‌ی خودتان در عکس است، اول بگویید چه چیزی از آن ثابت بماند و بعد سراغ سبک بروید.
+				<a href="https://community.openai.com/t/best-prompts-for-original-face/1225266" target="_blank" rel="noopener">یکی از کاربران انجمن OpenAI</a> نوشته بود با توضیح مبهم، بینی
+				و دهان عوض می‌شوند.
+			</p>
+			<p class="appgpt-aks-polaroid-3 appgpt-aks-polaroid-3-text">
+				مثلاً «عکس من در یلدا» عکسی کلی می‌دهد. ولی اگر بنویسید «عکس من با لباس قرمز کنار سفره‌ی یلدا، با انار و شمع روشن، نور گرم و نمای نزدیک»، نتیجه به تصویر ذهنی‌تان نزدیک‌تر
+				می‌شود. پرامپت عکسی را که جایی دیده‌اید هم می‌توانید با ابزار عکس به پرامپت دربیاورید.
+			</p>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-wrap appgpt-intro">
+	<article>
+		<h2>سایت هوش مصنوعی عکس فارسی و بدون فیلترشکن</h2>
+		<p>
+			اپ جی‌پی‌تی (AppGPT) سایت هوش مصنوعی عکس به زبان فارسی است. با شماره‌ی ایرانی ثبت‌نام می‌کنید، ریالی می‌پردازید و فیلترشکن هم نمی‌خواهد. قالب‌های آماده‌ی عکس را از روی
+			کتابخانه‌ی پرامپت <a href="https://promptbama.com/">پرامپت‌باما</a> ساخته‌ایم.
+		</p>
+		<p>
+			اگر دنبال هوش مصنوعی ساخت عکس رایگان هستید، عکس اولتان اینجا رایگان است. از عکس دوم به بعد هزینه از کیف پولتان کم می‌شود و مبلغش را پیش از ارسال می‌بینید؛ اگر هم عکسی ساخته
+			نشد، اعتبارش برمی‌گردد. پرامپت را می‌توانید اول در گفتگو آماده کنید، چون ۲۰ پیام در هر ۵ ساعت پولی نمی‌خواهد. شرایط کامل در صفحه‌ی
+			<a href="/money-back/">ضمانت بازگشت وجه</a> هست.
+		</p>
+	</article>
+	<article>
+		<h2>برنامه هوش مصنوعی عکس برای اندروید و آیفون</h2>
+		<p>اپ جی‌پی‌تی در مرورگر گوشی باز می‌شود و نسخه‌ی اندروید هم دارد. هر عکسی بسازید در «ساخته‌های من» می‌ماند و با هر دستگاهی که وارد شوید آن را می‌بینید.</p>
+		<p>
+			نسخه‌ی اندروید را از صفحه‌ی <a href="/download/">دانلود برنامه هوش مصنوعی</a> نصب کنید. در آیفون، appgpt.chat را در مرورگر باز کنید. عکس روی سرور ساخته می‌شود، برای همین قدرت
+			گوشی در کیفیتش اثری ندارد.
+		</p>
+	</article>
+	<article class="appgpt-aks-wide-card">
+		<h2>مالکیت عکس‌ها و استفاده از چهره‌ی دیگران</h2>
+		<p>
+			عکس‌هایی که می‌سازید مال خودتان است و طبق قوانین و مقررات اپ جی‌پی‌تی می‌توانید از آن‌ها استفاده‌ی تجاری کنید. مسئولیت انتشارشان هم با خودتان است و نباید عکس ساخته‌شده را به
+			آدم واقعی نسبت دهید. عکس دیگران را فقط وقتی پیوست کنید که خودشان راضی باشند، چون ساخت عکس جعلی از آدم واقعی بدون رضایتش ممنوع است.
+		</p>
+	</article>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-wrap">
+	<div class="appgpt-author">
+		<span aria-hidden="true"
+			><svg class="appgpt-icon" width="30" height="30" aria-hidden="true"><use href="#appgpt-icon-logo" /></svg
+		></span>
+		<p><strong>تیم محتوای اپ جی‌پی‌تی · راهنمای ساخت عکس</strong>این راهنما را تیم اپ جی‌پی‌تی بر اساس کار روزانه با همین ابزار نوشته است.</p>
+		<p class="appgpt-muted">به‌روزرسانی ۱۶ آذر ۱۴۰۵</p>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-finale appgpt-band">
+	<div class="appgpt-wrap">
+		<h2>اولین عکستان را بسازید</h2>
+		<p>اولی رایگان است و فیلترشکن هم لازم ندارید. اگر عکسی ساخته نشد، اعتبارش برمی‌گردد.</p>
+		<a class="appgpt-button appgpt-light" href="/chat">شروع ساختن با هوش مصنوعی</a>
+	</div>
+	<div class="appgpt-photo-fan" aria-hidden="true">
+		<img src="%img%/sketch.webp" alt style="--angle: -28" class="appgpt-aks-photo-fan-photo" width="456" height="686" decoding="async" loading="lazy" /><img
+			src="%img%/avatar3d.webp"
+			alt
+			style="--angle: 28"
+			class="appgpt-aks-photo-fan-photo-2"
+			width="549"
+			height="686"
+			decoding="async"
+			loading="lazy"
+		/><img src="%img%/sky.webp" alt style="--angle: -14" class="appgpt-aks-photo-fan-photo-3" width="544" height="686" decoding="async" loading="lazy" /><img
+			src="%img%/street.webp"
+			alt
+			style="--angle: 14"
+			class="appgpt-aks-photo-fan-photo-4"
+			width="453"
+			height="686"
+			decoding="async"
+			loading="lazy"
+		/><img src="%img%/ghibli.webp" alt style="--angle: 0" class="appgpt-aks-photo-fan-photo-5" width="549" height="686" decoding="async" loading="lazy" />
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap appgpt-faq">
+	<h2>سؤال‌های رایج درباره‌ی ساخت عکس با هوش مصنوعی</h2>
+	<div>
+		<details open>
+			<summary>
+				<span>هوش مصنوعی تصویر ساز با هوش مصنوعی عکس ساز چه فرقی دارد؟</span
+				><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>این دو اسم برای یک ابزارند و هر دو متن را به تصویر تبدیل می‌کنند. در اپ جی‌پی‌تی همین ابزار از روی عکس خودتان هم تصویر تازه می‌سازد و چهره را نگه می‌دارد.</p>
+		</details>
+		<details>
+			<summary>
+				<span>باید مدل هوش مصنوعی را خودم انتخاب کنم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>نه. فقط بنویسید چه عکسی می‌خواهید؛ انتخاب مدل با اپ جی‌پی‌تی است.</p>
+		</details>
+		<details>
+			<summary>
+				<span>برای عکس پروفایل از متن شروع کنم یا عکس خودم را بدهم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>اگر می‌خواهید چهره‌ی خودتان در عکس باشد، یک عکس واضح از روبه‌رو پیوست کنید. ساخت از متن چهره‌ای تازه و خیالی می‌دهد و بیشتر به درد آواتار می‌خورد.</p>
+		</details>
+		<details>
+			<summary>
+				<span>می‌توانم پرامپت را فارسی بنویسم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>بله. فارسی بنویسید؛ «بهبوددهنده‌ی پرامپت» بقیه‌اش را کامل می‌کند.</p>
+		</details>
+		<details>
+			<summary>
+				<span>عکس‌ها با چه کیفیت و ابعادی ساخته می‌شوند؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>عکس‌ها با کیفیت 2K ساخته می‌شوند و نسبت تصویر را خودتان انتخاب می‌کنید. مثلاً مربع برای عکس پروفایل خوب است و عمودی برای استوری.</p>
+		</details>
+		<details>
+			<summary>
+				<span>ساخت عکس با هوش مصنوعی در اپ جی‌پی‌تی رایگان است؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>
+				عکس اول بله، برای هر کاربر یک بار. عکس‌های بعدی با مدل پیش‌فرض حدود {{prices.image}} تومان از کیف پول کم می‌کنند. چت هم تا سقف سهمیه رایگان است و اگر ساخت ناموفق باشد،
+				اعتبارش برمی‌گردد.
+			</p>
+		</details>
+		<details>
+			<summary>
+				<span>هزینه‌ی ساخت هر عکس چقدر است؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>
+				هر تصویر با مدل پیش‌فرض حدود {{prices.image}} تومان است و از کیف پول کم می‌شود. بسته‌های آماده‌ی زرنگ، زبل و زیرک کیف پولتان را شارژ می‌کنند و شارژ ۳۰ روزه ۱۰٪ هدیه دارد.
+			</p>
+		</details>
+		<details>
+			<summary>
+				<span>برای استفاده فیلترشکن لازم است؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>نه. با شماره‌ی ایرانی ثبت‌نام می‌کنید و ریالی می‌پردازید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>روی گوشی قدیمی هم می‌شود عکس هوش مصنوعی ساخت؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>بله. عکس روی سرور اپ جی‌پی‌تی ساخته می‌شود و قدرت گوشی در کیفیتش اثری ندارد. همین که مرورگر گوشی appgpt.chat را باز کند بس است.</p>
+		</details>
+		<details>
+			<summary>
+				<span>می‌توانم از عکس‌های ساخته‌شده استفاده‌ی تجاری کنم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>بله. طبق قوانین اپ جی‌پی‌تی عکس‌هایی که می‌سازید مال خودتان است و استفاده‌ی تجاری از آن‌ها مجاز است. مسئولیت انتشار با شماست و نباید عکس را به آدم واقعی نسبت دهید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>با عکس یک نفر دیگر می‌شود عکس جدید ساخت؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>فقط اگر خودش راضی باشد. ساخت عکس جعلی از آدم واقعی بدون رضایتش در قوانین اپ جی‌پی‌تی ممنوع است.</p>
+		</details>
+		<details>
+			<summary>
+				<span>اگر چهره در عکس ساخته‌شده شبیه خودم نشد چه کنم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>
+				عکس دیگری بدهید که صورتتان در آن واضح، از روبه‌رو و با نور کافی باشد. اگر باز هم شبیه نشد، گفتگوی تازه‌ای باز کنید و اول بنویسید چه چیزی از چهره ثابت بماند. هر نسخه‌ی تازه
+				هزینه‌ی یک تصویر را دارد و اعتبار فقط برای ساخت ناموفق برمی‌گردد.
+			</p>
+		</details>
+		<details>
+			<summary>
+				<span>عکس‌های ساخته‌شده کجا ذخیره می‌شوند؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>در بخش «ساخته‌های من» در اپ. از همان‌جا هم دانلودشان می‌کنید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>برای عکس محصول فروشگاه اینستاگرامی هم می‌شود از هوش مصنوعی عکس استفاده کرد؟</span
+				><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>بله. عکس محصول را پیوست کنید و بگویید صحنه‌ی تازه چه باشد، مثلاً میز چوبی، سنگ خیس یا پس‌زمینه‌ی ساده‌ی استودیو. قالب‌های دسته‌ی «محصول و تبلیغات» هم برای همین کار است.</p>
+		</details>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="appgpt-sticky" data-sticky>
+	<div class="appgpt-sticky-row">
+		<a class="appgpt-button appgpt-make-button" href="/chat?mode=image">عکس بساز</a>
+		<div class="appgpt-download appgpt-download-small" role="group" aria-label="دانلود اپ" data-download>
+			<button type="button" class="appgpt-download-toggle" aria-expanded="false" aria-label="دانلود اپ از بازار، مایکت یا مستقیم" data-toggle="download">
+				<span class="appgpt-download-icon"
+					><i class="appgpt-arrow-icon" data-motion="nudge"
+						><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-download" /></svg></i
+					><i class="appgpt-close-icon"
+						><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-close" /></svg></i></span
+				><span class="appgpt-download-label"><b>دانلود اپ</b><small>از بازار، مایکت یا مستقیم</small></span>
+			</button>
+			<div class="appgpt-download-stores">
+				<a href="https://cafebazaar.ir/app/chat.appgpt"
+					><svg class="appgpt-icon" width="30" height="32" aria-hidden="true"><use href="#appgpt-icon-bazaar" /></svg><b>بازار</b></a
+				><a href="https://myket.ir/app/chat.appgpt"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-myket" /></svg><b>مایکت</b></a
+				><a href="/download/"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-android" /></svg><b>مستقیم</b></a
+				>
+			</div>
+		</div>
+	</div>
 </div>
-<!-- /wp:group -->
-<!-- wp:list {"className":"agi-checks"} -->
-<ul class="wp-block-list agi-checks">
-<!-- wp:list-item -->
-<li>گفتگو رایگان</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>ضمانت بازگشت وجه</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>بسته‌ی دلخواه</li>
-<!-- /wp:list-item -->
-</ul>
-<!-- /wp:list -->
-<!-- /wp:appgpt/page-hero -->
-<!-- wp:appgpt/art {"variant":"wall","items":[{"label":"پرتره‌ی دابل اکسپوژر","from":"#e7b9a9","to":"#a8636b","ratio":"3 / 4","image":"/api/public/template-gallery/tpl-image-mw5ch84s/cover?format=webp"},{"label":"کودک یلدایی","from":"#f2c48d","to":"#b3122e","ratio":"4 / 5","image":"/api/public/template-gallery/tpl-image-mxllw9nj/cover?format=webp"},{"label":"پرتره‌ی خیابانی","from":"#cfe0d6","to":"#5f8573","ratio":"3 / 4","image":"/api/public/template-gallery/tpl-image-mw5byyzj/cover?format=webp"},{"label":"عکس پروفایل لینکدین","from":"#c9d6e3","to":"#6f87a3","ratio":"1 / 1","image":"/api/public/template-gallery/tpl-image-mw5bw0va/cover?format=webp"},{"label":"نقاشی رنگ روغن","from":"#d9d6cf","to":"#6d6a75","ratio":"1 / 1","image":"/api/public/template-gallery/tpl-image-mw5bx53y/cover?format=webp"},{"label":"روز مادر","from":"#f7d6c8","to":"#d2816b","ratio":"4 / 5","image":"/api/public/template-gallery/tpl-image-mx0g129l/cover?format=webp"},{"label":"عروس در باغ","from":"#dfe6cf","to":"#8aa279","ratio":"3 / 4","image":"/api/public/template-gallery/pb-arwsy-rmantyk-dr-fdhay-baz-hngam-ghrwb-qsfm0x/cover?format=webp"},{"label":"بارداری در آتلیه","from":"#f1e2cf","to":"#c79b78","ratio":"3 / 4","image":"/api/public/template-gallery/pb-artistic-pregnacy-d971b5/cover?format=webp"},{"label":"آواتار سه‌بعدی","from":"#d4e6f7","to":"#5d8fc9","ratio":"1 / 1","image":"/api/public/template-gallery/tpl-image-mw5bwbbi/cover?format=webp"},{"label":"انیمه‌ی جیبلی","from":"#fbe3b2","to":"#8fc1c9","ratio":"4 / 5","image":"/api/public/template-gallery/tpl-image-mw5cq4oy/cover?format=webp"},{"label":"کاریکاتور","from":"#e3d3ef","to":"#9b7bb8","ratio":"1 / 1","image":"/api/public/template-gallery/tpl-image-mw5bxhyh/cover?format=webp"},{"label":"عکس دهه ۶۰","from":"#e8d6ad","to":"#9a7b45","ratio":"3 / 4","image":"/api/public/template-gallery/pb-prampt-aks-dhh-60-2dr3wt/cover?format=webp"}]} /-->
-</div>
-<!-- /wp:group -->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section {"width":"full"} -->
-<!-- wp:appgpt/category-strip {"items":[{"label":"کودکانه","href":"/chat/styles"},{"label":"سینمایی","href":"/chat/styles"},{"label":"ویرایش عکس","href":"/chat/styles"},{"label":"سه‌بعدی و کارتونی","href":"/chat/styles"},{"label":"مد و لباس","href":"/chat/styles"},{"label":"زوج و خانواده","href":"/chat/styles"},{"label":"استتیک","href":"/chat/styles"},{"label":"محصول و تبلیغات","href":"/chat/styles"},{"label":"فانتزی","href":"/chat/styles"},{"label":"سیاه و سفید","href":"/chat/styles"},{"label":"رسمی و کاری","href":"/chat/styles"},{"label":"جشن و تولد","href":"/chat/styles"}]} /-->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section -->
-<!-- wp:group {"className":"agi-trio","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-trio">
-<!-- wp:appgpt/tool-card {"title":"گفتگو رایگان","description":"چت با هوش مصنوعی رایگان است؛ فقط برای عکس اعتبار می‌خرید.","icon":"message-square","href":"/chat"} /-->
-<!-- wp:appgpt/tool-card {"title":"ضمانت بازگشت وجه","description":"ساخت ناموفق اعتبارش برمی‌گردد؛ شرایط را در صفحه‌ی ضمانت ببینید.","icon":"check","href":"/money-back"} /-->
-<!-- wp:appgpt/tool-card {"title":"بسته‌ی دلخواه","description":"به اندازه‌ی نیازتان عکس بخرید، نه بیشتر.","icon":"plus","href":"/chat/pricing"} /-->
-</div>
-<!-- /wp:group -->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section {"anchor":"examples"} -->
-<!-- wp:group {"className":"agi-head","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-head">
-<!-- wp:heading -->
-<h2 class="wp-block-heading">نمونه‌های ساخته‌شده با اپ جی‌پی‌تی</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p><a href="/chat/styles">همه‌ی ۱٬۵۱۳ قالب</a><a href="https://promptbama.com" rel="noopener">قدرت گرفته از پرامپت‌باما</a></p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-<!-- wp:appgpt/art {"variant":"examples","items":[{"label":"پرتره با دابل اکسپوژر","from":"#e7b9a9","to":"#a8636b","ratio":"3 / 4","prompt":"پرتره‌ی زنانه با افکت دابل اکسپوژر، نور نرم","href":"/chat?tpl=tpl-image-mw5bwtta","image":"/api/public/template-gallery/tpl-image-mw5bwtta/cover?format=webp"},{"label":"عکس پروفایل لینکدین","from":"#c9d6e3","to":"#6f87a3","ratio":"3 / 4","prompt":"عکس پرسنلی حرفه‌ای با کت سرمه‌ای و پس‌زمینه‌ی طوسی","href":"/chat?tpl=tpl-image-mw5bw9k3","image":"/api/public/template-gallery/tpl-image-mw5bw9k3/cover?format=webp"},{"label":"عکس یلدایی","from":"#f2c48d","to":"#b3122e","ratio":"3 / 4","prompt":"کودک با لباس قرمز کنار انار و فانوس، فضای یلدایی","href":"/chat?tpl=tpl-image-mwzdifs1","image":"/api/public/template-gallery/tpl-image-mwzdifs1/cover?format=webp"},{"label":"پرتره‌ی خیابانی","from":"#cfe0d6","to":"#5f8573","ratio":"3 / 4","prompt":"پرتره‌ی خیابانی میان جمعیت محو، عمق میدان کم","href":"/chat?tpl=tpl-image-mw5cmjor","image":"/api/public/template-gallery/tpl-image-mw5cmjor/cover?format=webp"}]} /-->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section {"anchor":"templates"} -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">قالب‌های آماده‌ی ساخت عکس</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>یکی از قالب‌ها را انتخاب کنید، عکس خودتان را بدهید و عکس تازه‌تان را بگیرید؛ بدون نوشتن پرامپت.</p>
-<!-- /wp:paragraph -->
-<!-- wp:appgpt/art {"variant":"cards","items":[{"label":"کلاژ اسکرپ‌بوک از شما","from":"#e7b9a9","to":"#a8636b","ratio":"3 / 4","image":"/api/public/template-gallery/tpl-image-mw5c7y7n/cover?format=webp","href":"/chat?tpl=tpl-image-mw5c7y7n"},{"label":"عکس استودیویی دوستان دهه‌ی هشتاد","from":"#e7b9a9","to":"#a8636b","ratio":"3 / 4","image":"/api/public/template-gallery/tpl-image-mw5c8iq8/cover?format=webp","href":"/chat?tpl=tpl-image-mw5c8iq8"},{"label":"بیرون آمدن از قاب اینستاگرام","from":"#e7b9a9","to":"#a8636b","ratio":"3 / 4","image":"/api/public/template-gallery/tpl-image-mw5cxpn8/cover?format=webp","href":"/chat?tpl=tpl-image-mw5cxpn8"},{"label":"کارت پروفایل اینستاگرام","from":"#e7b9a9","to":"#a8636b","ratio":"3 / 4","image":"/api/public/template-gallery/tpl-image-mvmdf12x/cover?format=webp","href":"/chat?tpl=tpl-image-mvmdf12x"},{"label":"پرتره‌ی استودیویی با نور کهربایی","from":"#e7b9a9","to":"#a8636b","ratio":"3 / 4","image":"/api/public/template-gallery/tpl-image-mw5c9ayy/cover?format=webp","href":"/chat?tpl=tpl-image-mw5c9ayy"},{"label":"پرتره‌ی عاشقانه‌ی دونفره","from":"#e7b9a9","to":"#a8636b","ratio":"3 / 4","image":"/api/public/template-gallery/tpl-image-mw5bw299/cover?format=webp","href":"/chat?tpl=tpl-image-mw5bw299"},{"label":"پرتره‌ی سیاه و سفید زوج","from":"#e7b9a9","to":"#a8636b","ratio":"3 / 4","image":"/api/public/template-gallery/tpl-image-mw5c3mvk/cover?format=webp","href":"/chat?tpl=tpl-image-mw5c3mvk"},{"label":"موتورسوار در جنگل","from":"#e7b9a9","to":"#a8636b","ratio":"3 / 4","image":"/api/public/template-gallery/tpl-image-mw5bvym1/cover?format=webp","href":"/chat?tpl=tpl-image-mw5bvym1"}]} /-->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section {"background":"dark","anchor":"get-app"} -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">اپ را نصب کنید یا بسته بخرید</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>عکس‌هایتان را روی گوشی بسازید؛ اپ اندروید را از کافه‌بازار یا مستقیم دانلود کنید، یا همین حالا بسته‌ی دلخواه‌تان را بخرید.</p>
-<!-- /wp:paragraph -->
-<!-- wp:appgpt/store-buttons {"ios":"/download"} /-->
-<!-- wp:appgpt/button {"label":"خرید بسته‌ی دلخواه","href":"/chat/pricing","variant":"secondary","size":"lg","round":true} /-->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section {"width":"full","anchor":"trend"} -->
-<!-- wp:appgpt/trend /-->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">چطور با هوش مصنوعی عکس بسازیم؟</h2>
-<!-- /wp:heading -->
-<!-- wp:group {"className":"agi-steps","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-steps">
-<!-- wp:appgpt/art {"variant":"demo","items":[{"label":"","from":"#c9d6e3","to":"#3f5a7a","ratio":"3 / 4","prompt":"پرتره‌ی من با نور گرم پشت سر و زمینه‌ی تیره","image":"/api/public/template-gallery/tpl-image-mw5bwclg/cover?format=webp"},{"label":"","from":"#f2c48d","to":"#b3122e","ratio":"3 / 4","prompt":"پرتره‌ی یلدایی با لباس قرمز و انار","image":"/api/public/template-gallery/tpl-image-mxlmpegy/cover?format=webp"},{"label":"","from":"#d9d6cf","to":"#4b4954","ratio":"3 / 4","prompt":"عکس استودیویی عروس و داماد با لباس رسمی","image":"/api/public/template-gallery/tpl-image-mw5c8eth/cover?format=webp"},{"label":"","from":"#efe3c4","to":"#7c9a6a","ratio":"3 / 4","prompt":"پرتره‌ی وکتوری من با پس‌زمینه‌ی زرد","image":"/api/public/template-gallery/tpl-image-mw5bxhyh/cover?format=webp"}]} /-->
-<!-- wp:appgpt/step-list {"steps":[{"title":"بنویسید یا قالب بردارید","text":"بگویید چه عکسی می‌خواهید یا یکی از قالب‌های آماده را انتخاب کنید."},{"title":"عکس خودتان را بدهید","text":"برای قالب‌های چهره یک عکس واضح آپلود کنید تا چهره حفظ شود."},{"title":"نتیجه را بگیرید","text":"دانلود کنید، نسخه‌ی دیگر بخواهید یا همان عکس را ویرایش کنید."}]} /-->
-</div>
-<!-- /wp:group -->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section -->
-<!-- wp:group {"className":"agi-dark","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-dark">
-<!-- wp:group {"className":"agi-dark-copy","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-dark-copy">
-<!-- wp:heading -->
-<h2 class="wp-block-heading">لازم نیست مدل انتخاب کنید</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>شما فقط بگویید چه عکسی می‌خواهید. اپ جی‌پی‌تی درخواست را می‌فهمد و برای همان کار بهترین خروجی ممکن را تحویل می‌دهد؛ برای چهره، چهره‌ی شما را نگه می‌دارد و برای متن، از صفر می‌سازد.</p>
-<!-- /wp:paragraph -->
-<!-- wp:list {"className":"agi-pills"} -->
-<ul class="wp-block-list agi-pills">
-<!-- wp:list-item -->
-<li>کیفیت 2K</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>ابعاد دلخواه</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>حفظ چهره با عکس خودتان</li>
-<!-- /wp:list-item -->
-</ul>
-<!-- /wp:list -->
-</div>
-<!-- /wp:group -->
-<!-- wp:appgpt/art {"variant":"compare","items":[{"label":"عکس شما","from":"#d4d4d4","to":"#737373","ratio":"4 / 5","image":"/api/public/template-gallery/pb-brianne-70b4e3/cover?format=webp","effect":"blur"},{"label":"بعد از ساخت","from":"#f1e2cf","to":"#a8636b","ratio":"4 / 5","image":"/api/public/template-gallery/pb-brianne-70b4e3/cover?format=webp"}]} /-->
-</div>
-<!-- /wp:group -->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section {"anchor":"tools"} -->
-<!-- wp:group {"className":"agi-head","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-head">
-<!-- wp:heading -->
-<h2 class="wp-block-heading">با هوش مصنوعی چه عکسی بسازید؟</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>۳۰ ابزار عکس</p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-<!-- wp:heading {"level":3,"className":"agi-tool-group is-1"} -->
-<h3 class="wp-block-heading agi-tool-group is-1">ساختن از متن و قالب</h3>
-<!-- /wp:heading -->
-<!-- wp:group {"className":"agi-tools","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-tools">
-<!-- wp:appgpt/tool-card {"title":"عکس عروسی با هوش مصنوعی","description":"عروس و داماد در استودیو و فضای باز","href":"/ai-wedding-photo","icon":"image"} /-->
-<!-- wp:appgpt/tool-card {"title":"عکس بارداری با هوش مصنوعی","description":"تم‌های آتلیه‌ای بارداری","href":"/pregnancy-photo","icon":"image"} /-->
-<!-- wp:appgpt/tool-card {"title":"عکس کودکی با هوش مصنوعی","description":"خودتان در کودکی","href":"/childhood-photo","icon":"image"} /-->
-<!-- wp:appgpt/tool-card {"title":"نقاشی با هوش مصنوعی","description":"رنگ روغن، آبرنگ و طراحی","href":"/ai-art","icon":"pen-line"} /-->
-<!-- wp:appgpt/tool-card {"title":"ساخت ایموجی","description":"ایموجی و استیکر از چهره","href":"/emoji-maker","icon":"sparkles"} /-->
-<!-- wp:appgpt/tool-card {"title":"پرامپت‌ساز عکس","description":"از یک جمله‌ی فارسی پرامپت کامل","href":"/prompt-generator","icon":"lightbulb"} /-->
-<!-- wp:appgpt/tool-card {"title":"عکس به پرامپت","description":"پرامپت هر عکسی را دربیاورید","href":"/image-to-prompt","icon":"copy"} /-->
-</div>
-<!-- /wp:group -->
-<!-- wp:heading {"level":3,"className":"agi-tool-group is-2"} -->
-<h3 class="wp-block-heading agi-tool-group is-2">چهره و پرتره</h3>
-<!-- /wp:heading -->
-<!-- wp:group {"className":"agi-tools","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-tools">
-<!-- wp:appgpt/tool-card {"title":"عکس پروفایل با هوش مصنوعی","description":"اینستاگرام، لینکدین و تلگرام","href":"/ai-profile-picture","icon":"image"} /-->
-<!-- wp:appgpt/tool-card {"title":"عکس پرسنلی با هوش مصنوعی","description":"پرسنلی ۳×۴ از عکس معمولی","href":"/ai-passport-photo","icon":"image"} /-->
-<!-- wp:appgpt/tool-card {"title":"هوش مصنوعی چهره","description":"تغییر چهره و حالت","href":"/ai-face","icon":"sparkles"} /-->
-<!-- wp:appgpt/tool-card {"title":"ساخت آواتار و کاراکتر","description":"آواتار برای پروفایل و بازی","href":"/ai-avatar","icon":"sparkles"} /-->
-<!-- wp:appgpt/tool-card {"title":"چهره‌ی بچه‌ی آینده","description":"از عکس دو نفر","href":"/ai-baby-generator","icon":"image"} /-->
-<!-- wp:appgpt/tool-card {"title":"امتحان مدل مو","description":"مدل و رنگ موی جدید","href":"/ai-hairstyle","icon":"image"} /-->
-<!-- wp:appgpt/tool-card {"title":"فیلتر ریش","description":"با ریش و بی‌ریش","href":"/beard-filter","icon":"image"} /-->
-<!-- wp:appgpt/tool-card {"title":"پیر کردن چهره","description":"خودتان در سال‌های بعد","href":"/face-aging","icon":"clock"} /-->
-<!-- wp:appgpt/tool-card {"title":"شبیه‌سازی عمل بینی","description":"فقط شبیه‌سازی عکس","href":"/ai-nose-job","icon":"image"} /-->
-<!-- wp:appgpt/tool-card {"title":"عکس بدنسازی با هوش مصنوعی","description":"فرم بدن ورزشی در عکس","href":"/ai-body-edit","icon":"image"} /-->
-</div>
-<!-- /wp:group -->
-<!-- wp:heading {"level":3,"className":"agi-tool-group is-3"} -->
-<h3 class="wp-block-heading agi-tool-group is-3">ادیت و کیفیت عکس</h3>
-<!-- /wp:heading -->
-<!-- wp:group {"className":"agi-tools","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-tools">
-<!-- wp:appgpt/tool-card {"title":"ادیت عکس با هوش مصنوعی","description":"ویرایش با یک جمله","href":"/photo-editor","icon":"square-pen"} /-->
-<!-- wp:appgpt/tool-card {"title":"بالا بردن کیفیت عکس","description":"وضوح و جزئیات بیشتر","href":"/photo-enhancer","icon":"sparkles"} /-->
-<!-- wp:appgpt/tool-card {"title":"حذف پس‌زمینه‌ی عکس","description":"پس‌زمینه‌ی شفاف در یک لحظه","href":"/remove-background","icon":"x"} /-->
-<!-- wp:appgpt/tool-card {"title":"تغییر پس‌زمینه‌ی عکس","description":"هر صحنه‌ای پشت سوژه","href":"/background-changer","icon":"image"} /-->
-<!-- wp:appgpt/tool-card {"title":"حذف اشیا از عکس","description":"آدم و شیء اضافه را پاک کنید","href":"/object-remover","icon":"trash"} /-->
-<!-- wp:appgpt/tool-card {"title":"ترمیم و رنگی کردن عکس قدیمی","description":"عکس‌های قدیمی خانوادگی","href":"/photo-restoration","icon":"refresh-cw"} /-->
-<!-- wp:appgpt/tool-card {"title":"رنگی کردن عکس سیاه و سفید","description":"رنگ طبیعی برای عکس قدیمی","href":"/colorize-photo","icon":"refresh-cw"} /-->
-<!-- wp:appgpt/tool-card {"title":"گسترش عکس","description":"کادر بزرگ‌تر از عکس اصلی","href":"/ai-image-extender","icon":"plus"} /-->
-<!-- wp:appgpt/tool-card {"title":"ترکیب عکس و عکس دونفره","description":"دو عکس در یک قاب","href":"/ai-photo-merge","icon":"plus"} /-->
-</div>
-<!-- /wp:group -->
-<!-- wp:heading {"level":3,"className":"agi-tool-group is-4"} -->
-<h3 class="wp-block-heading agi-tool-group is-4">تبدیل سبک</h3>
-<!-- /wp:heading -->
-<!-- wp:group {"className":"agi-tools","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-tools">
-<!-- wp:appgpt/tool-card {"title":"تبدیل عکس به انیمه و جیبلی","description":"سبک جیبلی و انیمه‌ی ژاپنی","href":"/photo-to-anime","icon":"sparkles"} /-->
-<!-- wp:appgpt/tool-card {"title":"تبدیل عکس به کارتون","description":"کارتونی و سه‌بعدی","href":"/photo-to-cartoon","icon":"sparkles"} /-->
-<!-- wp:appgpt/tool-card {"title":"تبدیل عکس به کاریکاتور","description":"کاریکاتور از عکس چهره","href":"/photo-to-caricature","icon":"pen-line"} /-->
-<!-- wp:appgpt/tool-card {"title":"تبدیل عکس به نقاشی","description":"طراحی مدادی و رنگی","href":"/photo-to-drawing","icon":"pen-line"} /-->
-<!-- wp:appgpt/tool-card {"title":"ساخت لوگو با هوش مصنوعی","description":"لوگو و نماد برند در چند طرح","href":"/ai-logo","icon":"sparkles"} /-->
-<!-- wp:appgpt/tool-card {"title":"متحرک سازی عکس","description":"از عکس ثابت ویدیوی کوتاه","href":"/animate-photo","icon":"play"} /-->
-</div>
-<!-- /wp:group -->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section {"width":"prose"} -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">هوش مصنوعی عکس ساز چطور کار می‌کند؟</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>شما توضیح می‌دهید و هوش مصنوعی عکس را از صفر می‌سازد. هرچه توضیح دقیق‌تر باشد (سوژه، لباس، نور، زاویه‌ی دوربین، سبک) نتیجه به ذهن شما نزدیک‌تر است. اگر عکس خودتان را پیوست کنید، چهره حفظ می‌شود و فقط صحنه و سبک عوض می‌شود.</p>
-<!-- /wp:paragraph -->
-<!-- wp:paragraph -->
-<p>هوش مصنوعی عکس ساز در اپ جی‌پی‌تی برای هر درخواست، مناسب‌ترین موتور تصویر را خودش انتخاب می‌کند. برای مثال، وقتی عکس چهره پیوست می‌کنید، موتوری به کار می‌رود که شباهت چهره را بهتر نگه می‌دارد. وقتی فقط متن می‌نویسید، موتوری به کار می‌رود که صحنه را از صفر و با جزئیات کامل می‌کشد. شما فقط نتیجه را می‌بینید و لازم نیست نام هیچ مدلی را بدانید.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">هوش مصنوعی ساخت عکس از روی متن یا عکس خودتان</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>هوش مصنوعی ساخت عکس در اپ جی‌پی‌تی دو راه شروع دارد. در راه اول فقط توضیح می‌نویسید و عکس از صفر ساخته می‌شود. در راه دوم عکس خودتان را پیوست می‌کنید تا چهره‌تان در صحنه‌ی تازه بماند. تفاوت این دو راه برای ساختن عکس با هوش مصنوعی به این صورت است:</p>
-<!-- /wp:paragraph -->
-<!-- wp:appgpt/comparison-table {"caption":"ساخت از متن در برابر ساخت از روی عکس خودتان","corner":"معیار","columns":["ساخت از متن","ساخت از روی عکس خودتان"],"rows":[{"label":"چه چیزی می‌دهید","values":["یک یا چند جمله‌ی فارسی","یک عکس واضح از چهره و چند کلمه توضیح"]},{"label":"چهره در عکس","values":["چهره‌ای تازه و خیالی","چهره‌ی خود شما"]},{"label":"مناسب برای","values":["پوستر، تصویر محصول، صحنه‌ی فانتزی","عکس پروفایل، عکس عروسی، عکس یلدایی، انیمه"]},{"label":"شروع سریع","values":["پرامپت‌ساز عکس","قالب‌های آماده"]}]} /-->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">هوش مصنوعی تصویر ساز و تبدیل متن به عکس</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>هوش مصنوعی تصویر ساز نام دیگری برای همان ابزار عکس ساز است و کار اصلی آن تبدیل متن به عکس است. شما صحنه را با کلمه توصیف می‌کنید و تصویر بر اساس همان توصیف ساخته می‌شود. ساخت تصویر با هوش مصنوعی برای کارهایی مانند کاور پست، تصویر شاخص مقاله، ایده‌ی دکوراسیون و تصویرسازی داستان کودک نیز کاربرد دارد.</p>
-<!-- /wp:paragraph -->
-<!-- wp:paragraph -->
-<p>اگر عکسی دارید و فقط می‌خواهید بخشی از آن عوض شود، [appgpt_anchor path="/photo-editor" text="ادیت عکس با هوش مصنوعی"] انتخاب بهتری است، چون باقی عکس دست نمی‌خورد. برای طراحی‌هایی که نوشته‌ی فارسی دارند، [appgpt_anchor path="/ai-poster-maker" text="ساخت پوستر و بنر"] مناسب‌تر است.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">ساخت عکس با پرامپت فارسی</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>لازم نیست انگلیسی بنویسید. «بهبوددهنده‌ی پرامپت» در اپ، جمله‌ی کوتاه فارسی شما را به پرامپت کامل تبدیل می‌کند. برای شروع سریع، یکی از <a href="/chat/styles">قالب‌های آماده</a> را بردارید و فقط عکس خودتان را بدهید.</p>
-<!-- /wp:paragraph -->
-<!-- wp:paragraph -->
-<p>پرامپتی که نتیجه‌ی دقیق‌تری می‌دهد، معمولاً این بخش‌ها را دارد:</p>
-<!-- /wp:paragraph -->
-<!-- wp:appgpt/comparison-table {"caption":"بخش‌های یک پرامپت خوب برای ساخت عکس","corner":"بخش پرامپت","columns":["نمونه"],"rows":[{"label":"سوژه","values":["دختری با شال قرمز"]},{"label":"حالت و لباس","values":["ایستاده کنار پنجره، با پالتوی پشمی"]},{"label":"مکان","values":["کافه‌ای قدیمی در تهران"]},{"label":"نور","values":["نور گرم غروب از پنجره"]},{"label":"زاویه‌ی دوربین","values":["نمای نزدیک از روبه‌رو، پس‌زمینه‌ی محو"]},{"label":"سبک","values":["عکس سینمایی با رنگ‌های گرم"]},{"label":"نسبت تصویر","values":["عمودی برای استوری، مربع برای پروفایل"]}]} /-->
-<!-- wp:paragraph -->
-<p>برای مثال، جمله‌ی «عکس من در یلدا» نتیجه‌ای کلی می‌دهد. اما جمله‌ی «عکس من با لباس قرمز کنار سفره‌ی یلدا، با انار و شمع روشن، نور گرم و نمای نزدیک» عکسی می‌دهد که به تصویر ذهنی شما نزدیک‌تر است. اگر عکسی دیده‌اید و پرامپت آن را می‌خواهید، ابزار [appgpt_anchor path="/image-to-prompt" text="عکس به پرامپت"] آن را برایتان استخراج می‌کند.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">سایت هوش مصنوعی عکس فارسی و بدون فیلترشکن</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>اپ جی‌پی‌تی (AppGPT) سایت هوش مصنوعی عکس به زبان فارسی است. ثبت‌نام با شماره‌ی ایرانی انجام می‌شود، پرداخت ریالی است و برای استفاده به فیلترشکن نیاز ندارید. قالب‌های آماده‌ی عکس بر پایه‌ی کتابخانه‌ی پرامپت <a href="https://promptbama.com" rel="noopener">پرامپت‌باما</a> ساخته شده‌اند.</p>
-<!-- /wp:paragraph -->
-<!-- wp:paragraph -->
-<p>اگر دنبال هوش مصنوعی ساخت عکس رایگان هستید، این نکته را در نظر بگیرید که گفتگو با هوش مصنوعی در اپ جی‌پی‌تی رایگان است و آماده کردن پرامپت در گفتگو هزینه‌ای ندارد. خود ساخت عکس از اعتبار بسته کم می‌کند و شما بسته را به اندازه‌ی نیاز خودتان می‌خرید. اگر ساخت عکسی ناموفق باشد، اعتبار آن به حساب شما برمی‌گردد. شرایط کامل در صفحه‌ی [appgpt_anchor path="/money-back" text="ضمانت بازگشت وجه"] آمده است.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">برنامه هوش مصنوعی عکس برای اندروید و آیفون</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>اپ جی‌پی‌تی روی مرورگر موبایل کار می‌کند و نسخه‌ی اندروید هم دارد؛ عکس‌هایی که می‌سازید در «ساخته‌های من» می‌مانند و از هر دستگاه در دسترس‌اند.</p>
-<!-- /wp:paragraph -->
-<!-- wp:paragraph -->
-<p>شما نسخه‌ی اندروید را از صفحه‌ی [appgpt_anchor path="/download" text="دانلود برنامه هوش مصنوعی"] نصب می‌کنید. در آیفون، کافی است appgpt.chat را در مرورگر باز کنید. ساخت عکس روی سرور انجام می‌شود، به همین دلیل قدرت گوشی در کیفیت عکس اثری ندارد.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">مالکیت عکس‌ها و استفاده از چهره‌ی دیگران</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>طبق [appgpt_anchor path="/terms" text="قوانین و مقررات"] اپ جی‌پی‌تی، عکس‌هایی که می‌سازید مال خودتان است و استفاده‌ی تجاری از آن‌ها مجاز است. مسئولیت انتشار عکس با شماست و نباید عکس ساخته‌شده را به آدم واقعی نسبت دهید. عکس دیگران را فقط با رضایت خودشان پیوست کنید، چون ساخت عکس جعلی از افراد واقعی بدون رضایتشان ممنوع است.</p>
-<!-- /wp:paragraph -->
-<!-- wp:appgpt/author-box {"name":"تیم محتوای اپ جی‌پی‌تی","role":"راهنمای ساخت عکس","bio":"این راهنما را تیم اپ جی‌پی‌تی بر اساس کار روزانه با همین ابزار نوشته است.","updated":"2026-12-07"} /-->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/cta-banner {"title":"اولین عکست را همین حالا بساز","text":"ثبت‌نام با شماره‌ی ایرانی، بدون فیلترشکن. ساخت ناموفق اعتبارش برمی‌گردد.","cta":"شروع ساختن با هوش مصنوعی","href":"/chat?mode=image"} /-->
-<!-- wp:appgpt/section {"width":"prose","anchor":"faq"} -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">سؤال‌های رایج درباره‌ی ساخت عکس با هوش مصنوعی</h2>
-<!-- /wp:heading -->
-<!-- wp:appgpt/faq {"items":[{"q":"هوش مصنوعی تصویر ساز با هوش مصنوعی عکس ساز چه فرقی دارد؟","a":"این دو نام برای یک ابزارند و هر دو متن را به تصویر تبدیل می‌کنند. در اپ جی‌پی‌تی همین ابزار از روی عکس خودتان نیز تصویر تازه می‌سازد و چهره را حفظ می‌کند."},{"q":"باید مدل هوش مصنوعی را خودم انتخاب کنم؟","a":"نه. فقط بنویسید چه عکسی می‌خواهید؛ اپ جی‌پی‌تی برای هر درخواست بهترین خروجی ممکن را می‌سازد."},{"q":"برای عکس پروفایل از متن شروع کنم یا عکس خودم را بدهم؟","a":"اگر می‌خواهید چهره‌ی خودتان در عکس باشد، یک عکس واضح از روبه‌رو پیوست کنید. ساخت از متن تنها چهره‌ای تازه و خیالی می‌دهد و برای آواتار یا تصویر بدون چهره‌ی واقعی مناسب است."},{"q":"می‌توانم پرامپت را فارسی بنویسم؟","a":"بله. متن فارسی را مستقیم بنویسید؛ «بهبوددهنده‌ی پرامپت» آن را کامل‌تر می‌کند."},{"q":"عکس‌ها با چه کیفیت و ابعادی ساخته می‌شوند؟","a":"عکس‌ها با کیفیت 2K ساخته می‌شوند و نسبت تصویر را خودتان انتخاب می‌کنید. برای مثال، نسبت مربع برای عکس پروفایل و نسبت عمودی برای استوری مناسب است."},{"q":"ساخت عکس با هوش مصنوعی در اپ جی‌پی‌تی رایگان است؟","a":"گفتگو در محدوده‌ی سهمیه رایگان است؛ هر عکس از سهمیه‌ی بسته کم می‌شود و اگر ساخت ناموفق باشد اعتبارش برمی‌گردد."},{"q":"هزینه‌ی ساخت هر عکس چقدر است؟","a":"در بسته‌ی دلخواه هر تصویر {{pricing.image_price}} تومان است (بدون مالیات). بسته‌های آماده‌ی زرنگ، زبل و زیرک تا {{pricing.zirak_discount}}٪ تخفیف دارند."},{"q":"برای استفاده فیلترشکن لازم است؟","a":"نه. ثبت‌نام با شماره‌ی ایرانی است و پرداخت ریالی انجام می‌شود."},{"q":"روی گوشی قدیمی هم می‌شود عکس هوش مصنوعی ساخت؟","a":"ساخت عکس روی سرور اپ جی‌پی‌تی انجام می‌شود و قدرت گوشی در کیفیت عکس اثری ندارد. کافی است مرورگر گوشی بتواند appgpt.chat را باز کند."},{"q":"می‌توانم از عکس‌های ساخته‌شده استفاده‌ی تجاری کنم؟","a":"طبق قوانین اپ جی‌پی‌تی، عکس‌هایی که می‌سازید مال خودتان است و استفاده‌ی تجاری از آن‌ها مجاز است. مسئولیت انتشار عکس با شماست و نباید آن را به آدم واقعی نسبت دهید."},{"q":"با عکس یک نفر دیگر می‌شود عکس جدید ساخت؟","a":"فقط با رضایت خود آن شخص. ساخت عکس جعلی از افراد واقعی بدون رضایتشان در قوانین اپ جی‌پی‌تی ممنوع است."},{"q":"اگر چهره در عکس ساخته‌شده شبیه خودم نشد چه کنم؟","a":"عکس دیگری پیوست کنید که صورت در آن واضح، از روبه‌رو و با نور کافی باشد و نسخه‌ی تازه بخواهید. هر نسخه‌ی تازه یک تصویر از سهمیه کم می‌کند و اعتبار فقط برای ساخت ناموفق برمی‌گردد."},{"q":"عکس‌های ساخته‌شده کجا ذخیره می‌شوند؟","a":"در بخش «ساخته‌های من» در اپ، و از همان‌جا دانلود می‌شوند."},{"q":"برای عکس محصول فروشگاه اینستاگرامی هم می‌شود از هوش مصنوعی عکس استفاده کرد؟","a":"عکس محصول را پیوست کنید و صحنه‌ی تازه‌ای مانند میز چوبی، سنگ خیس یا پس‌زمینه‌ی ساده‌ی استودیویی بخواهید. قالب‌های دسته‌ی «محصول و تبلیغات» برای همین نوع عکس آماده شده‌اند."}]} /-->
-<!-- /wp:appgpt/section -->
-<!-- wp:group {"className":"agi-sticky","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-sticky">
-<!-- wp:paragraph -->
-<p>ساخت ناموفق؟ اعتبارش برمی‌گردد</p>
-<!-- /wp:paragraph -->
-<!-- wp:appgpt/button {"label":"عکس بساز","href":"/chat?mode=image","round":true} /-->
-</div>
-<!-- /wp:group -->
+<!-- /wp:html -->

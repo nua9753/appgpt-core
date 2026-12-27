@@ -1,227 +1,1167 @@
-<!-- wp:appgpt/breadcrumb /-->
-<!-- wp:appgpt/section {"width":"full","background":"dark"} -->
-<!-- wp:group {"className":"agi-hero","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-hero">
-<!-- wp:appgpt/page-hero {"title":"افزایش کیفیت عکس با هوش مصنوعی","lead":"عکس تار، قدیمی یا کم‌کیفیت را در اپ پیوست کنید و بنویسید چه می‌خواهید؛ هوش مصنوعی اپ جی‌پی‌تی جزئیات را بازسازی می‌کند و عکس را واضح و شفاف تحویل می‌دهد. آنلاین، بدون نصب برنامه‌ی جدا و بدون فیلترشکن.","theme":"dark","align":"start","chips":["رفع تاری عکس","بازسازی عکس قدیمی","آنلاین و فارسی","پرداخت ریالی"]} -->
-<!-- wp:appgpt/rotating-words {"prefix":"واضح کردن","words":["عکس تار صورت","عکس قدیمی خانوادگی","عکس محصول","عکس شب و کم‌نور","عکس پرسنلی"]} /-->
-<!-- wp:group {"className":"agi-try","layout":{"type":"default"},"anchor":"appgpt-try"} -->
-<div id="appgpt-try" class="wp-block-group agi-try">
-<!-- wp:appgpt/try-box {"mode":"image","prompt":"کیفیت این عکس را بالا ببر؛ تاری را بگیر، جزئیات صورت را واضح کن و رنگ‌ها را طبیعی نگه دار","cta":"بساز"} /-->
+<!-- wp:html -->
+<nav class="appgpt-breadcrumb appgpt-wrap" aria-label="مسیر صفحه">
+	<a href="/"
+		><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-home" /></svg>اپ جی‌پی‌تی</a
+	><span aria-hidden="true">‹</span><b>افزایش کیفیت عکس با هوش مصنوعی</b>
+</nav>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-band appgpt-hero">
+	<div class="appgpt-wrap appgpt-hero-grid">
+		<div class="appgpt-hero-text">
+			<ul class="appgpt-pills">
+				<li>رفع تاری عکس</li>
+				<li>بازسازی عکس قدیمی</li>
+				<li>آنلاین و فارسی</li>
+				<li>پرداخت ریالی</li>
+			</ul>
+			<h1>افزایش کیفیت عکس با هوش مصنوعی</h1>
+			<p class="appgpt-rotating">
+				<span class="appgpt-visually-hidden">واضح کردن عکس تار صورت، عکس قدیمی خانوادگی، عکس محصول، عکس شب و کم‌نور، عکس پرسنلی</span
+				><span aria-hidden="true"
+					>واضح کردن
+					<b class="appgpt-rotating-words"
+						><i class="is-on" data-show="sample:0">عکس تار صورت</i><i data-show="sample:1">عکس قدیمی خانوادگی</i><i data-show="sample:2">عکس محصول</i
+						><i data-show="sample:3">عکس شب و کم‌نور</i><i data-show="sample:4">عکس پرسنلی</i></b
+					></span
+				>
+			</p>
+			<p class="appgpt-lead">
+				عکس تار، قدیمی یا کم‌کیفیت را پیوست کنید و بگویید مشکلش چیست؛ هوش مصنوعی اپ جی‌پی‌تی جزئیاتش را بازسازی می‌کند. آنلاین است، برنامه‌ی جدا و فیلترشکن هم نمی‌خواهد.
+			</p>
+			<div class="appgpt-composer" role="group" aria-label="شروع ساخت با هوش مصنوعی">
+				<div class="appgpt-composer-head">
+					<div class="appgpt-modes" role="group" aria-label="نوع ساخت">
+						<a href="/chat?mode=auto" aria-label="خودکار" title="خودکار"
+							><i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-spark" /></svg></i></a
+						><a href="/chat?mode=chat" aria-label="گفتگو" title="گفتگو"
+							><i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-chat" /></svg></i></a
+						><button type="button" aria-pressed="true" aria-label="تصویر">
+							<i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-image" /></svg></i
+							><span>تصویر</span></button
+						><a href="/chat?mode=video" aria-label="ویدئو" title="ویدئو"
+							><i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-video" /></svg></i></a
+						><a href="/chat?mode=music" aria-label="موسیقی" title="موسیقی"
+							><i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-music" /></svg></i
+						></a>
+					</div>
+					<span class="appgpt-composer-hint">از متن یا از روی عکس خودت</span>
+				</div>
+				<div class="appgpt-prompt-field">
+					<textarea aria-label="دستور خود را بنویسید" data-prompt></textarea
+					><span
+						class="appgpt-typed-text"
+						aria-hidden="true"
+						data-typed='["کیفیت این عکس را بالا ببر؛ تاری را بگیر، جزئیات صورت را واضح کن و رنگ‌ها را طبیعی نگه دار","این عکس قدیمی را بازسازی کن؛ خط و خش و لکه‌ها را بردار، تاری را کم کن و چهره‌ها را بدون تغییر واضح کن","کیفیت این عکس محصول را بالا ببر؛ لبه‌ها تیز، رنگ واقعی، نویز حذف شود و نور یکنواخت باشد، مناسب فروشگاه اینترنتی","این عکس کم‌نور شب را واضح کن؛ نویز را بگیر، سایه‌ها کمی روشن شوند و حس شب حفظ شود","این عکس را برای عکس پرسنلی واضح کن؛ صورت شفاف، پس زمینه‌ی ساده، چهره و لباس بدون تغییر بماند"]'
+						>کیفیت این عکس را بالا ببر؛ تاری را بگیر، جزئیات صورت را واضح کن و رنگ‌ها را طبیعی نگه دار</span
+					>
+				</div>
+				<div class="appgpt-composer-foot">
+					<a class="appgpt-attach" href="/chat" aria-label="افزودن عکس یا فایل"
+						><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg></a
+					><button type="button" class="appgpt-improve" aria-pressed="false" data-toggle="improve"><i></i>بهبوددهنده‌ی پرامپت</button
+					><span class="appgpt-chips"
+						><span class="appgpt-chip"
+							><bdi>GPT Image 2.5 Flare</bdi><svg class="appgpt-icon" width="14" height="14" aria-hidden="true"><use href="#appgpt-icon-chevron" /></svg></span
+						><span class="appgpt-chip"
+							><bdi>3:4</bdi><svg class="appgpt-icon" width="14" height="14" aria-hidden="true"><use href="#appgpt-icon-chevron" /></svg></span></span
+					><span class="appgpt-cost">حدود {{prices.image}} تومان</span
+					><a
+						class="appgpt-send is-ready"
+						href="/chat?mode=image&q=%DA%A9%DB%8C%D9%81%DB%8C%D8%AA%20%D8%A7%DB%8C%D9%86%20%D8%B9%DA%A9%D8%B3%20%D8%B1%D8%A7%20%D8%A8%D8%A7%D9%84%D8%A7%20%D8%A8%D8%A8%D8%B1%D8%9B%20%D8%AA%D8%A7%D8%B1%DB%8C%20%D8%B1%D8%A7%20%D8%A8%DA%AF%DB%8C%D8%B1%D8%8C%20%D8%AC%D8%B2%D8%A6%DB%8C%D8%A7%D8%AA%20%D8%B5%D9%88%D8%B1%D8%AA%20%D8%B1%D8%A7%20%D9%88%D8%A7%D8%B6%D8%AD%20%DA%A9%D9%86%20%D9%88%20%D8%B1%D9%86%DA%AF%20%D9%87%D8%A7%20%D8%B1%D8%A7%20%D8%B7%D8%A8%DB%8C%D8%B9%DB%8C%20%D9%86%DA%AF%D9%87%20%D8%AF%D8%A7%D8%B1"
+						aria-label="ارسال"
+						data-send="image"
+						><svg class="appgpt-icon" width="20" height="20" aria-hidden="true"><use href="#appgpt-icon-send" /></svg
+					></a>
+				</div>
+			</div>
+			<div data-sentinel>
+				<div class="appgpt-download" role="group" aria-label="دانلود اپ" data-download>
+					<button type="button" class="appgpt-download-toggle" aria-expanded="false" aria-label="دانلود اپ از بازار، مایکت یا مستقیم" data-toggle="download">
+						<span class="appgpt-download-icon"
+							><i class="appgpt-arrow-icon" data-motion="nudge"
+								><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-download" /></svg></i
+							><i class="appgpt-close-icon"
+								><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-close" /></svg></i></span
+						><span class="appgpt-download-label"><b>دانلود اپ</b><small>از بازار، مایکت یا مستقیم</small></span>
+					</button>
+					<div class="appgpt-download-stores">
+						<a href="https://cafebazaar.ir/app/chat.appgpt"
+							><svg class="appgpt-icon" width="30" height="32" aria-hidden="true"><use href="#appgpt-icon-bazaar" /></svg><b>بازار</b></a
+						><a href="https://myket.ir/app/chat.appgpt"
+							><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-myket" /></svg><b>مایکت</b></a
+						><a href="/download/"
+							><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-android" /></svg><b>مستقیم</b></a
+						>
+					</div>
+				</div>
+			</div>
+			<ul class="appgpt-ticks">
+				<li>
+					<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-check" /></svg>گفتگو رایگان
+				</li>
+				<li>
+					<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-check" /></svg>ضمانت بازگشت وجه
+				</li>
+				<li>
+					<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-check" /></svg>بسته‌ی دلخواه
+				</li>
+			</ul>
+		</div>
+		<div class="appgpt-keyfiat-enhance-stage">
+			<div class="appgpt-compare appgpt-keyfiat-enhance-compare" data-compare-stage>
+				<div class="appgpt-stage-slide is-on" data-show="sample:0">
+					<img src="%img%/beauty.webp" alt width="368" height="470" decoding="async" /><span class="appgpt-before"
+						><img src="%img%/beauty.webp" alt class="appgpt-keyfiat-blurred" width="368" height="470" decoding="async"
+					/></span>
+				</div>
+				<div class="appgpt-stage-slide" data-show="sample:1">
+					<img src="%img%/girl60.webp" alt width="518" height="686" decoding="async" /><span class="appgpt-before"
+						><img src="%img%/girl60.webp" alt class="appgpt-faded" width="518" height="686" decoding="async"
+					/></span>
+				</div>
+				<div class="appgpt-stage-slide" data-show="sample:2">
+					<img src="%img%/bottle.webp" alt width="454" height="686" decoding="async" /><span class="appgpt-before"
+						><img src="%img%/bottle.webp" alt class="appgpt-keyfiat-blurred" width="454" height="686" decoding="async"
+					/></span>
+				</div>
+				<div class="appgpt-stage-slide" data-show="sample:3">
+					<img src="%img%/windhair.webp" alt width="368" height="470" decoding="async" /><span class="appgpt-before"
+						><img src="%img%/windhair.webp" alt class="appgpt-keyfiat-dark-photo" width="368" height="470" decoding="async"
+					/></span>
+				</div>
+				<div class="appgpt-stage-slide" data-show="sample:4">
+					<img src="%img%/idcard.webp" alt width="368" height="470" decoding="async" /><span class="appgpt-before"
+						><img src="%img%/idcard.webp" alt class="appgpt-keyfiat-blurred" width="368" height="470" decoding="async"
+					/></span>
+				</div>
+				<span class="appgpt-compare-handle" aria-hidden="true"
+					><i
+						><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+						><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></i></span
+				><small class="appgpt-tag-before">عکس تار</small><small class="appgpt-tag-after">بعد از افزایش کیفیت</small
+				><input type="range" min="0" max="100" value="50" aria-label="مقایسه قبل و بعد" data-compare />
+			</div>
+			<div class="appgpt-prompt-bar">
+				<button type="button" aria-label="پخش یا توقف حرکت" data-toggle="motion">
+					<svg
+						aria-hidden="true"
+						width="18"
+						height="18"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.8"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						class="appgpt-while-moving appgpt-keyfiat-prompt-bar-icon"
+					>
+						<path d="M8 5v14M16 5v14" /></svg
+					><svg
+						aria-hidden="true"
+						width="18"
+						height="18"
+						viewBox="0 0 24 24"
+						fill="currentColor"
+						stroke="currentColor"
+						stroke-width="1.8"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						class="appgpt-while-paused appgpt-keyfiat-prompt-bar-icon"
+					>
+						<path d="M8 5l11 7-11 7z" /></svg
+					>پخش حرکت
+				</button>
+			</div>
+		</div>
+	</div>
+	<div class="appgpt-sample-strip">
+		<div class="appgpt-wrap" role="group" aria-label="نمونه‌های آماده">
+			<button
+				type="button"
+				class="appgpt-sample appgpt-sample-1 is-on"
+				aria-pressed="true"
+				aria-label="نمونه ۱: کیفیت این عکس را بالا ببر؛ تاری را بگیر، جزئیات صورت را واضح کن و رنگ‌ها را طبیعی نگه دار"
+				data-show="sample:0"
+				data-set="sample:0"
+			>
+				<img src="%img%/beauty.webp" alt width="368" height="470" decoding="async" /><span class="appgpt-sample-name">عکس تار صورت</span></button
+			><button
+				type="button"
+				class="appgpt-sample appgpt-sample-2"
+				aria-pressed="false"
+				aria-label="نمونه ۲: این عکس قدیمی را بازسازی کن؛ خط و خش و لکه‌ها را بردار، تاری را کم کن و چهره‌ها را بدون تغییر واضح کن"
+				data-show="sample:1"
+				data-set="sample:1"
+			>
+				<img src="%img%/girl60.webp" alt width="518" height="686" decoding="async" /><span class="appgpt-sample-name">عکس قدیمی خانوادگی</span></button
+			><button
+				type="button"
+				class="appgpt-sample appgpt-sample-3"
+				aria-pressed="false"
+				aria-label="نمونه ۳: کیفیت این عکس محصول را بالا ببر؛ لبه‌ها تیز، رنگ واقعی، نویز حذف شود و نور یکنواخت باشد، مناسب فروشگاه اینترنتی"
+				data-show="sample:2"
+				data-set="sample:2"
+			>
+				<img src="%img%/bottle.webp" alt width="454" height="686" decoding="async" /><span class="appgpt-sample-name">عکس محصول</span></button
+			><button
+				type="button"
+				class="appgpt-sample appgpt-sample-4"
+				aria-pressed="false"
+				aria-label="نمونه ۴، عکس شب و کم‌نور: این عکس کم‌نور شب را واضح کن؛ نویز را بگیر، سایه‌ها کمی روشن شوند و حس شب حفظ شود"
+				data-show="sample:3"
+				data-set="sample:3"
+			>
+				<img src="%img%/windhair.webp" alt width="368" height="470" decoding="async" /><span class="appgpt-sample-name">عکس شب و کم‌نور</span></button
+			><button
+				type="button"
+				class="appgpt-sample appgpt-sample-5"
+				aria-pressed="false"
+				aria-label="نمونه ۵: این عکس را برای عکس پرسنلی واضح کن؛ صورت شفاف، پس زمینه‌ی ساده، چهره و لباس بدون تغییر بماند"
+				data-show="sample:4"
+				data-set="sample:4"
+			>
+				<img src="%img%/idcard.webp" alt width="368" height="470" decoding="async" /><span class="appgpt-sample-name">عکس پرسنلی</span>
+			</button>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-wrap appgpt-benefits" aria-label="خیال راحت">
+	<a href="/chat"
+		><span class="appgpt-icon-tile"
+			><svg class="appgpt-icon" width="21" height="21" aria-hidden="true"><use href="#appgpt-icon-chat" /></svg></span
+		><span><strong>گفتگو رایگان</strong>چت تا سقف سهمیه رایگان است و عکس اولتان هم پولی نمی‌خواهد.</span
+		><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+	><a href="/money-back/"
+		><span class="appgpt-icon-tile"
+			><svg class="appgpt-icon" width="21" height="21" aria-hidden="true"><use href="#appgpt-icon-refund" /></svg></span
+		><span><strong>ضمانت بازگشت وجه</strong>اگر کار ناموفق بود، اعتبارش برمی‌گردد.</span
+		><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+	><a href="/chat/pricing"
+		><span class="appgpt-icon-tile"
+			><svg class="appgpt-icon" width="21" height="21" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg></span
+		><span><strong>بسته‌ی دلخواه</strong>هر چند عکس که دارید، همان قدر بخرید.</span
+		><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+	></a>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap">
+	<div class="appgpt-section-head">
+		<h2>پرامپت‌های آماده برای افزایش کیفیت عکس</h2>
+		<p class="appgpt-muted">عکس را در اپ پیوست کنید و روی «همین را بساز» بزنید تا متن مناسب همان عکس بیاید.</p>
+	</div>
+	<div class="appgpt-example-grid appgpt-four-columns">
+		<article class="appgpt-example appgpt-item-1">
+			<div class="appgpt-example-image">
+				<span class="appgpt-wipe"
+					><img src="%img%/beauty.webp" alt class="appgpt-keyfiat-blurred" width="368" height="470" decoding="async" loading="lazy" /><span
+						class="appgpt-wipe-top"
+						data-motion="wipe"
+						><img src="%img%/beauty.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span
+				></span>
+			</div>
+			<div class="appgpt-example-text">
+				<strong>رفع تاری عکس صورت</strong>
+				<p>کیفیت این عکس را بالا ببر؛ تاری صورت را بگیر، چشم‌ها و مو واضح شوند، چهره دقیقاً همان بماند و رنگ پوست طبیعی باشد</p>
+				<small class="appgpt-note"
+					><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-info" /></svg>اول عکس را پیوست کنید</small
+				>
+				<div>
+					<a
+						class="appgpt-button"
+						href="/chat?mode=image&amp;q=%DA%A9%DB%8C%D9%81%DB%8C%D8%AA%20%D8%A7%DB%8C%D9%86%20%D8%B9%DA%A9%D8%B3%20%D8%B1%D8%A7%20%D8%A8%D8%A7%D9%84%D8%A7%20%D8%A8%D8%A8%D8%B1%D8%9B%20%D8%AA%D8%A7%D8%B1%DB%8C%20%D8%B5%D9%88%D8%B1%D8%AA%20%D8%B1%D8%A7%20%D8%A8%DA%AF%DB%8C%D8%B1%D8%8C%20%DA%86%D8%B4%D9%85%20%D9%87%D8%A7%20%D9%88%20%D9%85%D9%88%20%D9%88%D8%A7%D8%B6%D8%AD%20%D8%B4%D9%88%D9%86%D8%AF%D8%8C%20%DA%86%D9%87%D8%B1%D9%87%20%D8%AF%D9%82%DB%8C%D9%82%D8%A7%D9%8B%20%D9%87%D9%85%D8%A7%D9%86%20%D8%A8%D9%85%D8%A7%D9%86%D8%AF%20%D9%88%20%D8%B1%D9%86%DA%AF%20%D9%BE%D9%88%D8%B3%D8%AA%20%D8%B7%D8%A8%DB%8C%D8%B9%DB%8C%20%D8%A8%D8%A7%D8%B4%D8%AF"
+						>همین را بساز</a
+					><button
+						type="button"
+						class="appgpt-button appgpt-outline"
+						data-copy="کیفیت این عکس را بالا ببر؛ تاری صورت را بگیر، چشم‌ها و مو واضح شوند، چهره دقیقاً همان بماند و رنگ پوست طبیعی باشد"
+					>
+						<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-copy" /></svg><span aria-live="polite">کپی پرامپت</span>
+					</button>
+				</div>
+			</div>
+		</article>
+		<article class="appgpt-example appgpt-item-2">
+			<div class="appgpt-example-image">
+				<span class="appgpt-wipe"
+					><img src="%img%/girl60.webp" alt class="appgpt-faded" width="518" height="686" decoding="async" loading="lazy" /><span class="appgpt-wipe-top" data-motion="wipe"
+						><img src="%img%/girl60.webp" alt width="518" height="686" decoding="async" loading="lazy" /></span
+				></span>
+			</div>
+			<div class="appgpt-example-text">
+				<strong>بازسازی عکس قدیمی</strong>
+				<p>این عکس قدیمی را بازسازی کن؛ خط و خش و لکه‌ها را بردار، تاری را کم کن و چهره‌ها را بدون تغییر واضح کن</p>
+				<small class="appgpt-note"
+					><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-info" /></svg>اول عکس را پیوست کنید</small
+				>
+				<div>
+					<a
+						class="appgpt-button"
+						href="/chat?mode=image&amp;q=%D8%A7%DB%8C%D9%86%20%D8%B9%DA%A9%D8%B3%20%D9%82%D8%AF%DB%8C%D9%85%DB%8C%20%D8%B1%D8%A7%20%D8%A8%D8%A7%D8%B2%D8%B3%D8%A7%D8%B2%DB%8C%20%DA%A9%D9%86%D8%9B%20%D8%AE%D8%B7%20%D9%88%20%D8%AE%D8%B4%20%D9%88%20%D9%84%DA%A9%D9%87%20%D9%87%D8%A7%20%D8%B1%D8%A7%20%D8%A8%D8%B1%D8%AF%D8%A7%D8%B1%D8%8C%20%D8%AA%D8%A7%D8%B1%DB%8C%20%D8%B1%D8%A7%20%DA%A9%D9%85%20%DA%A9%D9%86%20%D9%88%20%DA%86%D9%87%D8%B1%D9%87%20%D9%87%D8%A7%20%D8%B1%D8%A7%20%D8%A8%D8%AF%D9%88%D9%86%20%D8%AA%D8%BA%DB%8C%DB%8C%D8%B1%20%D9%88%D8%A7%D8%B6%D8%AD%20%DA%A9%D9%86"
+						>همین را بساز</a
+					><button
+						type="button"
+						class="appgpt-button appgpt-outline"
+						data-copy="این عکس قدیمی را بازسازی کن؛ خط و خش و لکه‌ها را بردار، تاری را کم کن و چهره‌ها را بدون تغییر واضح کن"
+					>
+						<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-copy" /></svg><span aria-live="polite">کپی پرامپت</span>
+					</button>
+				</div>
+			</div>
+		</article>
+		<article class="appgpt-example appgpt-item-3">
+			<div class="appgpt-example-image">
+				<span class="appgpt-wipe"
+					><img src="%img%/friends.webp" alt class="appgpt-faded" width="300" height="400" decoding="async" loading="lazy" /><span class="appgpt-wipe-top" data-motion="wipe"
+						><img src="%img%/friends.webp" alt width="300" height="400" decoding="async" loading="lazy" /></span
+				></span>
+			</div>
+			<div class="appgpt-example-text">
+				<strong>رنگی کردن و بازسازی</strong>
+				<p>این عکس سیاه‌وسفید قدیمی را بازسازی و طبیعی رنگی کن؛ رنگ پوست، لباس و پس‌زمینه واقعی و ملایم باشند</p>
+				<small class="appgpt-note"
+					><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-info" /></svg>اول عکس را پیوست کنید</small
+				>
+				<div>
+					<a
+						class="appgpt-button"
+						href="/chat?mode=image&amp;q=%D8%A7%DB%8C%D9%86%20%D8%B9%DA%A9%D8%B3%20%D8%B3%DB%8C%D8%A7%D9%87%20%D9%88%D8%B3%D9%81%DB%8C%D8%AF%20%D9%82%D8%AF%DB%8C%D9%85%DB%8C%20%D8%B1%D8%A7%20%D8%A8%D8%A7%D8%B2%D8%B3%D8%A7%D8%B2%DB%8C%20%D9%88%20%D8%B7%D8%A8%DB%8C%D8%B9%DB%8C%20%D8%B1%D9%86%DA%AF%DB%8C%20%DA%A9%D9%86%D8%9B%20%D8%B1%D9%86%DA%AF%20%D9%BE%D9%88%D8%B3%D8%AA%D8%8C%20%D9%84%D8%A8%D8%A7%D8%B3%20%D9%88%20%D9%BE%D8%B3%20%D8%B2%D9%85%DB%8C%D9%86%D9%87%20%D9%88%D8%A7%D9%82%D8%B9%DB%8C%20%D9%88%20%D9%85%D9%84%D8%A7%DB%8C%D9%85%20%D8%A8%D8%A7%D8%B4%D9%86%D8%AF"
+						>همین را بساز</a
+					><button
+						type="button"
+						class="appgpt-button appgpt-outline"
+						data-copy="این عکس سیاه‌وسفید قدیمی را بازسازی و طبیعی رنگی کن؛ رنگ پوست، لباس و پس‌زمینه واقعی و ملایم باشند"
+					>
+						<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-copy" /></svg><span aria-live="polite">کپی پرامپت</span>
+					</button>
+				</div>
+			</div>
+		</article>
+		<article class="appgpt-example appgpt-item-4">
+			<div class="appgpt-example-image">
+				<span class="appgpt-wipe"
+					><img src="%img%/bottle.webp" alt class="appgpt-keyfiat-blurred" width="454" height="686" decoding="async" loading="lazy" /><span
+						class="appgpt-wipe-top"
+						data-motion="wipe"
+						><img src="%img%/bottle.webp" alt width="454" height="686" decoding="async" loading="lazy" /></span
+				></span>
+			</div>
+			<div class="appgpt-example-text">
+				<strong>عکس محصول فروشگاه</strong>
+				<p>کیفیت این عکس محصول را بالا ببر؛ لبه‌ها تیز، رنگ واقعی، نویز حذف شود و نور یکنواخت باشد، مناسب فروشگاه اینترنتی</p>
+				<small class="appgpt-note"
+					><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-info" /></svg>اول عکس را پیوست کنید</small
+				>
+				<div>
+					<a
+						class="appgpt-button"
+						href="/chat?mode=image&amp;q=%DA%A9%DB%8C%D9%81%DB%8C%D8%AA%20%D8%A7%DB%8C%D9%86%20%D8%B9%DA%A9%D8%B3%20%D9%85%D8%AD%D8%B5%D9%88%D9%84%20%D8%B1%D8%A7%20%D8%A8%D8%A7%D9%84%D8%A7%20%D8%A8%D8%A8%D8%B1%D8%9B%20%D9%84%D8%A8%D9%87%20%D9%87%D8%A7%20%D8%AA%DB%8C%D8%B2%D8%8C%20%D8%B1%D9%86%DA%AF%20%D9%88%D8%A7%D9%82%D8%B9%DB%8C%D8%8C%20%D9%86%D9%88%DB%8C%D8%B2%20%D8%AD%D8%B0%D9%81%20%D8%B4%D9%88%D8%AF%20%D9%88%20%D9%86%D9%88%D8%B1%20%DB%8C%DA%A9%D9%86%D9%88%D8%A7%D8%AE%D8%AA%20%D8%A8%D8%A7%D8%B4%D8%AF%D8%8C%20%D9%85%D9%86%D8%A7%D8%B3%D8%A8%20%D9%81%D8%B1%D9%88%D8%B4%DA%AF%D8%A7%D9%87%20%D8%A7%DB%8C%D9%86%D8%AA%D8%B1%D9%86%D8%AA%DB%8C"
+						>همین را بساز</a
+					><button
+						type="button"
+						class="appgpt-button appgpt-outline"
+						data-copy="کیفیت این عکس محصول را بالا ببر؛ لبه‌ها تیز، رنگ واقعی، نویز حذف شود و نور یکنواخت باشد، مناسب فروشگاه اینترنتی"
+					>
+						<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-copy" /></svg><span aria-live="polite">کپی پرامپت</span>
+					</button>
+				</div>
+			</div>
+		</article>
+		<article class="appgpt-example appgpt-item-5">
+			<div class="appgpt-example-image">
+				<span class="appgpt-wipe"
+					><img src="%img%/windhair.webp" alt class="appgpt-keyfiat-dark-photo" width="368" height="470" decoding="async" loading="lazy" /><span
+						class="appgpt-wipe-top"
+						data-motion="wipe"
+						><img src="%img%/windhair.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span
+				></span>
+			</div>
+			<div class="appgpt-example-text">
+				<strong>عکس شب و کم‌نور</strong>
+				<p>این عکس کم‌نور شب را واضح کن؛ نویز را بگیر، سایه‌ها کمی روشن شوند و حس شب حفظ شود</p>
+				<small class="appgpt-note"
+					><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-info" /></svg>اول عکس را پیوست کنید</small
+				>
+				<div>
+					<a
+						class="appgpt-button"
+						href="/chat?mode=image&amp;q=%D8%A7%DB%8C%D9%86%20%D8%B9%DA%A9%D8%B3%20%DA%A9%D9%85%20%D9%86%D9%88%D8%B1%20%D8%B4%D8%A8%20%D8%B1%D8%A7%20%D9%88%D8%A7%D8%B6%D8%AD%20%DA%A9%D9%86%D8%9B%20%D9%86%D9%88%DB%8C%D8%B2%20%D8%B1%D8%A7%20%D8%A8%DA%AF%DB%8C%D8%B1%D8%8C%20%D8%B3%D8%A7%DB%8C%D9%87%20%D9%87%D8%A7%20%DA%A9%D9%85%DB%8C%20%D8%B1%D9%88%D8%B4%D9%86%20%D8%B4%D9%88%D9%86%D8%AF%20%D9%88%20%D8%AD%D8%B3%20%D8%B4%D8%A8%20%D8%AD%D9%81%D8%B8%20%D8%B4%D9%88%D8%AF"
+						>همین را بساز</a
+					><button type="button" class="appgpt-button appgpt-outline" data-copy="این عکس کم‌نور شب را واضح کن؛ نویز را بگیر، سایه‌ها کمی روشن شوند و حس شب حفظ شود">
+						<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-copy" /></svg><span aria-live="polite">کپی پرامپت</span>
+					</button>
+				</div>
+			</div>
+		</article>
+		<article class="appgpt-example appgpt-item-6">
+			<div class="appgpt-example-image">
+				<span class="appgpt-wipe"
+					><img src="%img%/swing-2.webp" alt class="appgpt-keyfiat-blurred" width="368" height="470" decoding="async" loading="lazy" /><span
+						class="appgpt-wipe-top"
+						data-motion="wipe"
+						><img src="%img%/swing-2.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span
+				></span>
+			</div>
+			<div class="appgpt-example-text">
+				<strong>کیفیت بالا برای چاپ</strong>
+				<p>این عکس را با وضوح بالا و جزئیات بیشتر بازسازی کن، مناسب چاپ بزرگ؛ چیزی به عکس اضافه نشود</p>
+				<small class="appgpt-note"
+					><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-info" /></svg>اول عکس را پیوست کنید</small
+				>
+				<div>
+					<a
+						class="appgpt-button"
+						href="/chat?mode=image&amp;q=%D8%A7%DB%8C%D9%86%20%D8%B9%DA%A9%D8%B3%20%D8%B1%D8%A7%20%D8%A8%D8%A7%20%D9%88%D8%B6%D9%88%D8%AD%20%D8%A8%D8%A7%D9%84%D8%A7%20%D9%88%20%D8%AC%D8%B2%D8%A6%DB%8C%D8%A7%D8%AA%20%D8%A8%DB%8C%D8%B4%D8%AA%D8%B1%20%D8%A8%D8%A7%D8%B2%D8%B3%D8%A7%D8%B2%DB%8C%20%DA%A9%D9%86%D8%8C%20%D9%85%D9%86%D8%A7%D8%B3%D8%A8%20%DA%86%D8%A7%D9%BE%20%D8%A8%D8%B2%D8%B1%DA%AF%D8%9B%20%DA%86%DB%8C%D8%B2%DB%8C%20%D8%A8%D9%87%20%D8%B9%DA%A9%D8%B3%20%D8%A7%D8%B6%D8%A7%D9%81%D9%87%20%D9%86%D8%B4%D9%88%D8%AF"
+						>همین را بساز</a
+					><button type="button" class="appgpt-button appgpt-outline" data-copy="این عکس را با وضوح بالا و جزئیات بیشتر بازسازی کن، مناسب چاپ بزرگ؛ چیزی به عکس اضافه نشود">
+						<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-copy" /></svg><span aria-live="polite">کپی پرامپت</span>
+					</button>
+				</div>
+			</div>
+		</article>
+		<article class="appgpt-example appgpt-item-7">
+			<div class="appgpt-example-image">
+				<span class="appgpt-wipe"
+					><img src="%img%/idcard.webp" alt class="appgpt-keyfiat-blurred" width="368" height="470" decoding="async" loading="lazy" /><span
+						class="appgpt-wipe-top"
+						data-motion="wipe"
+						><img src="%img%/idcard.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span
+				></span>
+			</div>
+			<div class="appgpt-example-text">
+				<strong>عکس پرسنلی واضح</strong>
+				<p>این عکس را برای عکس پرسنلی واضح کن؛ صورت شفاف، پس‌زمینه‌ی ساده، چهره و لباس بدون تغییر بماند</p>
+				<small class="appgpt-note"
+					><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-info" /></svg>اول عکس را پیوست کنید</small
+				>
+				<div>
+					<a
+						class="appgpt-button"
+						href="/chat?mode=image&amp;q=%D8%A7%DB%8C%D9%86%20%D8%B9%DA%A9%D8%B3%20%D8%B1%D8%A7%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%B9%DA%A9%D8%B3%20%D9%BE%D8%B1%D8%B3%D9%86%D9%84%DB%8C%20%D9%88%D8%A7%D8%B6%D8%AD%20%DA%A9%D9%86%D8%9B%20%D8%B5%D9%88%D8%B1%D8%AA%20%D8%B4%D9%81%D8%A7%D9%81%D8%8C%20%D9%BE%D8%B3%20%D8%B2%D9%85%DB%8C%D9%86%D9%87%20%DB%8C%20%D8%B3%D8%A7%D8%AF%D9%87%D8%8C%20%DA%86%D9%87%D8%B1%D9%87%20%D9%88%20%D9%84%D8%A8%D8%A7%D8%B3%20%D8%A8%D8%AF%D9%88%D9%86%20%D8%AA%D8%BA%DB%8C%DB%8C%D8%B1%20%D8%A8%D9%85%D8%A7%D9%86%D8%AF"
+						>همین را بساز</a
+					><button type="button" class="appgpt-button appgpt-outline" data-copy="این عکس را برای عکس پرسنلی واضح کن؛ صورت شفاف، پس زمینه‌ی ساده، چهره و لباس بدون تغییر بماند">
+						<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-copy" /></svg><span aria-live="polite">کپی پرامپت</span>
+					</button>
+				</div>
+			</div>
+		</article>
+		<article class="appgpt-example appgpt-item-8">
+			<div class="appgpt-example-image">
+				<span class="appgpt-wipe"
+					><span class="appgpt-keyfiat-blurred"
+						><span class="appgpt-keyfiat-scene"><b>قرار فردا</b><i></i><i></i><i></i><em>ساعت ۵ عصر، کافه</em></span></span
+					><span class="appgpt-wipe-top" data-motion="wipe"
+						><span class="appgpt-keyfiat-scene"><b>قرار فردا</b><i></i><i></i><i></i><em>ساعت ۵ عصر، کافه</em></span></span
+					></span
+				>
+			</div>
+			<div class="appgpt-example-text">
+				<strong>اسکرین‌شات و متن</strong>
+				<p>این اسکرین‌شات تار را واضح کن تا متن‌ها خوانا شوند؛ نوشته‌ها و اعداد تغییر نکنند</p>
+				<small class="appgpt-note"
+					><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-info" /></svg>اول عکس را پیوست کنید</small
+				>
+				<div>
+					<a
+						class="appgpt-button"
+						href="/chat?mode=image&amp;q=%D8%A7%DB%8C%D9%86%20%D8%A7%D8%B3%DA%A9%D8%B1%DB%8C%D9%86%20%D8%B4%D8%A7%D8%AA%20%D8%AA%D8%A7%D8%B1%20%D8%B1%D8%A7%20%D9%88%D8%A7%D8%B6%D8%AD%20%DA%A9%D9%86%20%D8%AA%D8%A7%20%D9%85%D8%AA%D9%86%20%D9%87%D8%A7%20%D8%AE%D9%88%D8%A7%D9%86%D8%A7%20%D8%B4%D9%88%D9%86%D8%AF%D8%9B%20%D9%86%D9%88%D8%B4%D8%AA%D9%87%20%D9%87%D8%A7%20%D9%88%20%D8%A7%D8%B9%D8%AF%D8%A7%D8%AF%20%D8%AA%D8%BA%DB%8C%DB%8C%D8%B1%20%D9%86%DA%A9%D9%86%D9%86%D8%AF"
+						>همین را بساز</a
+					><button type="button" class="appgpt-button appgpt-outline" data-copy="این اسکرین‌شات تار را واضح کن تا متن‌ها خوانا شوند؛ نوشته‌ها و اعداد تغییر نکنند">
+						<svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-copy" /></svg><span aria-live="polite">کپی پرامپت</span>
+					</button>
+				</div>
+			</div>
+		</article>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-band appgpt-muted-band appgpt-stacked">
+	<div class="appgpt-wrap">
+		<div class="appgpt-section-head">
+			<h2>قالب‌های آماده‌ی عکس استودیویی</h2>
+			<p class="appgpt-muted">عکستان که واضح شد، یکی از این قالب‌ها آن را به پرتره‌ی استودیویی، رسمی یا سیاه‌وسفید تبدیل می‌کند.</p>
+		</div>
+	</div>
+	<div class="appgpt-marquee">
+		<div class="appgpt-marquee-row" data-motion="mq">
+			<div class="appgpt-marquee-group">
+				<a class="appgpt-template" href="/chat?tpl=tpl-image-mw5c9ayy"
+					><span class="appgpt-template-image"><img src="%img%/amber.webp" alt="پرتره‌ی استودیویی با نور کهربایی" width="531" height="686" decoding="async" loading="lazy" /></span
+					><b>پرتره‌ی استودیویی با نور کهربایی</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5c3mvk"
+					><span class="appgpt-template-image"><img src="%img%/bw.webp" alt="پرتره‌ی سیاه و سفید زوج" width="300" height="400" decoding="async" loading="lazy" /></span
+					><b>پرتره‌ی سیاه و سفید زوج</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5bw7n1"
+					><span class="appgpt-template-image"><img src="%img%/fashion.webp" alt="عکس فشن سیاه و سفید مردانه" width="368" height="470" decoding="async" loading="lazy" /></span
+					><b>عکس فشن سیاه و سفید مردانه</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5c281f"
+					><span class="appgpt-template-image"><img src="%img%/silh.webp" alt="نیمرخ سیاه و سفید خانوادگی" width="368" height="470" decoding="async" loading="lazy" /></span
+					><b>نیمرخ سیاه و سفید خانوادگی</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5clp8q"
+					><span class="appgpt-template-image"><img src="%img%/jeanman.webp" alt="پرتره‌ی مردانه با کت جین" width="368" height="470" decoding="async" loading="lazy" /></span
+					><b>پرتره‌ی مردانه با کت جین</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5bx9qq"
+					><span class="appgpt-template-image"><img src="%img%/luxe.webp" alt="پرتره‌ی لوکس در اتاق قدیمی" width="368" height="470" decoding="async" loading="lazy" /></span
+					><b>پرتره‌ی لوکس در اتاق قدیمی</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5c8iq8"
+					><span class="appgpt-template-image"
+						><img src="%img%/friends.webp" alt="عکس استودیویی دوستان دهه‌ی هشتاد" width="300" height="400" decoding="async" loading="lazy" /></span
+					><b>عکس استودیویی دوستان دهه‌ی هشتاد</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5dh8gp"
+					><span class="appgpt-template-image"><img src="%img%/idcard.webp" alt="عکس کارت شناسایی با بلیزر" width="368" height="470" decoding="async" loading="lazy" /></span
+					><b>عکس کارت شناسایی با بلیزر</b></a
+				>
+			</div>
+			<div class="appgpt-marquee-group" aria-hidden="true">
+				<a class="appgpt-template" href="/chat?tpl=tpl-image-mw5c9ayy" tabindex="-1"
+					><span class="appgpt-template-image"><img src="%img%/amber.webp" alt width="531" height="686" decoding="async" loading="lazy" /></span
+					><b>پرتره‌ی استودیویی با نور کهربایی</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5c3mvk" tabindex="-1"
+					><span class="appgpt-template-image"><img src="%img%/bw.webp" alt width="300" height="400" decoding="async" loading="lazy" /></span><b>پرتره‌ی سیاه و سفید زوج</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5bw7n1" tabindex="-1"
+					><span class="appgpt-template-image"><img src="%img%/fashion.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span
+					><b>عکس فشن سیاه و سفید مردانه</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5c281f" tabindex="-1"
+					><span class="appgpt-template-image"><img src="%img%/silh.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span><b>نیمرخ سیاه و سفید خانوادگی</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5clp8q" tabindex="-1"
+					><span class="appgpt-template-image"><img src="%img%/jeanman.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span
+					><b>پرتره‌ی مردانه با کت جین</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5bx9qq" tabindex="-1"
+					><span class="appgpt-template-image"><img src="%img%/luxe.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span><b>پرتره‌ی لوکس در اتاق قدیمی</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5c8iq8" tabindex="-1"
+					><span class="appgpt-template-image"><img src="%img%/friends.webp" alt width="300" height="400" decoding="async" loading="lazy" /></span
+					><b>عکس استودیویی دوستان دهه‌ی هشتاد</b></a
+				><a class="appgpt-template" href="/chat?tpl=tpl-image-mw5dh8gp" tabindex="-1"
+					><span class="appgpt-template-image"><img src="%img%/idcard.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span
+					><b>عکس کارت شناسایی با بلیزر</b></a
+				>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-download-band appgpt-band">
+	<div class="appgpt-wrap">
+		<div class="appgpt-download-text">
+			<h2>اپ را نصب کنید یا بسته بخرید</h2>
+			<p>اپ اندروید را از کافه‌بازار یا مستقیم بگیرید تا عکس را راحت از گالری بفرستید. اگر نمی‌خواهید چیزی نصب کنید، بسته‌ی دلخواه‌تان را بخرید و در مرورگر ادامه بدهید.</p>
+			<div class="appgpt-stores">
+				<a href="https://cafebazaar.ir/app/chat.appgpt"
+					><svg class="appgpt-icon" width="30" height="32" aria-hidden="true"><use href="#appgpt-icon-bazaar" /></svg><span><small>دریافت از</small><b>کافه‌بازار</b></span></a
+				><a href="/download/"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-android" /></svg><span><small>دانلود مستقیم</small><b>اندروید</b></span></a
+				><a href="/download/"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-apple" /></svg><span><small>نسخه‌ی وب‌اپ</small><b>آیفون</b></span></a
+				>
+			</div>
+		</div>
+		<div class="appgpt-phone-pair" aria-hidden="true">
+			<div><img src="%img%/app-templates.webp" alt width="360" height="800" decoding="async" loading="lazy" /></div>
+			<div><img src="%img%/app-home.webp" alt width="360" height="800" decoding="async" loading="lazy" /></div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-band">
+	<div class="appgpt-wrap appgpt-steps">
+		<div>
+			<h2>چطور در اپ جی‌پی‌تی کیفیت عکس را بالا ببریم؟</h2>
+			<ol>
+				<li>
+					<button type="button" aria-pressed="true" data-set="step:0">
+						<b>۱</b>
+						<h3>عکس را پیوست کنید</h3>
+						<span class="appgpt-muted">دکمه‌ی پیوست را بزنید و عکس را از گالری یا فایل‌ها بردارید.</span>
+					</button>
+				</li>
+				<li>
+					<button type="button" aria-pressed="false" data-set="step:1">
+						<b>۲</b>
+						<h3>بگویید مشکل عکس چیست</h3>
+						<span class="appgpt-muted">تار است، خط افتاده، نویز دارد یا در تاریکی گرفته شده؟ همین را بنویسید تا بداند سراغ چه برود.</span>
+					</button>
+				</li>
+				<li>
+					<button type="button" aria-pressed="false" data-set="step:2">
+						<b>۳</b>
+						<h3>بگویید چه چیزی نباید عوض شود</h3>
+						<span class="appgpt-muted">جمله‌ی «چهره و جزئیات دقیقاً همان بماند» را بیاورید تا به بقیه‌ی عکس کمتر دست بزند.</span>
+					</button>
+				</li>
+				<li>
+					<button type="button" aria-pressed="false" data-set="step:3">
+						<b>۴</b>
+						<h3>نتیجه را مقایسه و ذخیره کنید</h3>
+						<span class="appgpt-muted">نتیجه را کنار عکس اصلی بگذارید. اگر جایی عوض شده بود، در همان گفتگو بگویید؛ عکس در «ساخته‌های من» می‌ماند.</span>
+					</button>
+				</li>
+			</ol>
+		</div>
+		<div class="appgpt-preview" aria-hidden="true">
+			<div class="is-on" data-show="step:0">
+				<span class="appgpt-result"><img src="%img%/beauty.webp" alt class="appgpt-keyfiat-blurred" width="368" height="470" decoding="async" loading="lazy" /></span
+				><span class="appgpt-prompt-actions"
+					><b
+						><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>پیوست عکس</b
+					></span
+				>
+			</div>
+			<div data-show="step:1">
+				<span class="appgpt-user-bubble">تاری را بگیر و جزئیات صورت را واضح کن</span
+				><span class="appgpt-quad appgpt-tall-pair"
+					><img src="%img%/beauty.webp" alt class="appgpt-keyfiat-blurred" width="368" height="470" decoding="async" loading="lazy" /><img
+						src="%img%/girl60.webp"
+						alt
+						class="appgpt-faded"
+						width="518"
+						height="686"
+						decoding="async"
+						loading="lazy"
+				/></span>
+			</div>
+			<div data-show="step:2">
+				<span class="appgpt-result"
+					><span class="appgpt-wipe"
+						><img src="%img%/beauty.webp" alt class="appgpt-keyfiat-blurred" width="368" height="470" decoding="async" loading="lazy" /><span
+							class="appgpt-wipe-top"
+							data-motion="wipe"
+							><img src="%img%/beauty.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span></span
+				></span>
+			</div>
+			<div data-show="step:3">
+				<span class="appgpt-result"><img src="%img%/beauty.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span
+				><span class="appgpt-prompt-actions"
+					><b
+						><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-save" /></svg>دانلود</b
+					><b
+						><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-redo" /></svg>دوباره</b
+					></span
+				>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-band appgpt-hero-band">
+	<div class="appgpt-wrap appgpt-two-columns">
+		<div>
+			<h2>افزایش کیفیت عکس آنلاین، بدون نصب برنامه</h2>
+			<p>نه برنامه‌ی افزایش کیفیت عکس لازم دارید و نه ربات تلگرام. عکس را در اپ جی‌پی‌تی پیوست می‌کنید، به فارسی می‌گویید چه می‌خواهید و نتیجه را همان‌جا می‌گیرید.</p>
+			<ul class="appgpt-pills">
+				<li>آنلاین</li>
+				<li>درخواست فارسی</li>
+				<li>بدون فیلترشکن</li>
+				<li>پرداخت ریالی</li>
+			</ul>
+			<ul class="appgpt-stats">
+				<li><strong>۸ نوع عکس</strong>پرامپت آماده</li>
+				<li><strong>۱ پیوست</strong>برای شروع کافی است</li>
+				<li><strong>۰ نصب</strong>روی گوشی و کامپیوتر</li>
+			</ul>
+		</div>
+		<div class="appgpt-big-visual" aria-hidden="true">
+			<div class="appgpt-square appgpt-vertical">
+				<span class="appgpt-wipe"
+					><img src="%img%/red80.webp" alt class="appgpt-faded" width="284" height="379" decoding="async" loading="lazy" /><span class="appgpt-wipe-top" data-motion="wipe"
+						><img src="%img%/red80.webp" alt width="284" height="379" decoding="async" loading="lazy" /></span
+				></span>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-band appgpt-muted-band">
+	<div class="appgpt-wrap">
+		<div class="appgpt-lead-block">
+			<h2>افزایش کیفیت عکس با هوش مصنوعی چطور کار می‌کند؟</h2>
+			<div class="appgpt-split">
+				<p>
+					ابزارهای قدیمی فقط عکس را بزرگ و تیز می‌کردند و لبه‌ها مصنوعی می‌شد. هوش مصنوعی افزایش کیفیت عکس از روی عکس‌های زیادی یاد گرفته که مژه، بافت پارچه یا لبه‌ی حروف معمولاً چه
+					شکلی دارند. برای همین جزئیات را از نو می‌سازد.
+				</p>
+				<p>
+					همین یک عیب هم دارد. وقتی عکس خیلی تار است، بخشی از جزئیات حدس است و ممکن است با اصل فرق کند. در
+					<a
+						href="https://community.adobe.com/questions-404/asked-it-not-to-change-the-face-only-restore-th-old-picture-it-created-a-totally-different-person-hell-it-even-gave-the-lady-a-hat-1558585"
+						target="_blank"
+						rel="noopener"
+						>انجمن ادوبی</a
+					>
+					کاربری نوشته بود ابزارش از یک عکس قدیمی آدم دیگری درآورده و حتی سر خانم داخل عکس کلاه گذاشته است. پس همیشه نتیجه را کنار عکس اصلی بگذارید.
+				</p>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap">
+	<div class="appgpt-section-head"><h2>هوش مصنوعی افزایش کیفیت عکس چه کارهایی می‌کند؟</h2></div>
+	<div class="appgpt-use-grid appgpt-five-cards">
+		<article class="appgpt-use-card">
+			<div class="appgpt-use-visual" aria-hidden="true">
+				<span class="appgpt-wipe"
+					><img src="%img%/brianne.webp" alt class="appgpt-keyfiat-blurred" width="506" height="686" decoding="async" loading="lazy" /><span
+						class="appgpt-wipe-top"
+						data-motion="wipe"
+						><img src="%img%/brianne.webp" alt width="506" height="686" decoding="async" loading="lazy" /></span
+				></span>
+			</div>
+			<div class="appgpt-rich-text">
+				<h3>رفع تاری عکس</h3>
+				<p>عکسی که دست لرزیده یا فوکوسش جای دیگری بوده، واضح‌تر می‌شود. بگویید کدام بخش مهم‌تر است؛ معمولاً صورت یا نوشته.</p>
+			</div>
+		</article>
+		<article class="appgpt-use-card">
+			<div class="appgpt-use-visual" aria-hidden="true">
+				<span class="appgpt-wipe"
+					><img src="%img%/linkedin.webp" alt class="appgpt-keyfiat-blurred" width="549" height="686" decoding="async" loading="lazy" /><span
+						class="appgpt-wipe-top"
+						data-motion="wipe"
+						><img src="%img%/linkedin.webp" alt width="549" height="686" decoding="async" loading="lazy" /></span
+				></span>
+			</div>
+			<div class="appgpt-rich-text">
+				<h3>شفاف کردن عکس</h3>
+				<p>عکس مه‌آلود و کدر، کنتراستش برمی‌گردد. بنویسید رنگ‌ها طبیعی بمانند تا نتیجه زیادی تند نشود.</p>
+			</div>
+		</article>
+		<article class="appgpt-use-card">
+			<div class="appgpt-use-visual" aria-hidden="true">
+				<span class="appgpt-wipe"
+					><img src="%img%/girl60.webp" alt class="appgpt-faded" width="518" height="686" decoding="async" loading="lazy" /><span class="appgpt-wipe-top" data-motion="wipe"
+						><img src="%img%/girl60.webp" alt width="518" height="686" decoding="async" loading="lazy" /></span
+				></span>
+			</div>
+			<div class="appgpt-rich-text">
+				<h3>بازسازی عکس قدیمی</h3>
+				<p>
+					خط و لکه و جای تا کم می‌شود و رنگ‌پریدگی برمی‌گردد. اگر بخواهید، عکس سیاه‌وسفید رنگی هم می‌شود. بعدش می‌توانید با <a href="/animate-photo/">متحرک سازی عکس</a> لبخند
+					عزیزانتان را دوباره ببینید.
+				</p>
+			</div>
+		</article>
+		<article class="appgpt-use-card">
+			<div class="appgpt-use-visual" aria-hidden="true">
+				<span class="appgpt-wipe"
+					><img src="%img%/scrap.webp" alt class="appgpt-keyfiat-blurred" width="511" height="686" decoding="async" loading="lazy" /><span
+						class="appgpt-wipe-top"
+						data-motion="wipe"
+						><img src="%img%/scrap.webp" alt width="511" height="686" decoding="async" loading="lazy" /></span
+				></span>
+			</div>
+			<div class="appgpt-rich-text">
+				<h3>افزایش کیفیت عکس به 4k و برای چاپ</h3>
+				<p>در پرامپت «وضوح بالا و جزئیات بیشتر» بخواهید. اندازه‌ی دقیق خروجی به موتور ساخت بستگی دارد، پس پیش از چاپ بزرگ یک نمونه‌ی کوچک بگیرید.</p>
+			</div>
+		</article>
+		<article class="appgpt-use-card">
+			<div class="appgpt-use-visual" aria-hidden="true">
+				<span class="appgpt-wipe"
+					><img src="%img%/ringdance.webp" alt class="appgpt-keyfiat-dark-photo" width="368" height="470" decoding="async" loading="lazy" /><span
+						class="appgpt-wipe-top"
+						data-motion="wipe"
+						><img src="%img%/ringdance.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span
+				></span>
+			</div>
+			<div class="appgpt-rich-text">
+				<h3>حذف نویز عکس شب و کم‌نور</h3>
+				<p>دانه‌های رنگی عکس شب کم می‌شود و سایه‌ها کمی روشن. اگر می‌خواهید هنوز معلوم باشد شب است، همین را هم بنویسید.</p>
+			</div>
+		</article>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section">
+	<div class="appgpt-band appgpt-dark-band appgpt-section">
+		<div class="appgpt-wrap">
+			<div class="appgpt-lead-block">
+				<h2>پرامپت افزایش کیفیت عکس؛ چه بنویسیم؟</h2>
+				<div class="appgpt-split"><p>سه چیز را بگویید: عکس چه مشکلی دارد، چه چیزی بهتر شود و چه چیزی دست نخورد. نمونه‌ها در جدول است.</p></div>
+			</div>
+			<div class="appgpt-before-after">
+				<div class="appgpt-example-stage" aria-hidden="true">
+					<div class="appgpt-example-slide is-on" data-show="example:0">
+						<span class="appgpt-wipe"
+							><img src="%img%/beauty.webp" alt class="appgpt-keyfiat-blurred" width="368" height="470" decoding="async" loading="lazy" /><span
+								class="appgpt-wipe-top"
+								data-motion="wipe"
+								><img src="%img%/beauty.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span
+						></span>
+					</div>
+					<div class="appgpt-example-slide" data-show="example:1">
+						<span class="appgpt-wipe"
+							><img src="%img%/red80.webp" alt class="appgpt-faded" width="284" height="379" decoding="async" loading="lazy" /><span class="appgpt-wipe-top" data-motion="wipe"
+								><img src="%img%/red80.webp" alt width="284" height="379" decoding="async" loading="lazy" /></span
+						></span>
+					</div>
+					<div class="appgpt-example-slide" data-show="example:2">
+						<span class="appgpt-wipe"
+							><img src="%img%/bottle.webp" alt class="appgpt-keyfiat-blurred" width="454" height="686" decoding="async" loading="lazy" /><span
+								class="appgpt-wipe-top"
+								data-motion="wipe"
+								><img src="%img%/bottle.webp" alt width="454" height="686" decoding="async" loading="lazy" /></span
+						></span>
+					</div>
+					<div class="appgpt-example-slide" data-show="example:3">
+						<span class="appgpt-wipe"
+							><span class="appgpt-keyfiat-blurred"
+								><span class="appgpt-keyfiat-scene"><b>قرار فردا</b><i></i><i></i><i></i><em>ساعت ۵ عصر، کافه</em></span></span
+							><span class="appgpt-wipe-top" data-motion="wipe"
+								><span class="appgpt-keyfiat-scene"><b>قرار فردا</b><i></i><i></i><i></i><em>ساعت ۵ عصر، کافه</em></span></span
+							></span
+						>
+					</div>
+				</div>
+				<div>
+					<table class="appgpt-compare-table appgpt-example-3">
+						<caption class="appgpt-visually-hidden">
+							پرامپت کلی در برابر پرامپت دقیق
+						</caption>
+						<thead>
+							<tr>
+								<th scope="col">عکس</th>
+								<th scope="col">پرامپت کلی</th>
+								<th scope="col">پرامپت دقیق</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr class="is-on" data-show="example:0">
+								<th scope="row"><button type="button" aria-pressed="true" data-set="example:0">صورت تار</button></th>
+								<td data-label="پرامپت کلی">باکیفیتش کن</td>
+								<td data-label="پرامپت دقیق">تاری صورت را بگیر، چشم‌ها و مو واضح شوند، چهره دقیقاً همان بماند</td>
+							</tr>
+							<tr data-show="example:1">
+								<th scope="row"><button type="button" aria-pressed="false" data-set="example:1">عکس قدیمی</button></th>
+								<td data-label="پرامپت کلی">درستش کن</td>
+								<td data-label="پرامپت دقیق">خط و خش و لکه‌ها را بردار، تاری را کم کن، چهره‌ها را تغییر نده</td>
+							</tr>
+							<tr data-show="example:2">
+								<th scope="row"><button type="button" aria-pressed="false" data-set="example:2">محصول</button></th>
+								<td data-label="پرامپت کلی">بهترش کن</td>
+								<td data-label="پرامپت دقیق">لبه‌ها تیز، رنگ واقعی، نویز حذف، نور یکنواخت، مناسب فروشگاه</td>
+							</tr>
+							<tr data-show="example:3">
+								<th scope="row"><button type="button" aria-pressed="false" data-set="example:3">اسکرین‌شات</button></th>
+								<td data-label="پرامپت کلی">واضحش کن</td>
+								<td data-label="پرامپت دقیق">متن‌ها خوانا شوند، نوشته‌ها و اعداد تغییر نکنند</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap appgpt-panels">
+	<div class="appgpt-panel">
+		<div class="appgpt-panel-text">
+			<h2>چه عکسی بهتر می‌شود و چه عکسی نه؟</h2>
+			<ul class="appgpt-checklist">
+				<li>
+					<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-check" /></svg
+					><span>عکس کمی تار، قدیمی یا فشرده شده در پیام‌رسان بیشترین تغییر را می‌کند.</span>
+				</li>
+				<li>
+					<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-check" /></svg
+					><span
+						>اگر صورت در عکس خیلی کوچک باشد، چهره بیشتر حدس زده می‌شود.
+						<a href="https://petapixel.com/2026/03/25/on1-restore-ai-turns-old-family-photos-into-grotesque-nightmare-fuel" target="_blank" rel="noopener">منتقد PetaPixel</a> هم در
+						عکس‌های دسته‌جمعی یک ابزار دیگر همین را دید.</span
+					>
+				</li>
+				<li>
+					<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-check" /></svg
+					><span>عکس بازسازی‌شده را به جای مدرک رسمی یا سند استفاده نکنید.</span>
+				</li>
+				<li>
+					<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-check" /></svg
+					><span>اگر پوست زیادی صاف و مصنوعی شد، بنویسید «بافت طبیعی پوست حفظ شود».</span>
+				</li>
+			</ul>
+		</div>
+		<div class="appgpt-panel-visual" aria-hidden="true">
+			<div class="appgpt-approvals">
+				<img src="%img%/brianne.webp" alt class="appgpt-keyfiat-blurred" width="506" height="686" decoding="async" loading="lazy" /><img
+					src="%img%/friends.webp"
+					alt
+					class="appgpt-faded"
+					width="300"
+					height="400"
+					decoding="async"
+					loading="lazy"
+				/><img src="%img%/bottle.webp" alt class="appgpt-keyfiat-dark-photo" width="454" height="686" decoding="async" loading="lazy" /><img
+					src="%img%/linkedin.webp"
+					alt
+					width="549"
+					height="686"
+					decoding="async"
+					loading="lazy"
+				/>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap">
+	<div class="appgpt-section-head">
+		<h2>سایت افزایش کیفیت عکس، برنامه یا ربات تلگرام؟</h2>
+		<div class="appgpt-muted"></div>
+	</div>
+	<table class="appgpt-table">
+		<caption class="appgpt-visually-hidden">
+			سه راه برای افزایش کیفیت عکس
+		</caption>
+		<thead>
+			<tr>
+				<th scope="col">معیار</th>
+				<th scope="col" class="appgpt-ours">اپ جی‌پی‌تی</th>
+				<th scope="col">ربات تلگرام</th>
+				<th scope="col">سایت‌ها و برنامه‌های خارجی</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<th scope="row">زبان درخواست</th>
+				<td data-label="اپ جی پی تی" class="appgpt-ours">فارسی، با توضیح دلخواه</td>
+				<td data-label="ربات تلگرام">دکمه‌های ثابت</td>
+				<td data-label="سایت ها و برنامه های خارجی">انگلیسی</td>
+			</tr>
+			<tr>
+				<th scope="row">کنترل نتیجه</th>
+				<td data-label="اپ جی پی تی" class="appgpt-ours">می‌گویید چه بماند و چه عوض شود</td>
+				<td data-label="ربات تلگرام">ندارد</td>
+				<td data-label="سایت ها و برنامه های خارجی">محدود</td>
+			</tr>
+			<tr>
+				<th scope="row">فیلترشکن</th>
+				<td data-label="اپ جی پی تی" class="appgpt-ours">لازم نیست</td>
+				<td data-label="ربات تلگرام">تلگرام فیلتر است</td>
+				<td data-label="سایت ها و برنامه های خارجی">معمولاً لازم است</td>
+			</tr>
+			<tr>
+				<th scope="row">پرداخت</th>
+				<td data-label="اپ جی پی تی" class="appgpt-ours">ریالی، برای هر عکس</td>
+				<td data-label="ربات تلگرام">متفاوت</td>
+				<td data-label="سایت ها و برنامه های خارجی">ارزی یا اشتراک</td>
+			</tr>
+			<tr>
+				<th scope="row">کارهای دیگر</th>
+				<td data-label="اپ جی پی تی" class="appgpt-ours">رنگی کردن، انیمه، ویدیو و چت</td>
+				<td data-label="ربات تلگرام">فقط همان کار</td>
+				<td data-label="سایت ها و برنامه های خارجی">معمولاً فقط همان کار</td>
+			</tr>
+		</tbody>
+	</table>
+	<div class="appgpt-story"></div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap appgpt-intro appgpt-intro-compact">
+	<article>
+		<h2>افزایش کیفیت عکس آنلاین رایگان است؟</h2>
+		<p>
+			عکس اول هر کاربر رایگان است و چت هم تا سقف سهمیه پولی نمی‌خواهد. از عکس دوم به بعد هزینه از کیف پولتان کم می‌شود و مبلغش را پیش از ارسال می‌بینید. اگر کار به‌خاطر خطای سیستم
+			ناموفق باشد، اعتبارش برمی‌گردد.
+		</p>
+	</article>
+	<article>
+		<h2>بعد از واضح کردن عکس چه کنیم؟</h2>
+		<p>
+			عکس واضح را می‌توانید به <a href="/photo-to-anime/">تبدیل عکس به انیمه</a> ببرید یا با <a href="/ai-image/">ساخت عکس با هوش مصنوعی</a> پس‌زمینه و سبکش را عوض کنید. اگر دنبال
+			نشان برندتان هستید، <a href="/ai-logo/">ساخت لوگو با هوش مصنوعی</a> را ببینید. بقیه‌ی کارها در <a href="/tools/">ابزارهای هوش مصنوعی</a> هست.
+		</p>
+	</article>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-band appgpt-muted-band">
+	<div class="appgpt-wrap">
+		<div class="appgpt-lead-block">
+			<h2>عکس‌های شما و حریم خصوصی</h2>
+			<div class="appgpt-split">
+				<p>
+					عکسی که پیوست می‌کنید فقط برای همان کار استفاده می‌شود و نتیجه در «ساخته‌های من» می‌ماند. جزئیات در <a href="/privacy/">حریم خصوصی</a> آمده است. عکس دیگران را با اجازه‌ی
+					خودشان ویرایش کنید و طبق <a href="/terms/">قوانین و مقررات</a> از عکس بازسازی‌شده برای فریب یا جعل سند استفاده نکنید.
+				</p>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap appgpt-intro appgpt-intro-compact">
+	<article class="appgpt-keyfiat-wide-card">
+		<h2>برنامه افزایش کیفیت عکس روی گوشی</h2>
+		<p>برنامه‌ی جدا لازم نیست. اپ جی‌پی‌تی روی اندروید نصب می‌شود و در آیفون به صفحه‌ی اصلی اضافه می‌شود؛ راهنمایش در <a href="/download/">دانلود هوش مصنوعی فارسی</a> است.</p>
+	</article>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-wrap">
+	<div class="appgpt-author">
+		<span aria-hidden="true"
+			><svg class="appgpt-icon" width="30" height="30" aria-hidden="true"><use href="#appgpt-icon-logo" /></svg
+		></span>
+		<p><strong>تیم محتوای اپ جی‌پی‌تی · راهنمای افزایش کیفیت عکس</strong>این راهنما را تیم اپ جی‌پی‌تی بر اساس کار روزانه با همین ابزار نوشته است.</p>
+		<p class="appgpt-muted">به‌روزرسانی ۱۷ آذر ۱۴۰۵</p>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-finale appgpt-band">
+	<div class="appgpt-wrap">
+		<h2>عکس تارتان را واضح کنید</h2>
+		<p>عکس را پیوست کنید و بگویید مشکلش چیست. عکس اول هر کاربر رایگان است.</p>
+		<a class="appgpt-button appgpt-light" href="/chat">شروع ساختن با هوش مصنوعی</a>
+	</div>
+	<div class="appgpt-photo-fan" aria-hidden="true">
+		<span class="appgpt-fan-card appgpt-keyfiat-fan-card" style="--angle: -28"><img src="%img%/amber.webp" alt width="531" height="686" decoding="async" loading="lazy" /></span
+		><span class="appgpt-fan-card appgpt-keyfiat-fan-card-2" style="--angle: 28"><img src="%img%/red80.webp" alt width="284" height="379" decoding="async" loading="lazy" /></span
+		><span class="appgpt-fan-card appgpt-keyfiat-fan-card-3" style="--angle: -14"><img src="%img%/jeanman.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span
+		><span class="appgpt-fan-card appgpt-keyfiat-fan-card-4" style="--angle: 14"><img src="%img%/brianne.webp" alt width="506" height="686" decoding="async" loading="lazy" /></span
+		><span class="appgpt-fan-card appgpt-keyfiat-fan-card-5" style="--angle: 0"><img src="%img%/beauty.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap appgpt-faq">
+	<h2>سؤال‌های رایج درباره‌ی افزایش کیفیت عکس</h2>
+	<div>
+		<details open>
+			<summary>
+				<span>چطور کیفیت عکس را با هوش مصنوعی بالا ببرم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>عکس را در اپ جی‌پی‌تی پیوست کنید و بنویسید «کیفیت این عکس را بالا ببر؛ تاری را بگیر و چهره همان بماند». پرامپت‌های آماده‌ی همین صفحه هم هست.</p>
+		</details>
+		<details>
+			<summary>
+				<span>افزایش کیفیت عکس آنلاین رایگان است؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>عکس اول هر کاربر رایگان است. عکس‌های بعدی از کیف پول کم می‌شوند و فقط پول همان‌هایی را می‌دهید که بهتر می‌کنید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>عکس خیلی تار هم واضح می‌شود؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>واضح‌تر می‌شود، ولی هر چه تارتر باشد بخش بیشتری از جزئیات حدس است و ممکن است با اصل فرق کند. نتیجه را کنار عکس اصلی بگذارید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>بازسازی عکس قدیمی هم انجام می‌شود؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>بله. خط، لکه و رنگ‌پریدگی را کم می‌کند و اگر بخواهید عکس سیاه‌وسفید را رنگی هم می‌کند. رنگ‌ها حدس هستند، پس اگر یادتان هست لباس چه رنگی بوده، بنویسید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>می‌توانم کیفیت عکس را به 4k برسانم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>در پرامپت وضوح بالا بخواهید، ولی اندازه‌ی دقیق خروجی به موتور ساخت بستگی دارد. پیش از چاپ، ابعاد فایل را نگاه کنید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>چهره در عکس تغییر می‌کند؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>جمله‌ی «چهره دقیقاً همان بماند» را بنویسید تا کمتر عوض شود. در عکس خیلی کم‌کیفیت باز هم احتمال تغییر هست، برای همین با اصل مقایسه‌اش کنید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>بهترین سایت افزایش کیفیت عکس کدام است؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>برای کاربر ایرانی، سایتی که به فارسی بگویید چه بماند و چه عوض شود، بدون فیلترشکن باز شود و ریالی پول بگیرد. اپ جی‌پی‌تی این سه را دارد.</p>
+		</details>
+		<details>
+			<summary>
+				<span>ربات تلگرام افزایش کیفیت عکس بهتر است؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>ربات‌ها معمولاً یک دکمه‌ی ثابت دارند و تلگرام هم فیلترشکن می‌خواهد. اگر می‌خواهید بگویید چه چیزی دست نخورد، اپ جی‌پی‌تی راحت‌تر است.</p>
+		</details>
+		<details>
+			<summary>
+				<span>برنامه افزایش کیفیت عکس برای گوشی دارید؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>بله. اپ اندروید را نصب کنید یا در آیفون وب‌اپ را به صفحه‌ی اصلی اضافه کنید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>متن تار در اسکرین‌شات خوانا می‌شود؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>گاهی بله. بنویسید نوشته‌ها و اعداد عوض نشوند و حتماً عدد به عدد با اصل مقایسه کنید، چون ممکن است رقمی را اشتباه حدس بزند.</p>
+		</details>
+		<details>
+			<summary>
+				<span>عکسم کجا ذخیره می‌شود؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>عکس فقط برای همان کار استفاده می‌شود و نتیجه در «ساخته‌های من» حساب خودتان می‌ماند.</p>
+		</details>
+		<details>
+			<summary>
+				<span>برای افزایش کیفیت عکس فیلترشکن لازم است؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>نه. با اینترنت معمولی باز می‌شود و پرداختش ریالی است.</p>
+		</details>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="appgpt-sticky" data-sticky>
+	<div class="appgpt-sticky-row">
+		<a class="appgpt-button appgpt-make-button" href="/chat?mode=image">عکسم را واضح کن</a>
+		<div class="appgpt-download appgpt-download-small" role="group" aria-label="دانلود اپ" data-download>
+			<button type="button" class="appgpt-download-toggle" aria-expanded="false" aria-label="دانلود اپ از بازار، مایکت یا مستقیم" data-toggle="download">
+				<span class="appgpt-download-icon"
+					><i class="appgpt-arrow-icon" data-motion="nudge"
+						><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-download" /></svg></i
+					><i class="appgpt-close-icon"
+						><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-close" /></svg></i></span
+				><span class="appgpt-download-label"><b>دانلود اپ</b><small>از بازار، مایکت یا مستقیم</small></span>
+			</button>
+			<div class="appgpt-download-stores">
+				<a href="https://cafebazaar.ir/app/chat.appgpt"
+					><svg class="appgpt-icon" width="30" height="32" aria-hidden="true"><use href="#appgpt-icon-bazaar" /></svg><b>بازار</b></a
+				><a href="https://myket.ir/app/chat.appgpt"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-myket" /></svg><b>مایکت</b></a
+				><a href="/download/"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-android" /></svg><b>مستقیم</b></a
+				>
+			</div>
+		</div>
+	</div>
 </div>
-<!-- /wp:group -->
-<!-- wp:list {"className":"agi-checks"} -->
-<ul class="wp-block-list agi-checks">
-<!-- wp:list-item -->
-<li>گفتگو رایگان</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>ضمانت بازگشت وجه</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>بسته‌ی دلخواه</li>
-<!-- /wp:list-item -->
-</ul>
-<!-- /wp:list -->
-<!-- /wp:appgpt/page-hero -->
-<!-- wp:appgpt/art {"variant":"compare","items":[{"label":"عکس تار","from":"#d6d3d1","to":"#78716c","image":"/api/public/template-gallery/pb-natural-beauty-f5dda8/cover?format=webp","effect":"blur"},{"label":"بعد از افزایش کیفیت","from":"#fde2cf","to":"#b45309","image":"/api/public/template-gallery/pb-natural-beauty-f5dda8/cover?format=webp"}]} /-->
-</div>
-<!-- /wp:group -->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section -->
-<!-- wp:group {"className":"agi-trio","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-trio">
-<!-- wp:appgpt/tool-card {"title":"گفتگو رایگان","description":"چت با هوش مصنوعی رایگان است؛ فقط برای افزایش کیفیت اعتبار می‌خرید.","icon":"message-square","href":"/chat"} /-->
-<!-- wp:appgpt/tool-card {"title":"ضمانت بازگشت وجه","description":"اگر ساخت ناموفق باشد، اعتبارش برمی‌گردد.","icon":"check","href":"/money-back"} /-->
-<!-- wp:appgpt/tool-card {"title":"بسته‌ی دلخواه","description":"به اندازه‌ی نیازتان بخرید، نه بیشتر.","icon":"plus","href":"/chat/pricing"} /-->
-</div>
-<!-- /wp:group -->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section {"anchor":"examples"} -->
-<!-- wp:group {"className":"agi-head","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-head">
-<!-- wp:heading -->
-<h2 class="wp-block-heading">پرامپت‌های آماده برای افزایش کیفیت عکس</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>عکس را در اپ پیوست کنید، بعد روی «همین را بساز» بزنید تا متن مناسب همان نوع عکس بیاید.</p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-<!-- wp:appgpt/music-demo {"variant":"styles","mode":"image","items":[{"label":"رفع تاری عکس صورت","prompt":"کیفیت این عکس را بالا ببر؛ تاری صورت را بگیر، چشم‌ها و مو واضح شوند، چهره دقیقاً همان بماند و رنگ پوست طبیعی باشد","icon":"sparkles","from":"#0ea5e9","to":"#1e3a8a","note":"اول عکس را پیوست کنید"},{"label":"بازسازی عکس قدیمی","prompt":"این عکس قدیمی را بازسازی کن؛ خط و خش و لکه‌ها را بردار، تاری را کم کن و چهره‌ها را بدون تغییر واضح کن","icon":"clock","from":"#a16207","to":"#451a03","note":"اول عکس را پیوست کنید"},{"label":"رنگی کردن و بازسازی","prompt":"این عکس سیاه‌وسفید قدیمی را بازسازی و طبیعی رنگی کن؛ رنگ پوست، لباس و پس‌زمینه واقعی و ملایم باشند","icon":"refresh-cw","from":"#b45309","to":"#7c2d12","note":"اول عکس را پیوست کنید"},{"label":"عکس محصول فروشگاه","prompt":"کیفیت این عکس محصول را بالا ببر؛ لبه‌ها تیز، رنگ واقعی، نویز حذف شود و نور یکنواخت باشد، مناسب فروشگاه اینترنتی","icon":"gift","from":"#7c3aed","to":"#312e81","note":"اول عکس را پیوست کنید"},{"label":"عکس شب و کم‌نور","prompt":"این عکس کم‌نور شب را واضح کن؛ نویز را بگیر، سایه‌ها کمی روشن شوند و حس شب حفظ شود","icon":"moon","from":"#1e293b","to":"#4338ca","note":"اول عکس را پیوست کنید"},{"label":"کیفیت بالا برای چاپ","prompt":"این عکس را با وضوح بالا و جزئیات بیشتر بازسازی کن، مناسب چاپ بزرگ؛ چیزی به عکس اضافه نشود","icon":"image","from":"#15803d","to":"#14532d","note":"اول عکس را پیوست کنید"},{"label":"عکس پرسنلی واضح","prompt":"این عکس را برای عکس پرسنلی واضح کن؛ صورت شفاف، پس‌زمینه‌ی ساده، چهره و لباس بدون تغییر بماند","icon":"check","from":"#475569","to":"#0f172a","note":"اول عکس را پیوست کنید"},{"label":"اسکرین‌شات و متن","prompt":"این اسکرین‌شات تار را واضح کن تا متن‌ها خوانا شوند؛ نوشته‌ها و اعداد تغییر نکنند","icon":"list","from":"#0891b2","to":"#164e63","note":"اول عکس را پیوست کنید"}]} /-->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section {"anchor":"templates"} -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">قالب‌های آماده‌ی عکس استودیویی</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>عکس واضح‌تان را به عکس استودیویی، رسمی یا سیاه و سفید تبدیل کنید؛ قالب را انتخاب کنید و عکس خودتان را بدهید.</p>
-<!-- /wp:paragraph -->
-<!-- wp:appgpt/art {"variant":"cards","items":[{"label":"پرتره‌ی استودیویی با نور کهربایی","from":"#e5e5e5","to":"#525252","ratio":"3 / 4","image":"/api/public/template-gallery/tpl-image-mw5c9ayy/cover?format=webp","href":"/chat?tpl=tpl-image-mw5c9ayy"},{"label":"پرتره‌ی سیاه و سفید زوج","from":"#e5e5e5","to":"#525252","ratio":"3 / 4","image":"/api/public/template-gallery/tpl-image-mw5c3mvk/cover?format=webp","href":"/chat?tpl=tpl-image-mw5c3mvk"},{"label":"عکس فشن سیاه و سفید مردانه","from":"#e5e5e5","to":"#525252","ratio":"3 / 4","image":"/api/public/template-gallery/tpl-image-mw5bw7n1/cover?format=webp","href":"/chat?tpl=tpl-image-mw5bw7n1"},{"label":"نیمرخ سیاه و سفید خانوادگی","from":"#e5e5e5","to":"#525252","ratio":"3 / 4","image":"/api/public/template-gallery/tpl-image-mw5c281f/cover?format=webp","href":"/chat?tpl=tpl-image-mw5c281f"},{"label":"پرتره‌ی مردانه با کت جین","from":"#e5e5e5","to":"#525252","ratio":"3 / 4","image":"/api/public/template-gallery/tpl-image-mw5clp8q/cover?format=webp","href":"/chat?tpl=tpl-image-mw5clp8q"},{"label":"پرتره‌ی لوکس در اتاق قدیمی","from":"#e5e5e5","to":"#525252","ratio":"3 / 4","image":"/api/public/template-gallery/tpl-image-mw5bx9qq/cover?format=webp","href":"/chat?tpl=tpl-image-mw5bx9qq"},{"label":"عکس استودیویی دوستان دهه‌ی هشتاد","from":"#e5e5e5","to":"#525252","ratio":"3 / 4","image":"/api/public/template-gallery/tpl-image-mw5c8iq8/cover?format=webp","href":"/chat?tpl=tpl-image-mw5c8iq8"},{"label":"عکس کارت شناسایی با بلیزر","from":"#e5e5e5","to":"#525252","ratio":"3 / 4","image":"/api/public/template-gallery/tpl-image-mw5dh8gp/cover?format=webp","href":"/chat?tpl=tpl-image-mw5dh8gp"}]} /-->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section {"background":"dark","anchor":"get-app"} -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">اپ را نصب کنید یا بسته بخرید</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>کیفیت عکس‌هایتان را روی گوشی بالا ببرید؛ اپ اندروید را از کافه‌بازار یا مستقیم دانلود کنید، یا همین حالا بسته‌ی دلخواه‌تان را بخرید.</p>
-<!-- /wp:paragraph -->
-<!-- wp:appgpt/store-buttons {"ios":"/download"} /-->
-<!-- wp:appgpt/button {"label":"خرید بسته‌ی دلخواه","href":"/chat/pricing","variant":"secondary","size":"lg","round":true} /-->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">چطور در اپ جی‌پی‌تی کیفیت عکس را بالا ببریم؟</h2>
-<!-- /wp:heading -->
-<!-- wp:appgpt/step-list {"steps":[{"title":"عکس را پیوست کنید","text":"در اپ روی دکمه‌ی پیوست بزنید و عکس را از گالری یا فایل‌ها انتخاب کنید."},{"title":"بگویید مشکل عکس چیست","text":"تار است، قدیمی و خط‌خورده است، نویز دارد یا کم‌نور است؟ هرچه مشکل را دقیق‌تر بگویید، نتیجه بهتر است."},{"title":"بگویید چه چیزی نباید عوض شود","text":"جمله‌ی «چهره و جزئیات دقیقاً همان بماند» را اضافه کنید تا هوش مصنوعی فقط کیفیت را بالا ببرد."},{"title":"نتیجه را مقایسه و ذخیره کنید","text":"عکس واضح‌شده در «ساخته‌های من» می‌ماند. اگر جایی باب میلتان نبود، در همان گفتگو بگویید."}]} /-->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section -->
-<!-- wp:group {"className":"agi-dark","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-dark">
-<!-- wp:group {"className":"agi-dark-copy","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-dark-copy">
-<!-- wp:heading -->
-<h2 class="wp-block-heading">افزایش کیفیت عکس آنلاین، بدون نصب برنامه</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>لازم نیست برنامه‌ی افزایش کیفیت عکس نصب کنید یا دنبال ربات تلگرام بگردید. عکس را در اپ جی‌پی‌تی پیوست می‌کنید، به فارسی می‌گویید چه می‌خواهید و عکس واضح را می‌گیرید؛ با اینترنت معمولی و پرداخت ریالی.</p>
-<!-- /wp:paragraph -->
-<!-- wp:list {"className":"agi-pills"} -->
-<ul class="wp-block-list agi-pills">
-<!-- wp:list-item -->
-<li>آنلاین</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>درخواست فارسی</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>بدون فیلترشکن</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>پرداخت ریالی</li>
-<!-- /wp:list-item -->
-</ul>
-<!-- /wp:list -->
-</div>
-<!-- /wp:group -->
-<!-- wp:list {"className":"agd-stats"} -->
-<ul class="wp-block-list agd-stats">
-<!-- wp:list-item -->
-<li><strong>۸ نوع عکس</strong>پرامپت آماده</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li><strong>۱ پیوست</strong>برای شروع کافی است</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li><strong>۰ نصب</strong>روی گوشی و کامپیوتر</li>
-<!-- /wp:list-item -->
-</ul>
-<!-- /wp:list -->
-</div>
-<!-- /wp:group -->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section {"width":"prose"} -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">افزایش کیفیت عکس با هوش مصنوعی چطور کار می‌کند؟</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>ابزارهای قدیمی فقط عکس را بزرگ‌تر و تیزتر می‌کردند و نتیجه پر از نویز و لبه‌های مصنوعی بود. هوش مصنوعی افزایش کیفیت عکس با میلیون‌ها عکس واضح و تار آموزش دیده و یاد گرفته است جزئیات گم‌شده، مثل مژه، بافت پارچه یا لبه‌ی حروف، معمولاً چه شکلی هستند. برای همین جزئیات را دوباره می‌سازد، نه اینکه فقط پیکسل‌ها را بزرگ کند.</p>
-<!-- /wp:paragraph -->
-<!-- wp:paragraph -->
-<p>همین قدرت یک نکته‌ی مهم هم دارد: چون جزئیات بازسازی می‌شوند، در عکس‌های خیلی تار ممکن است چیزی کمی با اصل فرق کند. برای همین در پرامپت تأکید کنید که چهره و نوشته‌ها همان بمانند و نتیجه را با عکس اصلی مقایسه کنید.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">هوش مصنوعی افزایش کیفیت عکس چه کارهایی می‌کند؟</h2>
-<!-- /wp:heading -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">رفع تاری عکس</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>عکسی که دست لرزیده یا فوکوس جابه‌جا شده، با رفع تاری واضح‌تر می‌شود. بنویسید کدام بخش مهم‌تر است؛ معمولاً صورت یا نوشته.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">شفاف کردن عکس</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>عکس‌هایی که مه‌آلود، کم‌کنتراست یا کدر هستند، شفاف‌تر و زنده‌تر می‌شوند بدون اینکه رنگ‌ها اغراق‌آمیز شوند.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">بازسازی عکس قدیمی</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>خط و خش، لکه، تاخوردگی و رنگ‌پریدگی عکس‌های قدیمی خانوادگی برطرف می‌شود. اگر بخواهید، عکس سیاه‌وسفید طبیعی رنگی هم می‌شود. بعد از بازسازی می‌توانید با [appgpt_anchor path="/animate-photo" text="متحرک سازی عکس"] لبخند عزیزانتان را دوباره ببینید.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">افزایش کیفیت عکس به 4k و برای چاپ</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>برای چاپ بزرگ یا والپیپر، در پرامپت «وضوح بالا و جزئیات بیشتر» بخواهید. اندازه‌ی دقیق خروجی به موتور ساخت بستگی دارد؛ برای بیشتر چاپ‌های خانگی و شبکه‌های اجتماعی کیفیت کافی است.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">حذف نویز عکس شب و کم‌نور</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>دانه‌های رنگی و نویز عکس‌های شب گرفته می‌شود و سایه‌ها کمی روشن می‌شوند، در حالی که حس شب حفظ می‌شود.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">پرامپت افزایش کیفیت عکس؛ چه بنویسیم؟</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>پرامپت خوب سه بخش دارد: مشکل عکس، چیزی که باید بهتر شود و چیزی که نباید تغییر کند. جدول زیر نمونه‌ها را نشان می‌دهد.</p>
-<!-- /wp:paragraph -->
-<!-- wp:appgpt/comparison-table {"caption":"پرامپت کلی در برابر پرامپت دقیق","corner":"عکس","columns":["پرامپت کلی","پرامپت دقیق"],"rows":[{"label":"صورت تار","values":["باکیفیتش کن","تاری صورت را بگیر، چشم‌ها و مو واضح شوند، چهره دقیقاً همان بماند"]},{"label":"عکس قدیمی","values":["درستش کن","خط و خش و لکه‌ها را بردار، تاری را کم کن، چهره‌ها را تغییر نده"]},{"label":"محصول","values":["بهترش کن","لبه‌ها تیز، رنگ واقعی، نویز حذف، نور یکنواخت، مناسب فروشگاه"]},{"label":"اسکرین‌شات","values":["واضحش کن","متن‌ها خوانا شوند، نوشته‌ها و اعداد تغییر نکنند"]}]} /-->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">چه عکسی بهتر می‌شود و چه عکسی نه؟</h2>
-<!-- /wp:heading -->
-<!-- wp:list {"className":"agr-checklist"} -->
-<ul class="wp-block-list agr-checklist">
-<!-- wp:list-item -->
-<li>عکس کمی تار، فشرده‌شده در پیام‌رسان یا قدیمی بیشترین بهبود را می‌گیرد.</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>عکسی که صورت در آن فقط چند پیکسل است، بازسازی می‌شود اما ممکن است کاملاً شبیه اصل نباشد.</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>برای مدارک رسمی و عکسی که باید سند باشد، از عکس بازسازی‌شده استفاده نکنید.</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>اگر نتیجه بیش از حد صاف و مصنوعی شد، بنویسید «بافت طبیعی پوست حفظ شود».</li>
-<!-- /wp:list-item -->
-</ul>
-<!-- /wp:list -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">سایت افزایش کیفیت عکس، برنامه یا ربات تلگرام؟</h2>
-<!-- /wp:heading -->
-<!-- wp:appgpt/comparison-table {"caption":"سه راه برای افزایش کیفیت عکس","corner":"معیار","columns":["اپ جی‌پی‌تی","ربات تلگرام","سایت‌ها و برنامه‌های خارجی"],"rows":[{"label":"زبان درخواست","values":["فارسی، با توضیح دلخواه","دکمه‌های ثابت","انگلیسی"]},{"label":"کنترل نتیجه","values":["می‌گویید چه بماند و چه عوض شود","ندارد","محدود"]},{"label":"فیلترشکن","values":["لازم نیست","تلگرام فیلتر است","معمولاً لازم است"]},{"label":"پرداخت","values":["ریالی، برای هر عکس","متفاوت","ارزی یا اشتراک"]},{"label":"کارهای دیگر","values":["رنگی کردن، انیمه، ویدیو و چت","فقط همان کار","معمولاً فقط همان کار"]}]} /-->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">افزایش کیفیت عکس آنلاین رایگان است؟</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>گفتگو با هوش مصنوعی در اپ جی‌پی‌تی رایگان است، اما افزایش کیفیت عکس مثل ساخت تصویر با اعتبار انجام می‌شود. اشتراک ماهانه لازم نیست و فقط برای عکس‌هایی که واضح می‌کنید می‌پردازید. اگر کار به‌خاطر خطای سیستم ناموفق باشد، اعتبارش برمی‌گردد.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">بعد از واضح کردن عکس چه کنیم؟</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>عکس واضح‌شده را می‌توانید به [appgpt_anchor path="/photo-to-anime" text="تبدیل عکس به انیمه"] ببرید، با [appgpt_anchor path="/ai-image" text="ساخت عکس با هوش مصنوعی"] پس‌زمینه و سبکش را عوض کنید یا برای لوگوی تازه‌تان از [appgpt_anchor path="/ai-logo" text="ساخت لوگو با هوش مصنوعی"] کمک بگیرید. فهرست همه‌ی کارها در [appgpt_anchor path="/tools" text="ابزارهای هوش مصنوعی"] است.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">عکس‌های شما و حریم خصوصی</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>عکسی که پیوست می‌کنید فقط برای همان کار استفاده می‌شود و نتیجه در «ساخته‌های من» حساب خودتان می‌ماند؛ جزئیات در [appgpt_anchor path="/privacy" text="حریم خصوصی"] آمده است. عکس دیگران را با اجازه‌ی خودشان ویرایش کنید و طبق [appgpt_anchor path="/terms" text="قوانین و مقررات"] از عکس بازسازی‌شده برای فریب یا جعل سند استفاده نکنید.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">برنامه افزایش کیفیت عکس روی گوشی</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>برنامه‌ی جدا لازم نیست. اپ جی‌پی‌تی روی اندروید نصب می‌شود و در آیفون به صفحه‌ی اصلی اضافه می‌شود؛ راهنما در [appgpt_anchor path="/download" text="دانلود هوش مصنوعی فارسی"] است. عکس را مستقیم از گالری پیوست کنید.</p>
-<!-- /wp:paragraph -->
-<!-- wp:appgpt/author-box {"name":"تیم محتوای اپ جی‌پی‌تی","role":"راهنمای افزایش کیفیت عکس","bio":"این راهنما را تیم اپ جی‌پی‌تی بر اساس کار روزانه با همین ابزار نوشته است.","updated":"2026-12-08"} /-->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/cta-banner {"title":"عکس تارتان را واضح کنید","text":"عکس را پیوست کنید و بگویید چه می‌خواهید؛ نسخه‌ی واضح چند لحظه بعد آماده است.","href":"/chat?mode=image"} /-->
-<!-- wp:appgpt/section {"width":"prose","anchor":"faq"} -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">سؤال‌های رایج درباره‌ی افزایش کیفیت عکس</h2>
-<!-- /wp:heading -->
-<!-- wp:appgpt/faq {"items":[{"q":"چطور کیفیت عکس را با هوش مصنوعی بالا ببرم؟","a":"در اپ جی‌پی‌تی عکس را پیوست کنید و بنویسید «کیفیت این عکس را بالا ببر؛ تاری را بگیر و چهره همان بماند». پرامپت‌های آماده‌ی این صفحه را هم می‌توانید بفرستید."},{"q":"افزایش کیفیت عکس آنلاین رایگان است؟","a":"چت رایگان است، اما واضح کردن عکس اعتبار مصرف می‌کند. اشتراک لازم نیست و فقط برای عکس‌هایی که بهتر می‌کنید می‌پردازید."},{"q":"عکس خیلی تار هم واضح می‌شود؟","a":"بله، اما هرچه عکس تارتر باشد، هوش مصنوعی جزئیات بیشتری را بازسازی می‌کند و ممکن است کمی با اصل فرق داشته باشد. نتیجه را با عکس اصلی مقایسه کنید."},{"q":"بازسازی عکس قدیمی هم انجام می‌شود؟","a":"بله. خط و خش، لکه و رنگ‌پریدگی برطرف می‌شود و اگر بخواهید عکس سیاه‌وسفید طبیعی رنگی می‌شود."},{"q":"می‌توانم کیفیت عکس را به 4k برسانم؟","a":"در پرامپت وضوح بالا و جزئیات بیشتر بخواهید. اندازه‌ی دقیق خروجی به موتور ساخت بستگی دارد و برای چاپ خانگی و شبکه‌های اجتماعی کافی است."},{"q":"چهره در عکس تغییر می‌کند؟","a":"با جمله‌ی «چهره دقیقاً همان بماند» تغییر به حداقل می‌رسد. در عکس‌های خیلی کم‌کیفیت، جزئیات صورت بازسازی می‌شود."},{"q":"بهترین سایت افزایش کیفیت عکس کدام است؟","a":"سایتی که بتوانید به فارسی بگویید چه بماند و چه عوض شود، بدون فیلترشکن کار کند و پرداختش ریالی باشد. اپ جی‌پی‌تی همه‌ی این‌ها را دارد."},{"q":"ربات تلگرام افزایش کیفیت عکس بهتر است؟","a":"ربات‌ها معمولاً یک دکمه‌ی ثابت دارند و تلگرام بدون فیلترشکن باز نمی‌شود. در اپ جی‌پی‌تی نتیجه را با توضیح فارسی کنترل می‌کنید."},{"q":"برنامه افزایش کیفیت عکس برای گوشی دارید؟","a":"بله. اپ اندروید را نصب کنید یا در آیفون وب‌اپ را به صفحه‌ی اصلی اضافه کنید."},{"q":"متن تار در اسکرین‌شات خوانا می‌شود؟","a":"در بیشتر موارد بله. در پرامپت بنویسید نوشته‌ها و اعداد تغییر نکنند و نتیجه را با اصل مقایسه کنید."},{"q":"عکسم کجا ذخیره می‌شود؟","a":"عکس فقط برای همان کار استفاده می‌شود و نتیجه در «ساخته‌های من» حساب خودتان می‌ماند."},{"q":"برای افزایش کیفیت عکس فیلترشکن لازم است؟","a":"نه. اپ جی‌پی‌تی با اینترنت معمولی کار می‌کند و پرداخت آن ریالی است."}]} /-->
-<!-- /wp:appgpt/section -->
+<!-- /wp:html -->

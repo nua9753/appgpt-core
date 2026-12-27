@@ -1,147 +1,1346 @@
-<!-- wp:appgpt/breadcrumb /-->
-<!-- wp:appgpt/section {"width":"full","background":"dark"} -->
-<!-- wp:group {"className":"agi-hero agt-hero","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-hero agt-hero">
-<!-- wp:appgpt/page-hero {"title":"ابزارهای هوش مصنوعی","lead":"همه‌ی ابزارهای هوش مصنوعی اپ جی‌پی‌تی در یک صفحه؛ از ساخت عکس، ویدیو و آهنگ تا ادیت عکس، ترجمه و نوشتن. کاری را که می‌خواهید انتخاب کنید و به فارسی بنویسید؛ مدل انتخاب نمی‌کنید و فیلترشکن لازم نیست.","theme":"dark","align":"start","chips":["فارسی","بدون فیلترشکن","چت رایگان","یک حساب برای همه"]} -->
-<!-- wp:appgpt/rotating-words {"prefix":"ابزار هوش مصنوعی برای","words":["ساخت عکس","ادیت عکس","ساخت ویدیو","ساخت آهنگ","ترجمه‌ی PDF","نوشتن کپشن"]} /-->
-<!-- wp:shortcode -->
-[appgpt_catalog part="count"]
-<!-- /wp:shortcode -->
-<!-- wp:group {"className":"agi-try","layout":{"type":"default"},"anchor":"appgpt-try"} -->
-<div id="appgpt-try" class="wp-block-group agi-try">
-<!-- wp:appgpt/try-box {"mode":"auto","prompt":"از عکس من یک عکس پروفایل حرفه‌ای با پس‌زمینه‌ی ساده بساز","cta":"شروع"} /-->
+<!-- wp:html -->
+<nav class="appgpt-breadcrumb appgpt-wrap" aria-label="مسیر صفحه">
+	<a href="/"
+		><svg class="appgpt-icon" width="16" height="16" aria-hidden="true"><use href="#appgpt-icon-home" /></svg>اپ جی‌پی‌تی</a
+	><span aria-hidden="true">‹</span><b>ابزارهای هوش مصنوعی</b>
+</nav>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-band appgpt-hero">
+	<div class="appgpt-wrap appgpt-hero-grid">
+		<div class="appgpt-hero-text">
+			<ul class="appgpt-pills">
+				<li>فارسی</li>
+				<li>بدون فیلترشکن</li>
+				<li>چت رایگان</li>
+				<li>یک حساب برای همه</li>
+			</ul>
+			<h1>ابزارهای هوش مصنوعی</h1>
+			<p class="appgpt-rotating">
+				<span class="appgpt-visually-hidden">ابزار هوش مصنوعی برای ساخت عکس، ادیت عکس، ساخت ویدیو، ساخت آهنگ، ترجمه‌ی PDF، نوشتن کپشن</span
+				><span aria-hidden="true"
+					>ابزار هوش مصنوعی برای
+					<b class="appgpt-rotating-words"
+						><i class="is-on" data-show="sample:0">ساخت عکس</i><i data-show="sample:1">ادیت عکس</i><i data-show="sample:2">ساخت ویدیو</i><i data-show="sample:3">ساخت آهنگ</i
+						><i data-show="sample:4">ترجمه‌ی PDF</i><i data-show="sample:5">نوشتن کپشن</i></b
+					></span
+				>
+			</p>
+			<p class="appgpt-lead">
+				همه‌ی ابزارهای هوش مصنوعی اپ جی‌پی‌تی در یک صفحه است: ساخت عکس، ویدیو و آهنگ، ادیت عکس، ترجمه و نوشتن. کارتان را پیدا کنید و به فارسی بنویسید؛ انتخاب مدل با ماست و فیلترشکن
+				لازم نیست.
+			</p>
+			<div class="appgpt-composer" role="group" aria-label="شروع ساخت با هوش مصنوعی">
+				<div class="appgpt-composer-head">
+					<div class="appgpt-modes" role="group" aria-label="نوع ساخت">
+						<button type="button" aria-pressed="true" aria-label="خودکار">
+							<i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-spark" /></svg></i
+							><span>خودکار</span></button
+						><a href="/chat?mode=chat" aria-label="گفتگو" title="گفتگو"
+							><i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-chat" /></svg></i></a
+						><a href="/chat?mode=image" aria-label="تصویر" title="تصویر"
+							><i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-image" /></svg></i></a
+						><a href="/chat?mode=video" aria-label="ویدئو" title="ویدئو"
+							><i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-video" /></svg></i></a
+						><a href="/chat?mode=music" aria-label="موسیقی" title="موسیقی"
+							><i
+								><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-music" /></svg></i
+						></a>
+					</div>
+					<span class="appgpt-composer-hint">خودش بهترین ابزار را انتخاب می‌کند</span>
+				</div>
+				<div class="appgpt-prompt-field">
+					<textarea aria-label="دستور خود را بنویسید" data-prompt></textarea
+					><span
+						class="appgpt-typed-text"
+						aria-hidden="true"
+						data-typed='["از عکس من یک عکس پروفایل حرفه‌ای با پس زمینه‌ی ساده بساز","در این عکس آسمان را غروب کن","ویدیوی کوتاه از قایق روی دریای آرام هنگام غروب","یک آهنگ پاپ شاد فارسی برای تولد مامان","این فایل PDF را به فارسی روان ترجمه کن","یک کپشن کوتاه و جذاب برای معرفی کافه‌ام بنویس"]'
+						>از عکس من یک عکس پروفایل حرفه‌ای با پس‌زمینه‌ی ساده بساز</span
+					>
+				</div>
+				<div class="appgpt-composer-foot">
+					<a class="appgpt-attach" href="/chat" aria-label="افزودن عکس یا فایل"
+						><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg></a
+					><button type="button" class="appgpt-improve" aria-pressed="false" data-toggle="improve"><i></i>بهبوددهنده‌ی پرامپت</button
+					><span class="appgpt-chips"
+						><span class="appgpt-chip"
+							><bdi>خودکار</bdi><svg class="appgpt-icon" width="14" height="14" aria-hidden="true"><use href="#appgpt-icon-chevron" /></svg></span></span
+					><span class="appgpt-cost">گفتگو رایگان</span
+					><a
+						class="appgpt-send is-ready"
+						href="/chat?mode=auto&q=%D8%A7%D8%B2%20%D8%B9%DA%A9%D8%B3%20%D9%85%D9%86%20%DB%8C%DA%A9%20%D8%B9%DA%A9%D8%B3%20%D9%BE%D8%B1%D9%88%D9%81%D8%A7%DB%8C%D9%84%20%D8%AD%D8%B1%D9%81%D9%87%20%D8%A7%DB%8C%20%D8%A8%D8%A7%20%D9%BE%D8%B3%20%D8%B2%D9%85%DB%8C%D9%86%D9%87%20%DB%8C%20%D8%B3%D8%A7%D8%AF%D9%87%20%D8%A8%D8%B3%D8%A7%D8%B2"
+						aria-label="ارسال"
+						data-send="auto"
+						><svg class="appgpt-icon" width="20" height="20" aria-hidden="true"><use href="#appgpt-icon-send" /></svg
+					></a>
+				</div>
+			</div>
+			<ul class="appgpt-stats appgpt-abzar-step-list">
+				<li><strong>۱۸</strong>ابزار</li>
+				<li><strong>۶</strong>گروه کاری</li>
+				<li><strong>۱</strong>حساب برای همه</li>
+			</ul>
+			<div data-sentinel>
+				<div class="appgpt-download" role="group" aria-label="دانلود اپ" data-download>
+					<button type="button" class="appgpt-download-toggle" aria-expanded="false" aria-label="دانلود اپ از بازار، مایکت یا مستقیم" data-toggle="download">
+						<span class="appgpt-download-icon"
+							><i class="appgpt-arrow-icon" data-motion="nudge"
+								><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-download" /></svg></i
+							><i class="appgpt-close-icon"
+								><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-close" /></svg></i></span
+						><span class="appgpt-download-label"><b>دانلود اپ</b><small>از بازار، مایکت یا مستقیم</small></span>
+					</button>
+					<div class="appgpt-download-stores">
+						<a href="https://cafebazaar.ir/app/chat.appgpt"
+							><svg class="appgpt-icon" width="30" height="32" aria-hidden="true"><use href="#appgpt-icon-bazaar" /></svg><b>بازار</b></a
+						><a href="https://myket.ir/app/chat.appgpt"
+							><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-myket" /></svg><b>مایکت</b></a
+						><a href="/download/"
+							><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-android" /></svg><b>مستقیم</b></a
+						>
+					</div>
+				</div>
+			</div>
+			<ul class="appgpt-ticks"></ul>
+		</div>
+		<div class="appgpt-abzar-phone-stage">
+			<span class="appgpt-abzar-orb appgpt-abzar-orbit-1" data-motion="bob"
+				><svg class="appgpt-icon" width="30" height="30" aria-hidden="true"><use href="#appgpt-icon-image" /></svg></span
+			><span class="appgpt-abzar-orb appgpt-abzar-orbit-2" data-motion="bob"
+				><svg class="appgpt-icon" width="30" height="30" aria-hidden="true"><use href="#appgpt-icon-video" /></svg></span
+			><span class="appgpt-abzar-orb appgpt-abzar-orbit-3" data-motion="bob"
+				><svg class="appgpt-icon" width="30" height="30" aria-hidden="true"><use href="#appgpt-icon-music" /></svg></span
+			><span class="appgpt-abzar-orb appgpt-abzar-orbit-4" data-motion="bob"
+				><svg class="appgpt-icon" width="30" height="30" aria-hidden="true"><use href="#appgpt-icon-chat" /></svg
+			></span>
+			<div class="appgpt-abzar-phone">
+				<div class="appgpt-abzar-phone-chat">
+					<p class="appgpt-abzar-message is-on" data-show="scene:0">یک کپشن کوتاه برای عکس یلدایی ام بنویس</p>
+					<p class="appgpt-abzar-reply" data-show="scene:1">بلندترین شب سال، کنار کسانی که دلم را گرم می‌کنند. یلدایتان مبارک</p>
+					<p class="appgpt-abzar-message" data-show="scene:2">عکس من کنار سفره‌ی یلدا با انار و شمع</p>
+					<span class="appgpt-abzar-attached-image" data-show="scene:3"><img src="%img%/ysolo.webp" alt width="368" height="470" decoding="async" /></span>
+					<p class="appgpt-abzar-message" data-show="scene:4">یک آهنگ شاد برای تولد مامان</p>
+					<span class="appgpt-abzar-audio" data-show="scene:5"
+						><svg class="appgpt-icon" width="20" height="20" aria-hidden="true"><use href="#appgpt-icon-play" /></svg
+						><span class="appgpt-equalizer"
+							><i data-motion="eq" class="appgpt-abzar-equalizer-mark"></i><i data-motion="eq" class="appgpt-abzar-equalizer-mark-2"></i
+							><i data-motion="eq" class="appgpt-abzar-equalizer-mark-3"></i><i data-motion="eq" class="appgpt-abzar-equalizer-mark-4"></i
+							><i data-motion="eq" class="appgpt-abzar-equalizer-mark-5"></i><i data-motion="eq" class="appgpt-abzar-equalizer-mark-6"></i
+							><i data-motion="eq" class="appgpt-abzar-equalizer-mark-7"></i><i data-motion="eq" class="appgpt-abzar-equalizer-mark-8"></i
+							><i data-motion="eq" class="appgpt-abzar-equalizer-mark-9"></i><i data-motion="eq" class="appgpt-abzar-equalizer-mark-10"></i
+							><i data-motion="eq" class="appgpt-abzar-equalizer-mark-11"></i><i data-motion="eq" class="appgpt-abzar-equalizer-mark-12"></i
+							><i data-motion="eq" class="appgpt-abzar-equalizer-mark-13"></i><i data-motion="eq" class="appgpt-abzar-equalizer-mark-14"></i
+							><i data-motion="eq" class="appgpt-abzar-equalizer-mark-15"></i><i data-motion="eq" class="appgpt-abzar-equalizer-mark-16"></i
+							><i data-motion="eq" class="appgpt-abzar-equalizer-mark-17"></i><i data-motion="eq" class="appgpt-abzar-equalizer-mark-18"></i
+							><i data-motion="eq" class="appgpt-abzar-equalizer-mark-19"></i><i data-motion="eq" class="appgpt-abzar-equalizer-mark-20"></i
+							><i data-motion="eq" class="appgpt-abzar-equalizer-mark-21"></i><i data-motion="eq" class="appgpt-abzar-equalizer-mark-22"></i></span
+					></span>
+				</div>
+				<div class="appgpt-abzar-bar-buttons"><b>عکس</b><b>آهنگ</b><b>گفتگو</b></div>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-wrap appgpt-benefits" aria-label="خیال راحت">
+	<a href="/chat"
+		><span class="appgpt-icon-tile"
+			><svg class="appgpt-icon" width="21" height="21" aria-hidden="true"><use href="#appgpt-icon-chat" /></svg></span
+		><span><strong>گفتگو رایگان</strong>چت تا سقف سهمیه رایگان است و یک عکس هم رایگان می‌سازید.</span
+		><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+	><a href="/money-back/"
+		><span class="appgpt-icon-tile"
+			><svg class="appgpt-icon" width="21" height="21" aria-hidden="true"><use href="#appgpt-icon-refund" /></svg></span
+		><span><strong>ضمانت بازگشت وجه</strong>اگر ساخت ناموفق بود، اعتبارش برمی‌گردد.</span
+		><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+	><a href="/chat/pricing"
+		><span class="appgpt-icon-tile"
+			><svg class="appgpt-icon" width="21" height="21" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg></span
+		><span><strong>بسته‌ی دلخواه</strong>هر قدر لازم دارید، همان قدر بخرید.</span
+		><svg class="appgpt-icon" width="18" height="18" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+	></a>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap">
+	<div class="appgpt-section-head">
+		<h2>همه‌ی ابزارهای هوش مصنوعی اپ جی‌پی‌تی</h2>
+		<p class="appgpt-muted">گروه کارتان را پیدا کنید. «راهنما» شما را به صفحه‌ی آموزش آن ابزار می‌برد و «در اپ» همان کار را در اپ باز می‌کند.</p>
+		<div class="appgpt-tabs appgpt-muted-tile" role="group" aria-label="دسته‌ها">
+			<button type="button" aria-pressed="true" data-set="filter:0">همه</button><button type="button" aria-pressed="false" data-set="filter:1">ساخت عکس</button
+			><button type="button" aria-pressed="false" data-set="filter:2">ادیت عکس</button><button type="button" aria-pressed="false" data-set="filter:3">ساخت ویدیو</button
+			><button type="button" aria-pressed="false" data-set="filter:4">ساخت آهنگ</button><button type="button" aria-pressed="false" data-set="filter:5">چت</button
+			><button type="button" aria-pressed="false" data-set="filter:6">ترجمه</button>
+		</div>
+	</div>
+	<div class="appgpt-groups" data-filters>
+		<section class="appgpt-group appgpt-tone-pink" data-filter="0">
+			<span class="appgpt-group-visual" aria-hidden="true"
+				><span class="appgpt-abzar-canvas"
+					><img src="%img%/ghibli-2.webp" alt width="368" height="470" decoding="async" loading="lazy" /><img
+						src="%img%/profile.webp"
+						alt
+						width="507"
+						height="686"
+						decoding="async"
+						loading="lazy" /><img src="%img%/chibi.webp" alt width="368" height="470" decoding="async" loading="lazy" /><img
+						src="%img%/couple.webp"
+						alt
+						width="551"
+						height="686"
+						decoding="async"
+						loading="lazy" /></span
+			></span>
+			<h2>ساخت عکس با هوش مصنوعی</h2>
+			<p>از یک جمله‌ی فارسی یا از روی عکس خودتان تصویر تازه بسازید.</p>
+			<div>
+				<a href="/ai-image/"
+					><span><strong>ساخت عکس با هوش مصنوعی</strong>عکس از متن فارسی یا از روی عکس خودتان؛ بیش از ۱٬۵۰۰ قالب آماده.</span><em>راهنما</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a
+					href="/chat?mode=image&amp;q=%D8%A7%D8%B2%20%D8%B9%DA%A9%D8%B3%20%D9%85%D9%86%20%DB%8C%DA%A9%20%D8%B9%DA%A9%D8%B3%20%D9%BE%D8%B1%D9%88%D9%81%D8%A7%DB%8C%D9%84%20%D8%AD%D8%B1%D9%81%D9%87%20%D8%A7%DB%8C%20%D8%A8%D8%A7%20%D9%BE%D8%B3%20%D8%B2%D9%85%DB%8C%D9%86%D9%87%20%DB%8C%20%D8%B3%D8%A7%D8%AF%D9%87%20%D8%A8%D8%B3%D8%A7%D8%B2"
+					><span><strong>ساخت عکس پروفایل با هوش مصنوعی</strong>عکس پروفایل حرفه‌ای برای اینستاگرام، لینکدین و تلگرام.</span><em>در اپ</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/photo-to-anime/"
+					><span><strong>تبدیل عکس به انیمه</strong>عکس خودتان را به سبک انیمه‌ی ژاپنی ببینید.</span><em>راهنما</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a
+					href="/chat?mode=image&amp;q=%D8%B9%DA%A9%D8%B3%20%D9%85%D9%86%20%D8%B1%D8%A7%20%D8%A8%D9%87%20%D9%86%D9%82%D8%A7%D8%B4%DB%8C%20%D8%B1%D9%86%DA%AF%20%D8%B1%D9%88%D8%BA%D9%86%20%D8%AA%D8%A8%D8%AF%DB%8C%D9%84%20%DA%A9%D9%86"
+					><span><strong>تبدیل عکس به نقاشی</strong>رنگ روغن، آبرنگ یا طراحی مدادی از عکس شما.</span><em>در اپ</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a
+					href="/chat?mode=image&amp;q=%D8%A7%D8%B2%20%D8%B9%DA%A9%D8%B3%20%D9%85%D9%86%20%DB%8C%DA%A9%20%DA%A9%D8%A7%D8%B1%DB%8C%DA%A9%D8%A7%D8%AA%D9%88%D8%B1%20%D8%A8%D8%A7%D9%85%D8%B2%D9%87%20%D8%A8%D8%B3%D8%A7%D8%B2"
+					><span><strong>تبدیل عکس به کارتون</strong>کارتون و کاریکاتور بامزه از چهره‌ی شما.</span><em>در اپ</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/ai-logo/"
+					><span><strong>ساخت لوگو با هوش مصنوعی</strong>لوگو و نماد برند از توضیح فارسی، در چند طرح.</span><em>راهنما</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+				></a>
+			</div>
+		</section>
+		<section class="appgpt-group appgpt-tone-blue" data-filter="1">
+			<span class="appgpt-group-visual" aria-hidden="true"
+				><span class="appgpt-wipe"
+					><img src="%img%/girl60.webp" alt class="appgpt-faded" width="518" height="686" decoding="async" loading="lazy" /><span class="appgpt-wipe-top" data-motion="wipe"
+						><img src="%img%/girl60.webp" alt width="518" height="686" decoding="async" loading="lazy" /></span></span
+			></span>
+			<h2>ادیت عکس با هوش مصنوعی</h2>
+			<p>با یک جمله بگویید کجای عکس عوض شود.</p>
+			<div>
+				<a
+					href="/chat?mode=image&amp;q=%D8%AF%D8%B1%20%D8%A7%DB%8C%D9%86%20%D8%B9%DA%A9%D8%B3%20%D8%A2%D8%B3%D9%85%D8%A7%D9%86%20%D8%B1%D8%A7%20%D8%BA%D8%B1%D9%88%D8%A8%20%DA%A9%D9%86"
+					><span><strong>ادیت عکس با هوش مصنوعی</strong>ویرایش عکس با یک جمله‌ی فارسی؛ بدون فتوشاپ.</span><em>در اپ</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/photo-enhancer/"
+					><span><strong>افزایش کیفیت عکس</strong>عکس تار و کم‌کیفیت را واضح‌تر کنید.</span><em>راهنما</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a
+					href="/chat?mode=image&amp;q=%D9%BE%D8%B3%20%D8%B2%D9%85%DB%8C%D9%86%D9%87%20%DB%8C%20%D8%A7%DB%8C%D9%86%20%D8%B9%DA%A9%D8%B3%20%D8%B1%D8%A7%20%D8%B3%D9%81%DB%8C%D8%AF%20%DA%A9%D9%86"
+					><span><strong>حذف پس‌زمینه عکس</strong>پس‌زمینه را بردارید یا با رنگ و تصویر دیگر عوض کنید.</span><em>در اپ</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a
+					href="/chat?mode=image&amp;q=%D8%A7%DB%8C%D9%86%20%D8%B9%DA%A9%D8%B3%20%D8%B3%DB%8C%D8%A7%D9%87%20%D9%88%D8%B3%D9%81%DB%8C%D8%AF%20%D9%82%D8%AF%DB%8C%D9%85%DB%8C%20%D8%B1%D8%A7%20%D8%B7%D8%A8%DB%8C%D8%B9%DB%8C%20%D8%B1%D9%86%DA%AF%DB%8C%20%DA%A9%D9%86"
+					><span><strong>رنگی کردن عکس</strong>عکس سیاه‌وسفید قدیمی را رنگی کنید.</span><em>در اپ</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+				></a>
+			</div>
+		</section>
+		<section class="appgpt-group appgpt-tone-green" data-filter="2">
+			<span class="appgpt-group-visual" aria-hidden="true"
+				><span class="appgpt-abzar-canvas appgpt-abzar-example-2"
+					><svg aria-hidden="true" class="appgpt-drawing" viewBox="0 0 720 540" preserveAspectRatio="xMidYMid slice">
+						<defs>
+							<linearGradient id="ca1" x1="0" y1="0" x2="0" y2="1">
+								<stop offset="0" stop-color="#16225c" />
+								<stop offset="1" stop-color="#5b4a8f" />
+							</linearGradient>
+							<radialGradient id="ca2">
+								<stop offset="0" stop-color="#ffd98a" />
+								<stop offset="1" stop-color="#ffd98a" stop-opacity="0" />
+							</radialGradient>
+							<radialGradient id="ca3" cx=".4" cy=".3" r=".8">
+								<stop offset="0" stop-color="#ffb35c" />
+								<stop offset=".7" stop-color="#f28a2a" />
+								<stop offset="1" stop-color="#c9621a" />
+							</radialGradient>
+						</defs>
+						<rect x="0" y="0" width="720" height="540" rx="0" fill="url(#ca1)" />
+						<rect x="-20" y="30" width="170" height="400" rx="0" fill="#2b2f6d" />
+						<g class="appgpt-abzar-star"><rect x="-2.0" y="130" width="34.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+						<g class="appgpt-abzar-star"><rect x="-2.0" y="208" width="34.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+						<g class="appgpt-abzar-star"><rect x="42.666666666666664" y="130" width="34.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+						<g class="appgpt-abzar-star"><rect x="42.666666666666664" y="286" width="34.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+						<g class="appgpt-abzar-star"><rect x="87.33333333333333" y="52" width="34.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+						<g class="appgpt-abzar-star"><rect x="87.33333333333333" y="130" width="34.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+						<g data-motion="tw"><rect x="87.33333333333333" y="208" width="34.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+						<g data-motion="tw"><rect x="87.33333333333333" y="286" width="34.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+						<rect x="560" y="10" width="190" height="420" rx="0" fill="#2b2f6d" />
+						<g class="appgpt-abzar-star"><rect x="578.0" y="32" width="41.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+						<g class="appgpt-abzar-star"><rect x="578.0" y="110" width="41.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+						<g class="appgpt-abzar-star"><rect x="629.3333333333334" y="32" width="41.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+						<g data-motion="tw"><rect x="629.3333333333334" y="110" width="41.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+						<g data-motion="tw"><rect x="629.3333333333334" y="188" width="41.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+						<g data-motion="tw"><rect x="629.3333333333334" y="266" width="41.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+						<g data-motion="tw"><rect x="680.6666666666666" y="32" width="41.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+						<g class="appgpt-abzar-star"><rect x="680.6666666666666" y="110" width="41.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+						<rect x="130" y="130" width="110" height="300" rx="0" fill="#3a3d82" />
+						<g class="appgpt-abzar-star"><rect x="148.0" y="152" width="14.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+						<g class="appgpt-abzar-star"><rect x="148.0" y="230" width="14.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+						<g class="appgpt-abzar-star"><rect x="148.0" y="308" width="14.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+						<g class="appgpt-abzar-star"><rect x="172.66666666666666" y="152" width="14.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+						<g data-motion="tw"><rect x="172.66666666666666" y="230" width="14.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+						<g data-motion="tw"><rect x="172.66666666666666" y="308" width="14.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+						<g data-motion="tw"><rect x="197.33333333333334" y="152" width="14.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+						<g class="appgpt-abzar-star"><rect x="197.33333333333334" y="230" width="14.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+						<g data-motion="tw"><rect x="197.33333333333334" y="308" width="14.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+						<rect x="480" y="110" width="100" height="320" rx="0" fill="#3a3d82" />
+						<g class="appgpt-abzar-star"><rect x="498.0" y="132" width="11.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+						<g class="appgpt-abzar-star"><rect x="498.0" y="210" width="11.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+						<g class="appgpt-abzar-star"><rect x="498.0" y="288" width="11.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+						<g data-motion="tw"><rect x="519.3333333333334" y="288" width="11.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+						<g class="appgpt-abzar-star"><rect x="540.6666666666666" y="210" width="11.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+						<path d="M0 420h720v120H0z" fill="#2a2c55" />
+						<path d="M190 420h340l150 120H40z" fill="#3d3f73" />
+						<rect x="92" y="120" width="10" height="310" rx="4" fill="#101426" />
+						<path d="M70 112h54l-10-26H80z" fill="#101426" />
+						<circle cx="97" cy="122" r="13" fill="#ffe9a8" />
+						<g data-motion="pulse"><circle cx="97" cy="140" r="120" fill="url(#ca2)" opacity=".75" /></g>
+						<ellipse cx="190" cy="500" rx="46" ry="9" fill="none" stroke="#9fb0ff" stroke-width="3" data-motion="ripple" />
+						<ellipse cx="560" cy="480" rx="46" ry="9" fill="none" stroke="#9fb0ff" stroke-width="3" data-motion="ripple" />
+						<ellipse cx="420" cy="520" rx="46" ry="9" fill="none" stroke="#9fb0ff" stroke-width="3" data-motion="ripple" />
+						<ellipse cx="610" cy="524" rx="46" ry="9" fill="none" stroke="#9fb0ff" stroke-width="3" data-motion="ripple" />
+						<ellipse cx="360" cy="484" rx="112" ry="16" fill="#1a1c3a" />
+						<g data-motion="rain-b">
+							<path d="M280 -540l-8 26" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.66" />
+							<path d="M101 -526l-8 20" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.59" />
+							<path d="M759 -512l-8 20" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.50" />
+							<path d="M580 -498l-8 25" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.57" />
+							<path d="M265 -484l-8 28" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.44" />
+							<path d="M16 -470l-8 24" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.35" />
+							<path d="M90 -456l-8 29" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.56" />
+							<path d="M182 -442l-8 26" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.47" />
+							<path d="M249 -428l-8 22" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.63" />
+							<path d="M327 -414l-8 25" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.49" />
+							<path d="M121 -400l-8 34" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.69" />
+							<path d="M365 -386l-8 27" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.70" />
+							<path d="M375 -372l-8 30" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.70" />
+							<path d="M677 -358l-8 28" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.39" />
+							<path d="M499 -344l-8 24" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+							<path d="M717 -330l-8 31" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.45" />
+							<path d="M288 -316l-8 26" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.74" />
+							<path d="M513 -302l-8 24" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.57" />
+							<path d="M-9 -288l-8 32" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+							<path d="M573 -274l-8 25" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.36" />
+							<path d="M610 -260l-8 29" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.60" />
+							<path d="M41 -246l-8 30" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.60" />
+							<path d="M457 -232l-8 25" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.62" />
+							<path d="M341 -218l-8 29" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.63" />
+							<path d="M735 -204l-8 27" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.36" />
+							<path d="M42 -190l-8 30" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.36" />
+							<path d="M358 -176l-8 24" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.60" />
+							<path d="M285 -162l-8 29" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.59" />
+							<path d="M161 -148l-8 25" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.42" />
+							<path d="M756 -134l-8 25" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.69" />
+							<path d="M250 -120l-8 24" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.66" />
+							<path d="M87 -106l-8 32" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.68" />
+							<path d="M562 -92l-8 30" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.64" />
+							<path d="M297 -78l-8 28" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.44" />
+							<path d="M255 -64l-8 23" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.48" />
+							<path d="M674 -50l-8 26" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.61" />
+							<path d="M79 -36l-8 21" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.59" />
+							<path d="M321 -22l-8 30" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.68" />
+							<path d="M428 -8l-8 32" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.69" />
+							<path d="M153 6l-8 21" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.48" />
+							<path d="M645 20l-8 23" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.70" />
+							<path d="M441 34l-8 24" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.44" />
+							<path d="M103 48l-8 20" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.56" />
+							<path d="M175 62l-8 25" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.67" />
+							<path d="M568 76l-8 22" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.70" />
+							<path d="M328 90l-8 32" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.68" />
+							<path d="M67 104l-8 32" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.60" />
+							<path d="M583 118l-8 22" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+							<path d="M510 132l-8 32" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.69" />
+							<path d="M455 146l-8 25" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.60" />
+							<path d="M277 160l-8 26" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.58" />
+							<path d="M16 174l-8 34" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+							<path d="M184 188l-8 20" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.54" />
+							<path d="M617 202l-8 28" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+							<path d="M714 216l-8 23" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.36" />
+							<path d="M447 230l-8 33" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+							<path d="M745 244l-8 28" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.74" />
+							<path d="M536 258l-8 25" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.71" />
+							<path d="M49 272l-8 33" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.59" />
+							<path d="M273 286l-8 21" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.67" />
+							<path d="M26 300l-8 20" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.71" />
+							<path d="M690 314l-8 28" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.72" />
+							<path d="M420 328l-8 29" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.37" />
+							<path d="M472 342l-8 31" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.40" />
+							<path d="M495 356l-8 24" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.45" />
+							<path d="M0 370l-8 28" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.56" />
+							<path d="M34 384l-8 34" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.59" />
+							<path d="M329 398l-8 22" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.45" />
+							<path d="M533 412l-8 27" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.67" />
+							<path d="M42 426l-8 25" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.44" />
+							<path d="M105 440l-8 28" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.71" />
+							<path d="M102 454l-8 22" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.45" />
+							<path d="M260 468l-8 34" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.71" />
+							<path d="M111 482l-8 33" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.72" />
+							<path d="M479 496l-8 30" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.58" />
+							<path d="M389 510l-8 20" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+							<path d="M234 524l-8 24" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.60" />
+							<path d="M512 538l-8 26" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.37" />
+						</g>
+						<g data-motion="bob-s">
+							<g data-motion="tail">
+								<path d="M424 436q70 6 62-58-4-26 18-30" fill="none" stroke="url(#ca3)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+								<path d="M500 352q8-4 6-4" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+							</g>
+							<ellipse cx="360" cy="414" rx="74" ry="72" fill="url(#ca3)" />
+							<ellipse cx="360" cy="430" rx="44" ry="50" fill="#fff1dc" />
+							<ellipse cx="328" cy="480" rx="28" ry="14" fill="#ffb35c" />
+							<ellipse cx="394" cy="480" rx="28" ry="14" fill="#ffb35c" />
+							<path d="M296 398l24 8M424 398l-24 8M292 424l24 2M428 424l-24 2" fill="none" stroke="#c9621a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+							<g data-motion="nod">
+								<path d="M276 268l6-78 58 36zM444 268l-6-78-58 36z" fill="#f28a2a" />
+								<path d="M290 246l4-36 30 20zM430 246l-4-36-30 20z" fill="#ffc2cf" />
+								<ellipse cx="360" cy="292" rx="96" ry="80" fill="url(#ca3)" />
+								<path
+									d="M360 220v26M336 224l5 22M384 224l-5 22M268 286l24 4M452 286l-24 4M270 310l24-2M450 310l-24-2"
+									fill="none"
+									stroke="#c9621a"
+									stroke-width="8"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/>
+								<ellipse cx="360" cy="326" rx="46" ry="32" fill="#fff1dc" />
+								<g data-motion="blink">
+									<circle cx="322" cy="288" r="19" fill="#1b1d38" />
+									<circle cx="398" cy="288" r="19" fill="#1b1d38" />
+									<circle cx="329" cy="281" r="7" fill="#fff" />
+									<circle cx="405" cy="281" r="7" fill="#fff" />
+								</g>
+								<path d="M350 312h20l-10 11z" fill="#e0416f" />
+								<path d="M336 330q24 34 48 0z" fill="#7c1530" />
+								<path d="M346 341q14 12 28 0z" fill="#ff94b4" />
+								<path d="M300 322l-44-6M302 334l-42 8M420 322l44-6M418 334l42 8" fill="none" stroke="#fff1dc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+							</g>
+							<path d="M452 412V120" fill="none" stroke="#e9ecff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+							<path d="M452 412q0 26 22 24" fill="none" stroke="#e9ecff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+							<g data-motion="umb">
+								<path d="M262 132a190 130 0 0 1 380 0q-24-22-48 0-24-22-47 0-24-22-48 0-24-22-47 0-24-22-48 0-24-22-47 0-24-22-48 0-23-22-47 0z" fill="#2446e0" />
+								<path d="M404 132q-24-22-47 0 6-88 95-130-44 50-48 130zM547 132q-24-22-48 0-4-80-47-130 90 42 95 130z" fill="#ffb82e" />
+								<circle cx="452" cy="4" r="8" fill="#e9ecff" />
+							</g>
+							<path d="M414 386q28 2 38 14" fill="none" stroke="url(#ca3)" stroke-width="25" stroke-linecap="round" stroke-linejoin="round" />
+						</g></svg
+					><img src="%img%/lake.webp" alt width="800" height="534" decoding="async" loading="lazy" /></span
+			></span>
+			<h2>ساخت ویدیو با هوش مصنوعی</h2>
+			<p>صحنه‌ای را توصیف کنید یا عکسی بدهید تا حرکت کند.</p>
+			<div>
+				<a href="/ai-video/"
+					><span><strong>ساخت ویدیو با هوش مصنوعی</strong>ویدیوی کوتاه از روی متن فارسی؛ برای ریلز، تبلیغ و استوری.</span><em>راهنما</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/ai-animation/"
+					><span><strong>ساخت انیمیشن با هوش مصنوعی</strong>انیمیشن کوتاه کارتونی از یک جمله‌ی فارسی.</span><em>راهنما</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a href="/animate-photo/"
+					><span><strong>متحرک سازی عکس</strong>عکس ثابت را به ویدیوی کوتاه متحرک تبدیل کنید.</span><em>راهنما</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+				></a>
+			</div>
+		</section>
+		<section class="appgpt-group appgpt-tone-sand" data-filter="3">
+			<span class="appgpt-group-visual" aria-hidden="true"
+				><span class="appgpt-abzar-canvas"
+					><svg aria-hidden="true" class="appgpt-drawing appgpt-abzar-drawing" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+						<rect x="0" y="0" width="320" height="320" rx="0" fill="#ff94b4" />
+						<g data-motion="pulse"><circle cx="160" cy="120" r="118" fill="#fff" opacity=".2" /></g>
+						<g data-motion="bob"><rect x="40" y="60" width="9" height="16" rx="3" fill="#2446e0" transform="rotate(20 40 60)" /></g>
+						<g data-motion="bob"><rect x="270" y="50" width="9" height="16" rx="3" fill="#ffb82e" transform="rotate(-30 270 50)" /></g>
+						<g data-motion="bob"><rect x="62" y="150" width="9" height="16" rx="3" fill="#fff" transform="rotate(60 62 150)" /></g>
+						<g data-motion="bob"><rect x="262" y="140" width="9" height="16" rx="3" fill="#0b7d55" transform="rotate(15 262 140)" /></g>
+						<g data-motion="bob"><rect x="96" y="30" width="9" height="16" rx="3" fill="#fff" transform="rotate(-15 96 30)" /></g>
+						<g data-motion="bob"><rect x="222" y="24" width="9" height="16" rx="3" fill="#2446e0" transform="rotate(40 222 24)" /></g>
+						<path d="M28 292h264v28H28z" fill="#14161c" opacity=".12" />
+						<rect x="52" y="204" width="216" height="92" rx="18" fill="#fff6ea" />
+						<path d="M52 224a18 18 0 0 1 18-20h180a18 18 0 0 1 18 20v14q-13 20-27 0-13 20-27 0-13 20-27 0-14 20-27 0-14 20-27 0-13 20-27 0-14 20-27 0-13 20-27 0z" fill="#b3122e" />
+						<rect x="92" y="150" width="136" height="58" rx="14" fill="#ffe3cf" />
+						<path d="M92 166a14 14 0 0 1 14-16h108a14 14 0 0 1 14 16v8q-11 16-23 0-11 16-22 0-12 16-23 0-11 16-23 0-11 16-22 0-12 16-23 0z" fill="#2446e0" />
+						<rect x="115" y="106" width="14" height="46" rx="4" fill="#ff94b4" />
+						<path d="M115 120l14-8M115 136l14-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+						<path d="M122 106v-8" fill="none" stroke="#3b2418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+						<g data-motion="flame">
+							<path d="M122 66q14 18 8 28t-16 0 8-28z" fill="#ffb82e" />
+							<path d="M122 82q6 9 3 14t-6 0 3-14z" fill="#fff6c9" />
+						</g>
+						<rect x="153" y="94" width="14" height="58" rx="4" fill="#ffb82e" />
+						<path d="M153 108l14-8M153 124l14-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+						<path d="M160 94v-8" fill="none" stroke="#3b2418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+						<g data-motion="flame">
+							<path d="M160 54q14 18 8 28t-16 0 8-28z" fill="#ffb82e" />
+							<path d="M160 70q6 9 3 14t-6 0 3-14z" fill="#fff6c9" />
+						</g>
+						<rect x="191" y="106" width="14" height="46" rx="4" fill="#0b7d55" />
+						<path d="M191 120l14-8M191 136l14-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+						<path d="M198 106v-8" fill="none" stroke="#3b2418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+						<g data-motion="flame">
+							<path d="M198 66q14 18 8 28t-16 0 8-28z" fill="#ffb82e" />
+							<path d="M198 82q6 9 3 14t-6 0 3-14z" fill="#fff6c9" />
+						</g></svg
+					><svg aria-hidden="true" class="appgpt-drawing appgpt-abzar-drawing-2" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+						<rect x="0" y="0" width="320" height="320" rx="0" fill="#3f2d12" />
+						<g data-motion="spin">
+							<circle cx="160" cy="160" r="148" fill="none" stroke="#e6c27a" stroke-width="2" opacity="0.5" />
+							<circle cx="160" cy="160" r="132" fill="none" stroke="#e6c27a" stroke-width="2" opacity="0.35" />
+							<circle cx="160" cy="160" r="112" fill="none" stroke="#e6c27a" stroke-width="2" opacity="0.5" />
+							<path transform="rotate(0 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+							<path transform="rotate(30 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+							<path transform="rotate(60 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+							<path transform="rotate(90 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+							<path transform="rotate(120 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+							<path transform="rotate(150 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+							<path transform="rotate(180 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+							<path transform="rotate(210 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+							<path transform="rotate(240 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+							<path transform="rotate(270 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+							<path transform="rotate(300 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+							<path transform="rotate(330 160 160)" d="M160 14l9 18-9 18-9-18z" fill="#e6c27a" opacity=".6" />
+						</g>
+						<g data-motion="sway-s">
+							<path d="M160 300c-52 0-66-30-58-56 6-18 26-22 26-38s-18-16-18-36c0-22 24-34 50-34s50 12 50 34c0 20-18 20-18 36s20 20 26 38c8 26-6 56-58 56z" fill="#9c4a1c" />
+							<path d="M160 286c-36 0-46-20-40-38 6-16 26-20 40-20s34 4 40 20c6 18-4 38-40 38zM160 200c-20 0-32-12-32-28s14-24 32-24 32 8 32 24-12 28-32 28z" fill="#f6e3bd" />
+							<rect x="152" y="6" width="16" height="142" rx="4" fill="#5b2a0e" />
+							<rect x="142" y="4" width="36" height="20" rx="6" fill="#3b1a08" />
+							<g data-motion="string"><path d="M156 24v254M160 24v254M164 24v254" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></g>
+						</g></svg
+					><svg aria-hidden="true" class="appgpt-drawing appgpt-abzar-drawing-3" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+						<rect x="0" y="0" width="320" height="320" rx="0" fill="#1e3a8a" />
+						<g data-motion="tw"><circle cx="40" cy="50" r="3" fill="#fff" /></g>
+						<g data-motion="tw"><circle cx="90" cy="96" r="2.4" fill="#fff" /></g>
+						<g data-motion="tw"><circle cx="270" cy="130" r="3" fill="#fff" /></g>
+						<g data-motion="tw"><circle cx="240" cy="40" r="2.4" fill="#fff" /></g>
+						<g data-motion="tw"><circle cx="60" cy="170" r="3" fill="#fff" /></g>
+						<g data-motion="tw"><circle cx="286" cy="210" r="2.4" fill="#fff" /></g>
+						<g data-motion="tw"><circle cx="150" cy="26" r="3" fill="#fff" /></g>
+						<g data-motion="bob">
+							<path d="M206 48a92 92 0 1 0 62 128 74 74 0 1 1-62-128z" fill="#ffe9a8" />
+							<path d="M140 150q8 8 16 0" fill="none" stroke="#b98a2e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+							<path d="M128 176q14 12 28 2" fill="none" stroke="#b98a2e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+						</g>
+						<path d="M0 250q50-30 100 0t110 0 110 0v70H0z" fill="#f4f6ff" />
+						<path d="M0 280q50-24 100 0t110 0 110 0v40H0z" fill="#c8d3ff" />
+						<g data-motion="sway-s">
+							<path d="M96 236h128q-4 46-64 46t-64-46z" fill="#ff94b4" />
+							<path d="M96 236a40 40 0 0 1 40-34v34z" fill="#e76f96" />
+							<circle cx="168" cy="222" r="17" fill="#ffd9bd" />
+							<path d="M150 236h62v8h-62z" fill="#fff" />
+						</g></svg></span
+			></span>
+			<h2>ساخت آهنگ با هوش مصنوعی</h2>
+			<p>از یک جمله یا شعر خودتان، آهنگ فارسی با ملودی و خواننده بسازید.</p>
+			<div>
+				<a href="/ai-music/"
+					><span><strong>ساخت آهنگ با هوش مصنوعی</strong>آهنگ فارسی برای تولد، سالگرد، ریلز یا شعر خودتان.</span><em>راهنما</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+				></a>
+			</div>
+		</section>
+		<section class="appgpt-group appgpt-abzar-tone-green" data-filter="4">
+			<span class="appgpt-group-visual" aria-hidden="true"
+				><span class="appgpt-abzar-bubbles"><b>فرق وام قرض‌الحسنه و وام بانکی چیست؟</b><i data-motion="tw"></i><i data-motion="tw"></i><i data-motion="tw"></i></span
+			></span>
+			<h2>چت با هوش مصنوعی</h2>
+			<p>به فارسی بپرسید یا فایل بدهید و جواب بگیرید. تا سقف سهمیه رایگان است.</p>
+			<div>
+				<a
+					href="/chat?mode=chat&amp;q=%D9%81%D8%B1%D9%82%20%D9%88%D8%A7%D9%85%20%D9%82%D8%B1%D8%B6%20%D8%A7%D9%84%D8%AD%D8%B3%D9%86%D9%87%20%D9%88%20%D9%88%D8%A7%D9%85%20%D8%A8%D8%A7%D9%86%DA%A9%DB%8C%20%D8%B1%D8%A7%20%D8%B3%D8%A7%D8%AF%D9%87%20%D8%AA%D9%88%D8%B6%DB%8C%D8%AD%20%D8%A8%D8%AF%D9%87"
+					><span><strong>سوال از هوش مصنوعی</strong>هر سؤالی را به فارسی بپرسید؛ با متن یا با صدا.</span><em>در اپ</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a
+					href="/chat?mode=chat&amp;q=%DB%8C%DA%A9%20%DA%A9%D9%BE%D8%B4%D9%86%20%DA%A9%D9%88%D8%AA%D8%A7%D9%87%20%D9%88%20%D8%AC%D8%B0%D8%A7%D8%A8%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D9%85%D8%B9%D8%B1%D9%81%DB%8C%20%DA%A9%D8%A7%D9%81%D9%87%20%D8%A7%D9%85%20%D8%A8%D9%86%D9%88%DB%8C%D8%B3"
+					><span><strong>تولید محتوا با هوش مصنوعی</strong>کپشن، متن تبلیغ، مقاله و ایمیل به فارسی روان.</span><em>در اپ</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+				></a>
+			</div>
+		</section>
+		<section class="appgpt-group appgpt-abzar-tone-sand" data-filter="5">
+			<span class="appgpt-group-visual" aria-hidden="true"
+				><span class="appgpt-abzar-scales"
+					><b dir="ltr">Read this page</b><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg><b>این صفحه را بخوان</b></span
+				></span
+			>
+			<h2>ترجمه با هوش مصنوعی</h2>
+			<p>متن، فایل PDF یا عکس صفحه را بدهید تا ترجمه یا خلاصه‌اش کند.</p>
+			<div>
+				<a
+					href="/chat?mode=chat&amp;q=%D8%A7%DB%8C%D9%86%20%D9%81%D8%A7%DB%8C%D9%84%20PDF%20%D8%B1%D8%A7%20%D8%A8%D9%87%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D8%B1%D9%88%D8%A7%D9%86%20%D8%AA%D8%B1%D8%AC%D9%85%D9%87%20%DA%A9%D9%86"
+					><span><strong>ترجمه فایل pdf انگلیسی به فارسی</strong>فایل را پیوست کنید؛ ترجمه‌ی کامل یا خلاصه بگیرید.</span><em>در اپ</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg></a
+				><a
+					href="/chat?mode=chat&amp;q=%D9%85%D8%AA%D9%86%20%D8%A7%DB%8C%D9%86%20%D8%B9%DA%A9%D8%B3%20%D8%B1%D8%A7%20%D8%A8%D9%87%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D8%AA%D8%B1%D8%AC%D9%85%D9%87%20%DA%A9%D9%86"
+					><span><strong>ترجمه عکس انگلیسی به فارسی</strong>از متن داخل عکس یا اسکرین‌شات ترجمه بگیرید.</span><em>در اپ</em
+					><svg class="appgpt-icon" width="17" height="17" aria-hidden="true"><use href="#appgpt-icon-arrow" /></svg
+				></a>
+			</div>
+		</section>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-band appgpt-hero-band">
+	<div class="appgpt-wrap appgpt-two-columns">
+		<div>
+			<h2>همه‌ی ابزارها در یک حساب</h2>
+			<p>ابزارها به هم وصل‌اند. عکسی را که ساختید می‌توانید واضح‌تر کنید، حرکتش بدهید یا برایش آهنگ بسازید و لازم نیست بین چند سایت و حساب جابه‌جا شوید.</p>
+			<ul class="appgpt-pills">
+				<li>عکس</li>
+				<li>ادیت عکس</li>
+				<li>ویدیو</li>
+				<li>آهنگ</li>
+				<li>نوشتن</li>
+				<li>ترجمه</li>
+			</ul>
+			<ul class="appgpt-stats">
+				<li><strong>۱۸ ابزار</strong>در یک صفحه</li>
+				<li><strong>۶ گروه کار</strong>از عکس تا ترجمه</li>
+				<li><strong>۱ حساب</strong>برای همه‌ی کارها</li>
+			</ul>
+		</div>
+		<div class="appgpt-big-visual" aria-hidden="true">
+			<div class="appgpt-abzar-ring-stage">
+				<div class="appgpt-abzar-ring" data-motion="spin">
+					<i style="--turn: 0deg" class="appgpt-abzar-ring-mark"
+						><svg class="appgpt-icon" width="34" height="34" aria-hidden="true"><use href="#appgpt-icon-image" /></svg></i
+					><i style="--turn: 60deg" class="appgpt-abzar-ring-mark-2"
+						><svg class="appgpt-icon" width="34" height="34" aria-hidden="true"><use href="#appgpt-icon-edit" /></svg></i
+					><i style="--turn: 120deg" class="appgpt-abzar-ring-mark-2"
+						><svg class="appgpt-icon" width="34" height="34" aria-hidden="true"><use href="#appgpt-icon-video" /></svg></i
+					><i style="--turn: 180deg" class="appgpt-abzar-ring-mark"
+						><svg class="appgpt-icon" width="34" height="34" aria-hidden="true"><use href="#appgpt-icon-music" /></svg></i
+					><i style="--turn: 240deg" class="appgpt-abzar-ring-mark-2"
+						><svg class="appgpt-icon" width="34" height="34" aria-hidden="true"><use href="#appgpt-icon-chat" /></svg></i
+					><i style="--turn: 300deg" class="appgpt-abzar-ring-mark-3"
+						><svg class="appgpt-icon" width="34" height="34" aria-hidden="true"><use href="#appgpt-icon-translate" /></svg
+					></i>
+				</div>
+				<span class="appgpt-abzar-ring-core"
+					><svg aria-hidden="true" width="64" height="64" viewBox="-18 -1.5 432 432" class="appgpt-abzar-ring-core-icon">
+						<path
+							fill="currentColor"
+							fill-rule="evenodd"
+							d="M373.1 15C302.4 67.5 265.6 88 227.5 96.2C214.2 99.1 189.8 99.3 176.5 96.7C143.8 90.2 103.7 69.4 54.5 33.6C38 21.7 37 21 33.9 21C30.9 21 26 25.9 26 28.9C26 31 26 30.9 44.4 56.9C75.9 101.5 91.6 131.6 100.3 164C104.5 179.6 104.9 208.4 101.2 224C94.5 251.9 87.6 266.7 59.7 312.4C52.1 324.7 51.8 326 55.9 330.1C62.1 336.2 48.9 348.5 229.7 167.8C320.6 76.9 395 1.9 395 1.3C395 -1 393.5 -0.1 373.1 15M166.3 261.2C75.4 352.1 1 427.1 1 427.9C1 430.1 2.7 428.9 26.7 411.2C167 307.4 214.7 304.7 339.1 393.5C361 409.2 362.8 409.9 367.4 405.4C371.7 401 370.9 398.8 359.9 383.5C297.7 297.6 282.3 251 297.5 195.5C303.6 173.5 311.9 156.2 332.3 123.5C343.9 104.8 344.6 102.5 340 98.7C333.5 93.2 346.1 81.5 166.3 261.2"
+						/></svg
+				></span>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap">
+	<div class="appgpt-section-head">
+		<h2>ابزار مناسب کارتان را چطور پیدا کنید؟</h2>
+		<div class="appgpt-muted"><p>ببینید الان چه دارید و آخر کار چه می‌خواهید. جدول می‌گوید برای هر کدام سراغ چه ابزاری بروید.</p></div>
+	</div>
+	<table class="appgpt-table">
+		<caption class="appgpt-visually-hidden">
+			از کار به ابزار
+		</caption>
+		<thead>
+			<tr>
+				<th scope="col">می‌خواهم…</th>
+				<th scope="col" class="appgpt-ours">ابزار</th>
+				<th scope="col">چه چیزی می‌دهید</th>
+				<th scope="col">چه چیزی می‌گیرید</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<th scope="row">عکس تازه بسازم</th>
+				<td data-label="ابزار" class="appgpt-ours">ساخت عکس با هوش مصنوعی</td>
+				<td data-label="چه چیزی می دهید">یک جمله یا عکس خودتان</td>
+				<td data-label="چه چیزی می گیرید">عکس تازه</td>
+			</tr>
+			<tr>
+				<th scope="row">عکسم را ویرایش کنم</th>
+				<td data-label="ابزار" class="appgpt-ours">ادیت عکس با هوش مصنوعی</td>
+				<td data-label="چه چیزی می دهید">عکس و توضیح تغییر</td>
+				<td data-label="چه چیزی می گیرید">همان عکس با تغییر</td>
+			</tr>
+			<tr>
+				<th scope="row">عکس قدیمی را واضح کنم</th>
+				<td data-label="ابزار" class="appgpt-ours">افزایش کیفیت عکس</td>
+				<td data-label="چه چیزی می دهید">عکس تار یا کوچک</td>
+				<td data-label="چه چیزی می گیرید">عکس واضح‌تر</td>
+			</tr>
+			<tr>
+				<th scope="row">عکس محصول تمیز داشته باشم</th>
+				<td data-label="ابزار" class="appgpt-ours">حذف پس‌زمینه عکس</td>
+				<td data-label="چه چیزی می دهید">عکس محصول</td>
+				<td data-label="چه چیزی می گیرید">عکس با پس‌زمینه‌ی ساده</td>
+			</tr>
+			<tr>
+				<th scope="row">ویدیو برای ریلز بسازم</th>
+				<td data-label="ابزار" class="appgpt-ours">ساخت ویدیو با هوش مصنوعی</td>
+				<td data-label="چه چیزی می دهید">توصیف صحنه یا یک عکس</td>
+				<td data-label="چه چیزی می گیرید">ویدیوی کوتاه</td>
+			</tr>
+			<tr>
+				<th scope="row">برای تولد آهنگ بسازم</th>
+				<td data-label="ابزار" class="appgpt-ours">ساخت آهنگ با هوش مصنوعی</td>
+				<td data-label="چه چیزی می دهید">موضوع یا شعر</td>
+				<td data-label="چه چیزی می گیرید">آهنگ فارسی</td>
+			</tr>
+			<tr>
+				<th scope="row">جواب سؤالم را بگیرم</th>
+				<td data-label="ابزار" class="appgpt-ours">سوال از هوش مصنوعی</td>
+				<td data-label="چه چیزی می دهید">سؤال به فارسی</td>
+				<td data-label="چه چیزی می گیرید">پاسخ و توضیح</td>
+			</tr>
+			<tr>
+				<th scope="row">PDF انگلیسی را بفهمم</th>
+				<td data-label="ابزار" class="appgpt-ours">ترجمه فایل pdf انگلیسی به فارسی</td>
+				<td data-label="چه چیزی می دهید">فایل PDF</td>
+				<td data-label="چه چیزی می گیرید">ترجمه یا خلاصه</td>
+			</tr>
+		</tbody>
+	</table>
+	<div class="appgpt-story"></div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-band appgpt-muted-band">
+	<div class="appgpt-wrap">
+		<div class="appgpt-lead-block">
+			<h2>ابزار هوش مصنوعی رایگان و فارسی</h2>
+			<div class="appgpt-split">
+				<p>
+					چت رایگان است و سهمیه‌ی ۲۰ پیامش هر ۵ ساعت دوباره پر می‌شود، پس پرسیدن، نوشتن، ترجمه و خلاصه‌ی فایل بدون پرداخت شروع می‌شود. هر کاربر یک عکس رایگان هم می‌سازد. عکس‌های
+					بعدی، ویدیو و آهنگ با اعتبار ساخته می‌شوند و مبلغش را پیش از ارسال می‌بینید. اگر ساختی به‌خاطر خطای سیستم ناموفق باشد، طبق
+					<a href="/money-back/">ضمانت بازگشت وجه</a> اعتبارش برمی‌گردد.
+				</p>
+				<p>لازم نیست پرامپت‌نویسی بلد باشید یا جمله را به انگلیسی برگردانید. همان‌طور بنویسید که برای یک آدم توضیح می‌دهید.</p>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap appgpt-panels">
+	<div class="appgpt-panel appgpt-reverse">
+		<div class="appgpt-panel-text">
+			<h2>چرا همه‌ی ابزارها در یک اپ؟</h2>
+			<p>
+				بیشتر سایت‌های هوش مصنوعی یک کار می‌کنند و برای هر کدام حساب، کارت ارزی و فیلترشکن جدا می‌خواهید. در اپ جی‌پی‌تی با یک حساب و پرداخت ریالی عکس، آهنگ و ترجمه را یک‌جا انجام
+				می‌دهید. مثلاً عکسی را که ساختید همان‌جا متحرک می‌کنید یا کاور آهنگتان می‌کنید.
+			</p>
+			<ul class="appgpt-checklist">
+				<li>
+					<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-check" /></svg><span>یک حساب با شماره‌ی موبایل ایرانی</span>
+				</li>
+				<li>
+					<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-check" /></svg><span>پرداخت ریالی به اندازه‌ی نیاز</span>
+				</li>
+				<li>
+					<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-check" /></svg><span>بدون فیلترشکن روی موبایل و کامپیوتر</span>
+				</li>
+				<li>
+					<svg class="appgpt-icon" width="19" height="19" aria-hidden="true"><use href="#appgpt-icon-check" /></svg><span>همه‌ی ساخته‌ها در «ساخته‌های من»</span>
+				</li>
+			</ul>
+		</div>
+		<div class="appgpt-panel-visual" aria-hidden="true">
+			<div class="appgpt-approvals">
+				<img src="%img%/ghibli-2.webp" alt width="368" height="470" decoding="async" loading="lazy" /><img
+					src="%img%/bottle.webp"
+					alt
+					width="454"
+					height="686"
+					decoding="async"
+					loading="lazy"
+				/><svg aria-hidden="true" class="appgpt-drawing appgpt-abzar-drawing" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+					<rect x="0" y="0" width="320" height="320" rx="0" fill="#ff94b4" />
+					<g data-motion="pulse"><circle cx="160" cy="120" r="118" fill="#fff" opacity=".2" /></g>
+					<g data-motion="bob"><rect x="40" y="60" width="9" height="16" rx="3" fill="#2446e0" transform="rotate(20 40 60)" /></g>
+					<g data-motion="bob"><rect x="270" y="50" width="9" height="16" rx="3" fill="#ffb82e" transform="rotate(-30 270 50)" /></g>
+					<g data-motion="bob"><rect x="62" y="150" width="9" height="16" rx="3" fill="#fff" transform="rotate(60 62 150)" /></g>
+					<g data-motion="bob"><rect x="262" y="140" width="9" height="16" rx="3" fill="#0b7d55" transform="rotate(15 262 140)" /></g>
+					<g data-motion="bob"><rect x="96" y="30" width="9" height="16" rx="3" fill="#fff" transform="rotate(-15 96 30)" /></g>
+					<g data-motion="bob"><rect x="222" y="24" width="9" height="16" rx="3" fill="#2446e0" transform="rotate(40 222 24)" /></g>
+					<path d="M28 292h264v28H28z" fill="#14161c" opacity=".12" />
+					<rect x="52" y="204" width="216" height="92" rx="18" fill="#fff6ea" />
+					<path d="M52 224a18 18 0 0 1 18-20h180a18 18 0 0 1 18 20v14q-13 20-27 0-13 20-27 0-13 20-27 0-14 20-27 0-14 20-27 0-13 20-27 0-14 20-27 0-13 20-27 0z" fill="#b3122e" />
+					<rect x="92" y="150" width="136" height="58" rx="14" fill="#ffe3cf" />
+					<path d="M92 166a14 14 0 0 1 14-16h108a14 14 0 0 1 14 16v8q-11 16-23 0-11 16-22 0-12 16-23 0-11 16-23 0-11 16-22 0-12 16-23 0z" fill="#2446e0" />
+					<rect x="115" y="106" width="14" height="46" rx="4" fill="#ff94b4" />
+					<path d="M115 120l14-8M115 136l14-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+					<path d="M122 106v-8" fill="none" stroke="#3b2418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+					<g data-motion="flame">
+						<path d="M122 66q14 18 8 28t-16 0 8-28z" fill="#ffb82e" />
+						<path d="M122 82q6 9 3 14t-6 0 3-14z" fill="#fff6c9" />
+					</g>
+					<rect x="153" y="94" width="14" height="58" rx="4" fill="#ffb82e" />
+					<path d="M153 108l14-8M153 124l14-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+					<path d="M160 94v-8" fill="none" stroke="#3b2418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+					<g data-motion="flame">
+						<path d="M160 54q14 18 8 28t-16 0 8-28z" fill="#ffb82e" />
+						<path d="M160 70q6 9 3 14t-6 0 3-14z" fill="#fff6c9" />
+					</g>
+					<rect x="191" y="106" width="14" height="46" rx="4" fill="#0b7d55" />
+					<path d="M191 120l14-8M191 136l14-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+					<path d="M198 106v-8" fill="none" stroke="#3b2418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+					<g data-motion="flame">
+						<path d="M198 66q14 18 8 28t-16 0 8-28z" fill="#ffb82e" />
+						<path d="M198 82q6 9 3 14t-6 0 3-14z" fill="#fff6c9" />
+					</g></svg
+				><svg aria-hidden="true" class="appgpt-drawing" viewBox="0 0 720 540" preserveAspectRatio="xMidYMid slice">
+					<defs>
+						<linearGradient id="ca1" x1="0" y1="0" x2="0" y2="1">
+							<stop offset="0" stop-color="#16225c" />
+							<stop offset="1" stop-color="#5b4a8f" />
+						</linearGradient>
+						<radialGradient id="ca2">
+							<stop offset="0" stop-color="#ffd98a" />
+							<stop offset="1" stop-color="#ffd98a" stop-opacity="0" />
+						</radialGradient>
+						<radialGradient id="ca3" cx=".4" cy=".3" r=".8">
+							<stop offset="0" stop-color="#ffb35c" />
+							<stop offset=".7" stop-color="#f28a2a" />
+							<stop offset="1" stop-color="#c9621a" />
+						</radialGradient>
+					</defs>
+					<rect x="0" y="0" width="720" height="540" rx="0" fill="url(#ca1)" />
+					<rect x="-20" y="30" width="170" height="400" rx="0" fill="#2b2f6d" />
+					<g class="appgpt-abzar-star"><rect x="-2.0" y="130" width="34.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+					<g class="appgpt-abzar-star"><rect x="-2.0" y="208" width="34.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+					<g class="appgpt-abzar-star"><rect x="42.666666666666664" y="130" width="34.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+					<g class="appgpt-abzar-star"><rect x="42.666666666666664" y="286" width="34.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+					<g class="appgpt-abzar-star"><rect x="87.33333333333333" y="52" width="34.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+					<g class="appgpt-abzar-star"><rect x="87.33333333333333" y="130" width="34.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+					<g data-motion="tw"><rect x="87.33333333333333" y="208" width="34.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+					<g data-motion="tw"><rect x="87.33333333333333" y="286" width="34.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+					<rect x="560" y="10" width="190" height="420" rx="0" fill="#2b2f6d" />
+					<g class="appgpt-abzar-star"><rect x="578.0" y="32" width="41.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+					<g class="appgpt-abzar-star"><rect x="578.0" y="110" width="41.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+					<g class="appgpt-abzar-star"><rect x="629.3333333333334" y="32" width="41.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+					<g data-motion="tw"><rect x="629.3333333333334" y="110" width="41.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+					<g data-motion="tw"><rect x="629.3333333333334" y="188" width="41.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+					<g data-motion="tw"><rect x="629.3333333333334" y="266" width="41.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+					<g data-motion="tw"><rect x="680.6666666666666" y="32" width="41.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+					<g class="appgpt-abzar-star"><rect x="680.6666666666666" y="110" width="41.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+					<rect x="130" y="130" width="110" height="300" rx="0" fill="#3a3d82" />
+					<g class="appgpt-abzar-star"><rect x="148.0" y="152" width="14.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+					<g class="appgpt-abzar-star"><rect x="148.0" y="230" width="14.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+					<g class="appgpt-abzar-star"><rect x="148.0" y="308" width="14.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+					<g class="appgpt-abzar-star"><rect x="172.66666666666666" y="152" width="14.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+					<g data-motion="tw"><rect x="172.66666666666666" y="230" width="14.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+					<g data-motion="tw"><rect x="172.66666666666666" y="308" width="14.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+					<g data-motion="tw"><rect x="197.33333333333334" y="152" width="14.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+					<g class="appgpt-abzar-star"><rect x="197.33333333333334" y="230" width="14.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+					<g data-motion="tw"><rect x="197.33333333333334" y="308" width="14.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+					<rect x="480" y="110" width="100" height="320" rx="0" fill="#3a3d82" />
+					<g class="appgpt-abzar-star"><rect x="498.0" y="132" width="11.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+					<g class="appgpt-abzar-star"><rect x="498.0" y="210" width="11.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+					<g class="appgpt-abzar-star"><rect x="498.0" y="288" width="11.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+					<g data-motion="tw"><rect x="519.3333333333334" y="288" width="11.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+					<g class="appgpt-abzar-star"><rect x="540.6666666666666" y="210" width="11.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+					<path d="M0 420h720v120H0z" fill="#2a2c55" />
+					<path d="M190 420h340l150 120H40z" fill="#3d3f73" />
+					<rect x="92" y="120" width="10" height="310" rx="4" fill="#101426" />
+					<path d="M70 112h54l-10-26H80z" fill="#101426" />
+					<circle cx="97" cy="122" r="13" fill="#ffe9a8" />
+					<g data-motion="pulse"><circle cx="97" cy="140" r="120" fill="url(#ca2)" opacity=".75" /></g>
+					<ellipse cx="190" cy="500" rx="46" ry="9" fill="none" stroke="#9fb0ff" stroke-width="3" data-motion="ripple" />
+					<ellipse cx="560" cy="480" rx="46" ry="9" fill="none" stroke="#9fb0ff" stroke-width="3" data-motion="ripple" />
+					<ellipse cx="420" cy="520" rx="46" ry="9" fill="none" stroke="#9fb0ff" stroke-width="3" data-motion="ripple" />
+					<ellipse cx="610" cy="524" rx="46" ry="9" fill="none" stroke="#9fb0ff" stroke-width="3" data-motion="ripple" />
+					<ellipse cx="360" cy="484" rx="112" ry="16" fill="#1a1c3a" />
+					<g data-motion="rain-b">
+						<path d="M280 -540l-8 26" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.66" />
+						<path d="M101 -526l-8 20" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.59" />
+						<path d="M759 -512l-8 20" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.50" />
+						<path d="M580 -498l-8 25" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.57" />
+						<path d="M265 -484l-8 28" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.44" />
+						<path d="M16 -470l-8 24" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.35" />
+						<path d="M90 -456l-8 29" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.56" />
+						<path d="M182 -442l-8 26" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.47" />
+						<path d="M249 -428l-8 22" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.63" />
+						<path d="M327 -414l-8 25" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.49" />
+						<path d="M121 -400l-8 34" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.69" />
+						<path d="M365 -386l-8 27" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.70" />
+						<path d="M375 -372l-8 30" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.70" />
+						<path d="M677 -358l-8 28" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.39" />
+						<path d="M499 -344l-8 24" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+						<path d="M717 -330l-8 31" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.45" />
+						<path d="M288 -316l-8 26" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.74" />
+						<path d="M513 -302l-8 24" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.57" />
+						<path d="M-9 -288l-8 32" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+						<path d="M573 -274l-8 25" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.36" />
+						<path d="M610 -260l-8 29" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.60" />
+						<path d="M41 -246l-8 30" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.60" />
+						<path d="M457 -232l-8 25" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.62" />
+						<path d="M341 -218l-8 29" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.63" />
+						<path d="M735 -204l-8 27" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.36" />
+						<path d="M42 -190l-8 30" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.36" />
+						<path d="M358 -176l-8 24" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.60" />
+						<path d="M285 -162l-8 29" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.59" />
+						<path d="M161 -148l-8 25" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.42" />
+						<path d="M756 -134l-8 25" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.69" />
+						<path d="M250 -120l-8 24" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.66" />
+						<path d="M87 -106l-8 32" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.68" />
+						<path d="M562 -92l-8 30" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.64" />
+						<path d="M297 -78l-8 28" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.44" />
+						<path d="M255 -64l-8 23" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.48" />
+						<path d="M674 -50l-8 26" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.61" />
+						<path d="M79 -36l-8 21" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.59" />
+						<path d="M321 -22l-8 30" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.68" />
+						<path d="M428 -8l-8 32" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.69" />
+						<path d="M153 6l-8 21" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.48" />
+						<path d="M645 20l-8 23" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.70" />
+						<path d="M441 34l-8 24" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.44" />
+						<path d="M103 48l-8 20" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.56" />
+						<path d="M175 62l-8 25" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.67" />
+						<path d="M568 76l-8 22" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.70" />
+						<path d="M328 90l-8 32" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.68" />
+						<path d="M67 104l-8 32" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.60" />
+						<path d="M583 118l-8 22" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+						<path d="M510 132l-8 32" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.69" />
+						<path d="M455 146l-8 25" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.60" />
+						<path d="M277 160l-8 26" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.58" />
+						<path d="M16 174l-8 34" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+						<path d="M184 188l-8 20" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.54" />
+						<path d="M617 202l-8 28" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+						<path d="M714 216l-8 23" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.36" />
+						<path d="M447 230l-8 33" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+						<path d="M745 244l-8 28" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.74" />
+						<path d="M536 258l-8 25" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.71" />
+						<path d="M49 272l-8 33" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.59" />
+						<path d="M273 286l-8 21" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.67" />
+						<path d="M26 300l-8 20" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.71" />
+						<path d="M690 314l-8 28" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.72" />
+						<path d="M420 328l-8 29" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.37" />
+						<path d="M472 342l-8 31" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.40" />
+						<path d="M495 356l-8 24" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.45" />
+						<path d="M0 370l-8 28" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.56" />
+						<path d="M34 384l-8 34" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.59" />
+						<path d="M329 398l-8 22" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.45" />
+						<path d="M533 412l-8 27" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.67" />
+						<path d="M42 426l-8 25" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.44" />
+						<path d="M105 440l-8 28" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.71" />
+						<path d="M102 454l-8 22" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.45" />
+						<path d="M260 468l-8 34" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.71" />
+						<path d="M111 482l-8 33" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.72" />
+						<path d="M479 496l-8 30" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.58" />
+						<path d="M389 510l-8 20" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+						<path d="M234 524l-8 24" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.60" />
+						<path d="M512 538l-8 26" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.37" />
+					</g>
+					<g data-motion="bob-s">
+						<g data-motion="tail">
+							<path d="M424 436q70 6 62-58-4-26 18-30" fill="none" stroke="url(#ca3)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+							<path d="M500 352q8-4 6-4" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+						</g>
+						<ellipse cx="360" cy="414" rx="74" ry="72" fill="url(#ca3)" />
+						<ellipse cx="360" cy="430" rx="44" ry="50" fill="#fff1dc" />
+						<ellipse cx="328" cy="480" rx="28" ry="14" fill="#ffb35c" />
+						<ellipse cx="394" cy="480" rx="28" ry="14" fill="#ffb35c" />
+						<path d="M296 398l24 8M424 398l-24 8M292 424l24 2M428 424l-24 2" fill="none" stroke="#c9621a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+						<g data-motion="nod">
+							<path d="M276 268l6-78 58 36zM444 268l-6-78-58 36z" fill="#f28a2a" />
+							<path d="M290 246l4-36 30 20zM430 246l-4-36-30 20z" fill="#ffc2cf" />
+							<ellipse cx="360" cy="292" rx="96" ry="80" fill="url(#ca3)" />
+							<path
+								d="M360 220v26M336 224l5 22M384 224l-5 22M268 286l24 4M452 286l-24 4M270 310l24-2M450 310l-24-2"
+								fill="none"
+								stroke="#c9621a"
+								stroke-width="8"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							/>
+							<ellipse cx="360" cy="326" rx="46" ry="32" fill="#fff1dc" />
+							<g data-motion="blink">
+								<circle cx="322" cy="288" r="19" fill="#1b1d38" />
+								<circle cx="398" cy="288" r="19" fill="#1b1d38" />
+								<circle cx="329" cy="281" r="7" fill="#fff" />
+								<circle cx="405" cy="281" r="7" fill="#fff" />
+							</g>
+							<path d="M350 312h20l-10 11z" fill="#e0416f" />
+							<path d="M336 330q24 34 48 0z" fill="#7c1530" />
+							<path d="M346 341q14 12 28 0z" fill="#ff94b4" />
+							<path d="M300 322l-44-6M302 334l-42 8M420 322l44-6M418 334l42 8" fill="none" stroke="#fff1dc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+						</g>
+						<path d="M452 412V120" fill="none" stroke="#e9ecff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+						<path d="M452 412q0 26 22 24" fill="none" stroke="#e9ecff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+						<g data-motion="umb">
+							<path d="M262 132a190 130 0 0 1 380 0q-24-22-48 0-24-22-47 0-24-22-48 0-24-22-47 0-24-22-48 0-24-22-47 0-24-22-48 0-23-22-47 0z" fill="#2446e0" />
+							<path d="M404 132q-24-22-47 0 6-88 95-130-44 50-48 130zM547 132q-24-22-48 0-4-80-47-130 90 42 95 130z" fill="#ffb82e" />
+							<circle cx="452" cy="4" r="8" fill="#e9ecff" />
+						</g>
+						<path d="M414 386q28 2 38 14" fill="none" stroke="url(#ca3)" stroke-width="25" stroke-linecap="round" stroke-linejoin="round" />
+					</g>
+				</svg>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-download-band appgpt-band">
+	<div class="appgpt-wrap">
+		<div class="appgpt-download-text">
+			<h2>ابزارهای هوش مصنوعی روی گوشی</h2>
+			<p>
+				همه‌ی این ابزارها روی گوشی هم کار می‌کنند. اپ را روی اندروید نصب کنید یا در آیفون به صفحه‌ی اصلی اضافه کنید؛ راهش در <a href="/download/">دانلود هوش مصنوعی فارسی</a> هست.
+				اگر دنبال سرویس داخلی هستید، <a href="/iranian-ai/">هوش مصنوعی ایرانی</a> را بخوانید. تیم سازنده را هم در <a href="/about/">درباره‌ی اپ جی‌پی‌تی</a> معرفی کرده‌ایم.
+			</p>
+			<div class="appgpt-stores">
+				<a href="https://cafebazaar.ir/app/chat.appgpt"
+					><svg class="appgpt-icon" width="30" height="32" aria-hidden="true"><use href="#appgpt-icon-bazaar" /></svg><span><small>دریافت از</small><b>کافه‌بازار</b></span></a
+				><a href="/download/"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-android" /></svg><span><small>دانلود مستقیم</small><b>اندروید</b></span></a
+				><a href="/download/"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-apple" /></svg><span><small>نسخه‌ی وب‌اپ</small><b>آیفون</b></span></a
+				>
+			</div>
+		</div>
+		<div class="appgpt-phone-pair" aria-hidden="true">
+			<div><img src="%img%/app-templates.webp" alt width="360" height="800" decoding="async" loading="lazy" /></div>
+			<div><img src="%img%/app-home.webp" alt width="360" height="800" decoding="async" loading="lazy" /></div>
+		</div>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-finale appgpt-band">
+	<div class="appgpt-wrap">
+		<h2>ابزار مناسب کارتان را امتحان کنید</h2>
+		<p>یک کار کوچک بنویسید و بقیه‌اش را در همان گفتگو کامل کنید.</p>
+		<a class="appgpt-button appgpt-light" href="/chat">شروع ساختن با هوش مصنوعی</a>
+	</div>
+	<div class="appgpt-photo-fan" aria-hidden="true">
+		<span class="appgpt-fan-card appgpt-abzar-fan-card" style="--angle: -28"><img src="%img%/ghibli-2.webp" alt width="368" height="470" decoding="async" loading="lazy" /></span
+		><span class="appgpt-fan-card appgpt-abzar-fan-card-2" style="--angle: 28"
+			><svg aria-hidden="true" class="appgpt-drawing appgpt-abzar-drawing" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice">
+				<rect x="0" y="0" width="320" height="320" rx="0" fill="#ff94b4" />
+				<g data-motion="pulse"><circle cx="160" cy="120" r="118" fill="#fff" opacity=".2" /></g>
+				<g data-motion="bob"><rect x="40" y="60" width="9" height="16" rx="3" fill="#2446e0" transform="rotate(20 40 60)" /></g>
+				<g data-motion="bob"><rect x="270" y="50" width="9" height="16" rx="3" fill="#ffb82e" transform="rotate(-30 270 50)" /></g>
+				<g data-motion="bob"><rect x="62" y="150" width="9" height="16" rx="3" fill="#fff" transform="rotate(60 62 150)" /></g>
+				<g data-motion="bob"><rect x="262" y="140" width="9" height="16" rx="3" fill="#0b7d55" transform="rotate(15 262 140)" /></g>
+				<g data-motion="bob"><rect x="96" y="30" width="9" height="16" rx="3" fill="#fff" transform="rotate(-15 96 30)" /></g>
+				<g data-motion="bob"><rect x="222" y="24" width="9" height="16" rx="3" fill="#2446e0" transform="rotate(40 222 24)" /></g>
+				<path d="M28 292h264v28H28z" fill="#14161c" opacity=".12" />
+				<rect x="52" y="204" width="216" height="92" rx="18" fill="#fff6ea" />
+				<path d="M52 224a18 18 0 0 1 18-20h180a18 18 0 0 1 18 20v14q-13 20-27 0-13 20-27 0-13 20-27 0-14 20-27 0-14 20-27 0-13 20-27 0-14 20-27 0-13 20-27 0z" fill="#b3122e" />
+				<rect x="92" y="150" width="136" height="58" rx="14" fill="#ffe3cf" />
+				<path d="M92 166a14 14 0 0 1 14-16h108a14 14 0 0 1 14 16v8q-11 16-23 0-11 16-22 0-12 16-23 0-11 16-23 0-11 16-22 0-12 16-23 0z" fill="#2446e0" />
+				<rect x="115" y="106" width="14" height="46" rx="4" fill="#ff94b4" />
+				<path d="M115 120l14-8M115 136l14-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+				<path d="M122 106v-8" fill="none" stroke="#3b2418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+				<g data-motion="flame">
+					<path d="M122 66q14 18 8 28t-16 0 8-28z" fill="#ffb82e" />
+					<path d="M122 82q6 9 3 14t-6 0 3-14z" fill="#fff6c9" />
+				</g>
+				<rect x="153" y="94" width="14" height="58" rx="4" fill="#ffb82e" />
+				<path d="M153 108l14-8M153 124l14-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+				<path d="M160 94v-8" fill="none" stroke="#3b2418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+				<g data-motion="flame">
+					<path d="M160 54q14 18 8 28t-16 0 8-28z" fill="#ffb82e" />
+					<path d="M160 70q6 9 3 14t-6 0 3-14z" fill="#fff6c9" />
+				</g>
+				<rect x="191" y="106" width="14" height="46" rx="4" fill="#0b7d55" />
+				<path d="M191 120l14-8M191 136l14-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7" />
+				<path d="M198 106v-8" fill="none" stroke="#3b2418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+				<g data-motion="flame">
+					<path d="M198 66q14 18 8 28t-16 0 8-28z" fill="#ffb82e" />
+					<path d="M198 82q6 9 3 14t-6 0 3-14z" fill="#fff6c9" />
+				</g></svg></span
+		><span class="appgpt-fan-card appgpt-abzar-fan-card-3" style="--angle: -14"><img src="%img%/profile.webp" alt width="507" height="686" decoding="async" loading="lazy" /></span
+		><span class="appgpt-fan-card appgpt-abzar-fan-card-4" style="--angle: 14"
+			><svg aria-hidden="true" class="appgpt-drawing" viewBox="0 0 720 540" preserveAspectRatio="xMidYMid slice">
+				<defs>
+					<linearGradient id="ca1" x1="0" y1="0" x2="0" y2="1">
+						<stop offset="0" stop-color="#16225c" />
+						<stop offset="1" stop-color="#5b4a8f" />
+					</linearGradient>
+					<radialGradient id="ca2">
+						<stop offset="0" stop-color="#ffd98a" />
+						<stop offset="1" stop-color="#ffd98a" stop-opacity="0" />
+					</radialGradient>
+					<radialGradient id="ca3" cx=".4" cy=".3" r=".8">
+						<stop offset="0" stop-color="#ffb35c" />
+						<stop offset=".7" stop-color="#f28a2a" />
+						<stop offset="1" stop-color="#c9621a" />
+					</radialGradient>
+				</defs>
+				<rect x="0" y="0" width="720" height="540" rx="0" fill="url(#ca1)" />
+				<rect x="-20" y="30" width="170" height="400" rx="0" fill="#2b2f6d" />
+				<g class="appgpt-abzar-star"><rect x="-2.0" y="130" width="34.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+				<g class="appgpt-abzar-star"><rect x="-2.0" y="208" width="34.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+				<g class="appgpt-abzar-star"><rect x="42.666666666666664" y="130" width="34.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+				<g class="appgpt-abzar-star"><rect x="42.666666666666664" y="286" width="34.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+				<g class="appgpt-abzar-star"><rect x="87.33333333333333" y="52" width="34.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+				<g class="appgpt-abzar-star"><rect x="87.33333333333333" y="130" width="34.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+				<g data-motion="tw"><rect x="87.33333333333333" y="208" width="34.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+				<g data-motion="tw"><rect x="87.33333333333333" y="286" width="34.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+				<rect x="560" y="10" width="190" height="420" rx="0" fill="#2b2f6d" />
+				<g class="appgpt-abzar-star"><rect x="578.0" y="32" width="41.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+				<g class="appgpt-abzar-star"><rect x="578.0" y="110" width="41.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+				<g class="appgpt-abzar-star"><rect x="629.3333333333334" y="32" width="41.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+				<g data-motion="tw"><rect x="629.3333333333334" y="110" width="41.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+				<g data-motion="tw"><rect x="629.3333333333334" y="188" width="41.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+				<g data-motion="tw"><rect x="629.3333333333334" y="266" width="41.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+				<g data-motion="tw"><rect x="680.6666666666666" y="32" width="41.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+				<g class="appgpt-abzar-star"><rect x="680.6666666666666" y="110" width="41.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+				<rect x="130" y="130" width="110" height="300" rx="0" fill="#3a3d82" />
+				<g class="appgpt-abzar-star"><rect x="148.0" y="152" width="14.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+				<g class="appgpt-abzar-star"><rect x="148.0" y="230" width="14.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+				<g class="appgpt-abzar-star"><rect x="148.0" y="308" width="14.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+				<g class="appgpt-abzar-star"><rect x="172.66666666666666" y="152" width="14.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+				<g data-motion="tw"><rect x="172.66666666666666" y="230" width="14.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+				<g data-motion="tw"><rect x="172.66666666666666" y="308" width="14.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+				<g data-motion="tw"><rect x="197.33333333333334" y="152" width="14.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+				<g class="appgpt-abzar-star"><rect x="197.33333333333334" y="230" width="14.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+				<g data-motion="tw"><rect x="197.33333333333334" y="308" width="14.666666666666664" height="40" rx="5" fill="#ffcf6b" /></g>
+				<rect x="480" y="110" width="100" height="320" rx="0" fill="#3a3d82" />
+				<g class="appgpt-abzar-star"><rect x="498.0" y="132" width="11.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+				<g class="appgpt-abzar-star"><rect x="498.0" y="210" width="11.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+				<g class="appgpt-abzar-star"><rect x="498.0" y="288" width="11.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+				<g data-motion="tw"><rect x="519.3333333333334" y="288" width="11.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+				<g class="appgpt-abzar-star"><rect x="540.6666666666666" y="210" width="11.333333333333336" height="40" rx="5" fill="#ffcf6b" /></g>
+				<path d="M0 420h720v120H0z" fill="#2a2c55" />
+				<path d="M190 420h340l150 120H40z" fill="#3d3f73" />
+				<rect x="92" y="120" width="10" height="310" rx="4" fill="#101426" />
+				<path d="M70 112h54l-10-26H80z" fill="#101426" />
+				<circle cx="97" cy="122" r="13" fill="#ffe9a8" />
+				<g data-motion="pulse"><circle cx="97" cy="140" r="120" fill="url(#ca2)" opacity=".75" /></g>
+				<ellipse cx="190" cy="500" rx="46" ry="9" fill="none" stroke="#9fb0ff" stroke-width="3" data-motion="ripple" />
+				<ellipse cx="560" cy="480" rx="46" ry="9" fill="none" stroke="#9fb0ff" stroke-width="3" data-motion="ripple" />
+				<ellipse cx="420" cy="520" rx="46" ry="9" fill="none" stroke="#9fb0ff" stroke-width="3" data-motion="ripple" />
+				<ellipse cx="610" cy="524" rx="46" ry="9" fill="none" stroke="#9fb0ff" stroke-width="3" data-motion="ripple" />
+				<ellipse cx="360" cy="484" rx="112" ry="16" fill="#1a1c3a" />
+				<g data-motion="rain-b">
+					<path d="M280 -540l-8 26" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.66" />
+					<path d="M101 -526l-8 20" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.59" />
+					<path d="M759 -512l-8 20" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.50" />
+					<path d="M580 -498l-8 25" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.57" />
+					<path d="M265 -484l-8 28" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.44" />
+					<path d="M16 -470l-8 24" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.35" />
+					<path d="M90 -456l-8 29" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.56" />
+					<path d="M182 -442l-8 26" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.47" />
+					<path d="M249 -428l-8 22" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.63" />
+					<path d="M327 -414l-8 25" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.49" />
+					<path d="M121 -400l-8 34" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.69" />
+					<path d="M365 -386l-8 27" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.70" />
+					<path d="M375 -372l-8 30" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.70" />
+					<path d="M677 -358l-8 28" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.39" />
+					<path d="M499 -344l-8 24" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+					<path d="M717 -330l-8 31" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.45" />
+					<path d="M288 -316l-8 26" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.74" />
+					<path d="M513 -302l-8 24" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.57" />
+					<path d="M-9 -288l-8 32" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+					<path d="M573 -274l-8 25" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.36" />
+					<path d="M610 -260l-8 29" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.60" />
+					<path d="M41 -246l-8 30" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.60" />
+					<path d="M457 -232l-8 25" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.62" />
+					<path d="M341 -218l-8 29" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.63" />
+					<path d="M735 -204l-8 27" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.36" />
+					<path d="M42 -190l-8 30" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.36" />
+					<path d="M358 -176l-8 24" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.60" />
+					<path d="M285 -162l-8 29" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.59" />
+					<path d="M161 -148l-8 25" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.42" />
+					<path d="M756 -134l-8 25" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.69" />
+					<path d="M250 -120l-8 24" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.66" />
+					<path d="M87 -106l-8 32" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.68" />
+					<path d="M562 -92l-8 30" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.64" />
+					<path d="M297 -78l-8 28" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.44" />
+					<path d="M255 -64l-8 23" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.48" />
+					<path d="M674 -50l-8 26" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.61" />
+					<path d="M79 -36l-8 21" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.59" />
+					<path d="M321 -22l-8 30" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.68" />
+					<path d="M428 -8l-8 32" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.69" />
+					<path d="M153 6l-8 21" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.48" />
+					<path d="M645 20l-8 23" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.70" />
+					<path d="M441 34l-8 24" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.44" />
+					<path d="M103 48l-8 20" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.56" />
+					<path d="M175 62l-8 25" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.67" />
+					<path d="M568 76l-8 22" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.70" />
+					<path d="M328 90l-8 32" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.68" />
+					<path d="M67 104l-8 32" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.60" />
+					<path d="M583 118l-8 22" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+					<path d="M510 132l-8 32" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.69" />
+					<path d="M455 146l-8 25" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.60" />
+					<path d="M277 160l-8 26" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.58" />
+					<path d="M16 174l-8 34" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+					<path d="M184 188l-8 20" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.54" />
+					<path d="M617 202l-8 28" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+					<path d="M714 216l-8 23" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.36" />
+					<path d="M447 230l-8 33" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+					<path d="M745 244l-8 28" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.74" />
+					<path d="M536 258l-8 25" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.71" />
+					<path d="M49 272l-8 33" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.59" />
+					<path d="M273 286l-8 21" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.67" />
+					<path d="M26 300l-8 20" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.71" />
+					<path d="M690 314l-8 28" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.72" />
+					<path d="M420 328l-8 29" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.37" />
+					<path d="M472 342l-8 31" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.40" />
+					<path d="M495 356l-8 24" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.45" />
+					<path d="M0 370l-8 28" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.56" />
+					<path d="M34 384l-8 34" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.59" />
+					<path d="M329 398l-8 22" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.45" />
+					<path d="M533 412l-8 27" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.67" />
+					<path d="M42 426l-8 25" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.44" />
+					<path d="M105 440l-8 28" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.71" />
+					<path d="M102 454l-8 22" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.45" />
+					<path d="M260 468l-8 34" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.71" />
+					<path d="M111 482l-8 33" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.72" />
+					<path d="M479 496l-8 30" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.58" />
+					<path d="M389 510l-8 20" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+					<path d="M234 524l-8 24" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.60" />
+					<path d="M512 538l-8 26" fill="none" stroke="#b9c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.37" />
+				</g>
+				<g data-motion="bob-s">
+					<g data-motion="tail">
+						<path d="M424 436q70 6 62-58-4-26 18-30" fill="none" stroke="url(#ca3)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+						<path d="M500 352q8-4 6-4" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+					</g>
+					<ellipse cx="360" cy="414" rx="74" ry="72" fill="url(#ca3)" />
+					<ellipse cx="360" cy="430" rx="44" ry="50" fill="#fff1dc" />
+					<ellipse cx="328" cy="480" rx="28" ry="14" fill="#ffb35c" />
+					<ellipse cx="394" cy="480" rx="28" ry="14" fill="#ffb35c" />
+					<path d="M296 398l24 8M424 398l-24 8M292 424l24 2M428 424l-24 2" fill="none" stroke="#c9621a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+					<g data-motion="nod">
+						<path d="M276 268l6-78 58 36zM444 268l-6-78-58 36z" fill="#f28a2a" />
+						<path d="M290 246l4-36 30 20zM430 246l-4-36-30 20z" fill="#ffc2cf" />
+						<ellipse cx="360" cy="292" rx="96" ry="80" fill="url(#ca3)" />
+						<path
+							d="M360 220v26M336 224l5 22M384 224l-5 22M268 286l24 4M452 286l-24 4M270 310l24-2M450 310l-24-2"
+							fill="none"
+							stroke="#c9621a"
+							stroke-width="8"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						/>
+						<ellipse cx="360" cy="326" rx="46" ry="32" fill="#fff1dc" />
+						<g data-motion="blink">
+							<circle cx="322" cy="288" r="19" fill="#1b1d38" />
+							<circle cx="398" cy="288" r="19" fill="#1b1d38" />
+							<circle cx="329" cy="281" r="7" fill="#fff" />
+							<circle cx="405" cy="281" r="7" fill="#fff" />
+						</g>
+						<path d="M350 312h20l-10 11z" fill="#e0416f" />
+						<path d="M336 330q24 34 48 0z" fill="#7c1530" />
+						<path d="M346 341q14 12 28 0z" fill="#ff94b4" />
+						<path d="M300 322l-44-6M302 334l-42 8M420 322l44-6M418 334l42 8" fill="none" stroke="#fff1dc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+					</g>
+					<path d="M452 412V120" fill="none" stroke="#e9ecff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+					<path d="M452 412q0 26 22 24" fill="none" stroke="#e9ecff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+					<g data-motion="umb">
+						<path d="M262 132a190 130 0 0 1 380 0q-24-22-48 0-24-22-47 0-24-22-48 0-24-22-47 0-24-22-48 0-24-22-47 0-24-22-48 0-23-22-47 0z" fill="#2446e0" />
+						<path d="M404 132q-24-22-47 0 6-88 95-130-44 50-48 130zM547 132q-24-22-48 0-4-80-47-130 90 42 95 130z" fill="#ffb82e" />
+						<circle cx="452" cy="4" r="8" fill="#e9ecff" />
+					</g>
+					<path d="M414 386q28 2 38 14" fill="none" stroke="url(#ca3)" stroke-width="25" stroke-linecap="round" stroke-linejoin="round" />
+				</g></svg></span
+		><span class="appgpt-fan-card appgpt-abzar-fan-card-5" style="--angle: 0"><img src="%img%/couple.webp" alt width="551" height="686" decoding="async" loading="lazy" /></span>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="appgpt-section appgpt-wrap appgpt-faq">
+	<h2>پرسش‌های پرتکرار درباره‌ی ابزارهای هوش مصنوعی</h2>
+	<div>
+		<details open>
+			<summary>
+				<span>کدام ابزارهای هوش مصنوعی اپ جی‌پی‌تی رایگان‌اند؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>چت، نوشتن، ترجمه و خلاصه‌ی فایل تا ۲۰ پیام در هر ۵ ساعت رایگان است. یک عکس هم برای هر کاربر رایگان است. عکس‌های بعدی، ویدیو و آهنگ با اعتبار ساخته می‌شوند.</p>
+		</details>
+		<details>
+			<summary>
+				<span>از کدام گروه برای یک ایده‌ی تصویری شروع کنم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>اگر تصویر تازه می‌خواهید، گروه ساخت عکس. اگر عکس دارید و فقط بخشی از آن باید عوض شود، گروه ادیت عکس.</p>
+		</details>
+		<details>
+			<summary>
+				<span>«راهنما» و «در اپ» روی کارت‌ها یعنی چه؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>«راهنما» صفحه‌ی آموزش و نمونه‌های آن ابزار است. «در اپ» همان کار را با یک درخواست نمونه در اپ باز می‌کند.</p>
+		</details>
+		<details>
+			<summary>
+				<span>می‌توانم درخواست را به فارسی بنویسم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>بله. بنویسید چه می‌خواهید، چه جزئیاتی مهم است و چه چیزی نباید عوض شود.</p>
+		</details>
+		<details>
+			<summary>
+				<span>باید بین مدل‌های هوش مصنوعی انتخاب کنم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>نه. مدل خودکار انتخاب می‌شود. اگر بخواهید، در اپ می‌توانید خودتان هم مدل را عوض کنید.</p>
+		</details>
+		<details>
+			<summary>
+				<span>برای ترجمه‌ی فایل چه چیزی را در درخواست بگویم؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>بگویید به چه زبانی ترجمه شود و ترجمه‌ی کامل می‌خواهید یا فقط خلاصه.</p>
+		</details>
+		<details>
+			<summary>
+				<span>هزینه‌ی ابزارها از کجا مشخص می‌شود؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>مبلغ هر عکس، ویدیو یا آهنگ را پیش از ارسال می‌بینید و در صفحه‌ی قیمت‌ها هم آمده است.</p>
+		</details>
+		<details>
+			<summary>
+				<span>برای استفاده از ابزارها فیلترشکن لازم است؟</span><svg class="appgpt-icon" width="22" height="22" aria-hidden="true"><use href="#appgpt-icon-plus" /></svg>
+			</summary>
+			<p>نه. روی گوشی و کامپیوتر با اینترنت معمولی باز می‌شود.</p>
+		</details>
+	</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="appgpt-sticky" data-sticky>
+	<div class="appgpt-sticky-row">
+		<a class="appgpt-button appgpt-make-button" href="/chat?mode=auto">شروع کنید</a>
+		<div class="appgpt-download appgpt-download-small" role="group" aria-label="دانلود اپ" data-download>
+			<button type="button" class="appgpt-download-toggle" aria-expanded="false" aria-label="دانلود اپ از بازار، مایکت یا مستقیم" data-toggle="download">
+				<span class="appgpt-download-icon"
+					><i class="appgpt-arrow-icon" data-motion="nudge"
+						><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-download" /></svg></i
+					><i class="appgpt-close-icon"
+						><svg class="appgpt-icon" width="24" height="24" aria-hidden="true"><use href="#appgpt-icon-close" /></svg></i></span
+				><span class="appgpt-download-label"><b>دانلود اپ</b><small>از بازار، مایکت یا مستقیم</small></span>
+			</button>
+			<div class="appgpt-download-stores">
+				<a href="https://cafebazaar.ir/app/chat.appgpt"
+					><svg class="appgpt-icon" width="30" height="32" aria-hidden="true"><use href="#appgpt-icon-bazaar" /></svg><b>بازار</b></a
+				><a href="https://myket.ir/app/chat.appgpt"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-myket" /></svg><b>مایکت</b></a
+				><a href="/download/"
+					><svg class="appgpt-icon" width="26" height="26" aria-hidden="true"><use href="#appgpt-icon-android" /></svg><b>مستقیم</b></a
+				>
+			</div>
+		</div>
+	</div>
 </div>
-<!-- /wp:group -->
-<!-- /wp:appgpt/page-hero -->
-<!-- wp:appgpt/phone-demo {"chips":["عکس","آهنگ","گفتگو"]} /-->
-</div>
-<!-- /wp:group -->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section -->
-<!-- wp:group {"className":"agi-trio","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-trio">
-<!-- wp:appgpt/tool-card {"title":"گفتگو رایگان","description":"چت با هوش مصنوعی رایگان است؛ فقط برای ساخت عکس، ویدیو و آهنگ اعتبار می‌خرید.","icon":"message-square","href":"/chat"} /-->
-<!-- wp:appgpt/tool-card {"title":"ضمانت بازگشت وجه","description":"اگر ساخت ناموفق باشد، اعتبارش برمی‌گردد.","icon":"check","href":"/money-back"} /-->
-<!-- wp:appgpt/tool-card {"title":"بسته‌ی دلخواه","description":"به اندازه‌ی نیازتان بخرید، نه بیشتر.","icon":"plus","href":"/chat/pricing"} /-->
-</div>
-<!-- /wp:group -->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section {"anchor":"tools"} -->
-<!-- wp:group {"className":"agi-head","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-head">
-<!-- wp:heading -->
-<h2 class="wp-block-heading">همه‌ی ابزارهای هوش مصنوعی اپ جی‌پی‌تی</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>گروه کارتان را انتخاب کنید. «راهنما» یعنی صفحه‌ی آموزش آن ابزار آماده است و «در اپ» همان کار را مستقیم در اپ باز می‌کند.</p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-<!-- wp:shortcode -->
-[appgpt_catalog]
-<!-- /wp:shortcode -->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section -->
-<!-- wp:group {"className":"agi-dark","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-dark">
-<!-- wp:group {"className":"agi-dark-copy","layout":{"type":"default"}} -->
-<div class="wp-block-group agi-dark-copy">
-<!-- wp:heading -->
-<h2 class="wp-block-heading">همه‌ی ابزارها در یک حساب</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>خروجی هر ابزار را در ابزار بعدی به کار ببرید: عکسی که ساختید را واضح کنید، متحرکش کنید یا برایش آهنگ بسازید؛ بدون جابه‌جا شدن بین سایت‌ها و حساب‌ها.</p>
-<!-- /wp:paragraph -->
-<!-- wp:list {"className":"agi-pills"} -->
-<ul class="wp-block-list agi-pills">
-<!-- wp:list-item -->
-<li>عکس</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>ادیت عکس</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>ویدیو</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>آهنگ</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>نوشتن</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>ترجمه</li>
-<!-- /wp:list-item -->
-</ul>
-<!-- /wp:list -->
-</div>
-<!-- /wp:group -->
-<!-- wp:list {"className":"agd-stats"} -->
-<ul class="wp-block-list agd-stats">
-<!-- wp:list-item -->
-<li><strong>۱۸ ابزار</strong>در یک صفحه</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li><strong>۶ گروه کار</strong>از عکس تا ترجمه</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li><strong>۱ حساب</strong>برای همه‌ی کارها</li>
-<!-- /wp:list-item -->
-</ul>
-<!-- /wp:list -->
-</div>
-<!-- /wp:group -->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/section {"width":"prose"} -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">ابزار مناسب کارتان را چطور پیدا کنید؟</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>اول ببینید چه چیزی در دست دارید و چه چیزی می‌خواهید تحویل بگیرید. جدول زیر رایج‌ترین کارها را به ابزار مناسبشان وصل می‌کند.</p>
-<!-- /wp:paragraph -->
-<!-- wp:appgpt/comparison-table {"caption":"از کار به ابزار","corner":"می‌خواهم…","columns":["ابزار","چه چیزی می‌دهید","چه چیزی می‌گیرید"],"rows":[{"label":"عکس تازه بسازم","values":["ساخت عکس با هوش مصنوعی","یک جمله یا عکس خودتان","عکس تازه"]},{"label":"عکسم را ویرایش کنم","values":["ادیت عکس با هوش مصنوعی","عکس و توضیح تغییر","همان عکس با تغییر"]},{"label":"عکس قدیمی را واضح کنم","values":["افزایش کیفیت عکس","عکس تار یا کوچک","عکس واضح‌تر"]},{"label":"عکس محصول تمیز داشته باشم","values":["حذف پس زمینه عکس","عکس محصول","عکس با پس‌زمینه‌ی ساده"]},{"label":"ویدیو برای ریلز بسازم","values":["ساخت ویدیو با هوش مصنوعی","توصیف صحنه یا یک عکس","ویدیوی کوتاه"]},{"label":"برای تولد آهنگ بسازم","values":["ساخت آهنگ با هوش مصنوعی","موضوع یا شعر","آهنگ فارسی"]},{"label":"جواب سؤالم را بگیرم","values":["سوال از هوش مصنوعی","سؤال به فارسی","پاسخ و توضیح"]},{"label":"PDF انگلیسی را بفهمم","values":["ترجمه فایل pdf انگلیسی به فارسی","فایل PDF","ترجمه یا خلاصه"]}]} /-->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">ابزار هوش مصنوعی رایگان و فارسی</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>گفتگو با هوش مصنوعی در اپ جی‌پی‌تی رایگان است و سهمیه‌ی آن هر ۵ ساعت دوباره پر می‌شود؛ پس سؤال پرسیدن، نوشتن، ترجمه و خلاصه‌ی فایل را بدون پرداخت شروع می‌کنید. ابزارهای ساخت عکس، ویدیو و آهنگ با اعتبار کار می‌کنند و لازم نیست اشتراک ماهانه بخرید؛ به اندازه‌ی نیازتان بسته می‌سازید و اگر ساختی به‌خاطر خطای سیستم ناموفق باشد، طبق [appgpt_anchor path="/money-back" text="ضمانت بازگشت وجه"] اعتبارش برمی‌گردد.</p>
-<!-- /wp:paragraph -->
-<!-- wp:paragraph -->
-<p>همه‌ی ابزارها فارسی را می‌فهمند. لازم نیست درخواست را به انگلیسی ترجمه کنید یا پرامپت‌نویسی بلد باشید؛ همان‌طور که با یک آدم حرف می‌زنید بنویسید.</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">چرا همه‌ی ابزارها در یک اپ؟</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>بیشتر ابزارهای هوش مصنوعی فقط یک کار می‌کنند و هر کدام حساب، اشتراک و پرداخت جدا می‌خواهد؛ معمولاً هم با کارت ارزی و فیلترشکن. در اپ جی‌پی‌تی با یک حساب و پرداخت ریالی برای هر کار، از ساخت عکس تا آهنگ و ترجمه را انجام می‌دهید و خروجی هر ابزار را در ابزار بعدی به کار می‌برید؛ مثلاً عکسی که ساختید را متحرک می‌کنید یا برای آهنگتان کاور می‌سازید.</p>
-<!-- /wp:paragraph -->
-<!-- wp:list {"className":"agr-checklist"} -->
-<ul class="wp-block-list agr-checklist">
-<!-- wp:list-item -->
-<li>یک حساب با شماره‌ی موبایل ایرانی</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>پرداخت ریالی به اندازه‌ی نیاز</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>بدون فیلترشکن روی موبایل و کامپیوتر</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>همه‌ی ساخته‌ها در «ساخته‌های من»</li>
-<!-- /wp:list-item -->
-</ul>
-<!-- /wp:list -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">ابزارهای هوش مصنوعی روی گوشی</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>همه‌ی این ابزارها روی موبایل هم هست. اپ را روی اندروید نصب کنید یا در آیفون به صفحه‌ی اصلی اضافه کنید؛ راه‌ها را در صفحه‌ی [appgpt_anchor path="/download" text="دانلود هوش مصنوعی فارسی"] ببینید. اگر دنبال یک سرویس داخلی هستید، درباره‌ی [appgpt_anchor path="/iranian-ai" text="هوش مصنوعی ایرانی"] بیشتر بخوانید و برای شناختن تیم سازنده، [appgpt_anchor path="/about" text="درباره‌ی اپ جی‌پی‌تی"] را ببینید.</p>
-<!-- /wp:paragraph -->
-<!-- /wp:appgpt/section -->
-<!-- wp:appgpt/cta-banner {"title":"ابزار مناسب کارتان را امتحان کنید","text":"با یک درخواست روشن شروع کنید و جزئیات را در گفتگوی بعدی دقیق‌تر کنید.","href":"/chat"} /-->
-<!-- wp:appgpt/section {"width":"prose","anchor":"faq"} -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">پرسش‌های پرتکرار درباره‌ی ابزارهای هوش مصنوعی</h2>
-<!-- /wp:heading -->
-<!-- wp:appgpt/faq {"items":[{"q":"کدام ابزارهای هوش مصنوعی اپ جی‌پی‌تی رایگان‌اند؟","a":"گفتگو، سؤال‌وجواب، نوشتن، ترجمه و خلاصه‌ی فایل رایگان است و سهمیه‌اش هر ۵ ساعت پر می‌شود. ساخت عکس، ویدیو و آهنگ با اعتبار انجام می‌شود."},{"q":"از کدام گروه برای یک ایده‌ی تصویری شروع کنم؟","a":"اگر تصویر تازه می‌خواهید، گروه ساخت عکس را ببینید. اگر عکس آماده دارید، گروه ادیت عکس برای تغییر همان تصویر است."},{"q":"«راهنما» و «در اپ» روی کارت‌ها یعنی چه؟","a":"«راهنما» یعنی صفحه‌ی آموزش و نمونه‌های آن ابزار آماده است. «در اپ» همان کار را با یک درخواست نمونه مستقیم در اپ باز می‌کند."},{"q":"می‌توانم درخواست را به فارسی بنویسم؟","a":"بله. همه‌ی ابزارها فارسی را می‌فهمند. در درخواستتان خروجی، جزئیات مهم و چیزهایی را که نباید تغییر کنند مشخص کنید."},{"q":"باید بین مدل‌های هوش مصنوعی انتخاب کنم؟","a":"نه. برای هر درخواست بهترین مدل خودکار انتخاب می‌شود و شما فقط کار را توضیح می‌دهید."},{"q":"برای ترجمه‌ی فایل چه چیزی را در درخواست بگویم؟","a":"زبان مقصد را تعیین کنید و بگویید ترجمه‌ی کامل می‌خواهید یا فقط خلاصه و بخش‌های اصلی."},{"q":"هزینه‌ی ابزارها از کجا مشخص می‌شود؟","a":"قیمت هر نوع کار، مثل هر عکس، ویدیو یا آهنگ، در صفحه‌ی قیمت‌های داخل اپ آمده است و بسته را به اندازه‌ی نیازتان می‌سازید."},{"q":"برای استفاده از ابزارها فیلترشکن لازم است؟","a":"نه. اپ جی‌پی‌تی روی موبایل و کامپیوتر با اینترنت معمولی کار می‌کند."}]} /-->
-<!-- /wp:appgpt/section -->
+<!-- /wp:html -->

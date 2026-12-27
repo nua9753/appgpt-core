@@ -1,21 +1,14 @@
 <?php
-/**
- * Uses the same FAQ data for visible markup and Rank Math's graph.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Blocks;
 
+use AppGPT\Core\Pages\Landing;
 use AppGPT\Core\Pages\Manager;
 use WP_Post;
 
 final class FaqSchema {
 	public function __construct( private Manager $pages, private View $view ) {}
 
-	/** @param array<string, mixed> $attributes FAQ block attributes.
-	 * @return list<array{question: string, answer: string}>
-	 */
 	public static function entries( View $view, array $attributes ): array {
 		$items = array();
 		foreach ( $view->rows( $attributes, 'items' ) as $item ) {
@@ -28,9 +21,6 @@ final class FaqSchema {
 		return $items;
 	}
 
-	/** @param array<string, mixed> $graph Rank Math JSON-LD graph.
-	 * @return array<string, mixed>
-	 */
 	public function graph( array $graph ): array {
 		$post = get_queried_object();
 		if ( ! $post instanceof WP_Post || post_password_required( $post ) || ( null === $this->pages->active_definition( $post ) && '' === $this->pages->article_type( $post ) ) ) {
@@ -50,7 +40,6 @@ final class FaqSchema {
 		if ( ! $questions ) {
 			return $graph;
 		}
-		// Keep the managed page's base type alongside FAQPage in Rank Math's node.
 		if ( isset( $graph['WebPage'] ) && is_array( $graph['WebPage'] ) ) {
 			$types                          = (array) ( $graph['WebPage']['@type'] ?? 'WebPage' );
 			$graph['WebPage']['@type']      = array_values( array_unique( array_merge( $types, array( 'FAQPage' ) ) ) );
@@ -66,10 +55,6 @@ final class FaqSchema {
 		return $graph;
 	}
 
-	/** @param array<array<string, mixed>> $blocks Parsed block tree.
-	 * @param list<int> $refs References already followed on the current branch.
-	 * @return list<array{question: string, answer: string}>
-	 */
 	private function visible( array $blocks, array $refs = array() ): array {
 		$items = array();
 		foreach ( $blocks as $block ) {
@@ -80,6 +65,9 @@ final class FaqSchema {
 			}
 			if ( 'appgpt/faq' === $name ) {
 				$items = array_merge( $items, self::entries( $this->view, $attrs ) );
+			}
+			if ( 'core/html' === $name ) {
+				$items = array_merge( $items, Landing::questions( (string) ( $block['innerHTML'] ?? '' ) ) );
 			}
 			if ( 'core/block' === $name ) {
 				$id        = (int) ( $attrs['ref'] ?? 0 );

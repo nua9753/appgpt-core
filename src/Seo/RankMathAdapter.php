@@ -1,9 +1,4 @@
 <?php
-/**
- * Writes page SEO and integrates with Rank Math's existing output.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Seo;
 
@@ -50,10 +45,6 @@ final class RankMathAdapter extends PostMetaAdapter {
 		add_filter( 'rank_math/frontend/canonical', static fn ( $url ) => apply_filters( 'appgpt_core_canonical', $url ) );
 	}
 
-	/**
-	 * @param array{title: string, description: string, keywords: list<string>, canonical?: string, robots?: list<string>} $page Page SEO data.
-	 * @return array<string, string|list<string>>
-	 */
 	public function metadata( array $page, string $permalink, string $image ): array {
 		$meta = array(
 			'rank_math_title'          => $page['title'],
@@ -74,7 +65,6 @@ final class RankMathAdapter extends PostMetaAdapter {
 		return $meta;
 	}
 
-	/** @return array{title: string, description: string} */
 	public function read( int $id ): array {
 		return array(
 			'title'       => (string) get_post_meta( $id, 'rank_math_title', true ),
@@ -86,9 +76,6 @@ final class RankMathAdapter extends PostMetaAdapter {
 		return function_exists( 'rank_math_get_breadcrumbs' ) ? (string) rank_math_get_breadcrumbs() : '';
 	}
 
-	/**
-	 * @param array<string, bool|int|string> $brand Saved Brand settings.
-	 */
 	public function sync_brand( array $brand ): bool|WP_Error {
 		$stored = get_option( 'rank-math-options-titles' );
 		if ( ! $this->available() || ! is_array( $stored ) ) {

@@ -1,4 +1,3 @@
-/* Admin screens load no block styles, so the font is declared here too. */
 @font-face {
 	font-family: Vazirmatn;
 	src: url(../../assets/fonts/Vazirmatn.woff2) format("woff2");
@@ -7,7 +6,6 @@
 	font-display: swap;
 }
 
-/* Dialogs and menus render outside the screen, in the page body. */
 .appgpt-admin,
 .appgpt-modal,
 .appgpt-popover {
@@ -35,7 +33,6 @@
 	line-height: 1.75;
 }
 
-/* The header reaches the edges of the WordPress content area. */
 .wrap.appgpt-admin {
 	--appgpt-gutter: clamp(16px, 2.6vw, 36px);
 
@@ -72,7 +69,6 @@
 	border: 0;
 }
 
-/* Header and sections. */
 .appgpt-admin .appgpt-head {
 	padding: 20px max(var(--appgpt-gutter), calc((100% - 1168px) / 2)) 0;
 	border-block-end: 1px solid var(--appgpt-line);
@@ -153,7 +149,6 @@
 	padding-block-start: 24px;
 }
 
-/* Shared parts. */
 .appgpt-admin h2 {
 	margin: 0;
 	padding: 0;
@@ -295,7 +290,6 @@
 	color: var(--appgpt-ink);
 }
 
-/* Pages. */
 .appgpt-admin .appgpt-toolbar {
 	display: flex;
 	flex-wrap: wrap;
@@ -543,7 +537,6 @@
 	color: #fff;
 }
 
-/* Settings. */
 .appgpt-admin .appgpt-layout {
 	display: grid;
 	gap: 24px;
@@ -766,7 +759,6 @@
 	font-weight: 600;
 }
 
-/* Trend editor. */
 .appgpt-admin .appgpt-presets,
 .appgpt-admin .appgpt-media {
 	display: flex;
@@ -947,7 +939,6 @@
 	font-weight: 600;
 }
 
-/* Template picker. */
 .appgpt-admin .appgpt-crumbs {
 	display: flex;
 	flex-wrap: wrap;
@@ -1004,6 +995,8 @@
 
 .appgpt-admin .appgpt-tile {
 	display: block;
+
+	align-self: start;
 	min-inline-size: 0;
 	padding: 0;
 	border: 0;
@@ -1149,7 +1142,37 @@
 	block-size: 28px;
 }
 
-/* Announcement. */
+.appgpt-admin .appgpt-layout.is-summary {
+	grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+}
+
+.appgpt-admin .is-summary .appgpt-fields {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.appgpt-admin .appgpt-summary {
+	display: grid;
+	gap: 10px;
+	padding: 18px 0;
+	border-top: 1px solid var(--appgpt-line);
+}
+
+.appgpt-admin .appgpt-summary header {
+	display: grid;
+	gap: 4px;
+}
+
+.appgpt-admin .appgpt-summary header a {
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.appgpt-admin .appgpt-summary p {
+	margin: 0;
+	line-height: 1.9;
+	white-space: pre-line;
+}
+
 .appgpt-admin .appgpt-layout.is-announce {
 	grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
 }
@@ -1340,7 +1363,6 @@
 	background: #e4e7ec;
 }
 
-/* Claude connection. */
 .appgpt-admin .appgpt-mcp > .notice {
 	margin: 0;
 }
@@ -1496,7 +1518,6 @@
 	accent-color: var(--appgpt-ink);
 }
 
-/* Positioned, so hidden labels inside a wide table cannot widen the page. */
 .appgpt-admin .appgpt-scroll {
 	position: relative;
 	overflow-x: auto;
@@ -1537,7 +1558,6 @@
 	align-items: center;
 }
 
-/* Dialogs and row menus. */
 .appgpt-modal {
 	max-inline-size: 460px;
 	border-radius: 14px;
@@ -1570,9 +1590,34 @@
 	direction: rtl;
 }
 
+.appgpt-admin .appgpt-prizes :is(th, td) {
+	padding-inline: 0 14px;
+}
+
+.appgpt-admin .appgpt-prizes :is(th, td):first-child {
+	padding-inline-start: 14px;
+}
+
+.appgpt-admin .appgpt-prizes + .appgpt-note {
+	margin-block-start: 14px;
+}
+
+.appgpt-admin .appgpt-wheel .appgpt-card-head .components-button {
+	margin-inline-start: 12px;
+}
+
+.appgpt-admin .appgpt-prizes td:nth-child(4),
+.appgpt-admin .appgpt-prizes td:nth-child(5) {
+	inline-size: 110px;
+}
+
+.appgpt-admin .appgpt-prizes td:nth-child(n + 6) {
+	white-space: nowrap;
+}
+
 @media (max-width: 1100px) {
 
-	.appgpt-admin .appgpt-layout:is(.is-brand, .is-policy, .is-trend, .is-templates, .is-announce),
+	.appgpt-admin .appgpt-layout:is(.is-brand, .is-policy, .is-trend, .is-templates, .is-announce, .is-summary),
 	.appgpt-admin .appgpt-pair {
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -1585,7 +1630,6 @@
 		position: static;
 	}
 
-	/* What is on the page now comes before the long gallery. */
 	.appgpt-admin .appgpt-chosen {
 		order: -1;
 	}
@@ -1617,7 +1661,36 @@
 		max-inline-size: none;
 	}
 
-	/* Each page becomes a small card instead of a squeezed table row. */
+	.appgpt-admin .appgpt-prizes,
+	.appgpt-admin .appgpt-prizes tbody {
+		display: block;
+	}
+
+	.appgpt-admin .appgpt-prizes thead {
+		display: none;
+	}
+
+	.appgpt-admin .appgpt-prizes tr {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 10px;
+		padding: 16px 14px;
+		border-block-end: 1px solid var(--appgpt-line);
+	}
+
+	.appgpt-admin .appgpt-prizes tr td {
+		inline-size: auto;
+		padding: 0;
+		border: 0;
+	}
+
+	.appgpt-admin .appgpt-prizes td::before {
+		content: attr(data-label);
+		display: block;
+		color: var(--appgpt-muted);
+		font-size: 13px;
+	}
+
 	.appgpt-admin .appgpt-pages,
 	.appgpt-admin .appgpt-pages tbody {
 		display: block;

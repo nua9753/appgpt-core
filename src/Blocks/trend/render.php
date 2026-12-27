@@ -1,9 +1,4 @@
 <?php
-/**
- * Renders the seasonal trend box from the Trend settings (اپ جی‌پی‌تی › ترند).
- *
- * @package AppGPT\Core
- */
 
 use AppGPT\Core\Blocks\View;
 use AppGPT\Core\Pages\Templates;

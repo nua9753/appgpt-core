@@ -5,9 +5,7 @@
 		let stored = null;
 		try {
 			stored = localStorage.getItem( 'appgpt-theme' );
-		} catch {
-			// Without storage the menu starts on the system setting.
-		}
+		} catch {}
 		choice.value = stored || 'system';
 		choice.addEventListener( 'change', () => {
 			const theme = choice.value;
@@ -22,9 +20,7 @@
 			}
 			try {
 				localStorage.setItem( 'appgpt-theme', theme );
-			} catch {
-				// The current visual preference still works when storage is unavailable.
-			}
+			} catch {}
 		} );
 	}
 

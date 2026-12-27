@@ -1,8 +1,4 @@
 <?php
-/** Encrypts MCP data stored at rest using an installation-specific key.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Mcp\Safety;
 

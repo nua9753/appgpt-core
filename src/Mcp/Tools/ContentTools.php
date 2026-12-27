@@ -1,8 +1,4 @@
 <?php
-/** Draft-first editorial tools.
- *
- * @package AppGPT\Core
- */
 
 namespace AppGPT\Core\Mcp\Tools;
 
@@ -170,10 +166,6 @@ final class ContentTools {
 		$registry->add( 'internal_links_find', 'یافتن لینک‌های داخلی', 'read', array( $this, 'links' ), $page + array( 'url' => $string ), array( 'url' ) );
 	}
 
-	/**
-	 * @param array<string, mixed> $args Query filters.
-	 * @return array<string, mixed>
-	 */
 	public function listing( array $args ): array {
 		$type  = $args['post_type'] ?? 'any';
 		$types = 'any' === $type ? Content::TYPES : array_intersect( Content::TYPES, array( $type ) );
@@ -235,10 +227,6 @@ final class ContentTools {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $args Post selector and projections.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function get( array $args ): array|WP_Error {
 		$post = Content::post( $args );
 		if ( ! $post || ! Content::readable( $post ) ) {
@@ -294,11 +282,6 @@ final class ContentTools {
 		return new WP_Error( 'not_found', 'محتوا در دسترس نیست.' );
 	}
 
-	/**
-	 * @param array<string, mixed> $args Draft fields.
-	 * @param array<string, mixed> $identity Active credential.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function create( array $args, array $identity ): array|WP_Error {
 		$type = $args['post_type'];
 		$kind = in_array( $type, Content::TYPES, true ) ? get_post_type_object( $type ) : null;
@@ -340,11 +323,6 @@ final class ContentTools {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $args News draft fields.
-	 * @param array<string, mixed> $identity Active credential.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function news( array $args, array $identity ): array|WP_Error {
 		$url = esc_url_raw( $args['source_url'], array( 'http', 'https' ) );
 		if ( ! $url || ! wp_parse_url( $url, PHP_URL_HOST ) ) {
@@ -376,10 +354,6 @@ final class ContentTools {
 		return wp_kses_post( $text );
 	}
 
-	/**
-	 * @param array<string, mixed> $args Draft fields.
-	 * @return array<string, mixed>
-	 */
 	private function patch( array $args ): array {
 		$input = array();
 		foreach ( array(
@@ -400,10 +374,6 @@ final class ContentTools {
 		return $input;
 	}
 
-	/**
-	 * @param array<string, mixed> $args Additional draft fields.
-	 * @param array<string, mixed> $identity Active credential.
-	 */
 	private function validate_related( array $args, array $identity, string $type ): bool|WP_Error {
 		$type_object = get_post_type_object( $type );
 		foreach ( (array) ( $args['terms'] ?? array() ) as $taxonomy => $ids ) {
@@ -432,10 +402,6 @@ final class ContentTools {
 		return true;
 	}
 
-	/**
-	 * @param array<string, mixed> $args Additional draft fields.
-	 * @return list<string>
-	 */
 	private function related( int $id, array $args ): array {
 		$warnings = array();
 		foreach ( (array) ( $args['terms'] ?? array() ) as $tax => $ids ) {
@@ -463,11 +429,6 @@ final class ContentTools {
 		return $warnings;
 	}
 
-	/**
-	 * @param array<string, mixed> $args Mutation arguments.
-	 * @param array<string, mixed> $identity Active credential.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function update( string $tool, array $args, array $identity ): array|WP_Error {
 		$post = Content::post( $args );
 		if ( ! $post || ! current_user_can( 'edit_post', $post->ID ) ) {
@@ -486,11 +447,6 @@ final class ContentTools {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $args Mutation arguments.
-	 * @param array<string, mixed> $identity Active credential.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	private function update_locked( WP_Post $post, string $tool, array $args, array $identity ): array|WP_Error {
 		$id = $post->ID;
 		if ( (int) get_option( 'page_on_front' ) === $id ) {
@@ -619,11 +575,6 @@ final class ContentTools {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $old Existing values.
-	 * @param array<string, mixed> $proposed Proposed values.
-	 * @return array<string, mixed>
-	 */
 	private function diff( array $old, array $proposed ): array {
 		$changes = array();
 		foreach ( $proposed as $key => $value ) {
@@ -638,16 +589,10 @@ final class ContentTools {
 		return $changes;
 	}
 
-	/** @return list<int> */
 	private function path( string $path ): array {
 		return preg_match( '/^[0-9]+(?:\.[0-9]+){0,15}$/D', $path ) ? array_map( 'intval', explode( '.', $path ) ) : array();
 	}
 
-	/**
-	 * @param array<int|string, array<string, mixed>> $blocks Gutenberg tree.
-	 * @param list<int> $path Zero-based block path.
-	 * @param array<string, mixed> $replacement Replacement block.
-	 */
 	private function replace_block( array &$blocks, array $path, array $replacement ): bool {
 		$index = array_shift( $path );
 		if ( ! isset( $blocks[ $index ] ) ) {
@@ -660,10 +605,6 @@ final class ContentTools {
 		return $this->replace_block( $blocks[ $index ]['innerBlocks'], $path, $replacement );
 	}
 
-	/**
-	 * @param array<string, mixed> $args Block selector.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function blocks( array $args ): array|WP_Error {
 		$post = Content::post( $args );
 		if ( ! $post || ! Content::readable( $post ) ) {
@@ -689,10 +630,6 @@ final class ContentTools {
 		) : $this->missing();
 	}
 
-	/**
-	 * @param array<string, mixed> $args Post and pagination.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function revisions( array $args ): array|WP_Error {
 		$post = Content::post( $args );
 		if ( ! $post || ! current_user_can( 'edit_post', $post->ID ) ) {
@@ -720,10 +657,6 @@ final class ContentTools {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $args Post and revision selectors.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function revision_diff( array $args ): array|WP_Error {
 		$post = Content::post( $args );
 		$rev  = get_post( $args['revision_id'] );
@@ -737,10 +670,6 @@ final class ContentTools {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $args Term query.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function terms( array $args ): array|WP_Error {
 		if ( ! in_array( $args['taxonomy'], array( 'category', 'agm_news_topic' ), true ) ) {
 			return $this->missing();
@@ -761,10 +690,6 @@ final class ContentTools {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $args Proposed term.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function create_term( array $args ): array|WP_Error {
 		$tax = get_taxonomy( $args['taxonomy'] );
 		if ( ! $tax || ! in_array( $tax->name, array( 'category', 'agm_news_topic' ), true ) || ! current_user_can( $tax->cap->manage_terms ) ) {
@@ -783,7 +708,6 @@ final class ContentTools {
 		);
 	}
 
-	/** @return array<string, mixed> */
 	public function menus(): array {
 		$list = array();
 		foreach ( wp_get_nav_menus() as $menu ) {
@@ -806,11 +730,6 @@ final class ContentTools {
 		return array( 'menus' => $list );
 	}
 
-	/**
-	 * @param array<string, mixed> $args Menu mutation.
-	 * @param array<string, mixed> $identity Active credential.
-	 * @return array<string, mixed>|WP_Error
-	 */
 	public function menu_update( array $args, array $identity ): array|WP_Error {
 		$menu = wp_get_nav_menu_object( $args['id'] );
 		if ( ! $menu || ! current_user_can( 'edit_theme_options' ) ) {
@@ -840,10 +759,6 @@ final class ContentTools {
 		);
 	}
 
-	/**
-	 * @param array<string, mixed> $args URL and pagination.
-	 * @return array<string, mixed>
-	 */
 	public function links( array $args ): array {
 		$page   = max( 1, (int) ( $args['cursor'] ?? 1 ) );
 		$size   = (int) ( $args['per_page'] ?? 25 );

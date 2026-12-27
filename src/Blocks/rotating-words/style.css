@@ -70,10 +70,6 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-	/*
-	 * The site theme stops every animation under reduced motion.
-	 * The owner wants this motion kept, so it is restated here.
-	 */
 	.ag-rot-track {
 		animation: ag-word-step 12.5s steps(var(--ag-rotation-steps), end) infinite !important;
 	}
