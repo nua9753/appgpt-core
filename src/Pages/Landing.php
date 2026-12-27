@@ -78,7 +78,7 @@ final class Landing {
 		if ( '' === $look || post_password_required( $post ) ) {
 			return $content;
 		}
-		return $this->dress( $this->crumbs( $content ), $look );
+		return $this->dress( $this->latest( $this->crumbs( $content ) ), $look );
 	}
 
 	public function dress( string $content, string $look, string $tone = '' ): string {
@@ -194,11 +194,30 @@ final class Landing {
 		return (string) preg_replace_callback( '#(<nav\b[^>]*aria-label="مسیر صفحه"[^>]*>).*?</nav>#s', static fn ( array $nav ): string => $nav[1] . $trail . '</nav>', $content, 1 );
 	}
 
+	private function latest( string $content ): string {
+		$queues = array();
+		return (string) preg_replace_callback(
+			'#<a href="[^"]*" data-latest="(post|agm_news)"(.*?<h3\b[^>]*>).*?</h3>#s',
+			static function ( array $card ) use ( &$queues ): string {
+				$queues[ $card[1] ] ??= get_posts(
+					array(
+						'post_type'   => $card[1],
+						'numberposts' => 4,
+					)
+				);
+				$post                 = array_shift( $queues[ $card[1] ] );
+				return $post ? sprintf( '<a href="%s"%s%s</h3>', esc_url( get_permalink( $post ) ), $card[2], esc_html( get_the_title( $post ) ) ) : $card[0];
+			},
+			$content
+		);
+	}
+
 	private function links( string $content ): string {
 		$brand = $this->view->settings->get( 'brand' );
 		$shops = array(
 			'https://cafebazaar.ir/app/chat.appgpt' => (string) $brand['bazaar_url'],
 			'https://myket.ir/app/chat.appgpt'      => (string) $brand['myket_url'],
+			'/downloads/appgpt.apk'                 => (string) $brand['apk_url'],
 		);
 		$html  = new WP_HTML_Tag_Processor( $content );
 		while ( $html->next_tag( array( 'tag_name' => 'A' ) ) ) {

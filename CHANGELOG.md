@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.15.3]
+
+- Home page: the blog and news cards show the latest posts and link straight to them.
+- The direct Android link follows «پیوند فایل APK» in «برند و تماس» on every page.
+- Drawings that repeat on one page no longer share the same ids.
+- The home, download, video, animation and tools pages need «بازسازی از قالب» once.
+
 ## [1.15.2]
 
 - Home page: the search title is the brand in Persian and English with «هوش مصنوعی آنلاین». Open «بازسازی از قالب» once on the home page to receive it.
