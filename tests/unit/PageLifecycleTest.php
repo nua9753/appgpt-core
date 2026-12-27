@@ -1,6 +1,7 @@
 <?php
 
 use AppGPT\Core\Pages\Manager;
+use AppGPT\Core\Pages\Moved;
 use AppGPT\Core\Seo\Provider;
 use AppGPT\Core\Settings\Settings;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -81,6 +82,47 @@ final class PageLifecycleTest extends TestCase {
 		self::assertTrue( $pages->request( 'pricing', 'deactivate', $confirmation['confirmation'] ) );
 		self::assertSame( 'draft', get_post_status( $post->ID ) );
 		self::assertNull( $pages->active_definition( get_post( $post->ID ) ) );
+	}
+
+	public function test_page_from_the_root_moves_under_its_parent_and_answers_the_old_address(): void {
+		self::assertNull( get_page_by_path( 'ai-models', OBJECT, 'page' ) );
+		$id            = wp_insert_post(
+			array(
+				'post_type'    => 'page',
+				'post_status'  => 'publish',
+				'post_name'    => 'claude',
+				'post_title'   => 'Claude fixture',
+				'post_content' => 'Old text',
+				'meta_input'   => array(
+					'_appgpt_core_page'   => 'claude',
+					'_appgpt_core_active' => '1',
+				),
+			)
+		);
+		$this->posts[] = $id;
+		$pages         = $this->manager();
+		foreach ( array( 'models', 'claude' ) as $key ) {
+			file_put_contents( $this->templates . '/' . $key . '.html', '<!-- wp:paragraph --><p>Fixture</p><!-- /wp:paragraph -->' );
+		}
+		self::assertSame( $id, $pages->find( 'claude' )?->ID );
+		$confirmation = $pages->request( 'claude', 'rebuild', '' );
+		self::assertIsArray( $confirmation );
+		self::assertInstanceOf( WP_Error::class, $pages->request( 'claude', 'rebuild', $confirmation['confirmation'] ) );
+		self::assertSame( 'Old text', get_post( $id )->post_content );
+
+		self::assertTrue( $pages->request( 'models', 'activate', '' ) );
+		$models = $pages->find( 'models' );
+		self::assertInstanceOf( WP_Post::class, $models );
+		$this->posts[] = $models->ID;
+		self::assertSame( 'ai-models', $models->post_name );
+
+		$confirmation = $pages->request( 'claude', 'rebuild', '' );
+		self::assertIsArray( $confirmation );
+		self::assertTrue( $pages->request( 'claude', 'rebuild', $confirmation['confirmation'] ) );
+		self::assertSame( 'ai-models/claude', get_page_uri( $id ) );
+		self::assertSame( 'publish', get_post_status( $id ) );
+		self::assertSame( get_permalink( $id ) . '?utm_source=a', ( new Moved( $pages ) )->target( '/claude/?utm_source=a' ) );
+		self::assertSame( '', ( new Moved( $pages ) )->target( '/something/' ) );
 	}
 
 	public static function existing_routes(): array {

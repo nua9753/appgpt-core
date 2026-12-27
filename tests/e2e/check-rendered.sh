@@ -17,6 +17,8 @@ curl --fail --silent --retry 10 --retry-connrefused --retry-delay 1 "$APPGPT_TES
 node tests/e2e/site-consistency.mjs
 redirect=$(curl --silent --output /dev/null --write-out '%{http_code} %{redirect_url}' "$APPGPT_TEST_URL/retired-article-fixture/")
 test "$redirect" = "301 $APPGPT_TEST_URL/published-article-fixture/"
+redirect=$(curl --silent --output /dev/null --write-out '%{http_code} %{redirect_url}' "$APPGPT_TEST_URL/claude/")
+test "$redirect" = "301 $APPGPT_TEST_URL/ai-models/claude/"
 
 if [ "${APPGPT_SEO_PROVIDER:-}" = yoast ]; then
   npm install --prefix "$APPGPT_BROWSER_TOOLS" playwright lighthouse chrome-launcher

@@ -12,6 +12,7 @@ use AppGPT\Core\Pages\Manager;
 use AppGPT\Core\Pages\Landing;
 use AppGPT\Core\Pages\Layout;
 use AppGPT\Core\Pages\Catalog;
+use AppGPT\Core\Pages\Moved;
 use AppGPT\Core\Pages\Pictures;
 use AppGPT\Core\Pages\Archive;
 use AppGPT\Core\Pages\Templates;
@@ -22,7 +23,7 @@ use AppGPT\Core\Site\Menu;
 use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
 
 final class Plugin {
-	public const VERSION = '1.18.0';
+	public const VERSION = '1.19.0';
 
 	public function __construct( private string $file ) {}
 
@@ -48,6 +49,7 @@ final class Plugin {
 		( new Magazine( $this->file, $view, $landing ) )->register();
 		( new Layout( $pages, $view, $landing ) )->register();
 		$menu->register();
+		( new Moved( $pages ) )->register();
 		( new Announcement( $pages, $view ) )->register();
 		( new Catalog( $view, $pages ) )->register();
 		( new Archive( $pages, $view ) )->register();
