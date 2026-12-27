@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.15.1]
+
+- Myket is shown as «به‌زودی» in every download button until its address is filled in «برند و تماس»; the link pointed to a listing that does not exist yet.
+- Dark mode: the logo in the header, the mobile menu and the footer is visible, and so is the arrow of the send button in articles.
+- The managed home page keeps the title the site already has.
+- The download page and the download buttons need «بازسازی از قالب» once for the new wording.
+
 ## [1.15.0]
 
 - New look for every landing: one bright colour per page that follows the chosen sample, bolder headings, and a download capsule that opens to Bazaar, Myket and the direct file. The capsule and the start button stay in a bar at the bottom once the hero has scrolled away. Titles, descriptions, headings and keywords are unchanged.

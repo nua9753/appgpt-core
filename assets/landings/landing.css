@@ -2523,3 +2523,13 @@
 	background: var(--tone);
 	color: #14161c;
 }
+
+.appgpt-download-stores a[aria-disabled] {
+	cursor: default;
+	opacity: 0.55;
+}
+
+.appgpt-download-stores a[aria-disabled] b::after {
+	content: " (به‌زودی)";
+	font-weight: 400;
+}

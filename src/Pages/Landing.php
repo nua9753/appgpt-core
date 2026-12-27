@@ -206,8 +206,13 @@ final class Landing {
 			if ( ! is_string( $href ) ) {
 				continue;
 			}
-			if ( ! empty( $shops[ $href ] ) ) {
-				$html->set_attribute( 'href', $shops[ $href ] );
+			if ( isset( $shops[ $href ] ) ) {
+				if ( '' !== $shops[ $href ] ) {
+					$html->set_attribute( 'href', $shops[ $href ] );
+				} else {
+					$html->remove_attribute( 'href' );
+					$html->set_attribute( 'aria-disabled', 'true' );
+				}
 			} elseif ( str_starts_with( $href, '/' ) && '' === $this->view->link( $href ) ) {
 				isset( self::DOORS[ $href ] ) ? $html->set_attribute( 'href', self::DOORS[ $href ] ) : $html->remove_attribute( 'href' );
 			}
