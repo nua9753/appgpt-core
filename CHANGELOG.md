@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.16.0]
+
+- «درباره‌ی ما», «ضمانت بازگشت وجه» and «حریم خصوصی» use the same look as the other pages.
+- Home page: each blog card shows the featured image of its own post.
+- Eight tool pages have a new help table for results that go wrong, and one more question each.
+- Download page: the direct file shows its own version from «نسخه‌ی APK» in «برند و تماس», next to the Cafe Bazaar version.
+- Articles have a single main heading; an extra or empty one inside the text is corrected on display.
+- These pages need «بازسازی از قالب» once.
+
 ## [1.15.3]
 
 - Home page: the blog and news cards show the latest posts and link straight to them.

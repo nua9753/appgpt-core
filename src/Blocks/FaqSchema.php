@@ -67,7 +67,7 @@ final class FaqSchema {
 				$items = array_merge( $items, self::entries( $this->view, $attrs ) );
 			}
 			if ( 'core/html' === $name ) {
-				$items = array_merge( $items, Landing::questions( (string) ( $block['innerHTML'] ?? '' ) ) );
+				$items = array_merge( $items, Landing::questions( $this->view->value( array( 'html' => $block['innerHTML'] ?? '' ), 'html' ) ) );
 			}
 			if ( 'core/block' === $name ) {
 				$id        = (int) ( $attrs['ref'] ?? 0 );

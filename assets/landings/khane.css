@@ -4301,3 +4301,18 @@
 .appgpt-khane-gallery :is(.appgpt-khane-ticker, .appgpt-marquee-group, .appgpt-khane-band-box, .appgpt-marquee, .appgpt-khane-template, .appgpt-khane-template.appgpt-khane-template-wide) {
 	background-color: inherit;
 }
+
+.appgpt-khane-posts .appgpt-khane-post-cover img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.5s;
+}
+
+.appgpt-khane-posts .appgpt-khane-post-cover img ~ * {
+	display: none;
+}
+
+.appgpt-khane-posts a:hover .appgpt-khane-post-cover img {
+	transform: scale(1.05);
+}

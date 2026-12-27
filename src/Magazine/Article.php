@@ -30,6 +30,7 @@ final class Article {
 			},
 			$content
 		);
+		$content = (string) preg_replace( array( '#<h1\b[^>]*>(?:\s|&nbsp;|<br\s*/?>)*</h1>#i', '#<(/?)h1\b#i' ), array( '', '<$1h2' ), $content );
 		$this->split( $this->nodes( $content ) );
 		if ( '' === $this->lead ) {
 			$this->lead = esc_html( wp_strip_all_tags( get_the_excerpt( $post ) ) );
