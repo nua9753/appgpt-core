@@ -63,7 +63,7 @@
     "look": "abzar"
   },
   "models": {
-    "path": "/models",
+    "path": "/ai-models",
     "label": "مدل‌ها",
     "title": "مدل هوش مصنوعی | ChatGPT، Gemini، Claude و نانو بنانا - اپ جی‌پی‌تی",
     "heading": "مدل‌های هوش مصنوعی",
@@ -521,7 +521,8 @@
     ]
   },
   "claude": {
-    "path": "/claude",
+    "path": "/ai-models/claude",
+    "moved": "/claude",
     "label": "مدل کلود",
     "title": "کلود | هوش مصنوعی Claude به فارسی - اپ جی‌پی‌تی",
     "heading": "کلود (Claude)، هوش مصنوعی برای نوشتن و کد",

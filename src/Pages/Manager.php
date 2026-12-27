@@ -172,17 +172,43 @@ final class Manager {
 		);
 	}
 
+	public function moved(): array {
+		$moved = array();
+		foreach ( $this->registry as $key => $page ) {
+			if ( isset( $page['moved'] ) ) {
+				$moved[ $page['moved'] ] = $key;
+			}
+		}
+		return $moved;
+	}
+
+	private function place( array $page ): array|WP_Error {
+		$path   = trim( $page['path'], '/' );
+		$above  = dirname( $path );
+		$parent = '.' === $above ? null : get_page_by_path( $above, OBJECT, array( 'page' ) );
+		if ( '.' !== $above && ! $parent ) {
+			return $this->error( 'appgpt_parent', sprintf( 'ابتدا برگه‌ی «/%s» را فعال کنید.', $above ) );
+		}
+		return array(
+			'post_name'   => basename( $path ),
+			'post_parent' => $parent ? $parent->ID : 0,
+		);
+	}
+
 	private function create( string $key, array $page, string $template ): bool|WP_Error {
+		$place = $this->place( $page );
+		if ( is_wp_error( $place ) ) {
+			return $place;
+		}
 		$id = wp_insert_post(
 			wp_slash(
 				array(
 					'post_type'    => 'page',
 					'post_status'  => 'draft',
-					'post_name'    => $key,
 					'post_title'   => $page['heading'],
 					'post_content' => $template,
 					'meta_input'   => array( self::KEY => $key ),
-				)
+				) + $place
 			),
 			true
 		);
@@ -190,13 +216,20 @@ final class Manager {
 			return $id;
 		}
 		$post = get_post( $id );
-		if ( ! $post || 'draft' !== $post->post_status || $key !== $post->post_name ) {
+		if ( ! $post || 'draft' !== $post->post_status || $place['post_name'] !== $post->post_name ) {
 			return $this->error( 'appgpt_create', 'پیش‌نویس با نشانی مورد انتظار ذخیره نشد.', 500 );
 		}
 		return $this->apply( $post, $key, $page, null );
 	}
 
 	private function apply( WP_Post $post, string $key, array $page, ?string $template ): bool|WP_Error {
+		if ( null !== $template && 'home' !== $key ) {
+			$moved = $this->move( $post, $page );
+			if ( is_wp_error( $moved ) ) {
+				return $moved;
+			}
+			$post = $moved;
+		}
 		$brand     = $this->settings->get( 'brand' );
 		$image     = get_the_post_thumbnail_url( $post, 'full' );
 		$canonical = (string) get_permalink( $post );
@@ -229,6 +262,22 @@ final class Manager {
 		$this->seo->refresh( $post->ID );
 		$marked = $this->mark( $post->ID, self::KEY, $key );
 		return true === $marked ? $this->mark( $post->ID, self::ACTIVE, '1' ) : $marked;
+	}
+
+	private function move( WP_Post $post, array $page ): WP_Post|WP_Error {
+		$place = $this->place( $page );
+		if ( is_wp_error( $place ) ) {
+			return $place;
+		}
+		if ( $place['post_name'] === $post->post_name && $place['post_parent'] === $post->post_parent ) {
+			return $post;
+		}
+		if ( wp_unique_post_slug( $place['post_name'], $post->ID, 'publish', 'page', $place['post_parent'] ) !== $place['post_name'] ) {
+			return $this->error( 'appgpt_slug', 'نشانی این برگه در وردپرس به محتوای دیگری اختصاص دارد.' );
+		}
+		$id    = wp_update_post( array( 'ID' => $post->ID ) + $place, true );
+		$moved = is_wp_error( $id ) ? $id : get_post( $id );
+		return $moved ?? $this->error( 'appgpt_page', 'برگه پیدا نشد.', 404 );
 	}
 
 	private function restore_meta( int $id, array $previous ): void {
@@ -310,7 +359,12 @@ final class Manager {
 			$id   = 'page' === get_option( 'show_on_front' ) ? (int) get_option( 'page_on_front' ) : 0;
 			$post = $id > 0 ? get_post( $id ) : null;
 		} else {
-			$post = get_page_by_path( $key, OBJECT, array( 'page' ) );
+			$path = trim( $this->registry[ $key ]['path'] ?? $key, '/' );
+			$post = get_page_by_path( $path, OBJECT, array( 'page' ) );
+			if ( ! $post && $path !== $key ) {
+				$old  = get_page_by_path( $key, OBJECT, array( 'page' ) );
+				$post = $old && get_post_meta( $old->ID, self::KEY, true ) === $key ? $old : null;
+			}
 		}
 		return $post instanceof WP_Post && 'page' === $post->post_type && ! in_array( $post->post_status, array( 'trash', 'auto-draft' ), true ) ? $post : null;
 	}

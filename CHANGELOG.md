@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.19.0]
+
+- The models page lives at /ai-models and the Claude page at /ai-models/claude; /claude answers with a permanent redirect.
+- A managed page can sit under another page. Rebuilding a page moves it to its own address.
+- On the models page the Claude card opens the Claude page, and the other cards say that they open the chat.
+
 ## [1.18.0]
 
 - The header submenus show photos instead of vector icons; assistant and blog submenus are plain text.

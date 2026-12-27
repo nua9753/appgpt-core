@@ -80,36 +80,36 @@ final class Catalog {
 			'متن و چت',
 			'',
 			array(
-				'models/chatgpt'  => 'چت جی بی تی',
-				'models/claude'   => 'کلود',
-				'models/gemini'   => 'جمینای',
-				'models/deepseek' => 'هوش مصنوعی دیپ سیک',
+				'ai-models/chatgpt'  => 'چت جی بی تی',
+				'ai-models/claude'   => 'کلود',
+				'ai-models/gemini'   => 'جمینای',
+				'ai-models/deepseek' => 'هوش مصنوعی دیپ سیک',
 			),
 		),
 		'image' => array(
 			'عکس',
 			'',
 			array(
-				'models/nano-banana' => 'نانو بنانا',
-				'models/midjourney'  => 'میدجرنی',
-				'models/flux'        => 'هوش مصنوعی فلاکس',
+				'ai-models/nano-banana' => 'نانو بنانا',
+				'ai-models/midjourney'  => 'میدجرنی',
+				'ai-models/flux'        => 'هوش مصنوعی فلاکس',
 			),
 		),
 		'video' => array(
 			'ویدیو',
 			'',
 			array(
-				'models/kling'  => 'Kling ai هوش مصنوعی',
-				'models/runway' => 'هوش مصنوعی Runway',
-				'models/veo'    => 'خرید اکانت veo 3',
+				'ai-models/kling'  => 'Kling ai هوش مصنوعی',
+				'ai-models/runway' => 'هوش مصنوعی Runway',
+				'ai-models/veo'    => 'خرید اکانت veo 3',
 			),
 		),
 		'audio' => array(
 			'صدا و موسیقی',
 			'',
 			array(
-				'models/suno'       => 'سونو',
-				'models/elevenlabs' => 'ElevenLabs هوش مصنوعی',
+				'ai-models/suno'       => 'سونو',
+				'ai-models/elevenlabs' => 'ElevenLabs هوش مصنوعی',
 			),
 		),
 	);

@@ -17,7 +17,7 @@ final class Landing {
 		'/ask-ai/'            => '/chat?mode=chat',
 		'/assistants/'        => '/chat',
 		'/pricing/'           => '/chat/pricing',
-		'/models/'            => '/chat',
+		'/ai-models/'         => '/chat',
 		'/ai-assistants/'     => '/chat/assistants',
 		'/yaraneh/'           => '/chat/assistants',
 		'/bazneshastegi/'     => '/chat/assistants',
