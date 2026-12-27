@@ -4,6 +4,8 @@
 
 - The header stays on one line without sideways scroll on tablets and small laptops when the menu has seven items.
 - Menu icons carry only their drawing, so the text of a menu link is its own name and note.
+- Assistant pages sit under the assistants page in the breadcrumb and its schema.
+- The tools page links photo editing, background removal and ask AI to their own pages.
 
 ## [1.17.0]
 

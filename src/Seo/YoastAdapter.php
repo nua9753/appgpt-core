@@ -42,8 +42,25 @@ final class YoastAdapter extends PostMetaAdapter {
 		add_filter(
 			'wpseo_breadcrumb_links',
 			static function ( $links ) use ( $current ) {
-				if ( is_array( $links ) && $current() && isset( $links[0] ) && is_array( $links[0] ) ) {
-					$links[0]['text'] = 'اپ جی‌پی‌تی';
+				$page = $current();
+				if ( ! is_array( $links ) || ! $page || ! is_array( $links[0] ?? null ) ) {
+					return $links;
+				}
+				$links[0]['text'] = 'اپ جی‌پی‌تی';
+
+				$parent = isset( $page['parent'] ) ? get_page_by_path( $page['parent'] ) : null;
+				if ( $parent && 'publish' === $parent->post_status ) {
+					array_splice(
+						$links,
+						1,
+						0,
+						array(
+							array(
+								'url'  => get_permalink( $parent ),
+								'text' => 'دستیارها',
+							),
+						)
+					);
 				}
 				return $links;
 			}
