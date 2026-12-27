@@ -21,7 +21,7 @@ use AppGPT\Core\Site\Menu;
 use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
 
 final class Plugin {
-	public const VERSION = '1.15.1';
+	public const VERSION = '1.15.2';
 
 	public function __construct( private string $file ) {}
 

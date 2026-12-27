@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.15.2]
+
+- Home page: the search title is the brand in Persian and English with «هوش مصنوعی آنلاین». Open «بازسازی از قالب» once on the home page to receive it.
+
 ## [1.15.1]
 
 - Myket is shown as «به‌زودی» in every download button until its address is filled in «برند و تماس»; the link pointed to a listing that does not exist yet.
