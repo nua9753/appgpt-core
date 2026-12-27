@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.18.0]
+
+- The header submenus show photos instead of vector icons; assistant and blog submenus are plain text.
+- A new "تصویرها" tab lists every menu photo, drawing, icon and sample photo of the site. Each one can be replaced from the media library, removed or put back, everywhere or on one page.
+- Chosen pictures are stored outside the page content, so rebuilding a page or updating the plugin keeps them.
+
 ## [1.17.1]
 
 - The header stays on one line without sideways scroll on tablets and small laptops when the menu has seven items.

@@ -26,7 +26,7 @@ final class Landing {
 		'/vam-ezdevaj/'       => '/chat/assistants',
 	);
 
-	public function __construct( private string $file, private Manager $pages, private View $view ) {}
+	public function __construct( private string $file, private Manager $pages, private View $view, private Pictures $pictures ) {}
 
 	public function register(): void {
 		add_filter( 'appgpt_core_render_content', array( $this, 'render' ), 10, 2 );
@@ -78,13 +78,15 @@ final class Landing {
 		if ( '' === $look || post_password_required( $post ) ) {
 			return $content;
 		}
-		return $this->dress( $this->latest( $this->crumbs( $content ) ), $look, (string) ( $this->pages->active_definition( $post )['tone'] ?? '' ) );
+		$tone = (string) ( $this->pages->active_definition( $post )['tone'] ?? '' );
+		return $this->dress( $this->latest( $this->crumbs( $content ) ), $look, $tone, (string) get_post_meta( $post->ID, Manager::KEY, true ) );
 	}
 
-	public function dress( string $content, string $look, string $tone = '' ): string {
-		$content = $this->links( $this->fill( $content ) );
+	public function dress( string $content, string $look, string $tone = '', string $page = Pictures::MAGAZINE ): string {
+		$content = $this->links( $this->fill( $this->pictures->apply( $content, $page ) ) );
 		$style   = '' !== $tone ? ' style="' . esc_attr( "--tone:$tone;--tone-deep:color-mix(in srgb,$tone 93%,#14161c)" ) . '"' : '';
-		return $this->sprite( $content ) . sprintf( '<div class="appgpt-landing appgpt-%1$s" data-look="%1$s" data-sample="0"%2$s>%3$s</div>', esc_attr( $look ), $style, $content );
+		preg_match_all( '/#appgpt-icon-([a-z-]+)/', $content, $icons );
+		return $this->pictures->sprite( $icons[1], $page ) . sprintf( '<div class="appgpt-landing appgpt-%1$s" data-look="%1$s" data-sample="0"%2$s>%3$s</div>', esc_attr( $look ), $style, $content );
 	}
 
 	public static function questions( string $html ): array {
@@ -254,13 +256,5 @@ final class Landing {
 			}
 		}
 		return $html->get_updated_html();
-	}
-
-	private function sprite( string $content ): string {
-		preg_match_all( '/#(appgpt-icon-[a-z-]+)/', $content, $used );
-		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-		preg_match_all( '#<symbol id="([^"]+)".*?</symbol>#s', (string) file_get_contents( $this->path( 'icons.svg' ) ), $symbols );
-		$icons = array_intersect_key( array_combine( $symbols[1], $symbols[0] ), array_flip( $used[1] ) );
-		return $icons ? '<svg class="appgpt-icons" width="0" height="0" aria-hidden="true" focusable="false">' . implode( '', $icons ) . '</svg>' : '';
 	}
 }

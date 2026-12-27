@@ -13,6 +13,7 @@ $appgpt_delete_options = static function (): void {
 	delete_option( 'appgpt_core_summary' );
 	wp_unschedule_hook( 'appgpt_core_summary' );
 	delete_option( 'appgpt_core_templates' );
+	delete_option( 'appgpt_core_pictures' );
 	delete_option( 'appgpt_core_rules' );
 	delete_option( 'external_updates-appgpt-core' );
 	delete_option( 'external_updates-appgpt-site-pages' );

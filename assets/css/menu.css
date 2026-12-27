@@ -6,91 +6,18 @@
 	text-decoration: none;
 }
 
-.appgpt-menu-aks {
-	--tone: #ff9ec4;
-}
-
-.appgpt-menu-anime {
-	--tone: #7fdc9f;
-}
-
-.appgpt-menu-keyfiat {
-	--tone: #8fb4ff;
-}
-
-.appgpt-menu-logo {
-	--tone: #ffd05e;
-}
-
-.appgpt-menu-yalda {
-	--tone: #ff8f7a;
-}
-
-.appgpt-menu-animation {
-	--tone: #ffb07a;
-}
-
-.appgpt-menu-motaharek {
-	--tone: #c3a6ff;
-}
-
-.appgpt-menu-tavalod {
-	--tone: #ff9ec4;
-}
-
-.appgpt-menu-akhbar {
-	--tone: #ffd05e;
-}
-
-.appgpt-menu-irani {
-	--tone: #7fdc9f;
-}
-
-.appgpt-menu-edit {
-	--tone: #ff9fbd;
-}
-
-.appgpt-menu-background {
-	--tone: #7ccaf5;
-}
-
-.appgpt-menu-porsesh {
-	--tone: #68d6a4;
-}
-
-.appgpt-menu-claude {
-	--tone: #ffb07a;
-}
-
-.appgpt-menu-yaraneh {
-	--tone: #7fdc9f;
-}
-
-.appgpt-menu-bazneshastegi {
-	--tone: #8fb4ff;
-}
-
-.appgpt-menu-sana {
-	--tone: #ffd05e;
-}
-
-.appgpt-menu-tabir {
-	--tone: #c3a6ff;
-}
-
-.appgpt-menu-vam {
-	--tone: #ff9ec4;
-}
-
-.appgpt-menu-sign {
+.appgpt-menu-photo.appgpt-menu-photo {
 	flex: none;
-	display: grid;
-	place-items: center;
-	width: 44px;
-	height: 44px;
-	border-radius: 14px;
-	background: var(--tone, #8fb4ff);
-	color: #14161c;
+	width: 48px;
+	height: 48px;
+	border-radius: 12px;
+	outline: 1px solid rgb(0 0 0 / 10%);
+	outline-offset: -1px;
+	object-fit: cover;
+}
+
+[data-theme="dark"] .appgpt-menu-photo {
+	outline-color: rgb(255 255 255 / 10%);
 }
 
 .appgpt-menu-name {
@@ -193,6 +120,7 @@
 	.hdr__links.hdr__links .appgpt-menu-item {
 		padding: 10px;
 		border-radius: 18px;
+		min-height: 48px;
 	}
 
 	.hdr__links.hdr__links .appgpt-menu-item:is(:hover, :focus-visible, [aria-current]) {
@@ -224,10 +152,9 @@
 	border: 0;
 }
 
-.drawer__links.drawer__links .appgpt-menu-sign {
-	width: 38px;
-	height: 38px;
-	border-radius: 12px;
+.drawer__links.drawer__links .appgpt-menu-photo {
+	width: 40px;
+	height: 40px;
 }
 
 .drawer__links.drawer__links small {

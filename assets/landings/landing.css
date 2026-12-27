@@ -2541,3 +2541,7 @@
 :where(.appgpt-lead-block > div) > p + p {
 	margin-top: 14px;
 }
+
+.appgpt-landing svg[hidden] {
+	display: none !important;
+}

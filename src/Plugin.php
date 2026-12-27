@@ -12,6 +12,7 @@ use AppGPT\Core\Pages\Manager;
 use AppGPT\Core\Pages\Landing;
 use AppGPT\Core\Pages\Layout;
 use AppGPT\Core\Pages\Catalog;
+use AppGPT\Core\Pages\Pictures;
 use AppGPT\Core\Pages\Archive;
 use AppGPT\Core\Pages\Templates;
 use AppGPT\Core\Pages\Wheel;
@@ -21,7 +22,7 @@ use AppGPT\Core\Site\Menu;
 use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
 
 final class Plugin {
-	public const VERSION = '1.17.1';
+	public const VERSION = '1.18.0';
 
 	public function __construct( private string $file ) {}
 
@@ -33,18 +34,20 @@ final class Plugin {
 		$templates = new Templates( $pages );
 		$wheel     = new Wheel( $settings );
 		$summary   = new Summary();
+		$view      = new View( $this->file, $settings, $seo );
+		$pictures  = new Pictures( $this->file, $pages, $view );
+		$menu      = new Menu( $view, $pictures );
 
 		$seo->register( $pages );
-		( new Screen( $this->file, $pages, $settings, $seo, $templates, $wheel, $summary ) )->register();
+		( new Screen( $this->file, $pages, $settings, $seo, $templates, $wheel, $summary, $pictures, $menu ) )->register();
 		$wheel->register();
 		( new Mcp\Module( $pages, $seo, $settings, plugin_dir_path( $this->file ) ) )->register();
-		$view = new View( $this->file, $settings, $seo );
 		( new Library( $this->file, $pages, $view, $templates ) )->register();
-		$landing = new Landing( $this->file, $pages, $view );
+		$landing = new Landing( $this->file, $pages, $view, $pictures );
 		$landing->register();
 		( new Magazine( $this->file, $view, $landing ) )->register();
 		( new Layout( $pages, $view, $landing ) )->register();
-		( new Menu( $this->file, $view ) )->register();
+		$menu->register();
 		( new Announcement( $pages, $view ) )->register();
 		( new Catalog( $view, $pages ) )->register();
 		( new Archive( $pages, $view ) )->register();
