@@ -21,7 +21,9 @@
     "keywords": [
       "حریم خصوصی"
     ],
-    "base": "WebPage"
+    "base": "WebPage",
+    "look": "etemad",
+    "tone": "#8fb4ff"
   },
   "money-back": {
     "path": "/money-back",
@@ -32,7 +34,9 @@
     "keywords": [
       "ضمانت بازگشت وجه"
     ],
-    "base": "WebPage"
+    "base": "WebPage",
+    "look": "etemad",
+    "tone": "#68d6a4"
   },
   "about": {
     "path": "/about",
@@ -41,7 +45,9 @@
     "heading": "درباره‌ی اپ جی‌پی‌تی",
     "description": "اپ جی‌پی‌تی سرویس ایرانی هوش مصنوعی برای ساخت عکس، ویدیو و آهنگ و چت فارسی است؛ با مأموریت، کار و راه‌های تماس ما آشنا شوید.",
     "keywords": [],
-    "base": "AboutPage"
+    "base": "AboutPage",
+    "look": "etemad",
+    "tone": "#ffd05e"
   },
   "tools": {
     "path": "/tools",

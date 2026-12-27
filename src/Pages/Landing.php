@@ -78,7 +78,7 @@ final class Landing {
 		if ( '' === $look || post_password_required( $post ) ) {
 			return $content;
 		}
-		return $this->dress( $this->latest( $this->crumbs( $content ) ), $look );
+		return $this->dress( $this->latest( $this->crumbs( $content ) ), $look, (string) ( $this->pages->active_definition( $post )['tone'] ?? '' ) );
 	}
 
 	public function dress( string $content, string $look, string $tone = '' ): string {
@@ -161,6 +161,11 @@ final class Landing {
 	}
 
 	private function fill( string $content ): string {
+		$content = (string) preg_replace_callback(
+			'#<(section|p)\b[^>]*\bdata-needs="([a-z_.]+)".*?</\1>#s',
+			fn ( array $section ): string => '' !== $this->view->value( array( 'text' => '{{' . $section[2] . '}}' ), 'text' ) ? $section[0] : '',
+			$content
+		);
 		$content = str_replace( '%img%', $this->view->asset( self::ASSETS . 'img' ), $content );
 		$content = (string) preg_replace_callback( '/\{\{total ([a-z0-9* ]+)\}\}/', fn ( array $token ): string => esc_html( $this->total( $token[1] ) ), $content );
 		return (string) preg_replace_callback(
@@ -206,7 +211,19 @@ final class Landing {
 					)
 				);
 				$post                 = array_shift( $queues[ $card[1] ] );
-				return $post ? sprintf( '<a href="%s"%s%s</h3>', esc_url( get_permalink( $post ) ), $card[2], esc_html( get_the_title( $post ) ) ) : $card[0];
+				if ( ! $post ) {
+					return $card[0];
+				}
+				$photo = get_the_post_thumbnail(
+					$post,
+					'medium_large',
+					array(
+						'alt'     => '',
+						'loading' => 'lazy',
+					)
+				);
+				$body  = '' !== $photo ? (string) preg_replace( '#<span class="appgpt-khane-post-cover\b[^>]*>#', '$0' . addcslashes( $photo, '\\$' ), $card[2], 1 ) : $card[2];
+				return sprintf( '<a href="%s"%s%s</h3>', esc_url( get_permalink( $post ) ), $body, esc_html( get_the_title( $post ) ) );
 			},
 			$content
 		);
