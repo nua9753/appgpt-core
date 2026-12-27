@@ -4,12 +4,14 @@ namespace AppGPT\Core\Admin;
 
 use AppGPT\Core\Blog\Summary;
 use AppGPT\Core\Pages\Manager;
+use AppGPT\Core\Pages\Pictures;
 use AppGPT\Core\Pages\Templates;
 use AppGPT\Core\Pages\Wheel;
 use AppGPT\Core\Mcp\Admin\Tab;
 use AppGPT\Core\Plugin;
 use AppGPT\Core\Seo\Adapter;
 use AppGPT\Core\Settings\Settings;
+use AppGPT\Core\Site\Menu;
 use WP_Error;
 use WP_REST_Request;
 
@@ -17,6 +19,7 @@ final class Screen {
 	private const CAPABILITY = 'manage_options';
 	private const TABS       = array(
 		'pages'    => 'برگه‌ها',
+		'pictures' => 'تصویرها',
 		'prices'   => 'قیمت‌ها',
 		'magazine' => 'بلاگ و اخبار',
 		'brand'    => 'برند و تماس',
@@ -29,7 +32,7 @@ final class Screen {
 	);
 	private string $hook     = '';
 
-	public function __construct( private string $file, private Manager $pages, private Settings $settings, private Adapter $seo, private Templates $templates, private Wheel $wheel, private Summary $summary ) {}
+	public function __construct( private string $file, private Manager $pages, private Settings $settings, private Adapter $seo, private Templates $templates, private Wheel $wheel, private Summary $summary, private Pictures $pictures, private Menu $menu ) {}
 
 	public function register(): void {
 		add_action( 'admin_menu', array( $this, 'menu' ) );
@@ -172,6 +175,33 @@ final class Screen {
 						'places' => array(
 							'type'     => 'object',
 							'required' => true,
+						),
+					),
+				),
+			)
+		);
+		register_rest_route(
+			'appgpt/v1',
+			'/pictures',
+			array(
+				array(
+					'methods'             => 'GET',
+					'callback'            => fn (): array => $this->pictures->all( $this->menu->entries() ),
+					'permission_callback' => $permission,
+				),
+				array(
+					'methods'             => 'POST',
+					'callback'            => fn ( WP_REST_Request $request ): array|WP_Error => $this->pictures->save( (string) $request['key'], (array) $request['picks'], $this->menu->entries() ),
+					'permission_callback' => $permission,
+					'args'                => array(
+						'key'   => array(
+							'type'     => 'string',
+							'required' => true,
+						),
+						'picks' => array(
+							'type'                 => 'object',
+							'required'             => true,
+							'additionalProperties' => array( 'type' => 'integer' ),
 						),
 					),
 				),

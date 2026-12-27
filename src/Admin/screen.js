@@ -23,6 +23,7 @@
 	} = wp.components;
 	const tabs = {
 		pages: 'برگه‌ها',
+		pictures: 'تصویرها',
 		prices: 'قیمت‌ها',
 		magazine: 'بلاگ و اخبار',
 		brand: 'برند و تماس',
@@ -1032,7 +1033,7 @@
 		} );
 		frame.on( 'select', () => {
 			const file = frame.state().get( 'selection' ).first().toJSON();
-			onPick( file.url );
+			onPick( file.url, file );
 		} );
 		frame.open();
 	}
@@ -3244,6 +3245,321 @@
 		);
 	}
 
+	const EVERYWHERE = '*';
+	const PICTURE_STEP = 24;
+	const PICTURE_GROUPS = {
+		menu: [ 'منو', 'عکس کنار زیرمنوهای سربرگ.' ],
+		drawings: [ 'نقاشی‌ها', 'طرح‌هایی که با وکتور کشیده شده‌اند.' ],
+		icons: [ 'آیکون‌ها', 'نشانه‌های کوچک دکمه‌ها، کارت‌ها و لوگوها.' ],
+		photos: [ 'عکس‌ها', 'عکس‌های نمونه، قبل و بعد و کارت‌ها.' ],
+	};
+
+	const pickedScopes = ( chosen ) =>
+		Object.fromEntries(
+			Object.entries( chosen ).map( ( [ scope, { image } ] ) => [
+				scope,
+				image,
+			] )
+		);
+
+	function Picture( { item, page, only, pages, busy, onChange } ) {
+		const usedOn = Object.keys( item.pages );
+		const single = only && usedOn.length > 1;
+		const own = page ? item.chosen[ page ] : null;
+		const chosen = own || item.chosen[ EVERYWHERE ];
+		const some = ! chosen && Object.keys( item.chosen ).length > 0;
+		const removed = chosen?.image === 0;
+		const changed = single ? !! own : !! chosen || some;
+		const picks = pickedScopes( item.chosen );
+		const put = ( image, message ) =>
+			onChange(
+				item,
+				single ? { ...picks, [ page ]: image } : { '*': image },
+				message
+			);
+		const reset = () => {
+			const rest = { ...picks };
+			delete rest[ page ];
+			onChange( item, single ? rest : {}, 'به اصل برگشت.' );
+		};
+		let where = item.note;
+		if ( usedOn.length ) {
+			where =
+				usedOn.length === 1
+					? pages[ usedOn[ 0 ] ]
+					: 'در ' + number.format( usedOn.length ) + ' برگه';
+			const times = item.pages[ page || usedOn[ 0 ] ];
+			if ( ( page || usedOn.length === 1 ) && times > 1 ) {
+				where += '، ' + number.format( times ) + ' بار در همین برگه';
+			}
+		}
+		let badge = null;
+		if ( removed ) {
+			badge = 'برداشته شده';
+		} else if ( chosen ) {
+			badge = 'عوض شده';
+		} else if ( some ) {
+			badge = 'در بعضی برگه‌ها عوض شده';
+		}
+		const source = chosen?.url || item.preview;
+		const name = item.label + ( item.note ? '، ' + item.note : '' );
+		return h(
+			'li',
+			{ className: 'appgpt-picture is-' + item.group },
+			h(
+				'button',
+				{
+					type: 'button',
+					className: 'appgpt-picture-cover',
+					'aria-label': 'عوض کردن ' + name,
+					disabled: busy,
+					onClick: () =>
+						pickImage( ( url, file ) => put( file.id, 'عوض شد.' ) ),
+				},
+				source && ! removed
+					? h( 'img', { src: source, alt: '', loading: 'lazy' } )
+					: h( 'span', null, 'بدون عکس' ),
+				badge && h( 'em', null, badge )
+			),
+			h( 'strong', null, item.label ),
+			usedOn.length > 0 &&
+				item.note &&
+				h( 'small', null, 'بخش «' + item.note + '»' ),
+			where && h( 'small', null, where ),
+			h(
+				'div',
+				{ className: 'appgpt-picture-actions' },
+				h(
+					Button,
+					{
+						variant: 'secondary',
+						disabled: busy,
+						onClick: () =>
+							pickImage( ( url, file ) =>
+								put( file.id, 'عوض شد.' )
+							),
+					},
+					source && ! removed ? 'عوض کردن' : 'گذاشتن عکس'
+				),
+				source &&
+					! removed &&
+					h(
+						Button,
+						{
+							variant: 'tertiary',
+							disabled: busy,
+							onClick: () => put( 0, 'برداشته شد.' ),
+						},
+						'برداشتن'
+					),
+				changed &&
+					h(
+						Button,
+						{
+							variant: 'tertiary',
+							disabled: busy,
+							onClick: reset,
+						},
+						'برگشت به اصل'
+					)
+			)
+		);
+	}
+
+	function Pictures( { notify, busy, setBusy } ) {
+		const [ data, setData ] = useState( null );
+		const [ group, setGroup ] = useState( 'menu' );
+		const [ page, setPage ] = useState( '' );
+		const [ only, setOnly ] = useState( false );
+		const [ edited, setEdited ] = useState( false );
+		const [ shown, setShown ] = useState( PICTURE_STEP );
+		useEffect( () => {
+			request( 'pictures' )
+				.then( setData )
+				.catch( ( error ) => notify( error.message, 'error' ) );
+		}, [ notify ] );
+		if ( ! data ) {
+			return h( Spinner );
+		}
+
+		const change = async ( item, picks, message, undone ) => {
+			setBusy( true );
+			try {
+				const { chosen } = await request( 'pictures', {
+					key: item.key,
+					picks,
+				} );
+				const next = { ...item, chosen };
+				setData( ( previous ) => ( {
+					...previous,
+					items: previous.items.map( ( row ) =>
+						row.key === item.key ? next : row
+					),
+				} ) );
+				const text = '«' + item.label + '» ' + message;
+				notify(
+					undone
+						? text
+						: h(
+								wp.element.Fragment,
+								null,
+								text + ' ',
+								h(
+									'button',
+									{
+										type: 'button',
+										className: 'components-button is-link',
+										onClick: () =>
+											change(
+												next,
+												pickedScopes( item.chosen ),
+												'به حالت قبل برگشت.',
+												true
+											),
+									},
+									'پشیمان شدم'
+								)
+							),
+					'success'
+				);
+			} catch ( error ) {
+				notify( error.message, 'error' );
+			} finally {
+				setBusy( false );
+			}
+		};
+		const show = ( setter ) => ( value ) => {
+			setter( value );
+			setShown( PICTURE_STEP );
+		};
+		const names = Object.fromEntries(
+			data.pages.map( ( { key, label } ) => [ key, label ] )
+		);
+		const fits = ( item ) =>
+			( ! edited || Object.keys( item.chosen ).length > 0 ) &&
+			( ! page || item.group === 'menu' || page in item.pages );
+		const available = data.items.filter( fits );
+		const list = available.filter( ( item ) => item.group === group );
+		const view = data.pages.find( ( { key } ) => key === page )?.view;
+		return h(
+			'section',
+			{ className: 'appgpt-card appgpt-pictures' },
+			h( 'h2', null, 'تصویرهای سایت' ),
+			h(
+				'p',
+				{ className: 'appgpt-note' },
+				'هر تغییر همان لحظه روی سایت می‌نشیند و با بازسازی برگه یا بروزرسانی افزونه از بین نمی‌رود. کاور نوشته‌ها از خود نوشته عوض می‌شود.'
+			),
+			h(
+				'div',
+				{
+					className: 'appgpt-segments',
+					role: 'group',
+					'aria-label': 'نوع تصویر',
+				},
+				Object.entries( PICTURE_GROUPS ).map( ( [ key, [ label ] ] ) =>
+					h(
+						'button',
+						{
+							key,
+							type: 'button',
+							'aria-pressed': key === group,
+							onClick: () => show( setGroup )( key ),
+						},
+						label +
+							' ' +
+							number.format(
+								available.filter(
+									( item ) => item.group === key
+								).length
+							)
+					)
+				)
+			),
+			h(
+				'div',
+				{ className: 'appgpt-pictures-tools' },
+				group !== 'menu' &&
+					h( SelectControl, {
+						label: 'برگه',
+						value: page,
+						options: [
+							{ value: '', label: 'همه‌ی برگه‌ها' },
+							...data.pages.map( ( { key, label } ) => ( {
+								value: key,
+								label,
+							} ) ),
+						],
+						onChange: show( setPage ),
+						__nextHasNoMarginBottom: true,
+						__next40pxDefaultSize: true,
+					} ),
+				group !== 'menu' &&
+					page &&
+					h( ToggleControl, {
+						label: 'تغییر فقط در همین برگه',
+						checked: only,
+						onChange: setOnly,
+						__nextHasNoMarginBottom: true,
+					} ),
+				h( ToggleControl, {
+					label: 'فقط عوض‌شده‌ها',
+					checked: edited,
+					onChange: show( setEdited ),
+					__nextHasNoMarginBottom: true,
+				} ),
+				group !== 'menu' &&
+					view &&
+					h(
+						'a',
+						{ href: view, target: '_blank', rel: 'noopener' },
+						'دیدن برگه'
+					)
+			),
+			h(
+				'p',
+				{ className: 'appgpt-note' },
+				PICTURE_GROUPS[ group ][ 1 ]
+			),
+			list.length
+				? h(
+						'ul',
+						{ className: 'appgpt-picture-list' },
+						list.slice( 0, shown ).map( ( item ) =>
+							h( Picture, {
+								key: item.key,
+								item,
+								page: group === 'menu' ? '' : page,
+								only: only && page !== '',
+								pages: names,
+								busy,
+								onChange: change,
+							} )
+						)
+					)
+				: h(
+						'p',
+						null,
+						edited
+							? 'هنوز چیزی در این بخش عوض نشده است.'
+							: 'این برگه چنین تصویری ندارد.'
+					),
+			list.length > shown &&
+				h(
+					'div',
+					{ className: 'appgpt-gallery-more' },
+					h(
+						Button,
+						{
+							variant: 'secondary',
+							onClick: () => setShown( shown + PICTURE_STEP ),
+						},
+						'نمایش بیشتر'
+					)
+				)
+		);
+	}
+
 	function ConfirmDialog( { title, message, button, destructive, answer } ) {
 		return h(
 			Modal,
@@ -3323,6 +3639,7 @@
 				( templatesPage
 					? h( Templates, { ...props, page: templatesPage } )
 					: h( Pages, props ) ),
+			current === 'pictures' && h( Pictures, props ),
 			current === 'trend' && h( Trend, props ),
 			current === 'announce' && h( Announce, props ),
 			current === 'wheel' && h( Wheel, props ),
