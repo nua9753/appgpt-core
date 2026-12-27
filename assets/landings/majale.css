@@ -504,7 +504,7 @@
 
 .appgpt-landing
 .appgpt-majale-hero:not(.appgpt-muted-band)
-button:not([aria-pressed="true"]):not(.appgpt-button):not(.appgpt-majale-round-button) {
+button:not([aria-pressed="true"]):not(.appgpt-button):not(.appgpt-majale-round-button):not(.appgpt-send) {
 	color: #14161c;
 	border-color: rgba(20, 22, 28, 0.45);
 }
