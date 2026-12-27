@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.17.1]
+
+- The header stays on one line without sideways scroll on tablets and small laptops when the menu has seven items.
+
 ## [1.17.0]
 
 - The header menu knows the photo editor, background removal, ask AI, Claude, the assistants page and its five assistants, each with its own icon and colour.
