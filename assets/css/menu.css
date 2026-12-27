@@ -245,3 +245,37 @@
 [data-theme="dark"] :is(.hdr, .drawer, .ftr, footer) img.mark {
 	filter: invert(1);
 }
+
+@media (min-width: 981px) and (max-width: 1399px) {
+
+	.hdr__links.hdr__links {
+		gap: 0;
+	}
+
+	.hdr__links.hdr__links > li > a {
+		padding-inline: 9px;
+	}
+}
+
+@media (min-width: 981px) and (max-width: 1199px) {
+
+	.hdr__links.hdr__links > li > a {
+		padding-inline: 5px;
+		font-size: 13px;
+	}
+
+	.hdr__links.hdr__links .sub-menu:has(> :nth-child(4)) {
+		width: 460px;
+	}
+
+	.hdr .btn--line[href*="/chat/auth"] {
+		display: none;
+	}
+}
+
+@media (min-width: 981px) and (max-width: 1099px) {
+
+	.hdr__links.hdr__links > li:has(> a[href$="/download/"]) {
+		display: none;
+	}
+}

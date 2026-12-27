@@ -96,7 +96,7 @@ final class Menu {
 			$source = (string) file_get_contents( plugin_dir_path( $this->file ) . 'assets/landings/icons.svg' );
 			preg_match_all( '#<symbol id="appgpt-icon-([^"]+)"([^>]*)>(.*?)</symbol>#s', $source, $found, PREG_SET_ORDER );
 			foreach ( $found as list( , $id, $attributes, $shape ) ) {
-				$this->symbols[ $id ] = '<svg width="20" height="20" aria-hidden="true"' . $attributes . '>' . $shape . '</svg>';
+				$this->symbols[ $id ] = '<svg width="20" height="20" aria-hidden="true"' . $attributes . '>' . preg_replace( '#<metadata>.*?</metadata>#s', '', $shape ) . '</svg>';
 			}
 		}
 		return $this->symbols[ $name ] ?? '';
