@@ -38,6 +38,13 @@ final class MagazineTest extends TestCase {
 		self::assertStringContainsString( 'tabindex="0"', $article->sections[1]['html'] );
 	}
 
+	public function test_table_cells_carry_their_column_name(): void {
+		$head    = '<thead><tr><th>برنامه</th><th>زبان</th></tr></thead>';
+		$article = $this->article( '<h2>جدول</h2><figure class="wp-block-table"><table>' . $head . '<tbody><tr><td>بدن فیت</td><td>فارسی</td></tr></tbody></table></figure><figure class="wp-block-table"><table>' . $head . '<tbody><tr><td colspan="2">یک خانه</td></tr></tbody></table></figure>' );
+		self::assertStringContainsString( '<td data-label="زبان">فارسی</td>', $article->sections[0]['html'] );
+		self::assertSame( 1, substr_count( $article->sections[0]['html'], 'is-labelled' ) );
+	}
+
 	public function test_article_without_second_level_uses_the_third(): void {
 		$article = $this->article( '<p>شروع</p><h3>اول</h3><p>یک</p><h3>دوم</h3><p>دو</p>' );
 		self::assertSame( array( 'h3', 'h3' ), array_column( $article->sections, 'tag' ) );

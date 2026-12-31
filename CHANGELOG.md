@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.20.0]
+
+- The blog, category, tag, author, search and article pages have a calmer look: one coloured block per page, plain cards and fewer boxes.
+- An article opens with its title, the streamed answer and the cover in one block. The table of contents, the author box and "بیشتر بخوانید" follow it in a simpler form.
+- The floating question bar has no greeting and shows only after the first block is out of view.
+- Tables in articles turn into labelled rows on phones, so they no longer scroll sideways.
+
 ## [1.19.0]
 
 - The models page lives at /ai-models and the Claude page at /ai-models/claude; /claude answers with a permanent redirect.

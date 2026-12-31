@@ -78,10 +78,26 @@ final class Article {
 			}
 			if ( $node instanceof DOMElement && str_contains( $node->getAttribute( 'class' ), 'wp-block-table' ) ) {
 				$node->setAttribute( 'tabindex', '0' );
+				$this->label( $node );
 			}
 			$html .= $this->page->saveHTML( $node );
 		}
 		$this->close( $now, $html );
+	}
+
+	private function label( DOMElement $table ): void {
+		$names = array();
+		$head  = $table->getElementsByTagName( 'thead' )->item( 0 );
+		foreach ( $head ? $head->getElementsByTagName( 'th' ) : array() as $cell ) {
+			$names[] = trim( $cell->textContent );
+		}
+		if ( ! $names || $table->getElementsByTagName( 'td' )->length % count( $names ) ) {
+			return;
+		}
+		$table->setAttribute( 'class', $table->getAttribute( 'class' ) . ' is-labelled' );
+		foreach ( $table->getElementsByTagName( 'td' ) as $index => $cell ) {
+			$cell->setAttribute( 'data-label', $names[ $index % count( $names ) ] );
+		}
 	}
 
 	private function level( array $nodes ): string {
