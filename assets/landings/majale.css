@@ -311,6 +311,17 @@
 	background: #0d0e12;
 }
 
+:is(.appgpt-majale-meta, .appgpt-majale-byline, .appgpt-majale-lead, .appgpt-majale-app-card, .appgpt-majale-suggested-tags) a,
+.appgpt-majale-next > p a,
+.appgpt-majale-related div > a,
+.appgpt-majale-comment .comment-reply-link {
+	text-decoration-line: underline;
+}
+
+.appgpt-majale-lead a {
+	text-underline-offset: 5px;
+}
+
 @media (hover: hover) {
 
 	:is(.appgpt-majale-first, .appgpt-majale-card, .appgpt-majale-row) :is(h2, h3) a:hover {
