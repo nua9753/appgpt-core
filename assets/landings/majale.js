@@ -45,7 +45,6 @@
 			return;
 		}
 		const words = split( text );
-		const figure = find( 'figure', reply );
 		let clock = 0;
 		const play = () => {
 			clearInterval( clock );
@@ -54,9 +53,6 @@
 				word.style.opacity = 0;
 			} );
 			dots.style.display = 'flex';
-			if ( figure ) {
-				figure.style.opacity = 0.2;
-			}
 			clock = setInterval( () => {
 				beat += 1;
 				if ( beat < 0 ) {
@@ -68,9 +64,6 @@
 				}
 				if ( beat === 0 ) {
 					dots.style.display = '';
-					if ( figure ) {
-						figure.style.opacity = '';
-					}
 				}
 				if ( words[ beat ] ) {
 					words[ beat ].style.opacity = '';
@@ -197,60 +190,32 @@
 	};
 
 	const startDock = ( dock ) => {
-		const field = find( '[data-dock-field]', dock );
-		const greeting = find( '[data-greeting]', dock );
-		const hello = greeting.firstElementChild;
-		const ideas = find( '[data-suggestions]', dock );
-		const own = find( '[data-own]', dock );
-		const reply = find( '[data-own-reply]', dock );
 		const sheet = find( '[data-toc]', dock );
 		const opener = find( '[data-toc-open]', dock );
-		let closed = false;
-		let asked = false;
-		const show = () => {
-			const question = field.value.trim();
-			hello.hidden = closed || !! question;
-			ideas.hidden = closed || ! asked || !! question;
-			own.hidden = ! question;
-			reply.hidden = ! question;
-			own.textContent = question;
-			greeting.classList.toggle( 'is-on', !! question || ! ideas.hidden );
-			greeting.hidden = closed && ! question;
-		};
+		const top = find( '[data-cover]' ) || find( '[data-top]' );
 		const openSheet = ( open ) => {
 			sheet.hidden = ! open;
 			opener.setAttribute( 'aria-expanded', String( open ) );
 		};
-		field.addEventListener( 'focus', () => {
-			asked = true;
-			closed = false;
-			show();
-		} );
-		field.addEventListener( 'input', show );
-		find( '[data-greeting-close]', dock ).addEventListener( 'click', () => {
-			closed = true;
-			asked = false;
-			show();
-		} );
-		if ( sheet && opener ) {
-			opener.addEventListener( 'click', () => openSheet( sheet.hidden ) );
-			sheet.addEventListener( 'click', ( event ) => {
-				if ( event.target.closest( 'a' ) ) {
-					openSheet( false );
-				}
-			} );
+		new window.IntersectionObserver(
+			( [ entry ] ) =>
+				dock.classList.toggle( 'is-away', entry.isIntersecting ),
+			{ rootMargin: '-80% 0px 9999px 0px' }
+		).observe( top );
+		if ( ! sheet || ! opener ) {
+			return;
 		}
-		dock.addEventListener( 'keydown', ( event ) => {
-			if ( event.key !== 'Escape' ) {
-				return;
+		opener.addEventListener( 'click', () => openSheet( sheet.hidden ) );
+		sheet.addEventListener( 'click', ( event ) => {
+			if ( event.target.closest( 'a' ) ) {
+				openSheet( false );
 			}
-			if ( sheet && ! sheet.hidden ) {
+		} );
+		dock.addEventListener( 'keydown', ( event ) => {
+			if ( event.key === 'Escape' && ! sheet.hidden ) {
 				openSheet( false );
 				opener.focus();
-				return;
 			}
-			asked = false;
-			show();
 		} );
 	};
 

@@ -10,9 +10,8 @@ use WP_Term;
 use WP_User;
 
 final class Magazine {
-	private const NEWS  = 'agm_news';
-	private const TONES = array( '#68d6a4', '#ff9fbd', '#8fb4ff', '#ffcb5c', '#c9b3ff', '#ffae74' );
-	private const PACE  = 200;
+	private const NEWS = 'agm_news';
+	private const PACE = 200;
 
 	public function __construct( private string $file, private View $view, private Landing $landing ) {}
 
@@ -68,7 +67,7 @@ final class Magazine {
 
 	public function render(): string {
 		$look = $this->look();
-		return '' !== $look ? $this->landing->dress( $this->part( $look ), $look, $this->tone() ) : '';
+		return '' !== $look ? $this->landing->dress( $this->part( $look ), $look ) : '';
 	}
 
 	public function part( string $name, array $data = array() ): string {
@@ -82,8 +81,8 @@ final class Magazine {
 		return sprintf( '<svg class="appgpt-icon" width="%1$d" height="%1$d" aria-hidden="true"><use href="#appgpt-icon-%2$s" /></svg>', $size, esc_attr( $name ) );
 	}
 
-	public function avatar( int $size = 17, string $extra = '' ): string {
-		return sprintf( '<span class="%s" aria-hidden="true">%s</span>', esc_attr( trim( 'appgpt-avatar ' . $extra ) ), $this->icon( 'logo', $size ) );
+	public function avatar( int $size ): string {
+		return sprintf( '<span class="appgpt-avatar" aria-hidden="true">%s</span>', $this->icon( 'logo', $size ) );
 	}
 
 	public function chat( string $text = '' ): string {
@@ -234,11 +233,5 @@ final class Magazine {
 	private function archive( string $type, string $path ): string {
 		$link = get_post_type_archive_link( $type );
 		return is_string( $link ) && '' !== $link ? $link : home_url( $path );
-	}
-
-	private function tone(): string {
-		$object = get_queried_object();
-		$term   = $object instanceof WP_Post ? $this->category( $object ) : $object;
-		return $term instanceof WP_Term && 'category' === $term->taxonomy ? self::TONES[ $term->term_id % count( self::TONES ) ] : '';
 	}
 }

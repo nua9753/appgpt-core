@@ -29,15 +29,12 @@ if ( ! $items && ! comments_open( $post ) ) {
 			?>
 		</ol>
 	<?php else : ?>
-		<div class="appgpt-majale-app-answer">
-			<?php echo $magazine->avatar( 20 ); ?>
-			<div><p>هنوز کسی چیزی ننوشته؛ شما اولین نفر باشید.</p></div>
-		</div>
+		<p class="appgpt-muted">هنوز کسی چیزی ننوشته؛ شما اولین نفر باشید.</p>
 	<?php endif; ?>
 	<?php
 	comment_form(
 		array(
-			'class_form'           => 'appgpt-majale-composer',
+			'class_form'           => 'appgpt-majale-comment-form',
 			'title_reply'          => '',
 			'title_reply_before'   => '<p class="comment-reply-title">',
 			'title_reply_after'    => '</p>',
@@ -47,7 +44,7 @@ if ( ! $items && ! comments_open( $post ) ) {
 				'author' => '<div class="appgpt-majale-comment-fields"><input name="author" aria-label="نام شما" placeholder="نام شما" autocomplete="name" required>',
 				'email'  => '<input name="email" type="email" aria-label="ایمیل شما، نمایش داده نمی‌شود" placeholder="ایمیل، نمایش داده نمی‌شود" autocomplete="email" dir="auto" required></div>',
 			),
-			'submit_button'        => '<button name="%1$s" type="submit" id="%2$s" class="appgpt-button appgpt-black appgpt-majale-small">ارسال ' . $magazine->icon( 'send', 18 ) . '</button>',
+			'submit_button'        => '<button name="%1$s" type="submit" id="%2$s" class="appgpt-button">ارسال</button>',
 		),
 		$post->ID
 	);

@@ -23,11 +23,11 @@ echo $magazine->part(
 		<p><?php echo esc_html( $text ); ?></p>
 	<?php endif; ?>
 </section>
-<section class="appgpt-wrap appgpt-majale-category-picks appgpt-majale-tag-picks">
+<section class="appgpt-wrap appgpt-majale-card-grid">
 	<?php
 	foreach ( $magazine->posts() as $post ) {
 		echo $magazine->part(
-			'pick',
+			'card',
 			array(
 				'post'     => $post,
 				'category' => $magazine->category( $post ),

@@ -1,99 +1,70 @@
-@media (max-width: 760px) {
-
-	.appgpt-section-head .appgpt-tabs {
-		width: calc(100% + 36px);
-	}
+.appgpt-landing {
+	--tone: #ffcb5c;
 }
 
-.appgpt-majale-chat > * {
+.appgpt-majale-author {
+	padding-block: clamp(36px, 5vw, 68px);
+	background: var(--tone);
+	color: #14161c;
+}
+
+.appgpt-majale-author > div {
+	display: flex;
+	align-items: flex-start;
+	gap: 20px;
+}
+
+.appgpt-majale-author > div > div {
+	flex: 1;
 	min-width: 0;
 }
 
-.appgpt-majale-user-bubble.appgpt-majale-large {
-	font-size: 20px;
+.appgpt-majale-author .appgpt-majale-letter {
+	background: #14161c;
+	color: #fff;
 }
 
-.appgpt-majale-letter {
-	background: var(--blue) !important;
-	font-size: 24px;
-	font-weight: 800;
+.appgpt-majale-author h1 {
+	font-size: clamp(34px, 4.7vw, 60px);
+	line-height: 1.45;
 }
 
-.appgpt-majale-bubble h1 {
-	font-size: clamp(28px, 3.6vw, 46px);
-	margin-bottom: 8px;
+.appgpt-majale-author-text {
+	position: relative;
+	margin-top: 12px;
+	font-size: 19px;
+	line-height: 2.05;
 }
 
 .appgpt-majale-numbers {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 10px 36px;
-	margin: 20px 0 0;
+	margin: 24px 0 0;
 }
 
 .appgpt-majale-numbers dt {
-	font-size: 14px;
-	color: #b9bfcc;
+	font-size: 14.5px;
 }
 
 .appgpt-majale-numbers dd {
 	margin: 0;
 	font-size: 22px;
-	font-weight: 800;
 	line-height: 1.5;
+	font-weight: 800;
 }
 
 @media (max-width: 760px) {
 
-	.appgpt-majale-numbers {
-		gap: 8px 24px;
+	.appgpt-majale-author > div {
+		display: block;
 	}
-}
 
-.appgpt-landing {
-	--tone: #ffcb5c;
-	--tone-deep: #edbd56;
-	--button: var(--tone);
-	--button-edge: var(--tone-deep);
-	--tone-ink: #14161c;
-	--primary: #14161c;
-	--primary-ink: #fff;
-}
-
-.appgpt-landing[data-sample="0"] {
-	--tone: #ffcb5c;
-	--tone-deep: #edbd56;
-}
-
-.appgpt-landing h1 {
-	font-family: Estedad, Vazirmatn, sans-serif;
-	font-weight: 900;
-	letter-spacing: -0.012em;
-}
-
-.appgpt-landing h1 {
-	font-size: clamp(45px, 5.6vw, 76px);
-	line-height: 1.24;
-}
-
-@media (max-width: 760px) {
-
-	.appgpt-landing h1 {
-		font-size: 45px;
+	.appgpt-majale-author .appgpt-majale-letter {
+		margin-bottom: 14px;
 	}
-}
 
-.appgpt-landing .appgpt-majale-hero:not(.appgpt-muted-band):not(.appgpt-hero) {
-	background: var(--tone) !important;
-	color: #14161c !important;
-}
-
-.appgpt-landing .appgpt-majale-letter {
-	background: #14161c !important;
-	color: #fff;
-}
-
-.appgpt-nevisande-band {
-	background: var(--yellow);
-	color: #14161c;
+	.appgpt-majale-author-text {
+		font-size: 17px;
+	}
 }

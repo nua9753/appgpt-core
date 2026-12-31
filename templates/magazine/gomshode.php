@@ -9,9 +9,9 @@ $doors = array(
 ?>
 <section class="appgpt-band appgpt-majale-hero appgpt-majale-lost appgpt-gomshode-band">
 	<div class="appgpt-wrap appgpt-majale-chat">
-		<p class="appgpt-majale-user-bubble appgpt-majale-large"><bdi dir="ltr">appgpt.chat/…</bdi></p>
+		<p class="appgpt-majale-user-bubble"><bdi dir="ltr">appgpt.chat/…</bdi></p>
 		<div class="appgpt-majale-reply" data-reply>
-			<?php echo $magazine->avatar( 26, 'appgpt-majale-large' ); ?>
+			<?php echo $magazine->avatar( 26 ); ?>
 			<div class="appgpt-majale-bubble">
 				<span class="appgpt-majale-dots" aria-hidden="true"><i></i><i></i><i></i></span>
 				<div class="appgpt-gomshode-code" aria-hidden="true"><i>۴</i><i><?php echo $magazine->icon( 'logo', 92 ); ?></i><i>۴</i></div>
@@ -19,7 +19,7 @@ $doors = array(
 				<p data-stream>شاید آدرسش عوض شده یا یک حرف جا افتاده است. بگویید دنبال چه بودید تا با هم پیدایش کنیم.</p>
 			</div>
 		</div>
-		<form class="appgpt-majale-composer appgpt-majale-search-box" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+		<form class="appgpt-majale-search-box" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 			<label class="appgpt-visually-hidden" for="lost-search">دنبال چه بودید؟</label>
 			<input id="lost-search" type="text" name="s" placeholder="دنبال چه بودید؟" required />
 			<button type="submit" class="appgpt-button appgpt-outline">جستجو در مجله</button>
