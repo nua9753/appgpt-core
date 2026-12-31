@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.20.1]
+
+- Links in the opening answer, the byline and the cards of the blog stay underlined on the live theme.
+
 ## [1.20.0]
 
 - The blog, category, tag, author, search and article pages have a calmer look: one coloured block per page, plain cards and fewer boxes.
